@@ -1,0 +1,42 @@
+# =============================================================================
+# File:        .gitignore
+# Project:     Autopilot Companion App
+# Description: Files excluded from version control: local toolchain (.tooling),
+#              build output, IDE files, generated Flutter files and all signing
+#              material (keystores, key.properties). Signing keys must never
+#              be committed.
+#
+# History:
+#   Version  Date        Author                            Change
+#   1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
+#   1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header;
+#                                                          ignore dist/ output.
+#   1.2.0    2026-11-30  Carecon Engineering (AI-assisted) Ignore editor agent
+#                                                          files, test artifacts.
+# =============================================================================
+.tooling/
+.idea/
+*.iml
+.dart_tool/
+.flutter-plugins*
+build/
+android/local.properties
+android/key.properties
+android/.gradle/
+*.jks
+*.keystore
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+windows/flutter/ephemeral/
+*.log
+config.local.json
+# Locally built installers and packages (reproducible via tool/build_local.ps1).
+dist/
+# Editor and AI agent files, test artifacts.
+.github/agents/
+.vscode/
+test-results.json
+test/failures/

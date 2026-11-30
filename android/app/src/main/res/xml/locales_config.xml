@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  =============================================================================
+  File:        android/app/src/main/res/xml/locales_config.xml
+  Project:     Autopilot Companion App
+  Description: Languages offered in the Android 13+ per-app language setting.
+               Keep in sync with lib/l10n/*.arb and supportedLanguages in
+               lib/l10n/locale_controller.dart.
+
+  History:
+    Version  Date        Author                                        Change
+    1.0.0    2026-10-24  Carecon Engineering (AI-assisted)             Initial version.
+  =============================================================================
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en"/>
+    <locale android:name="de"/>
+    <locale android:name="fr"/>
+    <locale android:name="es"/>
+    <locale android:name="it"/>
+</locale-config>

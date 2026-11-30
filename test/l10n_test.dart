@@ -1,0 +1,424 @@
+// -----------------------------------------------------------------------------
+// File:        test/l10n_test.dart
+// Module:      Tests / Localization
+// Description: Guards the multilingual UI (en, de, fr, es, it):
+//              * ARB files: identical keys and placeholders, no empty values.
+//              * Every [MessageCode] has a translation in every language and
+//                the English text equals the domain fallback.
+//              * Language selection: device language, fallback to English,
+//                manual switch via the language menu and persistence.
+//              * Layout: login, workspace, device and scanner screens render
+//                without overflow in every language on a phone.
+//
+// History:
+// | Version | Date       | Author                            | Change
+// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
+// -----------------------------------------------------------------------------
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:autopilot_companion/data/demo_repository.dart';
+import 'package:autopilot_companion/data/settings_repository.dart';
+import 'package:autopilot_companion/domain/models.dart';
+import 'package:autopilot_companion/l10n/app_localizations.dart';
+import 'package:autopilot_companion/l10n/locale_controller.dart';
+import 'package:autopilot_companion/l10n/localized_messages.dart';
+import 'package:autopilot_companion/main.dart';
+import 'package:autopilot_companion/ui/device_screen.dart';
+import 'package:autopilot_companion/ui/scanner_screen.dart';
+import 'package:autopilot_companion/ui/settings_screen.dart';
+import 'package:autopilot_companion/ui/workspace_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/test_support.dart';
+
+const _languages = ['en', 'de', 'fr', 'es', 'it'];
+
+/// Repository whose device list always fails with [failure].
+class _FailingRepository extends DemoRepository {
+  _FailingRepository(this.failure);
+
+  final AppFailure failure;
+
+  @override
+  Future<DevicePage> devices({String serial = '', Uri? nextLink}) async =>
+      throw failure;
+}
+
+Map<String, dynamic> _arb(String language) =>
+    jsonDecode(
+          File('lib/l10n/app_$language.arb').readAsStringSync(encoding: utf8),
+        )
+        as Map<String, dynamic>;
+
+List<String> _keys(Map<String, dynamic> arb) =>
+    arb.keys.where((key) => !key.startsWith('@')).toList();
+
+List<String> _placeholders(String text) =>
+    (RegExp(r'\{(\w+)\}').allMatches(text).map((m) => m.group(1)!).toList()
+      ..sort());
+
+/// Arguments that satisfy every `{n}` placeholder of [code].
+List<Object?> _argsFor(MessageCode code) {
+  if (code == MessageCode.graphHttp) return [403, null, 'req-1'];
+  final count = RegExp(r'\{\d+\}').allMatches(code.english).length;
+  return List.generate(count, (i) => 'v$i');
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  group('ARB files', () {
+    final template = _arb('en');
+
+    test('the five required languages are supported', () {
+      expect(
+        AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(),
+        _languages.toSet(),
+      );
+      expect(
+        supportedLanguages.map((l) => l.locale.languageCode),
+        _languages,
+        reason: 'English first (fallback), then de, fr, es, it',
+      );
+    });
+
+    for (final language in _languages.where((l) => l != 'en')) {
+      test('$language has exactly the keys of the English template', () {
+        final translation = _arb(language);
+        expect(translation['@@locale'], language);
+        expect(_keys(translation), _keys(template));
+      });
+
+      test('$language keeps all placeholders of the template', () {
+        final translation = _arb(language);
+        for (final key in _keys(template).where((k) => k != '@@locale')) {
+          expect(
+            _placeholders(translation[key] as String),
+            _placeholders(template[key] as String),
+            reason: 'placeholders of "$key"',
+          );
+        }
+      });
+    }
+
+    for (final language in _languages) {
+      test('$language has no empty values and no straight apostrophes', () {
+        final arb = _arb(language);
+        for (final key in _keys(arb).where((k) => k != '@@locale')) {
+          final value = arb[key] as String;
+          expect(value.trim(), isNotEmpty, reason: key);
+          expect(value, isNot(contains("'")), reason: key);
+        }
+      });
+    }
+  });
+
+  group('MessageCode translations', () {
+    for (final language in _languages) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      test('$language translates every message code', () {
+        for (final code in MessageCode.values) {
+          final text = l10n.message(code, _argsFor(code));
+          expect(text.trim(), isNotEmpty, reason: '${code.name} ($language)');
+          expect(
+            text,
+            isNot(contains('{')),
+            reason: '${code.name} ($language)',
+          );
+        }
+      });
+    }
+
+    test('English equals the domain fallback text', () {
+      final en = lookupAppLocalizations(const Locale('en'));
+      for (final code in MessageCode.values) {
+        final args = _argsFor(code);
+        expect(
+          en.message(code, args),
+          AppFailure.of(code, args).message,
+          reason: code.name,
+        );
+      }
+    });
+
+    test('Graph HTTP failures keep status, detail and request ID', () {
+      final de = lookupAppLocalizations(const Locale('de'));
+      final text = de.failure(
+        AppFailure.of(MessageCode.graphHttp, [429, '30', 'req-9']),
+      );
+      expect(text, contains('HTTP 429'));
+      expect(text, contains('30'));
+      expect(text, contains('req-9'));
+      expect(text, isNot(contains('throttling')));
+    });
+
+    test('failures without a code fall back to their message', () {
+      final fr = lookupAppLocalizations(const Locale('fr'));
+      expect(fr.failure(const AppFailure('Boom')), 'Boom');
+    });
+
+    test('issue() maps null to null', () {
+      final it = lookupAppLocalizations(const Locale('it'));
+      expect(it.issue(null), isNull);
+      expect(it.issue(MessageCode.guidInvalid), it.msgGuidInvalid);
+    });
+  });
+
+  group('LocaleController', () {
+    test('starts with the device language', () {
+      expect(LocaleController().locale, isNull);
+    });
+
+    test('select stores and load restores the language code', () async {
+      final controller = LocaleController();
+      await controller.select(const Locale('fr'));
+      expect(controller.locale, const Locale('fr'));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(localePreferenceKey), 'fr');
+
+      final restored = LocaleController();
+      await restored.load();
+      expect(restored.locale, const Locale('fr'));
+    });
+
+    test('selecting null returns to the device language', () async {
+      final controller = LocaleController();
+      await controller.select(const Locale('es'));
+      await controller.select(null);
+      final prefs = await SharedPreferences.getInstance();
+      expect(controller.locale, isNull);
+      expect(prefs.containsKey(localePreferenceKey), isFalse);
+    });
+
+    test('unknown stored codes are ignored', () async {
+      SharedPreferences.setMockInitialValues({localePreferenceKey: 'xx'});
+      final controller = LocaleController();
+      await controller.load();
+      expect(controller.locale, isNull);
+    });
+
+    test('notifies listeners only when the language changes', () async {
+      final controller = LocaleController();
+      var calls = 0;
+      controller.addListener(() => calls++);
+      await controller.select(const Locale('de'));
+      await controller.select(const Locale('de'));
+      expect(calls, 1);
+    });
+  });
+
+  group('language selection in the app', () {
+    testWidgets('follows the device language', (tester) async {
+      setSurface(tester, const Size(390, 844));
+      tester.platformDispatcher.localesTestValue = const [Locale('fr', 'CH')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await tester.pumpWidget(const CompanionApp());
+      await tester.pumpAndSettle();
+      expect(
+        find.text(lookupAppLocalizations(const Locale('fr')).signInButton),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('falls back to English for untranslated device languages', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(390, 844));
+      tester.platformDispatcher.localesTestValue = const [Locale('pt', 'BR')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await tester.pumpWidget(const CompanionApp());
+      await tester.pumpAndSettle();
+      expect(find.text('Sign in with Microsoft'), findsOneWidget);
+    });
+
+    testWidgets('the language menu switches and persists the language', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(390, 844));
+      await tester.pumpWidget(const CompanionApp());
+      await tester.pumpAndSettle();
+
+      for (final language in supportedLanguages) {
+        await tester.tap(find.byType(PopupMenuButton<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(language.nativeName));
+        await tester.pumpAndSettle();
+        final l10n = lookupAppLocalizations(language.locale);
+        expect(find.text(l10n.signInButton), findsOneWidget);
+        expect(find.byTooltip(l10n.languageTooltip), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(localePreferenceKey), 'it');
+    });
+
+    testWidgets('the system default entry restores the device language', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        CompanionApp(
+          localeController: LocaleController(initial: const Locale('de')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final de = lookupAppLocalizations(const Locale('de'));
+      expect(find.text(de.signInButton), findsOneWidget);
+
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(de.languageSystem));
+      await tester.pumpAndSettle();
+      expect(find.text('Sign in with Microsoft'), findsOneWidget);
+    });
+
+    testWidgets('a saved language is applied at start', (tester) async {
+      SharedPreferences.setMockInitialValues({localePreferenceKey: 'es'});
+      setSurface(tester, const Size(390, 844));
+      await tester.pumpWidget(const CompanionApp());
+      await tester.pumpAndSettle();
+      expect(
+        find.text(lookupAppLocalizations(const Locale('es')).signInButton),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('stored errors are translated when the language changes', (
+      tester,
+    ) async {
+      // Tall surface so the error banner is built inside the lazy list.
+      setSurface(tester, const Size(390, 2400));
+      final failure = AppFailure.of(MessageCode.graphHttp, [
+        403,
+        null,
+        'req-1',
+      ]);
+      Widget app(Locale locale) => hostFor(
+        WorkspaceScreen(
+          repository: _FailingRepository(failure),
+          tenant: tenantA,
+          user: 'Demo',
+          demo: false,
+        ),
+        locale: locale,
+      );
+
+      await tester.pumpWidget(app(const Locale('en')));
+      await tester.pumpAndSettle();
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(find.text(en.failure(failure)), findsOneWidget);
+
+      await tester.pumpWidget(app(const Locale('de')));
+      await tester.pumpAndSettle();
+      final de = lookupAppLocalizations(const Locale('de'));
+      expect(find.text(de.failure(failure)), findsOneWidget);
+      expect(de.failure(failure), isNot(en.failure(failure)));
+    });
+  });
+
+  group('layout in every language (phone)', () {
+    for (final language in _languages) {
+      final locale = Locale(language);
+      final l10n = lookupAppLocalizations(locale);
+
+      testWidgets('$language: login screen', (tester) async {
+        setSurface(tester, const Size(390, 844));
+        await tester.pumpWidget(
+          CompanionApp(localeController: LocaleController(initial: locale)),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.exploreDemo), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('$language: workspace and scanner', (tester) async {
+        setSurface(tester, const Size(390, 844));
+        await tester.pumpWidget(
+          hostFor(
+            WorkspaceScreen(
+              repository: DemoRepository(),
+              tenant: tenantA,
+              user: 'Demo',
+              demo: true,
+            ),
+            locale: locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.scanDeviceCode), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(hostFor(const ScannerScreen(), locale: locale));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.startCamera), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('$language: device screen', (tester) async {
+        setSurface(tester, const Size(390, 844));
+        final repo = DemoRepository();
+        final device = await repo.device(
+          '22222222-2222-4222-8222-222222222222',
+        );
+        await tester.pumpWidget(
+          hostFor(
+            DeviceScreen(repository: repo, initial: device, demo: true),
+            locale: locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.configureDevice), findsOneWidget);
+        expect(find.text(l10n.reviewSave), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('$language: settings screen', (tester) async {
+        // Four methods make the page taller than a phone; the list is lazy.
+        setSurface(tester, const Size(390, 1900));
+        await tester.pumpWidget(
+          hostFor(
+            SettingsScreen(
+              settings: SettingsRepository(secrets: MemorySecretStore()),
+            ),
+            locale: locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.settingsTitle), findsOneWidget);
+        expect(find.text(l10n.authInteractiveTitle), findsOneWidget);
+        expect(find.text(l10n.saveCredentialsTitle), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      for (final method in AuthMethod.values) {
+        testWidgets('$language: login with ${method.name}', (tester) async {
+          SharedPreferences.setMockInitialValues({
+            SettingsRepository.methodKey: method.name,
+          });
+          setSurface(tester, const Size(390, 844));
+          await tester.pumpWidget(
+            CompanionApp(
+              localeController: LocaleController(initial: locale),
+              settings: SettingsRepository(secrets: MemorySecretStore()),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final short = switch (method) {
+            AuthMethod.interactive => l10n.authInteractiveShort,
+            AuthMethod.deviceCode => l10n.authDeviceCodeShort,
+            AuthMethod.password => l10n.authPasswordShort,
+            AuthMethod.enterpriseApp => l10n.authEnterpriseShort,
+          };
+          expect(find.text(l10n.authMethodLabel(short)), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
+}

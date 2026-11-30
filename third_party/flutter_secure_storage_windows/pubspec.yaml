@@ -1,0 +1,28 @@
+name: flutter_secure_storage_windows
+description: Local copy of flutter_secure_storage_windows 4.2.2 without the legacy native C++ plugin, so Windows builds do not need the ATL component of Visual Studio.
+repository: https://github.com/mogol/flutter_secure_storage
+version: 4.2.2
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage_platform_interface: ^2.0.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  path_provider_platform_interface: ^2.1.2
+  win32: ^6.0.1
+
+flutter:
+  plugin:
+    implements: flutter_secure_storage
+    platforms:
+      windows:
+        # Dart-only plugin: the storage is implemented with dart:ffi (DPAPI and
+        # Windows Credential Manager); no native code is compiled.
+        dartPluginClass: FlutterSecureStorageWindows
