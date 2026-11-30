@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  =============================================================================
+  File:        windows/runner/runner.exe.manifest
+  Project:     Autopilot Companion App
+  Description: Windows application manifest: per-monitor DPI awareness and supported
+               Windows versions (Windows 10 and 11).
+
+  History:
+    Version  Date        Author                            Change
+    1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
+    1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
+  =============================================================================
+-->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <!-- Per-monitor DPI awareness keeps the UI sharp across monitors with different scaling. -->
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+    </windowsSettings>
+  </application>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 and Windows 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+</assembly>

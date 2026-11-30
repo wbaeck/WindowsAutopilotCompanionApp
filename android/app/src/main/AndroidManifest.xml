@@ -1,0 +1,92 @@
+<!--
+  =============================================================================
+  File:        android/app/src/main/AndroidManifest.xml
+  Project:     Autopilot Companion App
+  Description: Main Android manifest. Declares the app label, permissions (internet,
+               camera), the Flutter main activity and the OAuth redirect activity used
+               for Microsoft Entra ID sign-in.
+
+  History:
+    Version  Date        Author                            Change
+    1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
+    1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
+    1.2.0    2026-10-24  Carecon Engineering (AI-assisted) Per-app language list (localeConfig).
+    1.3.0    2026-11-30  Carecon Engineering (AI-assisted) USE_BIOMETRIC permission for the app lock.
+  =============================================================================
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- HTTPS access to Microsoft Entra ID sign-in and Microsoft Graph. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- QR code and barcode scanning; requested at runtime only when the scanner is opened. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Fingerprint / face prompt of the optional app lock (Settings > App protection). -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Removes RECORD_AUDIO merged in by camera plugins; the app never records audio. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" xmlns:tools="http://schemas.android.com/tools" tools:node="remove"/>
+    <!-- Camera is optional so the app can also be installed on devices without one
+         (manual entry still works). -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- allowBackup=false keeps cached tokens and settings out of device backups;
+         usesCleartextTraffic=false enforces HTTPS only. -->
+    <application
+        android:label="Autopilot Companion App"
+        android:localeConfig="@xml/locales_config"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Receives the OAuth redirect
+             (com.carecon.autopilot.companionapp://oauthredirect) from the browser
+             after Microsoft Entra ID sign-in (flutter_web_auth_2). -->
+        <activity
+            android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter android:label="Microsoft Entra sign-in">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="com.carecon.autopilot.companionapp"
+                    android:host="oauthredirect"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

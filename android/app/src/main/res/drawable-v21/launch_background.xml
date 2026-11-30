@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  =============================================================================
+  File:        android/app/src/main/res/drawable-v21/launch_background.xml
+  Project:     Autopilot Companion App
+  Description: Launch screen drawable for API 21+ shown while the Flutter engine starts;
+               uses the theme background color so it follows light/dark mode.
+
+  History:
+    Version  Date        Author                            Change
+    1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
+    1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
+  =============================================================================
+-->
+<!-- Modify this file to customize your launch splash screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="?android:colorBackground" />
+
+    <!-- You can insert your own image assets here -->
+    <!-- <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/launch_image" />
+    </item> -->
+</layer-list>

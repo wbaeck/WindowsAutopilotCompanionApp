@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  =============================================================================
+  File:        ios/Runner/Info.plist
+  Project:     Autopilot Companion App
+  Description: iOS app configuration: display name, camera usage text, OAuth redirect
+               URL scheme for Microsoft Entra ID sign-in, export compliance flag, scene
+               manifest and supported orientations.
+
+  History:
+    Version  Date        Author                            Change
+    1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
+    1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments; translated texts to English.
+    1.2.0    2026-10-24  Carecon Engineering (AI-assisted) Declared supported languages (CFBundleLocalizations).
+    1.3.0    2026-11-30  Carecon Engineering (AI-assisted) NSFaceIDUsageDescription for the optional app lock.
+  =============================================================================
+-->
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<!-- Resolves to "en" (developmentRegion in project.pbxproj). -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<!-- Languages of the app UI (lib/l10n); lets iOS offer them in Settings > App > Language. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>Autopilot Companion App</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>autopilot_companion</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- Shown in the iOS Face ID prompt when the optional app lock is switched on
+	     (Settings > App protection). Touch ID and the device passcode need no key. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Face ID unlocks the app and the credentials saved on this device. Your face data never leaves the device.</string>
+	<!-- Shown in the iOS camera permission prompt for the QR code/barcode scanner. -->
+	<key>NSCameraUsageDescription</key>
+	<string>The camera is used only after your approval to scan Autopilot QR codes and device barcodes (serial number, device name). Images are processed locally on this device and never uploaded.</string>
+	<!-- Custom URL scheme that receives the Microsoft Entra ID OAuth redirect
+	     (com.carecon.autopilot.companionapp://oauthredirect). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.carecon.autopilot.companionapp</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Only standard HTTPS/TLS is used, which is exempt from export compliance documentation. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
