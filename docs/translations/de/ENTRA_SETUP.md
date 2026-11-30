@@ -1,0 +1,150 @@
+# Microsoft-Entra-Einrichtung für Autopilot Companion
+
+Englisches Original: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
+
+**Dokumenthistorie**
+
+| Version | Datum | Autor | Änderung |
+|---|---|---|---|
+| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Erstversion: Anmeldemethoden, Berechtigungen, gespeicherte Anmeldedaten. |
+| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App-Sperre, Berechtigung für die Intune-App-Suche, Hinweis zur Berechtigung für Gruppentags. In 30 Sprachen übersetzt (`translations/`). |
+| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Übersetzung der englischen Anleitung (Version 1.1.0). |
+
+Die App kann sich auf vier Arten mit einem Mandanten verbinden. Wählen Sie die Methode unter **Einstellungen → Authentifizierungsmethode**.
+Die Methoden Browser und Unternehmens-App verwenden Ihre eigene App-Registrierung; die Methoden Code und Kennwort verwenden den
+integrierten öffentlichen Client und benötigen keine IDs.
+
+| Methode | Grant | Benötigte IDs | Berechtigungen | Benötigt ein Geheimnis | MFA / Conditional Access |
+|---|---|---|---|---|---|
+| **Benutzeranmeldung (Browser)** – empfohlen | Authorization Code + PKCE | Mandant + App-ID | Delegiert | Nein | Unterstützt |
+| **Benutzeranmeldung mit Code (MFA)** | Gerätecode | Keine (Benutzername) | Delegiert | Nein | **Unterstützt** |
+| **Benutzername & Kennwort** | Resource Owner Password (ROPC) | Keine (Benutzername) | Delegiert | Nein | Wechselt zur Codeanmeldung, wenn MFA erforderlich ist |
+| **Unternehmens-App (Clientgeheimnis)** | Client Credentials | Mandant + App-ID | Anwendung | Ja | entfällt (kein Benutzer) |
+
+<a id="sec-common"></a>
+## Gemeinsame Schritte
+
+1. Entra Admin Center → **App-Registrierungen** → **Neue Registrierung** (einzelner Mandant).
+2. **Verzeichnis-ID (Mandant)** und **Anwendungs-ID (Client)** kopieren und auf der Anmeldeseite eintragen.
+
+<a id="sec-browser"></a>
+## Benutzeranmeldung (Browser)
+
+- **Authentifizierung → Plattform hinzufügen → Mobil- und Desktopanwendungen**. Fügen Sie diese Umleitungs-URIs hinzu:
+  - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
+  - Windows: `http://localhost`
+- **Öffentliche Clientflows zulassen**: nicht erforderlich.
+- **API-Berechtigungen → Microsoft Graph → Delegierte Berechtigungen**: `User.Read`, `User.ReadBasic.All`,
+  `DeviceManagementServiceConfig.ReadWrite.All`, `DeviceManagementManagedDevices.Read.All`,
+  `DeviceManagementApps.Read.All` (nur für die Suche im Reiter **Apps**), `Device.Read.All`. Erteilen Sie die Administratoreinwilligung.
+- Der angemeldete Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf. Dieselbe Rolle und dieselbe
+  Berechtigung (`DeviceManagementServiceConfig.ReadWrite.All`) werden verwendet, um die Gruppentags zu lesen, die die
+  Geräteseite in der Auswahlliste **Gruppentag** anbietet (die Tags aller Autopilot-Geräte des Mandanten).
+
+<a id="sec-devicecode"></a>
+## Benutzeranmeldung mit Code (MFA)
+
+Verwenden Sie diese Methode, wenn das Konto Multi-Faktor-Authentifizierung (MFA) verlangt. Sie ist der einfachste Weg, sich
+mit MFA anzumelden, da sie **keine Mandanten-ID, keine App-ID und keine App-Registrierung** benötigt.
+
+1. Wählen Sie **Einstellungen → Authentifizierungsmethode → Benutzeranmeldung mit Code (MFA)** und geben Sie Ihren Benutzernamen
+   (`alex@contoso.com`) ein. Der Mandant wird aus dessen Domäne übernommen.
+2. Die App zeigt einen kurzen Code und die Microsoft-Seite (`microsoft.com/devicelogin`). Tippen Sie auf **Anmeldeseite
+   öffnen**, oder öffnen Sie die Seite auf einem anderen Gerät (zum Beispiel Ihrem Smartphone).
+3. Geben Sie den Code ein, melden Sie sich an und bestätigen Sie MFA. Die App macht von selbst weiter.
+
+Hinweise:
+
+- Die App meldet sich mit dem öffentlichen Client *Microsoft Intune PowerShell* an
+  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), wie es der ursprüngliche Windows Autopilot Companion tat.
+  Der Mandant muss diese App zulassen (*Unternehmensanwendungen → Microsoft Intune PowerShell*).
+  Ist sie nicht verfügbar, meldet die App *„Die Anmelde-App ist in diesem Mandanten nicht verfügbar“*;
+  verwenden Sie dann die Browser-Anmeldung mit Ihrer eigenen App-Registrierung.
+- Conditional Access kann den Gerätecode-Flow blockieren (Bedingung *Authentifizierungsflüsse*). Die App zeigt dann
+  *„Eine Conditional Access-Richtlinie hat die Anmeldung blockiert“*; verwenden Sie die Browser-Anmeldung.
+- Der Code ist 15 Minuten gültig. **Abbrechen** schließt den Dialog und beendet das Warten.
+- Es werden nur HTTPS-Seiten von Microsoft angezeigt oder geöffnet. In der App wird kein Kennwort eingegeben.
+- Mit **Anmeldedaten auf diesem Gerät speichern** wird nur der Benutzername gespeichert.
+
+<a id="sec-password"></a>
+## Benutzername & Kennwort
+
+Nur für Testmandanten oder Dienstkonten, die von MFA ausgenommen sind. Microsoft rät von diesem Flow ab.
+
+**Verlangt das Konto MFA, macht die App automatisch mit der oben beschriebenen Codeanmeldung weiter**, sodass sich auch
+MFA-Konten anmelden können.
+
+**Es werden keine App-Registrierung, Mandanten-ID oder App-ID benötigt.** Die App verhält sich wie der ursprüngliche Windows Autopilot
+Companion:
+
+- Der Mandant wird aus der Domäne des Benutzernamens übernommen (`alex@contoso.com` → `contoso.com`).
+- Die App meldet sich mit dem öffentlichen Client *Microsoft Intune PowerShell* an
+  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) und fordert die Berechtigungen an, für die eine Einwilligung vorliegt
+  (`https://graph.microsoft.com/.default`). Um einen anderen öffentlichen Client zu verwenden, erstellen Sie die App mit
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+- Der Mandant muss diese App zulassen (Benutzer- oder Administratoreinwilligung für die Unternehmensanwendung Intune PowerShell), und
+  der Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf.
+- Das Konto darf weder MFA, einen Passkey noch eine Conditional-Access-Richtlinie verlangen, die diesen Flow blockiert.
+  Andernfalls zeigt die App *„Dieses Konto erfordert Multi-Faktor-Authentifizierung (MFA)“* oder
+  *„Eine Conditional Access-Richtlinie hat die Anmeldung blockiert“*. Verwenden Sie dann die Browser-Anmeldung.
+- Gastkonten: Verwenden Sie die Browser-Anmeldung, oder melden Sie sich mit dem Benutzernamen des Zielmandanten an.
+
+<a id="sec-enterprise"></a>
+## Unternehmens-App (Clientgeheimnis)
+
+Die App handelt als die App-Registrierung selbst, ohne angemeldeten Benutzer.
+
+- **Zertifikate & Geheimnisse → Neuer geheimer Clientschlüssel**. Geben Sie den **Wert** des Geheimnisses (nicht die Geheimnis-ID) in der App ein.
+  Legen Sie ein kurzes Ablaufdatum fest und erneuern Sie es regelmäßig.
+- **API-Berechtigungen → Microsoft Graph → Anwendungsberechtigungen**: `DeviceManagementServiceConfig.ReadWrite.All`,
+  `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (nur für die Suche im Reiter **Apps**),
+  `Device.Read.All`, `User.Read.All`. Erteilen Sie die Administratoreinwilligung.
+- Verwenden Sie eine eigene Registrierung mit minimalen Rechten. Das Geheimnis gewährt jedem, der es besitzt,
+  mandantenweiten Zugriff.
+- Die App fordert den Bereich `https://graph.microsoft.com/.default` an, sodass genau die erteilten Anwendungsberechtigungen
+  gelten.
+
+<a id="sec-credentials"></a>
+## Anmeldedaten speichern
+
+Standardmäßig wird nichts Geheimes gespeichert. Unter **Einstellungen → Anmeldedaten** können Sie
+**Anmeldedaten auf diesem Gerät speichern** einschalten:
+
+- Benutzername, Kennwort und Clientgeheimnis werden nach erfolgreicher Anmeldung im Speicher des Betriebssystems abgelegt:
+  Keychain (iOS), Keystore-gestützte Verschlüsselung (Android), Anmeldeinformationsverwaltung (Windows).
+- Sie werden nie in den Einstellungen, in Protokollen oder in Sicherungen gespeichert (die Android-Sicherung ist deaktiviert).
+- Das Ausschalten der Option, **Gespeicherte Anmeldedaten löschen** und **Konfiguration löschen** auf der Anmeldeseite
+  löschen sie. Tokens bleiben immer im Arbeitsspeicher und werden verworfen, wenn die App-Sitzung endet.
+- Die Browser-Anmeldung speichert nie ein Kennwort; Microsoft verwaltet diese Sitzung.
+
+<a id="sec-applock"></a>
+### Gespeicherte Anmeldedaten mit der App-Sperre schützen
+
+Gespeicherte Anmeldedaten werden verschlüsselt abgelegt, sind aber für jeden lesbar, der die App auf einem entsperrten Gerät öffnen kann.
+Schalten Sie für gemeinsam genutzte oder mobile Geräte **Einstellungen → App-Schutz → Mit Biometrie entsperren** ein:
+
+- Die App öffnet sich erst, nachdem das Betriebssystem den Benutzer per Fingerabdruck, Gesicht oder Geräte-PIN überprüft hat
+  (BiometricPrompt unter Android, Face ID / Touch ID unter iOS, Windows Hello unter Windows). Die App erhält nie
+  biometrische Daten.
+- Nach einem Kaltstart werden die App-Inhalte und damit die gespeicherten Anmeldedaten vor dem Entsperren nicht einmal geladen.
+- Die Sperre greift nach der gewählten Zeit im Hintergrund erneut (sofort, 1, 5 oder 15 Minuten). Die Anmeldung im
+  Browser, die Abfrage der Kameraberechtigung und die Bildauswahl lösen sie nicht aus.
+- Zum Ein- oder Ausschalten der Sperre ist eine erfolgreiche Überprüfung nötig. **Entsperren nicht möglich? App zurücksetzen** auf dem Sperrbildschirm löscht
+  gespeicherte Anmeldedaten, gespeicherte IDs und die Sperreinstellung, anstatt die Sperre zu umgehen.
+- Die Sperreinstellung ist eine normale App-Einstellung: Sie schützt vor beiläufigem Zugriff, nicht vor einem Gerät mit Root-Zugriff oder
+  Jailbreak. Verwenden Sie dafür die Geräteverwaltung (Intune-Compliance, Richtlinie für die Geräte-PIN).
+- Intune/MDM-Tipp: Eine Richtlinie für Geräte-PIN oder Biometrie ist Voraussetzung. Ohne Bildschirmsperre verweigert die App das
+  Einschalten der Sperre.
+
+<a id="sec-errors"></a>
+## Fehlermeldungen
+
+| Meldung | Typische Ursache |
+|---|---|
+| Ungültiger Benutzername oder ungültiges Kennwort | Falsche Anmeldedaten (AADSTS50126) |
+| Erfordert Multi-Faktor-Authentifizierung | MFA erzwungen (AADSTS50076/50079): Browser-Anmeldung verwenden |
+| Conditional Access hat die Anmeldung blockiert | AADSTS53003 und verwandte |
+| Administratoreinwilligung fehlt | AADSTS65001: Administratoreinwilligung erteilen |
+| Clientgeheimnis ist ungültig / abgelaufen | AADSTS7000215 / 7000222: den Wert des Geheimnisses eingeben oder ein neues erstellen |
+| Anwendungs-ID in diesem Mandanten nicht gefunden | AADSTS700016: Client-ID und Mandant prüfen |
+| „Öffentliche Clientflows zulassen“ aktivieren | AADSTS7000218: Der öffentliche Client des Mandanten erlaubt keine Anmeldung mit Benutzername und Kennwort |

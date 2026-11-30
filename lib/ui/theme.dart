@@ -11,6 +11,9 @@
 // | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs.
 // | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Texts moved to
 // |         |            |                                   | ARB (localized).
+// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Font fallback
+// |         |            |                                   | for the scripts
+// |         |            |                                   | of 30 languages.
 // -----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';
@@ -22,6 +25,18 @@ const brandBlue = Color(0xFF3455DB);
 
 /// Secondary brand colour, used for "connected" indicators.
 const brandTeal = Color(0xFF007D79);
+
+/// Font families that supply the glyphs Inter does not have (Arabic, Indic,
+/// Thai, Chinese, Japanese, Korean). They are Windows system families; the
+/// screenshot test loads them from the Windows font folder.
+const scriptFontFallback = <String>[
+  'Segoe UI',
+  'Nirmala UI',
+  'Microsoft YaHei',
+  'Yu Gothic',
+  'Malgun Gothic',
+  'Leelawadee UI',
+];
 
 /// Builds the app theme for [brightness].
 ThemeData companionTheme(Brightness brightness) {
@@ -41,6 +56,9 @@ ThemeData companionTheme(Brightness brightness) {
         ? const Color(0xFF10131D)
         : const Color(0xFFF5F6FB),
     fontFamily: 'Inter',
+    // Inter covers Latin and Cyrillic. Other scripts use these Windows
+    // families when present; Android and iOS fall back to system fonts.
+    fontFamilyFallback: scriptFontFallback,
     appBarTheme: const AppBarTheme(
       centerTitle: false,
       scrolledUnderElevation: 0,
@@ -72,6 +90,7 @@ ThemeData companionTheme(Brightness brightness) {
         shape: rounded14,
         textStyle: const TextStyle(
           fontFamily: 'Inter',
+          fontFamilyFallback: scriptFontFallback,
           fontWeight: FontWeight.w600,
           fontSize: 15,
         ),

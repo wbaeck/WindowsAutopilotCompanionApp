@@ -1,0 +1,410 @@
+<a id="top"></a>
+# Autopilot Companion – Mwongozo wa Mtumiaji
+
+| | |
+|---|---|
+| **Bidhaa** | Autopilot Companion App (Android, iOS, Windows) |
+| **Toleo** | 1.1.0 |
+| **Lugha** | Lugha 30, angalia [Lugha](#sec-9) na [tafsiri](../README.md) |
+| **Toleo asili la Kiingereza** | [USER_MANUAL.md](../../USER_MANUAL.md) |
+| **Lugha zote** | [README.md](../README.md) |
+
+**Historia ya hati**
+
+| Toleo | Tarehe | Mwandishi | Badiliko |
+|---|---|---|---|
+| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tafsiri ya mwongozo wa Kiingereza, toleo 1.4.0. |
+
+Picha za skrini zinaonyesha kiolesura cha Kiingereza kwenye simu isipokuwa pale inapotajwa vinginevyo. Zinatengenezwa
+kutoka kwenye programu yenyewe (`tool/generate_manual_screenshots.ps1`), kwa hiyo zinalingana na toleo la sasa.
+
+Picha za skrini zinaonyesha kiolesura cha Kiingereza; majina ya vitufe na sehemu katika maandishi yametolewa kwa Kiswahili, kama yalivyo kwenye programu.
+
+---
+
+<a id="sec-contents"></a>
+## Yaliyomo
+
+1. [Programu hufanya nini](#sec-1)
+2. [Usakinishaji](#sec-2)
+3. [Kuingia](#sec-3)
+4. [Mipangilio](#sec-4)
+5. [Eneo la kazi](#sec-5)
+6. [Kuchanganua msimbo](#sec-6)
+7. [Kusanidi kifaa](#sec-7)
+8. [Hali ya onyesho](#sec-8)
+9. [Lugha](#sec-9)
+10. [Faragha na usalama](#sec-10)
+11. [Utatuzi wa matatizo](#sec-11)
+
+---
+
+<a id="sec-1"></a>
+## 1. Programu hufanya nini
+
+Autopilot Companion huwasaidia wafanyakazi wa TEHAMA kuandaa vifaa vya Windows wakati wa **Windows Autopilot pre-provisioning
+(White Glove)**. Unatambua kifaa kwa msimbo wake wa QR, msimbopau au nambari ya ufuatiliaji kisha, katika Microsoft
+Intune / Autopilot:
+
+- ubadilishe **jina lililopangwa la kifaa** (jina la kompyuta),
+- ubadilishe **group tag**,
+- **ugawe au uondoe mtumiaji wa Autopilot**,
+- uangalie hali ya kifaa ya **Intune na Entra ID** ya kusoma tu.
+
+Programu haianzishi kamwe usambazaji, reseal wala kuwasha upya, na msimbo uliochanganuliwa haubadilishi chochote wenyewe.
+Kila mabadiliko yanahitaji uthibitisho wako.
+
+**Unachohitaji**
+
+- Akaunti ya kazi ya Microsoft katika tenant inayomiliki vifaa, yenye jukumu la Intune linaloruhusiwa kusimamia
+  vifaa vya Windows Autopilot.
+- Kwa njia za kuingia za kivinjari na programu ya biashara: kitambulisho cha tenant na kitambulisho cha programu (mteja) cha
+  usajili wa programu (angalia [ENTRA_SETUP.md](ENTRA_SETUP.md)). Njia nyingine hazihitaji vyote viwili.
+
+**Ulinganisho na programu mbili ambazo hii imejengwa juu yake**
+
+Programu hii ni mrithi wa programu ya mfano ya Xamarin iliyohifadhiwa kwenye kumbukumbu
+[Windows Autopilot Companion](https://github.com/microsoft/WindowsAutopilotCompanion) kutoka Microsoft na inachukua
+kazi za
+[Power Apps companion](https://mikemdm.de/2024/03/17/update-autopilot-companion-based-on-power-apps/)
+ya Mike’s MDM Blog. “–” inamaanisha kazi hiyo haijaelezwa katika chanzo hicho.
+
+| Kazi | Programu ya mfano ya Microsoft | Power Apps companion | Programu hii |
+|---|:---:|:---:|:---:|
+| Kuingia kwenye tenant yako mwenyewe | ✔ | ✔ | ✔ (njia 4, MFA) |
+| Kufanya kazi katika tenant nyingine (mgeni / mshirika) | ✔ (kitambulisho cha tenant) | – | ✔ |
+| Kutafuta vifaa kwa nambari ya ufuatiliaji | ✔ | ✔ | ✔ |
+| Kuchanganua msimbo wa QR wa pre-provisioning | ✔ | ✔ | ✔ |
+| Kuchanganua msimbopau wa nambari ya ufuatiliaji | – | ✔ | ✔ (pia lebo za majina ya vifaa) |
+| Kubadilisha group tag | ✔ | ✔ | ✔ |
+| Kuchagua group tag kutoka kwenye orodha | – | ✔ | ✔ (orodha kunjuzi ya tag zinazotumika katika Intune, tag mpya kwa uthibitisho, [7.1](#sec-7-1)) |
+| Kubadilisha jina lililopangwa la kifaa | ✔ | – | ✔ |
+| Kugawa, kubadilisha au kuondoa mtumiaji | ✔ | ✔ | ✔ |
+| Kuonyesha maelezo ya kifaa cha Intune / Entra | – | ✔ | ✔ |
+| Kutafuta programu ya Intune kwa kitambulisho (utatuzi wa ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), pia kwa jina |
+| Android, iOS na Windows kutoka msimbo-chanzo mmoja | Xamarin (haitumiki tena) | Power Apps | ✔ Flutter |
+| Kufuli ya programu, lugha 30, onyesho la nje ya mtandao | – | – | ✔ |
+
+<a id="sec-2"></a>
+## 2. Usakinishaji
+
+| Jukwaa | Jinsi |
+|---|---|
+| **Windows 10/11 (x64)** | Endesha `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, au toa faili kutoka `AutopilotCompanion-1.1.0-Windows-x64.zip` na uanzishe `autopilot_companion.exe`. |
+| **Android 7.0+** | Nakili `AutopilotCompanion-1.1.0-Android-debug.apk` kwenye simu, ifungue na uruhusu “Install unknown apps” kwa kidhibiti chako cha faili. Ruhusu kamera kichanganuzi kitakapoomba. |
+| **iOS** | Hujengwa kwa Xcode kwenye Mac na husambazwa kupitia TestFlight au App Store. |
+
+Faili ziko kwenye folda ya `dist` pamoja na `SHA256SUMS.txt` ili kuthibitisha vipakuliwa.
+
+<a id="sec-3"></a>
+## 3. Kuingia
+
+Ukurasa wa kuingia unaomba maelezo ya njia iliyochaguliwa. **Gundua onyesho la nje ya mtandao** hufanya kazi bila akaunti ya
+Microsoft ([hali ya onyesho](#sec-8)). Vitufe viwili vilivyo juu kulia hubadilisha
+[lugha](#sec-9) na kufungua [mipangilio](#sec-4).
+
+| 1. Kivinjari (kinapendekezwa) | 2. Msimbo (MFA) |
+|:---:|:---:|
+| <img src="../../screenshots/manual/en/01_login_browser.png" width="280"> | <img src="../../screenshots/manual/en/02_login_code.png" width="280"> |
+| **3. Jina la mtumiaji na nenosiri** | **4. Programu ya biashara** |
+| <img src="../../screenshots/manual/en/03_login_password.png" width="280"> | <img src="../../screenshots/manual/en/04_login_enterprise.png" width="280"> |
+
+Mstari **Uthibitishaji: …** unaonyesha njia ya sasa. **Badilisha** hufungua mipangilio.
+
+Kadi huanza na kichwa **Programu ya Companion ya Microsoft Intune Autopilot**. Mwishoni mwake, **Msingi wake** huunganisha kwenye
+programu ya mfano ya Microsoft na kwenye Power Apps companion ambazo programu hii imejengwa juu yake (hufunguka kwenye kivinjari). Hii ni
+programu huru ya Carecon na haihusiani na Microsoft.
+
+<a id="sec-3-1"></a>
+### 3.1 Kuingia kwa mtumiaji (kivinjari) – kunapendekezwa
+
+Inasaidia MFA na Conditional Access.
+
+1. Weka **Kitambulisho cha saraka (tenant)** na **Kitambulisho cha programu (mteja)** cha usajili wa programu yako.
+2. Gusa **Ingia kwa Microsoft**. Kivinjari cha mfumo hufunguka; ingia na uidhinishe MFA.
+3. Kivinjari kinarudi kwenye programu, ambayo hufungua eneo la kazi.
+
+Vitambulisho hivi viwili hukumbukwa kwenye kifaa hiki (si siri). **Futa usanidi** huviondoa.
+
+<a id="sec-3-2"></a>
+### 3.2 Kuingia kwa mtumiaji kwa msimbo (MFA)
+
+Njia rahisi zaidi kwa akaunti zenye MFA. **Hakuna kitambulisho cha tenant wala cha programu kinachohitajika.**
+
+1. Weka **Jina la mtumiaji (UPN)** lako, kwa mfano `alex@contoso.com`, kisha gusa **Ingia kwa msimbo**.
+2. Kisanduku cha mazungumzo kinaonyesha msimbo mfupi na ukurasa wa Microsoft.
+3. Gusa **Fungua ukurasa wa kuingia**, au fungua ukurasa kwenye kifaa kingine, kwa mfano simu yako. Weka msimbo, ingia na
+   uidhinishe MFA. **Nakili msimbo** huweka msimbo kwenye ubao wa kunakili.
+4. Programu huingia yenyewe mara tu unapomaliza. **Ghairi** huacha kusubiri. Msimbo ni halali kwa dakika 15.
+
+<img src="../../screenshots/manual/en/11_device_code_dialog.png" width="280">
+
+<a id="sec-3-3"></a>
+### 3.3 Jina la mtumiaji na nenosiri
+
+Kwa tenant za majaribio na akaunti zisizo na MFA. **Hakuna kitambulisho cha tenant wala cha programu kinachohitajika.**
+
+1. Weka **Jina la mtumiaji (UPN)** (`name@company.com`) na **Nenosiri**. Ikoni ya jicho huonyesha au huficha nenosiri.
+2. Gusa **Ingia kwa Microsoft**.
+
+**Ikiwa akaunti inahitaji MFA, programu huendelea kiotomatiki kwa kuingia kwa msimbo** na kueleza sababu:
+
+<img src="../../screenshots/manual/en/12_mfa_fallback_dialog.png" width="280">
+
+Microsoft haishauri kutumia nenosiri kwenye programu. Conditional Access inaweza kuzuia njia hii; tumia kuingia kwa kivinjari basi.
+
+<a id="sec-3-4"></a>
+### 3.4 Programu ya biashara (siri ya mteja)
+
+Programu hufanya kazi kama usajili wa programu wenyewe, bila mtumiaji aliyeingia.
+
+1. Weka **kitambulisho cha tenant**, **kitambulisho cha programu (mteja)** na **thamani ya siri ya mteja** (si kitambulisho cha siri).
+2. Gusa **Unganisha na programu ya biashara**.
+
+Tumia usajili maalum wenye ruhusa chache kabisa na ubadilishe siri mara kwa mara.
+
+<a id="sec-3-5"></a>
+### 3.5 Makosa ya uingizaji
+
+Sehemu zinazokosekana au zisizo sahihi huwekewa alama kabla ya kitu chochote kutumwa kwa Microsoft.
+
+<img src="../../screenshots/manual/en/06_login_validation.png" width="280">
+
+Kwenye kompyuta ya mezani au kishikwambi ukurasa unaonyesha paneli ya ziada kando ya fomu:
+
+<img src="../../screenshots/manual/en/05_login_desktop.png" width="640">
+
+<a id="sec-4"></a>
+## 4. Mipangilio
+
+Fungua mipangilio kwa ikoni ya gia kwenye ukurasa wa kuingia (au **Badilisha** katika mstari wa *Uthibitishaji*).
+
+<img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
+
+**Njia ya uthibitishaji** – chagua mojawapo ya njia nne. Chaguo huhifadhiwa mara moja na hutumiwa na ukurasa wa
+kuingia. Baadhi ya njia huonyesha kidokezo, kwa mfano kwamba Microsoft haishauri nenosiri.
+
+**Kitambulisho cha kuingia**
+
+- **Hifadhi kitambulisho cha kuingia kwenye kifaa hiki** imezimwa **kwa chaguo-msingi**. Ikiwa imewashwa na kuingia kumefanikiwa, programu
+  huhifadhi jina lako la mtumiaji, nenosiri au siri ya mteja kwa usimbaji fiche kwenye hifadhi ya funguo ya mfumo (Keychain kwenye iOS,
+  Keystore kwenye Android, Credential Manager kwenye Windows). Hujazwa tena wakati wa kuanza kunakofuata.
+- Kwa kuingia kwa msimbo ni jina la mtumiaji pekee huhifadhiwa. Kuingia kwa kivinjari hakuhifadhi kamwe nenosiri.
+- **Futa kitambulisho kilichohifadhiwa** huondoa kila kitu. Kuzima chaguo hilo pia huvifuta.
+
+**Lugha** – chagua lugha ya programu (angalia [Lugha](#sec-9)).
+
+<a id="sec-4-1"></a>
+### 4.1 Ulinzi wa programu (kufungua kwa kibayometriki)
+
+Unaweza kuhitaji alama ya kidole, uchanganuzi wa uso au PIN ya kifaa kila programu inapofunguliwa. Kitambulisho cha kuingia
+kilichohifadhiwa hivyo hubaki kimefungiwa nyuma ya utambulisho wa kifaa chako, hata kama mtu mwingine ameshika simu au PC iliyofunguliwa.
+
+<img src="../../screenshots/manual/en/23_settings_app_lock.png" width="280"> <img src="../../screenshots/manual/en/24_lock_screen.png" width="280"> <img src="../../screenshots/manual/en/25_lock_reset.png" width="280">
+
+1. Fungua **Mipangilio → Ulinzi wa programu** na uwashe **Fungua kwa kibayometriki**. Mfumo hukuomba uthibitishe
+   utambulisho wako mara moja. Kuzima kufuli **kunahitaji** uthibitisho huo huo.
+2. Chagua **Funga programu**: *Mara moja unapoondoka kwenye programu*, *Baada ya dakika 1* (chaguo-msingi), *Baada ya dakika 5* au
+   *Baada ya dakika 15*. Programu hujifunga tena unaporudi baada ya muda huu.
+3. Kufuli ikiwa imewashwa, programu huanza na **skrini ya kufuli**. Kidokezo cha mfumo hutokea chenyewe; gusa **Fungua**
+   ili kukionyesha tena. Hakuna chochote cha programu, ikijumuisha kitambulisho cha kuingia kilichohifadhiwa, kinachopakiwa kabla hujafungua.
+4. Kwenye Android na iOS maudhui ya programu hufichwa programu ikiwa chinichini au kwenye kibadilisha programu.
+   Kwenye Windows programu hujifunga inapopunguzwa kwa muda mrefu kuliko muda uliochaguliwa.
+
+Vidokezo:
+
+- Kufuli hufanya kazi na **Face ID / Touch ID** (iOS), **alama ya kidole / uso / PIN / mchoro** (Android) na
+  **Windows Hello** (Windows). PIN au nenosiri la kifaa hukubaliwa kila wakati kama mbadala, kwa hiyo kihisi kinachoshindwa hakikufungii
+  nje. Ikiwa kifaa hakina kufuli ya skrini au kibayometriki iliyosanidiwa, kitufe cha kuwasha huonyesha ujumbe badala yake.
+- Programu haioni wala kuhifadhi data ya kibayometriki. Mfumo wa uendeshaji hufanya ukaguzi.
+- Kuingia, kidokezo cha ruhusa ya kamera na kichagua picha havianzishi kufuli.
+- Ikiwa huwezi tena kufungua programu (kwa mfano kufuli ya skrini ya kifaa iliondolewa), gusa
+  **Huwezi kufungua? Weka upya programu** kwenye skrini ya kufuli. Baada ya uthibitisho hii **hufuta** kitambulisho cha kuingia kilichohifadhiwa,
+  vitambulisho vya tenant na programu vilivyohifadhiwa na mpangilio wa kufuli. Haivifungui kamwe. Lugha na njia ya kuingia hubaki.
+- Kufuli hulinda dhidi ya ufikiaji wa kawaida. Haililindi dhidi ya kifaa kilichofanyiwa rooting au jailbreak.
+- Kidokezo: unapowasha **Hifadhi kitambulisho cha kuingia**, ukurasa wa mipangilio unakukumbusha kuwasha pia kufuli ya programu.
+
+<a id="sec-5"></a>
+## 5. Eneo la kazi
+
+Baada ya kuingia, eneo la kazi linaonyesha vifaa vya Autopilot vya tenant yako.
+
+<img src="../../screenshots/manual/en/13_workspace_home.png" width="280"> <img src="../../screenshots/manual/en/14_workspace_devices.png" width="280">
+
+- **Kichwa**: menyu ya lugha, ilani ya faragha na **Maliza kipindi cha programu** (ikoni ya mshale). Kumaliza kipindi
+  hufuta tokeni kutoka kwenye kumbukumbu. **Hakikutoi** kwenye Windows wala kwenye akaunti yako ya Microsoft kwenye kivinjari.
+- **Changanua msimbo wa kifaa** huanzisha [kichanganuzi](#sec-6).
+- **Vifaa vya Autopilot**: gusa kifaa ili [ukisanidi](#sec-7). **Pakia upya vifaa** (mshale wa duara)
+  au vuta orodha chini ili kuisasisha. **Pakia vifaa zaidi** hupakia ukurasa unaofuata.
+- **Tafuta nambari ya ufuatiliaji**: andika sehemu ya nambari ya ufuatiliaji na ubonyeze mshale au Enter.
+
+<img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
+
+Eneo la kazi lina vichupo vitatu: **Eneo la kazi** (vifaa), **Programu** (utafutaji wa programu, angalia hapa chini) na **Muunganisho**.
+
+<a id="sec-5-1"></a>
+### 5.1 Programu: tafuta programu ya Intune
+
+Kichupo cha **Programu** hujibu swali “ni programu gani iliyo nyuma ya kitambulisho hiki?”. Kumbukumbu ya Intune Management Extension na
+utatuzi wa Enrollment Status Page (ESP) hutaja programu kwa kitambulisho chake pekee, kwa mfano programu inaposhindwa kusakinishwa
+wakati wa Autopilot.
+
+<img src="../../screenshots/manual/en/26_apps_lookup.png" width="280"> <img src="../../screenshots/manual/en/27_apps_results.png" width="280">
+
+1. Andika au bandika **kitambulisho cha programu** (GUID) au sehemu ya **jina la programu** au mchapishaji. Ikoni ya ubao wa kunakili hubandika maandishi
+   na kutafuta mara moja. Ukibandika mstari mzima wa kumbukumbu, GUID ya kwanza ndani yake hutumika.
+2. Gusa mshale au bonyeza Enter. Kitambulisho huonyesha programu hiyo moja. Jina huonyesha hadi programu 50 zinazolingana, zilizopangwa kwa jina.
+3. Kila matokeo huonyesha jina, mchapishaji, aina (kwa mfano `win32LobApp`), kama imegawiwa, hali yake,
+   kitambulisho cha programu (chagua maandishi au gusa **Nakili kitambulisho cha programu**), tarehe na mwanzo wa maelezo.
+
+Utafutaji ni wa kusoma tu. Unahitaji ruhusa ya Intune ya kusoma programu
+(`DeviceManagementApps.Read.All`, angalia [ENTRA_SETUP.md](ENTRA_SETUP.md)). Hali ya onyesho ina programu tatu za kubuni,
+kwa mfano kitambulisho `aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa`.
+
+Kichupo cha **Muunganisho** kinaonyesha tenant, akaunti na kile ambacho programu inaweza na isichoweza kufanya:
+
+<img src="../../screenshots/manual/en/16_workspace_connection.png" width="280">
+
+Kwenye skrini pana vichupo huhamia kwenye reli ya pembeni:
+
+<img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-6"></a>
+## 6. Kuchanganua msimbo
+
+Kichanganuzi husoma misimbo ya QR (kwa mfano msimbo wa pre-provisioning wa Autopilot), misimbopau (nambari ya ufuatiliaji) na
+lebo za majina ya vifaa.
+
+<img src="../../screenshots/manual/en/18_scanner.png" width="280">
+
+| Chanzo | Jinsi |
+|---|---|
+| **Kamera** | Gusa **Washa kamera** na uruhusu kamera. Kwenye Android na iOS msimbo hugunduliwa kiotomatiki. Kwenye Windows gusa **Nasa na usimbue**. **Zima kamera** huizima. |
+| **Picha** | **Leta picha** husoma PNG au JPEG (hadi MB 20). |
+| **Kichanganuzi cha maunzi / kibodi** | Vichanganuzi vya USB na Bluetooth huandika kwenye **Maudhui ya msimbo** na kwa kawaida humaliza kwa Enter. Unaweza pia kuandika maandishi na kugusa **Tumia maandishi**. |
+
+Picha husimbuliwa kwenye kifaa na hazipakiwi kamwe. Kamera huanza tu baada ya kugusa kitufe.
+
+**Baada ya kuchanganua kutoka eneo la kazi**, programu inaonyesha ilichopata na kuuliza kabla ya kutafuta:
+
+<img src="../../screenshots/manual/en/19_find_device_dialog.png" width="280">
+
+Gusa **Tafuta kifaa**. Msimbo wenye kitambulisho cha Autopilot hufungua kifaa hicho. Nambari ya ufuatiliaji hufungua kifaa chenye
+nambari hiyo hasa ya ufuatiliaji. Msimbo wa tenant nyingine hukataliwa. Anwani za wavuti ndani ya misimbo hazifunguliwi kamwe.
+
+<a id="sec-7"></a>
+## 7. Kusanidi kifaa
+
+<img src="../../screenshots/manual/en/20_device_detail.png" width="280">
+
+1. **Jina lililopangwa la kifaa cha Windows** – jina linalopewa kifaa wakati wa usambazaji. Tupu humaanisha wasifu wa usambazaji
+   hukipa kifaa jina. Herufi, tarakimu au vistari 1–15, si tarakimu pekee. Ikoni ya QR kwenye sehemu hiyo husoma
+   jina kutoka kwenye lebo.
+2. **Group Tag** – orodha kunjuzi. Angalia [Group tag](#sec-7-1) hapa chini.
+3. Gusa **Kagua na uhifadhi mabadiliko**. Muhtasari unaonyesha thamani za zamani na mpya. Thibitisha kwa **Thibitisha mabadiliko**:
+
+<img src="../../screenshots/manual/en/21_device_confirm.png" width="280">
+
+4. Microsoft hutekeleza mabadiliko ya Autopilot kwa kuchelewa. Sehemu hubaki zimefungwa; gusa **Pakia upya hali ya wingu** baada ya
+   kusubiri kidogo na ukague thamani. Ikiwa mtu mwingine alibadilisha kifaa katika kipindi hicho, programu husimama na kukuomba upakie upya.
+
+<a id="sec-7-1"></a>
+### 7.1 Group tag
+
+Group tag haiandikwi kwa mkono. Sehemu ya **Group Tag** ni orodha kunjuzi yenye group tag ambazo vifaa vya Autopilot
+vya tenant yako tayari vinatumia katika Intune (hupakiwa ukurasa unapofunguka, zimepangwa kwa jina). Orodha pia inaonyesha tag
+ya kifaa chenyewe.
+
+<img src="../../screenshots/manual/en/28_group_tag_dropdown.png" width="280"> <img src="../../screenshots/manual/en/29_group_tag_confirm.png" width="280">
+
+- **Chagua tag** kutoka kwenye orodha. Ni tag zinazotumika tayari pekee zinazoweza kuchaguliwa.
+- **Futa tag** kwa kipengee cha kwanza, **Hakuna group tag**.
+- **Ongeza tag mpya** kwa **Ongeza group tag mpya**. Weka jina (hadi herufi 128, bila vibambo vya udhibiti)
+  na uguse **Endelea**. Kisha programu huuliza **Kuunda group tag mpya?** na kutaja tag hiyo. Ni baada tu ya kuthibitisha kwa
+  **Unda tag** ndipo inachaguliwa. Huonekana kama *jina (mpya)* hadi ihifadhiwe. Ikiwa jina tayari lipo (hata kwa
+  herufi kubwa au ndogo tofauti), tag iliyopo huchaguliwa na hakuna swali linaloulizwa.
+- Bado hakuna kinachoandikwa. Mabadiliko, ikijumuisha tag mpya, hutekelezwa tu kwa **Kagua na uhifadhi mabadiliko** na uthibitisho wake.
+- Orodha inapopakiwa, sehemu imezimwa. Ikiwa haiwezi kupakiwa, hitilafu huonyeshwa pamoja na **Pakia upya group tag**;
+  bado unaweza kufuta tag au kuongeza mpya kwa uthibitisho.
+
+Kagua tahajia ya tag mpya kwa makini: vikundi vya vifaa vinavyobadilika na ugawaji wa Autopilot hutegemea tag hiyo.
+Ni nani anayeweza kubadilisha vifaa gani huamuliwa na majukumu ya Intune na scope tag za akaunti yako, si na orodha hii.
+
+**Mtumiaji wa Autopilot** – **Chagua mtumiaji** hutafuta tenant kwa jina au mwanzo wa UPN (matokeo 25 kwa upeo). **Ondoa ugawaji**
+huondoa mtumiaji. Vyote viwili huomba uthibitisho.
+
+<img src="../../screenshots/manual/en/22_user_picker.png" width="280">
+
+**Utambulisho na hali ya sasa ya usimamizi** inaonyesha kitambulisho cha Autopilot, nambari ya ufuatiliaji (kusoma tu) na, inapopatikana,
+rekodi za Intune na Entra ID. Zinaweza kukosekana wakati wa pre-provisioning, jambo ambalo ni la kawaida.
+
+Mabadiliko hapa hayabadilishi jina la kifaa cha Windows kilicho tayari chini ya usimamizi na hayabadilishi mtumiaji mkuu wa Intune.
+
+<a id="sec-8"></a>
+## 8. Hali ya onyesho
+
+**Gundua onyesho la nje ya mtandao** hufungua eneo la kazi lenye vifaa viwili vya kubuni. Hakuna kinachotumwa kwa Microsoft na
+mabadiliko hubaki kwenye kumbukumbu hadi utakapoondoka kwenye onyesho. Litumie kujaribu programu, kwa mafunzo au kwa ukaguzi wa duka la programu.
+Skrini za onyesho zina bango la **ONYESHO**.
+
+<a id="sec-9"></a>
+## 9. Lugha
+
+Programu hufuata lugha ya kifaa na inasaidia lugha 30: English, Deutsch, Français, Español, Italiano,
+中文（简体）, हिन्दी, العربية, বাংলা, Português, Русский, اردو, Bahasa Indonesia, 日本語, मराठी, తెలుగు, Türkçe, தமிழ்,
+Tiếng Việt, 한국어, فارسی, ไทย, Kiswahili, Filipino, Bahasa Melayu, Polski, Українська, Nederlands, Română na ਪੰਜਾਬੀ.
+Lugha nyingine huonyesha Kiingereza. Kiarabu, Kiajemi na Kiurdu huandikwa kutoka kulia kwenda kushoto na muundo mzima huakisiwa.
+Badilisha lugha kwa ikoni ya tafsiri (au katika mipangilio). Orodha huteleza:
+
+<img src="../../screenshots/manual/en/07_language_menu.png" width="280">
+
+**Chaguo-msingi la mfumo** hurudi kwenye lugha ya kifaa. Chaguo hukumbukwa. Kwenye Android 13+ na iOS unaweza pia
+kuweka lugha kwa kila programu katika mipangilio ya mfumo.
+
+<a id="sec-10"></a>
+## 10. Faragha na usalama
+
+<img src="../../screenshots/manual/en/10_privacy.png" width="280">
+
+- Picha huchakatwa kwenye kifaa na hazipakiwi kamwe. Hakuna matangazo, hakuna uchanganuzi.
+- Data ya kifaa hubadilishwa tu na Microsoft Graph katika tenant uliyoingia nayo.
+- Tokeni na data ya kifaa hubaki kwenye kumbukumbu na hutupwa kipindi cha programu kinapoisha.
+- Ni kitambulisho cha tenant, kitambulisho cha programu na lugha pekee vinavyohifadhiwa kama maandishi wazi. Nenosiri na siri za mteja huhifadhiwa
+  tu ukiwasha **Hifadhi kitambulisho cha kuingia**, na hapo tu kwenye hifadhi ya funguo ya mfumo wa uendeshaji.
+- **Kufuli ya programu** ya hiari ([4.1](#sec-4-1)) huruhusu mfumo wa uendeshaji kukuthibitisha kwa
+  alama ya kidole, uso au PIN ya kifaa kabla programu haijafunguka. Data ya kibayometriki haifikii programu kamwe.
+- Kuingia hutumia kurasa za Microsoft (kivinjari au msimbo). Ukurasa wa msimbo hufunguliwa tu kwa anwani za HTTPS za Microsoft.
+- **Faragha** huonyesha ilani wakati wowote, pamoja na leseni za chanzo huria.
+
+<a id="sec-11"></a>
+## 11. Utatuzi wa matatizo
+
+| Ujumbe | Cha kufanya |
+|---|---|
+| Jina la mtumiaji au nenosiri si sahihi. | Kagua akaunti. Jaribu kuingia kwa kivinjari au kwa msimbo. |
+| Akaunti hii inahitaji uthibitishaji wa vipengele vingi… | Tumia **Kuingia kwa mtumiaji kwa msimbo (MFA)** au kuingia kwa kivinjari. |
+| Sera ya Conditional Access imezuia kuingia. | Shirika lako linazuia njia hii. Tumia kuingia kwa kivinjari na usajili wako wa programu. |
+| Programu ya kuingia haipatikani katika tenant hii. | Programu ya Microsoft Intune PowerShell haijaruhusiwa katika tenant. Mwombe msimamizi wako au tumia kuingia kwa kivinjari. |
+| Idhini ya ruhusa za programu haipo. | Msimamizi lazima atoe idhini ya msimamizi. |
+| Tenant haijapatikana. | Kagua kikoa cha jina la mtumiaji au kitambulisho cha tenant. |
+| Weka jina la mtumiaji kama jina@kampuni.com… | Tenant huchukuliwa kutoka kikoa cha jina la mtumiaji. |
+| Msimbo uliisha muda… / Kuingia kulikataliwa. | Anzisha tena kuingia kwa msimbo. |
+| Siri ya mteja si sahihi / imeisha muda. | Weka **thamani** ya siri, si kitambulisho cha siri, au unda siri mpya. |
+| HTTP 403: Ruhusa haipo… | Akaunti haina jukumu la Intune, au idhini ya msimamizi haipo. |
+| HTTP 404: Kifaa hakijapatikana… | Msimbo si sahihi au tenant si sahihi. |
+| HTTP 429: Microsoft inapunguza kasi ya maombi… | Subiri idadi ya sekunde iliyoonyeshwa na ujaribu tena. |
+| Msimbo huu wa QR ni wa tenant tofauti. | Umeingia kwenye tenant tofauti na ile iliyo kwenye msimbo wa QR. |
+| Hakuna msimbo wa QR au msimbopau unaosomeka uliopatikana. | Sogea karibu, epuka mng’ao, au andika nambari ya ufuatiliaji. |
+| Kamera haipatikani. | Ruhusu kamera katika mipangilio ya mfumo au tumia **Leta picha** / uingizaji wa mkono. |
+| Kitambulisho cha kuingia hakikuweza kuhifadhiwa au kusomwa kwa usalama kwenye kifaa hiki. | Hifadhi ya funguo ya kifaa imefungwa au haipatikani. Zima **Hifadhi kitambulisho cha kuingia** au fungua kifaa. |
+| Hakuna alama ya kidole, uso wala kufuli ya skrini iliyosanidiwa kwenye kifaa hiki… | Sanidi kufuli ya skrini au kibayometriki katika mipangilio ya kifaa, kisha uwashe tena kufuli ya programu. |
+| Majaribio mengi yameshindwa… | Subiri kidogo au fungua kifaa kwa PIN yake, kisha uguse **Fungua** tena. |
+| Utambulisho haukuweza kuthibitishwa. | Gusa **Fungua** na ujaribu tena. Tumia PIN ya kifaa ikiwa kihisi kinaendelea kushindwa. |
+| Weka kitambulisho cha programu (GUID) au angalau herufi mbili za jina la programu. | Utafutaji wa programu unahitaji GUID kamili au herufi mbili au zaidi za jina. |
+| Hakuna programu iliyopatikana / Hakuna programu ya Intune yenye kitambulisho hiki iliyopatikana. | Kagua kitambulisho na tenant. Majina hutafutwa katika jina la programu na mchapishaji. |
+| HTTP 403 katika kichupo cha **Programu**. | Akaunti au usajili wa programu hauna `DeviceManagementApps.Read.All` au jukumu la Intune linaloruhusiwa kusoma programu. |
+| Group tag hazikuweza kupakiwa (hitilafu pamoja na **Pakia upya group tag**). | Kagua muunganisho na ruhusa ya Intune, kisha uguse **Pakia upya group tag**. Kufuta tag au kuongeza mpya bado kunafanya kazi. |
+| Siwezi tena kufungua programu. | Gusa **Huwezi kufungua? Weka upya programu** kwenye skrini ya kufuli (hufuta kitambulisho cha kuingia kilichohifadhiwa na vitambulisho). |
+
+Tatizo likiendelea, andika **Kitambulisho cha ombi** kinachoonyeshwa pamoja na hitilafu za HTTP na ukipe msimamizi wako.
+Usanidi wa usajili wa programu umeelezwa katika [ENTRA_SETUP.md](ENTRA_SETUP.md).

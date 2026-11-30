@@ -737,7 +737,8 @@ void main() {
           // The title must not be squeezed into a narrow column.
           final title = find.text(l10n.appLockTimeoutTitle);
           expect(tester.getSize(title).width, greaterThan(80));
-          expect(tester.getSize(title).height, lessThan(40));
+          // Long translations may use two lines.
+          expect(tester.getSize(title).height, lessThan(64));
           expect(tester.takeException(), isNull);
         },
       );
@@ -764,6 +765,9 @@ void main() {
         expect(find.text(l10n.lockResetLink), findsOneWidget);
         expect(tester.takeException(), isNull);
 
+        // The page scrolls: long translations may not fit 480 px of height.
+        await tester.ensureVisible(find.text(l10n.lockResetLink));
+        await tester.pumpAndSettle();
         await tester.tap(find.text(l10n.lockResetLink));
         await tester.pumpAndSettle();
         expect(find.text(l10n.lockResetConfirm), findsOneWidget);

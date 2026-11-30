@@ -10,6 +10,7 @@
   History:
     Version  Date        Author                                        Change
     1.0.0    2026-10-24  Carecon Engineering (AI-assisted)             Initial version.
+    1.1.0    2026-11-30  Carecon Engineering (AI-assisted)             30 languages.
   =============================================================================
 -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
@@ -18,4 +19,29 @@
     <locale android:name="fr"/>
     <locale android:name="es"/>
     <locale android:name="it"/>
+    <locale android:name="zh-Hans"/>
+    <locale android:name="hi"/>
+    <locale android:name="ar"/>
+    <locale android:name="bn"/>
+    <locale android:name="pt"/>
+    <locale android:name="ru"/>
+    <locale android:name="ur"/>
+    <locale android:name="id"/>
+    <locale android:name="ja"/>
+    <locale android:name="mr"/>
+    <locale android:name="te"/>
+    <locale android:name="tr"/>
+    <locale android:name="ta"/>
+    <locale android:name="vi"/>
+    <locale android:name="ko"/>
+    <locale android:name="fa"/>
+    <locale android:name="th"/>
+    <locale android:name="sw"/>
+    <locale android:name="fil"/>
+    <locale android:name="ms"/>
+    <locale android:name="pl"/>
+    <locale android:name="uk"/>
+    <locale android:name="nl"/>
+    <locale android:name="ro"/>
+    <locale android:name="pa"/>
 </locale-config>

@@ -4,7 +4,7 @@
 |---|---|
 | **Produkt** | Autopilot Companion App (Android, iOS, Windows) |
 | **Version** | 1.1.0 |
-| **Sprachen** | English, Deutsch, Français, Español, Italiano (siehe [Sprache](#9-sprache)) |
+| **Sprachen** | 30 Sprachen, siehe [Sprache](#9-sprache) und die [Übersetzungen](translations/README.md) |
 | **Englische Version** | [USER_MANUAL.md](USER_MANUAL.md) |
 
 **Dokumenthistorie**
@@ -15,6 +15,7 @@
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Abschnitt 4.1 App-Schutz (Entsperren mit Biometrie), Einträge zu Datenschutz und Fehlerbehebung, Screenshots 23–25. |
 | 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Produkttitel und Verweise auf der Anmeldeseite, Vergleich mit dem Microsoft-Beispiel und der Power-Apps-Companion-App, Abschnitt 5.1 Apps (Intune-App-Suche), Screenshots 26–27. |
 | 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Gruppentag ist eine Auswahlliste der in Intune verwendeten Tags mit Eintrag zum Entfernen und bestätigten neuen Tags (Abschnitt 7.1, Screenshots 28–29); die Gruppentag-Liste in den Einstellungen entfällt. |
+| 1.4.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Die App und ihre Dokumentation sind in 30 Sprachen verfügbar (Abschnitt 9); Übersetzungen dieses Handbuchs in `translations/`. |
 
 Die Screenshots zeigen die deutsche Oberfläche auf einem Smartphone, sofern nichts anderes steht. Sie werden aus
 der App selbst erzeugt (`tool/generate_manual_screenshots.ps1`) und entsprechen deshalb der aktuellen Version.
@@ -79,7 +80,7 @@ von Mike’s MDM Blog. „–“ bedeutet: Die Funktion wird in dieser Quelle ni
 | Intune-/Entra-Gerätedetails anzeigen | – | ✔ | ✔ |
 | Intune-App per ID nachschlagen (ESP-Fehlersuche) | – | ✔ | ✔ ([5.1](#51-apps-eine-intune-app-nachschlagen)), auch per Name |
 | Android, iOS und Windows aus einer Codebasis | Xamarin (nicht mehr unterstützt) | Power Apps | ✔ Flutter |
-| App-Sperre, 5 Sprachen, Offline-Demo | – | – | ✔ |
+| App-Sperre, 30 Sprachen, Offline-Demo | – | – | ✔ |
 
 ## 2. Installation
 
@@ -339,8 +340,12 @@ Store-Prüfung. Demo-Seiten tragen den Hinweis **DEMO**.
 
 ## 9. Sprache
 
-Die App folgt der Gerätesprache und unterstützt English, Deutsch, Français, Español und Italiano. Andere Sprachen zeigen
-Englisch. Ändern Sie sie mit dem Übersetzen-Symbol (oder in den Einstellungen):
+Die App folgt der Gerätesprache und unterstützt 30 Sprachen: English, Deutsch, Français, Español, Italiano,
+中文（简体）, हिन्दी, العربية, বাংলা, Português, Русский, اردو, Bahasa Indonesia, 日本語, मराठी, తెలుగు, Türkçe, தமிழ்,
+Tiếng Việt, 한국어, فارسی, ไทย, Kiswahili, Filipino, Bahasa Melayu, Polski, Українська, Nederlands, Română und ਪੰਜਾਬੀ.
+Andere Sprachen zeigen Englisch. Arabisch, Persisch und Urdu werden von rechts nach links geschrieben, das gesamte Layout
+wird gespiegelt. Ändern Sie die Sprache mit dem Übersetzen-Symbol (oder in den Einstellungen). Die Liste lässt sich
+scrollen:
 
 <img src="screenshots/manual/de/07_language_menu.png" width="280">
 

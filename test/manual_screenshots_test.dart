@@ -23,9 +23,14 @@
 // |         |            |                                   | the group tag
 // |         |            |                                   | dropdown and the
 // |         |            |                                   | new tag dialog.
+// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Loads Windows
+// |         |            |                                   | script fonts for
+// |         |            |                                   | the 30-language
+// |         |            |                                   | menu (07).
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:autopilot_companion/data/app_lock_controller.dart';
@@ -37,6 +42,7 @@ import 'package:autopilot_companion/l10n/app_localizations.dart';
 import 'package:autopilot_companion/l10n/locale_controller.dart';
 import 'package:autopilot_companion/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -89,6 +95,28 @@ http.Client _microsoft() => MockClient((request) async {
   return http.Response(jsonEncode({'error': 'authorization_pending'}), 400);
 });
 
+/// Windows fonts for the scripts Inter lacks, so the language menu screenshot
+/// shows real glyphs instead of boxes. Missing files are skipped.
+const _scriptFontFiles = {
+  'Segoe UI': r'C:\Windows\Fonts\segoeui.ttf',
+  'Nirmala UI': r'C:\Windows\Fonts\Nirmala.ttc',
+  'Microsoft YaHei': r'C:\Windows\Fonts\msyh.ttc',
+  'Yu Gothic': r'C:\Windows\Fonts\YuGothR.ttc',
+  'Malgun Gothic': r'C:\Windows\Fonts\malgun.ttf',
+  'Leelawadee UI': r'C:\Windows\Fonts\LeelawUI.ttf',
+};
+
+Future<void> _loadScriptFonts() async {
+  for (final entry in _scriptFontFiles.entries) {
+    final file = File(entry.value);
+    if (!file.existsSync()) continue;
+    final bytes = file.readAsBytesSync();
+    final loader = FontLoader(entry.key)
+      ..addFont(Future.value(ByteData.sublistView(bytes)));
+    await loader.load();
+  }
+}
+
 Future<void> _pumpFor(WidgetTester tester, {int steps = 6}) async {
   for (var i = 0; i < steps; i++) {
     await tester.pump(const Duration(milliseconds: 60));
@@ -102,7 +130,10 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  setUpAll(loadAppFonts);
+  setUpAll(() async {
+    await loadAppFonts();
+    await _loadScriptFonts();
+  });
 
   for (final language in const ['en', 'de']) {
     final locale = Locale(language);
@@ -373,6 +404,24 @@ void main() {
         await tester.pumpAndSettle();
         await shot(tester, '29_group_tag_confirm');
       });
+    }, skip: !enabled);
+  }
+
+  // Samples of right-to-left and non-Latin scripts for the README.
+  for (final language in const ['ar', 'ja', 'hi']) {
+    testWidgets('sign-in page in $language', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      _surface(tester, _phone);
+      await tester.pumpWidget(
+        CompanionApp(
+          localeController: LocaleController(initial: Locale(language)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$_out/languages/login_$language.png'),
+      );
     }, skip: !enabled);
   }
 }
