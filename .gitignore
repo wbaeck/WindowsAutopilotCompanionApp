@@ -40,3 +40,5 @@ dist/
 .vscode/
 test-results.json
 test/failures/
+# Widget Preview related
+.widget_preview/
