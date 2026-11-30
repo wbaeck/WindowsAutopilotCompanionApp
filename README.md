@@ -1,0 +1,475 @@
+# Autopilot Companion App
+
+**Companion app for Microsoft Intune Autopilot.** Find Windows Autopilot devices with a QR code, a barcode or a serial
+number and prepare them for pre-provisioning (white glove): planned device name, group tag and assigned user. One
+Flutter code base for **Android, iOS and Windows**.
+
+| | |
+|---|---|
+| **Version** | 1.1.0 (build 2) |
+| **Package** | `com.carecon.autopilot.companionapp` |
+| **Platforms** | Android 7.0+ (API 24), iOS 15+, Windows 10/11 (x64) |
+| **Languages** | 30 languages, see [Languages](#10-languages) |
+| **License** | [MIT](LICENSE) |
+| **Manuals** | [User manual (en)](docs/USER_MANUAL.md) · [Benutzerhandbuch (de)](docs/BENUTZERHANDBUCH.md) · [Entra setup](docs/ENTRA_SETUP.md) · [All 30 languages](docs/translations/README.md) |
+| **This page** | English · [Deutsch](README.de.md) |
+
+**Document history**
+
+| Version | Date | Author | Change |
+|---|---|---|---|
+| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Initial version. |
+| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Added the MIT license. |
+| 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tour of the app: every screenshot with an explanation, plus the German screens. |
+| 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App, manuals and Entra guide in 30 languages; German version of this README ([README.de.md](README.de.md)) with the German screenshots. |
+
+<p align="center">
+  <img src="docs/screenshots/manual/en/01_login_browser.png" width="220" alt="Sign-in page">
+  <img src="docs/screenshots/manual/en/13_workspace_home.png" width="220" alt="Workspace">
+  <img src="docs/screenshots/manual/en/20_device_detail.png" width="220" alt="Device page">
+</p>
+
+---
+
+## Contents
+
+1. [Why this app](#1-why-this-app)
+2. [Features](#2-features)
+3. [Tour of the app](#3-tour-of-the-app)
+4. [Sign-in methods](#4-sign-in-methods)
+5. [Security and privacy](#5-security-and-privacy)
+6. [Architecture](#6-architecture)
+7. [Install](#7-install)
+8. [Build from source](#8-build-from-source)
+9. [Tests and quality](#9-tests-and-quality)
+10. [Languages](#10-languages)
+11. [Documentation](#11-documentation)
+12. [Known limits](#12-known-limits)
+13. [Credits, license and trademarks](#13-credits-license-and-trademarks)
+
+---
+
+## 1. Why this app
+
+Microsoft’s sample app
+[WindowsAutopilotCompanion](https://github.com/microsoft/WindowsAutopilotCompanion) lets a technician change the
+settings of a device during Windows Autopilot pre-provisioning (white glove). It is written in Xamarin, which is no
+longer supported, and the repository is archived. The Power Apps version by Mike’s MDM Blog
+([update post](https://mikemdm.de/2024/03/17/update-autopilot-companion-based-on-power-apps/)) added user assignment,
+group tag lists and an Intune app lookup, but needs Power Apps and Power Automate.
+
+This app is a new Flutter implementation that needs neither. It talks to Microsoft Graph directly and runs natively on
+phones and PCs with the same look and behaviour.
+
+| Function | Microsoft sample | Power Apps companion | This app |
+|---|:---:|:---:|:---:|
+| Sign in to your own tenant | ✔ | ✔ | ✔ (4 methods, MFA) |
+| Work in another tenant (guest / partner) | ✔ (tenant ID) | – | ✔ |
+| Search devices by serial number | ✔ | ✔ | ✔ |
+| Scan the pre-provisioning QR code | ✔ | ✔ | ✔ |
+| Scan a serial number barcode | – | ✔ | ✔ (also device name labels) |
+| Change the group tag | ✔ | ✔ | ✔ (drop-down of the tags used in Intune) |
+| Change the planned device name | ✔ | – | ✔ |
+| Assign, change or remove the user | ✔ | ✔ | ✔ |
+| Show Intune / Entra device details | – | ✔ | ✔ |
+| Look up an Intune app by ID (ESP troubleshooting) | – | ✔ | ✔ (also by name) |
+| Android, iOS and Windows from one code base | Xamarin (unsupported) | Power Apps | ✔ Flutter |
+| App lock, 30 languages, offline demo | – | – | ✔ |
+
+“–” means the function is not described in that source.
+
+---
+
+## 2. Features
+
+- **Find a device** by serial number (prefix search with paging), by scanning the Autopilot QR code, or by scanning a
+  serial number barcode. A scanned code never changes anything by itself.
+- **Configure a device**: planned Windows device name (typed or scanned from a label), group tag, Autopilot user.
+  Every change shows a summary and needs your confirmation; the cloud state is re-read right before the write.
+- **Group tag drop-down**: lists the tags that Autopilot devices of the tenant already use. Choose one, clear it, or
+  add a new one after an explicit confirmation.
+- **Intune app lookup**: paste an app ID (or a whole log line) or part of the name to see which app is behind an ID,
+  for example when the Enrollment Status Page (ESP) fails.
+- **Four sign-in methods** including MFA, optional saving of credentials in the system key store.
+- **App lock**: optional fingerprint, face or device PIN before the app opens.
+- **QR code and barcode scanner**: live camera on Android and iOS, still capture on Windows, image import and
+  keyboard-wedge input for hardware scanners everywhere.
+- **30 languages** (including right-to-left Arabic, Persian and Urdu) with a language menu, and an **offline demo** with
+  fictitious data for exploring and store review.
+- **Modern Material 3 UI**, light and dark mode, phone and desktop layouts.
+
+---
+
+## 3. Tour of the app
+
+Every screen of the app, with what it shows and how to use it. The images are generated from the app itself
+(`tool/generate_manual_screenshots.ps1`), so they match the current version. Each caption names the image file in
+`docs/screenshots/manual/en`. The full step-by-step instructions are in the [user manual](docs/USER_MANUAL.md); the
+same screens in German are at the end of this section and in the [German README](README.de.md).
+
+The screens are on a phone unless noted. On a wide window (Windows, tablets) the layout adapts.
+
+### 3.1 Sign in
+
+The sign-in page is the first screen. It asks for the details of the selected
+[sign-in method](#4-sign-in-methods). The card always starts with the product title **Companion app for Microsoft
+Intune Autopilot** and ends with links to the two projects this app builds on.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/01_login_browser.png" width="240" alt="Sign-in with the browser"> | **Browser sign-in** (`01_login_browser`)<br>The recommended method. Enter the **Directory (tenant) ID** and the **Application (client) ID** of your app registration and tap **Sign in with Microsoft**. The system browser opens for the Microsoft sign-in and MFA. The two IDs are not secret and are remembered on the device; **Clear configuration** removes them. The line **Authentication: …** shows the method, and **Change** opens the settings. |
+| <img src="docs/screenshots/manual/en/02_login_code.png" width="240" alt="Sign-in with a code"> | **Sign-in with a code (MFA)** (`02_login_code`)<br>Only the **User name (UPN)** is needed: no tenant ID and no app ID. The app finds the tenant from the domain of the user name and shows a short code that you enter on the Microsoft page, on any device. Works with MFA. |
+| <img src="docs/screenshots/manual/en/03_login_password.png" width="240" alt="User name and password"> | **User name & password** (`03_login_password`)<br>For test tenants and accounts without MFA. Enter the user name and password (the eye icon shows or hides it). No tenant ID or app ID is needed. Microsoft discourages this flow; if the account needs MFA the app continues with the code sign-in automatically. |
+| <img src="docs/screenshots/manual/en/04_login_enterprise.png" width="240" alt="Enterprise app"> | **Enterprise app** (`04_login_enterprise`)<br>The app acts as the app registration itself, without a signed-in user. Enter tenant ID, application ID and the **client secret value** (not the secret ID). Use a dedicated registration with the least privilege. |
+| <img src="docs/screenshots/manual/en/05_login_desktop.png" width="420" alt="Sign-in page on a desktop"> | **Desktop layout** (`05_login_desktop`)<br>On a wide window the page gets a hero panel next to the form. The buttons at the top right switch the language and open the settings. **Explore offline demo** opens the workspace with fictitious data and no network access. |
+| <img src="docs/screenshots/manual/en/06_login_validation.png" width="240" alt="Input checks"> | **Input checks** (`06_login_validation`)<br>Empty or invalid fields are reported next to the field before anything is sent, for example "Please enter a valid GUID". Below the buttons you find **Privacy**, **Clear configuration** and the **Based on** block with links to Microsoft’s sample app and the Power Apps companion, plus the note that this is an independent app. |
+| <img src="docs/screenshots/manual/en/07_language_menu.png" width="240" alt="Language menu"> | **Language menu** (`07_language_menu`)<br>The translate icon opens the list of the 30 languages (it scrolls) or goes back to **System default**. The choice applies at once and is remembered. Arabic, Persian and Urdu mirror the whole layout. |
+| <img src="docs/screenshots/manual/en/11_device_code_dialog.png" width="240" alt="Code dialog"> | **Code dialog** (`11_device_code_dialog`)<br>Shown during the code sign-in. It displays the short **sign-in code** and the Microsoft page. **Open sign-in page** opens it in the browser, **Copy code** copies the code, and the app signs in by itself when you finish (also on another device, for example your phone). **Cancel** stops waiting; the code is valid for 15 minutes. |
+| <img src="docs/screenshots/manual/en/12_mfa_fallback_dialog.png" width="240" alt="Automatic MFA fallback"> | **Automatic MFA fallback** (`12_mfa_fallback_dialog`)<br>When a password sign-in is rejected because the account requires multi-factor authentication, the app explains this and continues with the code sign-in instead of failing. |
+
+### 3.2 Settings, credentials and app protection
+
+The gear icon on the sign-in page opens the settings. Changes apply immediately.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/08_settings.png" width="240" alt="Settings"> | **Settings** (`08_settings`)<br>**Authentication method**: the four methods as selectable cards, each with a short description. The choice is saved at once and used by the sign-in page. Further down: **Credentials**, **App protection** and **Language**. |
+| <img src="docs/screenshots/manual/en/09_settings_password.png" width="240" alt="Settings with password method and saved credentials"> | **Save credentials** (`09_settings_password`)<br>Some methods show a hint, for example that Microsoft discourages passwords. **Save credentials on this device** is **off by default**. When it is on, user name, password or client secret are stored encrypted in the system key store (Keychain, Keystore, Credential Manager) after a successful sign-in. **Delete saved credentials** removes them; switching the option off does too. A tip recommends the app lock. |
+| <img src="docs/screenshots/manual/en/23_settings_app_lock.png" width="240" alt="App protection switched on"> | **App protection** (`23_settings_app_lock`)<br>The switch **Unlock with biometrics** requires a fingerprint, face or the device PIN to open the app; the system asks you once to confirm when you turn it on or off. **Lock the app** sets when it locks again: immediately, after 1, 5 or 15 minutes. A device without screen lock or biometrics gets an explanatory message instead. |
+| <img src="docs/screenshots/manual/en/24_lock_screen.png" width="240" alt="Lock screen"> | **Lock screen** (`24_lock_screen`)<br>With the lock on, the app starts here. The system prompt appears by itself; **Unlock** shows it again. Nothing of the app, including saved credentials, is loaded before you unlock. On Android and iOS the content is also hidden in the app switcher. |
+| <img src="docs/screenshots/manual/en/25_lock_reset.png" width="240" alt="Reset instead of bypass"> | **Can’t unlock? Reset the app** (`25_lock_reset`)<br>If the unlock is no longer possible (for example the device screen lock was removed) there is no bypass. After a confirmation, the reset **deletes** saved credentials, saved tenant and app IDs and the lock setting. Language and sign-in method are kept. |
+| <img src="docs/screenshots/manual/en/10_privacy.png" width="240" alt="Privacy notice"> | **Privacy notice** (`10_privacy`)<br>Explains what the app does with data: images are processed on the device, device data goes only to Microsoft Graph in your tenant, tokens stay in memory, credentials are only saved if you allow it, and there are no ads or analytics. A link opens the open-source licenses. Required by the app stores and available from the sign-in page and from the workspace. |
+
+### 3.3 Workspace
+
+After sign-in (or in the demo) the workspace lists the Autopilot devices of the tenant. It has three tabs:
+**Workspace**, **Apps** and **Connection**.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/13_workspace_home.png" width="240" alt="Workspace home"> | **Workspace** (`13_workspace_home`)<br>The header has the language menu, the privacy notice and **End app session** (the arrow icon, which discards the tokens but does not sign you out of Windows or your Microsoft account). The **Scan device code** button starts the scanner. In the demo, a **DEMO** banner marks the fictitious data. |
+| <img src="docs/screenshots/manual/en/14_workspace_devices.png" width="240" alt="Device list"> | **Autopilot devices** (`14_workspace_devices`)<br>Cards show name, model, serial number and group tag. Tap one to configure it. **Reload devices** or pull the list down to refresh; **Load more devices** loads the next page. |
+| <img src="docs/screenshots/manual/en/15_workspace_search.png" width="240" alt="Serial number search"> | **Search by serial number** (`15_workspace_search`)<br>Type part of a serial number and press the arrow or Enter. The search runs on the server and uses a "contains" filter, so a partial serial number is enough. |
+| <img src="docs/screenshots/manual/en/16_workspace_connection.png" width="240" alt="Connection tab"> | **Connection & transparency** (`16_workspace_connection`)<br>Shows the tenant and the account, and states plainly what the app can and cannot do: Autopilot is the source of the planned name, group tag and user; Intune and Entra are read separately; managed devices are not renamed; the app never starts a deployment, reseal or restart. |
+| <img src="docs/screenshots/manual/en/17_workspace_desktop.png" width="420" alt="Workspace on a desktop"> | **Desktop layout** (`17_workspace_desktop`)<br>On a wide window the tabs move into a navigation rail on the left, with the logo on top and **End app session** at the bottom. The account name is shown in the header. |
+
+### 3.4 Scan, find and configure a device
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/18_scanner.png" width="240" alt="Scanner"> | **Scanner** (`18_scanner`)<br>Reads QR codes (for example the Autopilot pre-provisioning code), barcodes (serial number) and device name labels. **Start camera** asks for the camera permission first; on Android and iOS the code is detected automatically, on Windows tap **Capture & decode**. **Import image** reads a PNG or JPEG. Hardware (USB or Bluetooth) scanners and manual typing work in **Code content** with **Use text**. Images are decoded on the device and never uploaded. |
+| <img src="docs/screenshots/manual/en/19_find_device_dialog.png" width="240" alt="Find device"> | **Find device** (`19_find_device_dialog`)<br>After a scan the app shows what it found and asks before it searches. A code with an Autopilot ID opens that device, a serial number opens the device with exactly that serial number, and a code of another tenant is rejected. A scanned code never changes anything by itself. |
+| <img src="docs/screenshots/manual/en/20_device_detail.png" width="240" alt="Device page"> | **Configure device** (`20_device_detail`)<br>Edit the **planned Windows device name** (1–15 letters, digits or hyphens; the QR icon reads it from a label) and the **group tag**, assign or remove the **Autopilot user**, and read the Autopilot ID, serial number and the Intune and Entra records. Intune and Entra records can be missing during pre-provisioning, which is normal. |
+| <img src="docs/screenshots/manual/en/28_group_tag_dropdown.png" width="240" alt="Group tag drop-down"> | **Group tag drop-down** (`28_group_tag_dropdown`)<br>The group tag is selected, not typed. The list holds the tags that Autopilot devices of your tenant already use in Intune. **No group tag** clears the tag, and **Add new group tag …** adds a new one. |
+| <img src="docs/screenshots/manual/en/29_group_tag_confirm.png" width="240" alt="New group tag confirmation"> | **New tag needs confirmation** (`29_group_tag_confirm`)<br>After you enter a new name, the app asks **Create new group tag?** and warns to check the spelling, because dynamic groups and Autopilot assignments depend on the tag. Only **Create tag** selects it (shown as "name (new)"). An existing name, in any letter case, is selected without a question. Nothing is written yet. |
+| <img src="docs/screenshots/manual/en/21_device_confirm.png" width="240" alt="Confirm the change"> | **Confirm the change** (`21_device_confirm`)<br>**Review & save changes** shows a summary of the old and new values and a warning that the Autopilot configuration changes, not the name of an already managed device. Only **Confirm change** writes it, after a fresh read that detects concurrent changes by someone else. Microsoft applies Autopilot changes with a delay, so the fields stay locked until you **Reload cloud state**. |
+| <img src="docs/screenshots/manual/en/22_user_picker.png" width="240" alt="Pick a user"> | **Autopilot user** (`22_user_picker`)<br>**Select user** searches the tenant by name or UPN prefix (at most 25 hits). Selecting a user asks for confirmation before the assignment is sent; **Remove assignment** clears the user the same way. |
+
+### 3.5 Apps: look up an Intune app
+
+The **Apps** tab answers "which app is behind this ID?". The Intune Management Extension log and the Enrollment
+Status Page (ESP) troubleshooting name apps only by their ID, for example when an app fails to install during Autopilot.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/26_apps_lookup.png" width="240" alt="App lookup"> | **Search** (`26_apps_lookup`)<br>Type or paste an **app ID** (GUID) or part of an app name or publisher. The clipboard icon pastes the text and searches at once; if you paste a whole log line, the first GUID in it is used. |
+| <img src="docs/screenshots/manual/en/27_apps_results.png" width="240" alt="App results"> | **Results** (`27_apps_results`)<br>An ID shows that one app, a name shows up to 50 matching apps sorted by name. Each card shows name, publisher, type (for example `win32LobApp`), whether the app is assigned, its state, the app ID with a **Copy app ID** button, the dates and the start of the description. The lookup is read-only. |
+
+### 3.6 The same screens in German
+
+<details>
+<summary>Show all screens with the German interface</summary>
+
+The German screenshots are in [docs/screenshots/manual/de](docs/screenshots/manual/de) and explained in the
+[Benutzerhandbuch](docs/BENUTZERHANDBUCH.md).
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/manual/de/01_login_browser.png" width="170"><br>01 Browser | <img src="docs/screenshots/manual/de/02_login_code.png" width="170"><br>02 Code (MFA) | <img src="docs/screenshots/manual/de/03_login_password.png" width="170"><br>03 Kennwort | <img src="docs/screenshots/manual/de/04_login_enterprise.png" width="170"><br>04 Unternehmens-App |
+| <img src="docs/screenshots/manual/de/06_login_validation.png" width="170"><br>06 Eingabeprüfung | <img src="docs/screenshots/manual/de/07_language_menu.png" width="170"><br>07 Sprachmenü | <img src="docs/screenshots/manual/de/08_settings.png" width="170"><br>08 Einstellungen | <img src="docs/screenshots/manual/de/09_settings_password.png" width="170"><br>09 Anmeldedaten |
+| <img src="docs/screenshots/manual/de/10_privacy.png" width="170"><br>10 Datenschutz | <img src="docs/screenshots/manual/de/11_device_code_dialog.png" width="170"><br>11 Code-Dialog | <img src="docs/screenshots/manual/de/12_mfa_fallback_dialog.png" width="170"><br>12 MFA-Ausweichen | <img src="docs/screenshots/manual/de/13_workspace_home.png" width="170"><br>13 Arbeitsbereich |
+| <img src="docs/screenshots/manual/de/14_workspace_devices.png" width="170"><br>14 Geräteliste | <img src="docs/screenshots/manual/de/15_workspace_search.png" width="170"><br>15 Suche | <img src="docs/screenshots/manual/de/16_workspace_connection.png" width="170"><br>16 Verbindung | <img src="docs/screenshots/manual/de/18_scanner.png" width="170"><br>18 Scanner |
+| <img src="docs/screenshots/manual/de/19_find_device_dialog.png" width="170"><br>19 Gerät finden | <img src="docs/screenshots/manual/de/20_device_detail.png" width="170"><br>20 Gerät konfigurieren | <img src="docs/screenshots/manual/de/21_device_confirm.png" width="170"><br>21 Änderung bestätigen | <img src="docs/screenshots/manual/de/22_user_picker.png" width="170"><br>22 Benutzer wählen |
+| <img src="docs/screenshots/manual/de/23_settings_app_lock.png" width="170"><br>23 App-Schutz | <img src="docs/screenshots/manual/de/24_lock_screen.png" width="170"><br>24 Sperrbildschirm | <img src="docs/screenshots/manual/de/25_lock_reset.png" width="170"><br>25 Zurücksetzen | <img src="docs/screenshots/manual/de/26_apps_lookup.png" width="170"><br>26 App-Suche |
+| <img src="docs/screenshots/manual/de/27_apps_results.png" width="170"><br>27 App-Ergebnisse | <img src="docs/screenshots/manual/de/28_group_tag_dropdown.png" width="170"><br>28 Gruppentag-Auswahl | <img src="docs/screenshots/manual/de/29_group_tag_confirm.png" width="170"><br>29 Neuer Gruppentag | |
+
+Desktop layouts (German):
+
+<img src="docs/screenshots/manual/de/05_login_desktop.png" width="420"> <img src="docs/screenshots/manual/de/17_workspace_desktop.png" width="420">
+
+</details>
+
+---
+
+## 4. Sign-in methods
+
+Select the method under **Settings → Authentication method**. All methods use Microsoft’s own sign-in pages or
+endpoints; the app never handles a password for the browser and code methods.
+
+| Method | Needs tenant and app ID | MFA | Use when |
+|---|:---:|:---:|---|
+| **User sign-in (browser)**, authorization code with PKCE | yes (own app registration) | yes | Recommended. Works with Conditional Access. |
+| **User sign-in with code**, device code flow | no | yes | The account requires MFA and you want no app registration. |
+| **User name & password**, resource owner password | no | no, falls back to the code flow | Quick start for accounts without MFA. Microsoft discourages this flow. |
+| **Enterprise app**, client credentials | yes + client secret | n/a | App-only access without a signed-in user. |
+
+For user name based methods the tenant is derived from the domain of the user name and a built-in public client is
+used. Step-by-step instructions for the app registration, redirect URIs and Graph permissions are in
+[docs/ENTRA_SETUP.md](docs/ENTRA_SETUP.md).
+
+---
+
+## 5. Security and privacy
+
+- **No ads, no analytics, no tracking.** Camera images are processed on the device and never uploaded.
+- **Tokens stay in memory** and are discarded when the app session ends.
+- **Credentials are only saved if you switch it on** (off by default), and then only in the operating system store:
+  Keychain (iOS), Keystore-backed encryption (Android), Credential Manager (Windows).
+- **Tokens are only sent to Microsoft.** The Graph client sends the bearer token only to
+  `https://graph.microsoft.com/v1.0`, never follows redirects and checks continuation links.
+- **Safe writes**: IDs are validated as GUIDs before they become URL segments, writes are sent once and never
+  retried automatically, and a fresh read detects concurrent changes before anything is written.
+- **App lock** (optional): the operating system verifies you with fingerprint, face or the device PIN (BiometricPrompt,
+  Face ID / Touch ID, Windows Hello). The app never sees biometric data. After a cold start the app content, and with it
+  saved credentials, is not even loaded before the unlock. The recovery path **deletes** saved data instead of
+  bypassing the lock. The setting protects against casual access, not against a rooted or jailbroken device.
+- **Permissions**: camera (only after you tap Start camera) and, on Android, biometrics for the optional lock.
+- **Privacy notice** in the app (in all languages), a labelled **offline demo** that never contacts a network service,
+  and an open-source license page.
+
+---
+
+## 6. Architecture
+
+The code is split into layers. The UI depends on a repository interface, so the same screens work against Microsoft
+Graph and against the offline demo.
+
+```mermaid
+flowchart TD
+  subgraph UI["lib/ui  (Material 3 screens)"]
+    L[login_screen] --> W[workspace_screen]
+    W --> D[device_screen]
+    W --> A[app_lookup_view]
+    W --> S[scanner_screen]
+    L --> ST[settings_screen]
+    G[app_lock_gate]
+  end
+  subgraph Data["lib/data"]
+    AU[auth_service]
+    GR[graph_repository]
+    DR[demo_repository]
+    SR[settings_repository]
+    LC[app_lock_controller]
+    BS[biometric_service]
+    BD[barcode_decoder]
+  end
+  subgraph Domain["lib/domain"]
+    M[models: devices, apps, messages, validators]
+  end
+  UI --> Data
+  Data --> Domain
+  GR -. implements .-> I((DeviceRepository))
+  DR -. implements .-> I
+  D --> I
+  W --> I
+  A --> I
+  G --> LC --> BS
+  L --> AU
+  AU --> GR
+```
+
+| Folder | Content |
+|---|---|
+| [`lib/domain`](lib/domain) | Pure Dart models, validators, QR payload parser and the `MessageCode` catalog of all user messages. No I/O, no Flutter. |
+| [`lib/data`](lib/data) | `AuthService` (all sign-in flows), `GraphRepository` and `DemoRepository` behind `DeviceRepository`, settings and secret storage, app lock controller, biometric wrapper, barcode decoder. |
+| [`lib/ui`](lib/ui) | Screens and widgets, theme, app lock gate. |
+| [`lib/l10n`](lib/l10n) | ARB files for 30 languages, generated localizations, language controller. |
+| [`test`](test) | Unit, widget, golden and layout tests. |
+| [`tool`](tool) | Local build script, brand assets, manual screenshot generator. |
+| [`docs`](docs) | Manuals, Entra setup guide and all screenshots. |
+| `android`, `ios`, `windows` | Platform projects. |
+| [`third_party`](third_party) | Local copy of `flutter_secure_storage_windows` without the native part (see [Known limits](#12-known-limits)). |
+
+Conventions: every file has a header with description and history (version, date, author), comments and texts are in
+English, and every user-facing message is a `MessageCode` with one entry per language, so nothing is hard-coded in
+the UI.
+
+---
+
+## 7. Install
+
+The packages are built into the `dist` folder together with `SHA256SUMS.txt` (see [Build from source](#8-build-from-source)).
+
+| Platform | How |
+|---|---|
+| **Windows 10/11 (x64)** | Run `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, or unzip `AutopilotCompanion-1.1.0-Windows-x64.zip` and start `autopilot_companion.exe`. |
+| **Android 7.0+** | Copy `AutopilotCompanion-1.1.0-Android-debug.apk` to the phone, open it and allow “Install unknown apps”. Allow the camera when the scanner asks. |
+| **iOS 15+** | Build with Xcode on a Mac and distribute through TestFlight or the App Store. |
+
+The Android package is a **debug** build for testing. For the Play Store build a release keystore and
+`android/key.properties` (both are git-ignored and must never be committed).
+
+---
+
+## 8. Build from source
+
+**Requirements:** Flutter 3.47 (Dart 3.9 or newer). Android builds also need JDK 21 and the Android SDK; iOS builds
+need a Mac with Xcode.
+
+```bash
+flutter pub get
+flutter gen-l10n          # only needed after editing lib/l10n/*.arb
+flutter analyze
+flutter test
+flutter run -d windows    # or an Android/iOS device or emulator
+```
+
+Optional build-time defaults (no secrets):
+
+```bash
+flutter run --dart-define=TENANT_ID=<tenant-guid> --dart-define=CLIENT_ID=<app-guid>
+flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # replaces the built-in public client for user name sign-in
+```
+
+**Release builds**
+
+```bash
+flutter build windows --release
+flutter build apk --release        # needs a signing configuration
+flutter build appbundle --release  # Google Play
+flutter build ios --release        # on a Mac
+```
+
+**Reproducible local build on Windows** (portable toolchain in `.tooling`, no admin rights, never touches your session):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\build_local.ps1 [-SkipTests]
+```
+
+The script analyzes, tests, builds the Windows release and the Android debug APK, packages an NSIS installer and a ZIP,
+and writes everything plus `SHA256SUMS.txt` to `dist/`.
+
+**Continuous integration:** [`.github/workflows/quality.yml`](.github/workflows/quality.yml) analyzes, tests and builds
+Windows, builds the Android debug APK and an iOS simulator build on every push.
+
+---
+
+## 9. Tests and quality
+
+The project is developed test first. Over 500 tests run in a few minutes:
+
+- unit tests for models, validators, the QR/barcode payload parser, authentication flows, the Graph and demo
+  repositories, settings and the app lock controller,
+- widget tests for every screen, including the confirmation dialogs, error states and the lifecycle of the app lock,
+- layout tests that render the screens on a small phone in **all 30 languages** (and check the right-to-left mirroring),
+- golden tests (visual baselines) for the main screens in `test/goldens`.
+
+```bash
+flutter test                                   # everything
+flutter test test/device_screen_test.dart      # one file
+flutter test test/app_test.dart --update-goldens   # refresh visual baselines after a UI change
+```
+
+The manual screenshots are regenerated with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\generate_manual_screenshots.ps1
+```
+
+`flutter analyze` and `dart format` are expected to be clean.
+
+---
+
+## 10. Languages
+
+The app and its documentation are available in **30 languages**, chosen as the most widely spoken languages that
+Flutter’s Material components support:
+
+| | | | | | |
+|---|---|---|---|---|---|
+| English | Deutsch | Français | Español | Italiano | 中文（简体） |
+| हिन्दी | العربية (RTL) | বাংলা | Português (Brasil) | Русский | اردو (RTL) |
+| Bahasa Indonesia | 日本語 | मराठी | తెలుగు | Türkçe | தமிழ் |
+| Tiếng Việt | 한국어 | فارسی (RTL) | ไทย | Kiswahili | Filipino |
+| Bahasa Melayu | Polski | Українська | Nederlands | Română | ਪੰਜਾਬੀ |
+
+Examples of the sign-in page in Arabic (mirrored right-to-left), Japanese and Hindi:
+
+<p align="center">
+  <img src="docs/screenshots/manual/languages/login_ar.png" width="220" alt="Sign-in page in Arabic">
+  <img src="docs/screenshots/manual/languages/login_ja.png" width="220" alt="Sign-in page in Japanese">
+  <img src="docs/screenshots/manual/languages/login_hi.png" width="220" alt="Sign-in page in Hindi">
+</p>
+
+The app follows the device language, and the language menu on the sign-in page and in the workspace switches it at
+once; the choice is remembered. Other device languages show English. Arabic, Persian and Urdu are written right to
+left and the whole layout is mirrored. On Android 13+ and iOS the language can also be set per app in the system
+settings.
+
+The user manual and the Entra setup guide exist in all 30 languages ([index](docs/translations/README.md)). The
+translated manuals use the English screenshots; button and field names in the text follow the wording of the app in
+that language. The screenshots of the German interface are in the [German README](README.de.md).
+
+To add a language: create `lib/l10n/app_<code>.arb` with the keys of `app_en.arb`, add it to `supportedLanguages` in
+`lib/l10n/locale_controller.dart`, to `ios/Runner/Info.plist` (`CFBundleLocalizations`) and to
+`android/app/src/main/res/xml/locales_config.xml`, then run `flutter gen-l10n`. The language must be supported by
+Flutter’s Material localizations. A test checks that all ARB files have identical keys and placeholders and that every
+`MessageCode` is translated.
+
+**All translations except English and German are AI-generated and have not been reviewed by native speakers.** Check
+the wording, especially Microsoft terms such as tenant, group tag and app registration, which Microsoft’s own
+localized portals may word differently. Hausa and Traditional Chinese are not included (Flutter has no Material
+localization for Hausa, and Traditional Chinese would be a separate locale).
+
+---
+
+## 11. Documentation
+
+| Document | Content |
+|---|---|
+| [docs/USER_MANUAL.md](docs/USER_MANUAL.md) | User manual in English with a screenshot of every screen. |
+| [docs/BENUTZERHANDBUCH.md](docs/BENUTZERHANDBUCH.md) | The same manual in German with the German screenshots. |
+| [docs/ENTRA_SETUP.md](docs/ENTRA_SETUP.md) | App registration, permissions per sign-in method, saved credentials and the app lock, error messages. |
+| [docs/translations](docs/translations/README.md) | User manual and Entra setup guide in all 30 languages. |
+| [README.de.md](README.de.md) | This README in German, with the German screenshots. |
+
+---
+
+## 12. Known limits
+
+- **iOS** is configured (Face ID text, URL scheme, languages, deployment target 15.0) and built by the CI workflow on a
+  Mac, but it has not been built or run on a device by the author of this repository.
+- **Windows secure storage**: the `flutter_secure_storage_windows` plugin needs the Visual Studio ATL component, which
+  could not be installed without administrator rights. `third_party/flutter_secure_storage_windows` is a Dart/FFI-only
+  copy used through `dependency_overrides`. Remove the override if ATL is installed on your build machine.
+- **Graph behaviour** was verified against mocked responses and the demo mode, not against a production tenant. The app
+  name search of the Intune app lookup reads the app list and filters it in the app. The group tag list reads at most
+  10,000 devices.
+- **User name & password** sign-in does not support MFA (it continues with the code flow), the built-in public client
+  may not be allowed in some tenants, and Conditional Access can block the code flow. See the troubleshooting table in
+  the [user manual](docs/USER_MANUAL.md#11-troubleshooting).
+- The app lock setting is a normal app preference and does not protect a rooted or jailbroken device.
+- **Fonts and screenshots**: the bundled Inter font covers Latin and Cyrillic. Chinese, Japanese, Korean, Arabic,
+  Persian, Urdu and the Indic and Thai scripts use the system fonts of the device, which Android, iOS and Windows
+  provide (the theme names Windows families such as Segoe UI, Nirmala UI, Microsoft YaHei and Malgun Gothic as an
+  explicit fallback). The manual screenshots exist for English and German only; the translated manuals reuse the English
+  ones.
+
+---
+
+## 13. Credits, license and trademarks
+
+The app is released under the [MIT License](LICENSE). Third-party components keep their own licenses.
+
+This is an independent app by Carecon. It is not affiliated with, endorsed or sponsored by Microsoft.
+Microsoft, Intune, Windows and Entra are trademarks of the Microsoft group of companies.
+
+It builds on ideas of:
+
+- [microsoft/WindowsAutopilotCompanion](https://github.com/microsoft/WindowsAutopilotCompanion), the Xamarin sample app
+  (archived),
+- [Autopilot Companion based on Power Apps](https://mikemdm.de/2024/03/17/update-autopilot-companion-based-on-power-apps/)
+  by Mike’s MDM Blog.
+
+The bundled **Inter** font is licensed under the SIL Open Font License (see `assets/fonts/OFL.txt`); the licenses of all
+Dart and Flutter packages are shown under **Privacy → Open source licenses** in the app.

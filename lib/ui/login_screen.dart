@@ -24,6 +24,8 @@
 // |         |            |                                   | reference links
 // |         |            |                                   | and trademark
 // |         |            |                                   | notice.
+// | 1.6.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Right-to-left safe
+// |         |            |                                   | hero padding.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
@@ -448,7 +450,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final text = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.only(right: 72),
+      padding: const EdgeInsetsDirectional.only(end: 72),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

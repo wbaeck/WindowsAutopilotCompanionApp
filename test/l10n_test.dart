@@ -1,18 +1,23 @@
 // -----------------------------------------------------------------------------
 // File:        test/l10n_test.dart
 // Module:      Tests / Localization
-// Description: Guards the multilingual UI (en, de, fr, es, it):
+// Description: Guards the multilingual UI (30 languages, three of them written
+//              right to left):
 //              * ARB files: identical keys and placeholders, no empty values.
 //              * Every [MessageCode] has a translation in every language and
 //                the English text equals the domain fallback.
 //              * Language selection: device language, fallback to English,
 //                manual switch via the language menu and persistence.
 //              * Layout: login, workspace, device and scanner screens render
-//                without overflow in every language on a phone.
+//                without overflow in every language on a phone, and the text
+//                direction follows the language.
 //
 // History:
 // | Version | Date       | Author                            | Change
 // | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | 30 languages,
+// |         |            |                                   | right-to-left
+// |         |            |                                   | check.
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -35,7 +40,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/test_support.dart';
 
-const _languages = ['en', 'de', 'fr', 'es', 'it'];
+/// The 30 languages of the app: the original five, then by number of speakers.
+/// Must equal [supportedLanguages] and the `lib/l10n/app_*.arb` files.
+const _languages = [
+  'en', 'de', 'fr', 'es', 'it', //
+  'zh', 'hi', 'ar', 'bn', 'pt', 'ru', 'ur', 'id', 'ja', 'mr', //
+  'te', 'tr', 'ta', 'vi', 'ko', 'fa', 'th', 'sw', 'fil', 'ms', //
+  'pl', 'uk', 'nl', 'ro', 'pa',
+];
+
+/// Languages that are written right to left.
+const _rtlLanguages = ['ar', 'ur', 'fa'];
 
 /// Repository whose device list always fails with [failure].
 class _FailingRepository extends DemoRepository {
@@ -75,15 +90,22 @@ void main() {
   group('ARB files', () {
     final template = _arb('en');
 
-    test('the five required languages are supported', () {
+    test('all 30 languages are supported', () {
       expect(
         AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(),
         _languages.toSet(),
       );
+      expect(_languages, hasLength(30));
       expect(
         supportedLanguages.map((l) => l.locale.languageCode),
         _languages,
-        reason: 'English first (fallback), then de, fr, es, it',
+        reason:
+            'English first (fallback), then de, fr, es, it, then by speakers',
+      );
+      expect(
+        supportedLanguages.map((l) => l.nativeName).toSet(),
+        hasLength(30),
+        reason: 'every language has its own native name',
       );
     });
 
@@ -229,7 +251,7 @@ void main() {
       tester,
     ) async {
       setSurface(tester, const Size(390, 844));
-      tester.platformDispatcher.localesTestValue = const [Locale('pt', 'BR')];
+      tester.platformDispatcher.localesTestValue = const [Locale('sv', 'SE')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await tester.pumpWidget(const CompanionApp());
       await tester.pumpAndSettle();
@@ -246,6 +268,9 @@ void main() {
       for (final language in supportedLanguages) {
         await tester.tap(find.byType(PopupMenuButton<String>));
         await tester.pumpAndSettle();
+        // 30 entries do not fit on a phone: the menu scrolls.
+        await tester.ensureVisible(find.text(language.nativeName));
+        await tester.pumpAndSettle();
         await tester.tap(find.text(language.nativeName));
         await tester.pumpAndSettle();
         final l10n = lookupAppLocalizations(language.locale);
@@ -255,7 +280,32 @@ void main() {
       }
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString(localePreferenceKey), 'it');
+      expect(prefs.getString(localePreferenceKey), 'pa');
+    });
+
+    testWidgets('right-to-left languages mirror the layout', (tester) async {
+      for (final language in _languages) {
+        setSurface(tester, const Size(390, 844));
+        await tester.pumpWidget(
+          CompanionApp(
+            // A new key rebuilds the app state, which owns the controller.
+            key: ValueKey(language),
+            localeController: LocaleController(initial: Locale(language)),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final direction = Directionality.of(
+          tester.element(find.byType(Scaffold).first),
+        );
+        expect(
+          direction,
+          _rtlLanguages.contains(language)
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+          reason: language,
+        );
+        expect(tester.takeException(), isNull, reason: language);
+      }
     });
 
     testWidgets('the system default entry restores the device language', (
@@ -272,6 +322,8 @@ void main() {
       expect(find.text(de.signInButton), findsOneWidget);
 
       await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(de.languageSystem));
       await tester.pumpAndSettle();
       await tester.tap(find.text(de.languageSystem));
       await tester.pumpAndSettle();

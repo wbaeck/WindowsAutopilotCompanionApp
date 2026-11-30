@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | Autopilot Companion App (Android, iOS, Windows) |
 | **Version** | 1.1.0 |
-| **Languages** | English, Deutsch, Français, Español, Italiano (see [Language](#9-language)) |
+| **Languages** | 30 languages, see [Language](#9-language) and the [translations](translations/README.md) |
 | **German version** | [BENUTZERHANDBUCH.md](BENUTZERHANDBUCH.md) |
 
 **Document history**
@@ -15,6 +15,7 @@
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Added section 4.1 App protection (biometric unlock), privacy and troubleshooting entries, screenshots 23–25. |
 | 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Product title and reference links on the sign-in page, comparison with the Microsoft sample and the Power Apps companion, section 5.1 Apps (Intune app lookup), screenshots 26–27. |
 | 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag is a drop-down of the tags used in Intune with a clear entry and confirmed new tags (section 7.1, screenshots 28–29); the Settings group tag list was removed. |
+| 1.4.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | The app and its documentation are available in 30 languages (section 9); translations of this manual in `translations/`. |
 
 The screenshots show the English interface on a phone unless noted. They are generated from the app itself
 (`tool/generate_manual_screenshots.ps1`), so they match the current version.
@@ -80,7 +81,7 @@ by Mike’s MDM Blog. “–” means the function is not described in that sour
 | Show Intune / Entra device details | – | ✔ | ✔ |
 | Look up an Intune app by ID (ESP troubleshooting) | – | ✔ | ✔ ([5.1](#51-apps-look-up-an-intune-app)), also by name |
 | Android, iOS and Windows from one code base | Xamarin (no longer supported) | Power Apps | ✔ Flutter |
-| App lock, 5 languages, offline demo | – | – | ✔ |
+| App lock, 30 languages, offline demo | – | – | ✔ |
 
 ## 2. Install
 
@@ -331,8 +332,11 @@ Demo screens carry a **DEMO** banner.
 
 ## 9. Language
 
-The app follows the device language and supports English, Deutsch, Français, Español and Italiano. Other
-languages show English. Change it with the translate icon (or in the settings):
+The app follows the device language and supports 30 languages: English, Deutsch, Français, Español, Italiano,
+中文（简体）, हिन्दी, العربية, বাংলা, Português, Русский, اردو, Bahasa Indonesia, 日本語, मराठी, తెలుగు, Türkçe, தமிழ்,
+Tiếng Việt, 한국어, فارسی, ไทย, Kiswahili, Filipino, Bahasa Melayu, Polski, Українська, Nederlands, Română and ਪੰਜਾਬੀ.
+Other languages show English. Arabic, Persian and Urdu are written from right to left and the whole layout is mirrored.
+Change the language with the translate icon (or in the settings). The list scrolls:
 
 <img src="screenshots/manual/en/07_language_menu.png" width="280">
 

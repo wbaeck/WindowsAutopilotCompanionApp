@@ -9,6 +9,9 @@
 // History:
 // | Version | Date       | Author                            | Change
 // | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | 30 languages, one
+// |         |            |                                   | line per language
+// |         |            |                                   | ordered by speakers.
 // -----------------------------------------------------------------------------
 
 import 'package:flutter/widgets.dart';
@@ -22,8 +25,11 @@ class SupportedLanguage {
   final String nativeName;
 }
 
-/// Languages of the app. English comes first and is the fallback for device
-/// languages that are not translated. Keep in sync with the ARB files,
+/// Languages of the app: the 30 most widely spoken languages that Flutter's
+/// Material widgets support. English comes first and is the fallback for
+/// device languages that are not translated; the rest follows the number of
+/// speakers (the first five are the original languages). Arabic, Persian and
+/// Urdu are written right to left. Keep in sync with the ARB files,
 /// `ios/Runner/Info.plist` and `android/app/src/main/res/xml/locales_config.xml`.
 const supportedLanguages = [
   SupportedLanguage(Locale('en'), 'English'),
@@ -31,6 +37,31 @@ const supportedLanguages = [
   SupportedLanguage(Locale('fr'), 'Français'),
   SupportedLanguage(Locale('es'), 'Español'),
   SupportedLanguage(Locale('it'), 'Italiano'),
+  SupportedLanguage(Locale('zh'), '中文（简体）'),
+  SupportedLanguage(Locale('hi'), 'हिन्दी'),
+  SupportedLanguage(Locale('ar'), 'العربية'),
+  SupportedLanguage(Locale('bn'), 'বাংলা'),
+  SupportedLanguage(Locale('pt'), 'Português'),
+  SupportedLanguage(Locale('ru'), 'Русский'),
+  SupportedLanguage(Locale('ur'), 'اردو'),
+  SupportedLanguage(Locale('id'), 'Bahasa Indonesia'),
+  SupportedLanguage(Locale('ja'), '日本語'),
+  SupportedLanguage(Locale('mr'), 'मराठी'),
+  SupportedLanguage(Locale('te'), 'తెలుగు'),
+  SupportedLanguage(Locale('tr'), 'Türkçe'),
+  SupportedLanguage(Locale('ta'), 'தமிழ்'),
+  SupportedLanguage(Locale('vi'), 'Tiếng Việt'),
+  SupportedLanguage(Locale('ko'), '한국어'),
+  SupportedLanguage(Locale('fa'), 'فارسی'),
+  SupportedLanguage(Locale('th'), 'ไทย'),
+  SupportedLanguage(Locale('sw'), 'Kiswahili'),
+  SupportedLanguage(Locale('fil'), 'Filipino'),
+  SupportedLanguage(Locale('ms'), 'Bahasa Melayu'),
+  SupportedLanguage(Locale('pl'), 'Polski'),
+  SupportedLanguage(Locale('uk'), 'Українська'),
+  SupportedLanguage(Locale('nl'), 'Nederlands'),
+  SupportedLanguage(Locale('ro'), 'Română'),
+  SupportedLanguage(Locale('pa'), 'ਪੰਜਾਬੀ'),
 ];
 
 /// Preference key of the stored language code.
