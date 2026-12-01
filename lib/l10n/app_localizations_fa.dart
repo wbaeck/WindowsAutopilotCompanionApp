@@ -1664,4 +1664,21 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'خواندن گروه‌ها ممکن نبود. احتمالاً مجوز Group.Read.All وجود ندارد (به تنظیمات ← افزودن دستگاه‌های جدید به گروه‌ها مراجعه کنید).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'کدها خودبه‌خود تغییر می‌کنند، به‌طور پیش‌فرض هر ثانیه. یک دور از $total کد با این سرعت حدود $seconds ثانیه طول می‌کشد. دوربین را روی صفحه نگه دارید تا همه بخش‌ها جمع‌آوری شوند.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'هنوز موجود نیست: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'شروع دوباره';
+
+  @override
+  String get hashAutoScan =>
+      'اسکن خودکار: دوربین را بدون حرکت جلوی صفحه نگه دارید. تقریباً هر ثانیه یک تصویر بررسی می‌شود.';
 }

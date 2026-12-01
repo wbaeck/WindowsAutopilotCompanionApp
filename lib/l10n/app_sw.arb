@@ -491,5 +491,9 @@
   "recentSystemLabel": "Mfumo wa uendeshaji",
   "recentEnrolledLabel": "Kimesajiliwa",
   "recentNoAutopilot": "Kifaa hiki hakijasajiliwa katika Windows Autopilot, kwa hivyo hakina group tag wala mtumiaji aliyegawiwa kutoka Autopilot.",
-  "recentGroupsFailed": "Vikundi havikuweza kusomwa. Huenda ruhusa ya Group.Read.All haipo (angalia Mipangilio → Ongeza vifaa vipya kwenye vikundi)."
+  "recentGroupsFailed": "Vikundi havikuweza kusomwa. Huenda ruhusa ya Group.Read.All haipo (angalia Mipangilio → Ongeza vifaa vipya kwenye vikundi).",
+  "hashCycleHint": "Misimbo hubadilika yenyewe, kila sekunde kwa chaguo-msingi. Mzunguko mmoja wa misimbo {total} huchukua takriban sekunde {seconds} kwa kasi hiyo. Weka kamera kwenye skrini hadi sehemu zote zikusanywe.",
+  "hashMissingParts": "Bado hazipo: {parts}",
+  "hashStartOver": "Anza upya",
+  "hashAutoScan": "Inachanganua kiotomatiki: shikilia kamera bila kuitikisa mbele ya skrini. Picha hukaguliwa takriban kila sekunde."
 }

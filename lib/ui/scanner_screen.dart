@@ -25,6 +25,20 @@
 // |         |            |                                   | mode: collects
 // |         |            |                                   | QR code series,
 // |         |            |                                   | CSV import.
+// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Rotating QR series:
+// |         |            |                                   | part overview,
+// |         |            |                                   | cycle hint, start
+// |         |            |                                   | over, haptics,
+// |         |            |                                   | automatic capture
+// |         |            |                                   | on Windows.
+// | 1.5.1   | 2026-12-01 | Carecon Engineering (AI-assisted) | The script shows
+// |         |            |                                   | a code for 1 second
+// |         |            |                                   | by default: hint and
+// |         |            |                                   | capture rate.
+// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Part overview as
+// |         |            |                                   | green (scanned) and
+// |         |            |                                   | red (missing) numbers,
+// |         |            |                                   | last part outlined.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
@@ -44,6 +58,10 @@ import '../l10n/app_localizations.dart';
 import '../l10n/localized_messages.dart';
 import 'app_lock_gate.dart';
 import 'theme.dart';
+
+/// Part overview colors (white text on both reaches contrast 4.5:1 or more).
+const partScannedColor = Color(0xFF2E7D32);
+const partMissingColor = Color(0xFFC62828);
 
 /// Maximum accepted image import size.
 const maxImportBytes = 20 * 1024 * 1024;
@@ -120,6 +138,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
         }
       });
       if (mounted) setState(() => _cameraEnabled = true);
+      // The codes of a hardware hash change every few seconds, so Windows
+      // takes pictures on its own until the series is complete.
+      if (_isWindows && widget.collector != null && _windows != null) {
+        unawaited(_autoCaptureLoop());
+      }
     } on CameraException catch (error) {
       await _stopCamera();
       if (mounted) {
@@ -176,12 +199,15 @@ class _ScannerScreenState extends State<ScannerScreen> {
   /// the record as soon as all parts are there.
   void _collect(HardwareHashCollector collector, String raw) {
     try {
-      collector.add(raw);
+      final added = collector.add(raw);
       setState(() => _error = null);
       if (collector.isComplete) {
         _done = true;
+        unawaited(HapticFeedback.mediumImpact());
         unawaited(_stopCamera());
         Navigator.pop(context, collector.record);
+      } else if (added) {
+        unawaited(HapticFeedback.selectionClick());
       }
     } on AppFailure catch (error) {
       setState(() => _error = error);
@@ -284,6 +310,47 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
+  /// Windows, hardware hash mode: takes a picture about every second, reads it
+  /// and feeds the codes to the collector, until the series is complete or the
+  /// camera is stopped. Pictures without a readable code are ignored.
+  Future<void> _autoCaptureLoop() async {
+    while (mounted && !_done && _cameraEnabled && _windows != null) {
+      if (!_busy) await _autoCaptureOnce();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+  }
+
+  Future<void> _autoCaptureOnce() async {
+    final camera = _windows;
+    final collector = widget.collector;
+    if (camera == null || collector == null) return;
+    File? temporary;
+    String? text;
+    try {
+      final photo = await camera.takePicture();
+      temporary = File(photo.path);
+      text = await _readFile(photo);
+    } on AppFailure catch (error) {
+      // No code in this picture is normal while the codes change.
+      if (error.code != MessageCode.noCodeFound && mounted) {
+        setState(() => _error = error);
+      }
+    } on CameraException {
+      // The next round tries again.
+    } on FileSystemException {
+      // The picture could not be read; the next round tries again.
+    } finally {
+      if (temporary != null) {
+        try {
+          if (await temporary.exists()) await temporary.delete();
+        } on FileSystemException {
+          // Cleaned up with the cache; the next pictures are not affected.
+        }
+      }
+    }
+    if (text != null && mounted && !_done) _collect(collector, text);
+  }
+
   /// Windows only: takes a still picture, decodes it and deletes the file.
   Future<void> _captureWindows() async {
     final camera = _windows;
@@ -371,7 +438,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                         icon: const Icon(Icons.photo_camera_outlined),
                         label: Text(l10n.startCamera),
                       ),
-                    if (_cameraEnabled && _isWindows)
+                    if (_cameraEnabled && _isWindows && collector == null)
                       FilledButton.icon(
                         onPressed: _busy ? null : _captureWindows,
                         icon: const Icon(Icons.camera_alt_rounded),
@@ -398,6 +465,17 @@ class _ScannerScreenState extends State<ScannerScreen> {
                         onPressed: _busy ? null : _importCsv,
                         icon: const Icon(Icons.description_outlined),
                         label: Text(l10n.hashImportCsv),
+                      ),
+                    if (collector != null && collector.received > 0)
+                      OutlinedButton.icon(
+                        onPressed: _busy
+                            ? null
+                            : () => setState(() {
+                                collector.reset();
+                                _error = null;
+                              }),
+                        icon: const Icon(Icons.restart_alt_rounded),
+                        label: Text(l10n.hashStartOver),
                       ),
                   ],
                 ),
@@ -447,26 +525,90 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
   }
 
-  /// Hardware hash mode: how many parts of the series were scanned so far.
-  Widget _progress(AppLocalizations l10n, HardwareHashCollector collector) =>
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                collector.fraction == null
-                    ? l10n.hashWaitingFirst
-                    : l10n.hashProgress(collector.received, collector.total),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+  /// Hardware hash mode: which parts of the series were scanned (green) and
+  /// which are still missing (red), and how long one round of the codes takes.
+  Widget _progress(AppLocalizations l10n, HardwareHashCollector collector) {
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final total = collector.total;
+    final missing = collector.missing;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              collector.fraction == null
+                  ? l10n.hashWaitingFirst
+                  : l10n.hashProgress(collector.received, total),
+              style: text.titleSmall,
+            ),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: collector.fraction ?? 0),
+            if (total > 1) ...[
               const SizedBox(height: 12),
-              LinearProgressIndicator(value: collector.fraction ?? 0),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (var i = 1; i <= total; i++)
+                    _partTile(i, collector, scheme, text),
+                ],
+              ),
+              if (missing.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.hashMissingParts(missing.join(', ')),
+                  style: text.bodySmall,
+                ),
+              ],
+              const SizedBox(height: 8),
+              Text(l10n.hashCycleHint(total, total), style: text.bodySmall),
             ],
+            if (_cameraEnabled && _isWindows) ...[
+              const SizedBox(height: 8),
+              Text(l10n.hashAutoScan, style: text.bodySmall),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// One number of the part overview: green once scanned, red while missing;
+  /// the part that was scanned last has an outline.
+  Widget _partTile(
+    int index,
+    HardwareHashCollector collector,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    final done = collector.has(index);
+    return Semantics(
+      label: '$index',
+      child: Container(
+        key: ValueKey('part-$index-${done ? 'ok' : 'missing'}'),
+        width: 32,
+        height: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: done ? partScannedColor : partMissingColor,
+          border: collector.lastIndex == index
+              ? Border.all(color: scheme.onSurface, width: 2)
+              : null,
+        ),
+        child: Text(
+          '$index',
+          style: text.labelMedium?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Widget _preview(AppLocalizations l10n) => Semantics(
     label: _cameraEnabled ? l10n.cameraPreview : l10n.cameraOff,

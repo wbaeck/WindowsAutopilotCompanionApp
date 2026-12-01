@@ -491,5 +491,9 @@
   "recentSystemLabel": "オペレーティング システム",
   "recentEnrolledLabel": "登録済み",
   "recentNoAutopilot": "このデバイスは Windows Autopilot に登録されていないため、Autopilot からのグループ タグと割り当て済みユーザーはありません。",
-  "recentGroupsFailed": "グループを読み取れませんでした。アクセス許可 Group.Read.All が不足している可能性があります (「設定 → 新しいデバイスをグループに追加」を参照)。"
+  "recentGroupsFailed": "グループを読み取れませんでした。アクセス許可 Group.Read.All が不足している可能性があります (「設定 → 新しいデバイスをグループに追加」を参照)。",
+  "hashCycleHint": "コードは自動的に切り替わります (既定では 1 秒ごと)。{total} 個のコードが一巡するのに、その速度で約 {seconds} 秒かかります。すべてのパートを取得するまで、カメラを画面に向けたままにしてください。",
+  "hashMissingParts": "未取得のパート: {parts}",
+  "hashStartOver": "最初からやり直す",
+  "hashAutoScan": "自動スキャン中: カメラを画面の前で動かさずに保持してください。約 1 秒ごとに画像が確認されます。"
 }

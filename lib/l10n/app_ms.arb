@@ -491,5 +491,9 @@
   "recentSystemLabel": "Sistem pengendalian",
   "recentEnrolledLabel": "Didaftarkan",
   "recentNoAutopilot": "Peranti ini tidak didaftarkan dalam Windows Autopilot, jadi ia tidak mempunyai tag kumpulan dan pengguna yang ditugaskan daripada Autopilot.",
-  "recentGroupsFailed": "Kumpulan tidak dapat dibaca. Kebenaran Group.Read.All mungkin tiada (lihat Tetapan → Tambah peranti baharu ke kumpulan)."
+  "recentGroupsFailed": "Kumpulan tidak dapat dibaca. Kebenaran Group.Read.All mungkin tiada (lihat Tetapan → Tambah peranti baharu ke kumpulan).",
+  "hashCycleHint": "Kod berubah dengan sendirinya, setiap saat secara lalai. Satu pusingan {total} kod mengambil masa kira-kira {seconds} saat pada kelajuan itu. Pastikan kamera sentiasa diarahkan ke skrin sehingga semua bahagian dikumpulkan.",
+  "hashMissingParts": "Masih belum ada: {parts}",
+  "hashStartOver": "Mulakan semula",
+  "hashAutoScan": "Mengimbas secara automatik: pegang kamera dengan stabil di hadapan skrin. Satu gambar disemak kira-kira setiap saat."
 }

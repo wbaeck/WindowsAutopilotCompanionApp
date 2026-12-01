@@ -18,7 +18,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Bijgewerkt voor het tabblad Inschrijven, Engelse handleiding versie 1.5.0. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Inschrijvingswachtrij: meerdere apparaten scannen, samen starten, status per apparaat, het wachten overslaan, apparaten verwijderen (paragraaf 5.2, schermafbeeldingen 33–38); nieuw tabblad Recent met de apparaten die in de afgelopen 30 minuten tot 24 uur of een aangepast aantal uren zijn ingeschreven (paragraaf 5.3, schermafbeeldingen 39–40); demogebruiker Peter Parker (peter@contoso.com) en groepstag Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tabblad Recent: tik op een apparaat om de groepstag, de toegewezen gebruiker en de groepen te zien (paragraaf 5.3, schermafbeelding 41); Engelse handleiding versie 1.7.0. |
-
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner voor de roterende QR-codes: overzicht van de delen, ontbrekende delen, duur van een ronde, opnieuw beginnen, automatische opname op Windows (paragraaf 5.2); Engelse handleiding versie 1.9.0. |
 De schermafbeeldingen tonen standaard de Engelstalige interface op een telefoon, tenzij anders vermeld. Ze worden gegenereerd door de app zelf
 (`tool/generate_manual_screenshots.ps1`), zodat ze overeenkomen met de actuele versie.
 
@@ -326,6 +326,8 @@ Het tabblad bevat de stapsgewijze instructies, met commando’s die u kunt kopi�
    (`Restart-Computer` / `shutdown /r /t 0`) en gaat u verder met de Autopilot-implementatie.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Een hardwarehash is ongeveer 4.000 tekens of meer, daarom toont het script maximaal ongeveer elf QR-codes na elkaar, elk standaard 1 seconde (`-QRDelay`), in een lus. Houd de camera op het scherm gericht tot alle delen zijn verzameld. De scanner toont een genummerd overzicht van de delen (verzamelde delen worden groen), noemt de nummers die nog ontbreken en geeft aan hoe lang één ronde duurt (bijvoorbeeld 11 codes duren ongeveer 11 seconden op de standaardsnelheid). U kunt bij elke code beginnen; de volgorde maakt niet uit. Op Windows maakt de camera ongeveer elke seconde zelf een opname; op telefoons bevestigt een korte trilling elk nieuw deel. **Opnieuw beginnen** vergeet de verzamelde delen (dit gebeurt ook automatisch wanneer u de codes van een ander apparaat scant).
 
 De scanner heeft dezelfde invoermogelijkheden als bij [Een code scannen](#sec-6): live camera op Android en iOS, een opname
 op Windows, **Afbeelding importeren** en tekst via het toetsenbord of geplakte tekst. Daarnaast leest **CSV-bestand importeren** het bestand dat

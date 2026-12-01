@@ -1679,4 +1679,21 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Grup tidak dapat dibaca. Izin Group.Read.All kemungkinan tidak ada (lihat Pengaturan → Tambahkan perangkat baru ke grup).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Kode berubah sendiri, setiap detik secara default. Satu putaran $total kode memakan waktu sekitar $seconds detik pada kecepatan itu. Arahkan kamera ke layar sampai semua bagian terkumpul.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Masih kurang: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Mulai ulang';
+
+  @override
+  String get hashAutoScan =>
+      'Memindai otomatis: tahan kamera dengan stabil di depan layar. Satu gambar diperiksa kira-kira setiap detik.';
 }

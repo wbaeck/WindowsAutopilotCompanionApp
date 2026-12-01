@@ -491,5 +491,9 @@
   "recentSystemLabel": "Sistem operasi",
   "recentEnrolledLabel": "Terdaftar",
   "recentNoAutopilot": "Perangkat ini tidak terdaftar di Windows Autopilot, sehingga tidak memiliki tag grup maupun pengguna yang ditetapkan dari Autopilot.",
-  "recentGroupsFailed": "Grup tidak dapat dibaca. Izin Group.Read.All kemungkinan tidak ada (lihat Pengaturan → Tambahkan perangkat baru ke grup)."
+  "recentGroupsFailed": "Grup tidak dapat dibaca. Izin Group.Read.All kemungkinan tidak ada (lihat Pengaturan → Tambahkan perangkat baru ke grup).",
+  "hashCycleHint": "Kode berubah sendiri, setiap detik secara default. Satu putaran {total} kode memakan waktu sekitar {seconds} detik pada kecepatan itu. Arahkan kamera ke layar sampai semua bagian terkumpul.",
+  "hashMissingParts": "Masih kurang: {parts}",
+  "hashStartOver": "Mulai ulang",
+  "hashAutoScan": "Memindai otomatis: tahan kamera dengan stabil di depan layar. Satu gambar diperiksa kira-kira setiap detik."
 }

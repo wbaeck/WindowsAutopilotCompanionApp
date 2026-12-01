@@ -1694,4 +1694,21 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Grupurile nu au putut fi citite. Probabil lipsește permisiunea Group.Read.All (consultați Setări → Adăugare dispozitive noi în grupuri).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Codurile se schimbă singure, implicit în fiecare secundă. O rundă de $total coduri durează aproximativ $seconds secunde la această viteză. Țineți camera îndreptată spre ecran până când toate părțile sunt colectate.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Încă lipsesc: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Începeți din nou';
+
+  @override
+  String get hashAutoScan =>
+      'Scanare automată: țineți camera nemișcată în fața ecranului. O imagine este verificată aproximativ în fiecare secundă.';
 }

@@ -1694,4 +1694,21 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Não foi possível ler os grupos. Provavelmente falta a permissão Group.Read.All (consulte Configurações → Adicionar novos dispositivos a grupos).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Os códigos mudam sozinhos, a cada segundo por padrão. Uma rodada de $total códigos leva cerca de $seconds segundos nessa velocidade. Mantenha a câmera na tela até que todas as partes sejam coletadas.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Ainda faltam: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Recomeçar';
+
+  @override
+  String get hashAutoScan =>
+      'Escaneamento automático: mantenha a câmera parada em frente à tela. Uma imagem é verificada aproximadamente a cada segundo.';
 }

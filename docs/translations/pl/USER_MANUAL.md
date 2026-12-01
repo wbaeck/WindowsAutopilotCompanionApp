@@ -18,7 +18,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Zaktualizowano pod kątem karty Rejestracja, angielska instrukcja w wersji 1.5.0. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kolejka rejestracji: skanowanie kilku urządzeń, uruchamianie ich razem, stan każdego urządzenia, pomijanie oczekiwania, usuwanie urządzeń (sekcja 5.2, zrzuty ekranu 33–38); nowa karta Ostatnie z urządzeniami zarejestrowanymi w ciągu ostatnich 30 minut do 24 godzin lub własnej liczby godzin (sekcja 5.3, zrzuty ekranu 39–40); użytkownik demo Peter Parker (peter@contoso.com) i tag grupy Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Karta Ostatnie: dotknięcie urządzenia pokazuje jego tag grupy, przypisanego użytkownika i grupy (sekcja 5.3, zrzut ekranu 41); angielska instrukcja w wersji 1.7.0. |
-
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Skaner wirujących kodów QR: przegląd części, brakujące części, czas jednej rundy, zacznij od nowa, automatyczne przechwytywanie w systemie Windows (sekcja 5.2); angielska instrukcja w wersji 1.9.0. |
 Zrzuty ekranu przedstawiają interfejs w języku angielskim na telefonie, o ile nie zaznaczono inaczej. Są generowane z samej aplikacji
 (`tool/generate_manual_screenshots.ps1`), więc odpowiadają bieżącej wersji.
 Zrzuty ekranu pokazują interfejs w języku angielskim; nazwy przycisków i pól w tekście podano w języku polskim, tak jak w aplikacji.
@@ -325,6 +325,8 @@ Karta zawiera instrukcję krok po kroku z poleceniami, które można skopiować:
    (`Restart-Computer` / `shutdown /r /t 0`) i kontynuuj wdrożenie Autopilot.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Hash sprzętowy ma około 4000 znaków lub więcej, dlatego skrypt wyświetla w pętli do około jedenastu kodów QR jeden po drugim, każdy domyślnie przez 1 sekundę (`-QRDelay`). Trzymaj aparat skierowany na ekran, aż wszystkie części zostaną zebrane. Skaner pokazuje ponumerowany przegląd części (zebrane części robią się zielone), wymienia numery, których jeszcze brakuje, i podaje, ile trwa jedna runda (na przykład 11 kodów to około 11 sekund przy domyślnej szybkości). Możesz zacząć od dowolnego kodu, kolejność nie ma znaczenia. W systemie Windows aparat sam robi zdjęcia mniej więcej co sekundę; na telefonach krótka wibracja potwierdza każdą nową część. **Zacznij od nowa** usuwa zebrane części (dzieje się to też automatycznie, gdy zeskanujesz kody innego urządzenia).
 
 Skaner ma te same dane wejściowe co w sekcji [Skanowanie kodu](#sec-6): aparat na żywo w systemach Android i iOS, zdjęcie w systemie
 Windows, **Importuj obraz** oraz tekst z klawiatury lub wklejony. Dodatkowo **Importuj plik CSV** odczytuje plik, który zapisuje

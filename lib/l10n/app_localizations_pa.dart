@@ -1669,4 +1669,21 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'ਗਰੁੱਪ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕੇ। ਸੰਭਵ ਹੈ ਕਿ Group.Read.All ਇਜਾਜ਼ਤ ਗੁੰਮ ਹੈ (ਵੇਖੋ ਸੈਟਿੰਗਾਂ → ਨਵੇਂ ਡਿਵਾਈਸ ਗਰੁੱਪਾਂ ਵਿੱਚ ਜੋੜੋ)।';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'ਕੋਡ ਮੂਲ ਰੂਪ ਵਿੱਚ ਹਰ ਸਕਿੰਟ ਆਪਣੇ ਆਪ ਬਦਲਦੇ ਹਨ। $total ਕੋਡਾਂ ਦਾ ਇੱਕ ਚੱਕਰ ਉਸ ਗਤੀ ਉੱਤੇ ਲਗਭਗ $seconds ਸਕਿੰਟ ਲੈਂਦਾ ਹੈ। ਸਾਰੇ ਹਿੱਸੇ ਇਕੱਠੇ ਹੋਣ ਤੱਕ ਕੈਮਰੇ ਨੂੰ ਸਕ੍ਰੀਨ ਵੱਲ ਰੱਖੋ।';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'ਅਜੇ ਵੀ ਗੁੰਮ ਹਨ: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ';
+
+  @override
+  String get hashAutoScan =>
+      'ਆਪਣੇ-ਆਪ ਸਕੈਨ ਹੋ ਰਿਹਾ ਹੈ: ਕੈਮਰੇ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇ ਸਾਹਮਣੇ ਸਥਿਰ ਰੱਖੋ। ਲਗਭਗ ਹਰ ਸਕਿੰਟ ਇੱਕ ਤਸਵੀਰ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ।';
 }

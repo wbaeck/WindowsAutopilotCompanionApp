@@ -1675,4 +1675,21 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'গ্রুপগুলি পড়া যায়নি। সম্ভবত Group.Read.All অনুমতিটি নেই (দেখুন সেটিংস → নতুন ডিভাইস গ্রুপে যুক্ত করুন)।';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'কোডগুলো নিজে থেকেই বদলায়, ডিফল্টে প্রতি সেকেন্ডে। ওই গতিতে $totalটি কোডের একটি রাউন্ড শেষ হতে প্রায় $seconds সেকেন্ড লাগে। সব অংশ সংগ্রহ না হওয়া পর্যন্ত ক্যামেরা স্ক্রিনের দিকে ধরে রাখুন।';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'এখনও বাকি: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'আবার শুরু করুন';
+
+  @override
+  String get hashAutoScan =>
+      'স্বয়ংক্রিয়ভাবে স্ক্যান হচ্ছে: ক্যামেরা স্ক্রিনের সামনে স্থির রাখুন। প্রায় প্রতি সেকেন্ডে একটি ছবি পরীক্ষা করা হয়।';
 }

@@ -18,6 +18,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa tab na I-enroll, bersyon 1.5.0 ng gabay sa Ingles. |
 | 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: mag-scan ng ilang device, simulan ang mga ito nang sabay, status bawat device, laktawan ang paghihintay, mag-alis ng mga device (seksyon 5.2, mga screenshot 33–38); bagong tab na Kamakailan na may mga device na na-enroll sa nakalipas na 30 minuto hanggang 24 na oras o custom na oras (seksyon 5.3, mga screenshot 39–40); demo user na si Peter Parker (peter@contoso.com) at group tag na Bern_DE. |
 | 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.7.0 ng gabay sa Ingles. Tab na Kamakailan: i-tap ang isang device para makita ang group tag, nakatalagang user at mga grupo nito (seksyon 5.3, screenshot 41). |
+| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.9.0 ng gabay sa Ingles. Scanner para sa mga umiikot na QR code: overview ng mga bahagi, mga kulang na bahagi, tagal ng isang ikot, magsimulang muli, awtomatikong capture sa Windows (seksyon 5.2). |
 
 Ipinapakita ng mga screenshot ang interface sa Ingles sa isang telepono maliban kung nakasaad. Nabuo ang mga ito mula mismo sa app
 (`tool/generate_manual_screenshots.ps1`), kaya tugma ang mga ito sa kasalukuyang bersyon.
@@ -326,6 +327,8 @@ Naglalaman ang tab ng mga hakbang-hakbang na tagubilin, na may mga command na ma
    (`Restart-Computer` / `shutdown /r /t 0`) at ipagpatuloy ang Autopilot deployment.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Ang isang hardware hash ay may humigit-kumulang 4,000 character o higit pa, kaya nagpapakita ang script ng hanggang labing-isang QR code nang isa-isa, bawat isa sa loob ng 1 segundo bilang default (`-QRDelay`), nang paulit-ulit. Ituon ang camera sa screen hanggang makolekta ang lahat ng bahagi. Nagpapakita ang scanner ng may-numerong overview ng mga bahagi (nagiging berde ang mga nakolektang bahagi), inililista ang mga numerong kulang pa, at sinasabi kung gaano katagal ang isang ikot (halimbawa, ang 11 code ay mga 11 segundo sa default na bilis). Maaari kayong magsimula sa kahit anong code; hindi mahalaga ang pagkakasunod-sunod. Sa Windows, kumukuha ng larawan ang camera nang kusa mga isang beses bawat segundo; sa mga telepono, kinukumpirma ng maikling vibration ang bawat bagong bahagi. Ang **Magsimulang muli** ay kinakalimutan ang mga nakolektang bahagi (awtomatiko rin itong nangyayari kapag in-scan ninyo ang mga code ng ibang device).
 
 May parehong mga input ang scanner tulad ng sa [Mag-scan ng code](#sec-6): live camera sa Android at iOS, still capture sa
 Windows, **Mag-import ng larawan**, at keyboard o na-paste na text. Bukod dito, binabasa ng **Mag-import ng CSV file** ang file na

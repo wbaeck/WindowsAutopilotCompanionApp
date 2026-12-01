@@ -1615,4 +1615,21 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'グループを読み取れませんでした。アクセス許可 Group.Read.All が不足している可能性があります (「設定 → 新しいデバイスをグループに追加」を参照)。';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'コードは自動的に切り替わります (既定では 1 秒ごと)。$total 個のコードが一巡するのに、その速度で約 $seconds 秒かかります。すべてのパートを取得するまで、カメラを画面に向けたままにしてください。';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return '未取得のパート: $parts';
+  }
+
+  @override
+  String get hashStartOver => '最初からやり直す';
+
+  @override
+  String get hashAutoScan =>
+      '自動スキャン中: カメラを画面の前で動かさずに保持してください。約 1 秒ごとに画像が確認されます。';
 }

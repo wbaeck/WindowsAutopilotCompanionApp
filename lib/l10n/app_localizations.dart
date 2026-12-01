@@ -3004,6 +3004,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The groups could not be read. The permission Group.Read.All is probably missing (see Settings → Add new devices to groups).'**
   String get recentGroupsFailed;
+
+  /// No description provided for @hashCycleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The codes change by themselves, every second by default. One round of {total} codes takes about {seconds} seconds at that speed. Keep the camera on the screen until all parts are collected.'**
+  String hashCycleHint(Object total, Object seconds);
+
+  /// No description provided for @hashMissingParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Still missing: {parts}'**
+  String hashMissingParts(Object parts);
+
+  /// No description provided for @hashStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get hashStartOver;
+
+  /// No description provided for @hashAutoScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning automatically: hold the camera still in front of the screen. A picture is checked about every second.'**
+  String get hashAutoScan;
 }
 
 class _AppLocalizationsDelegate
