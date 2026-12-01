@@ -487,5 +487,9 @@
   "recentSystemLabel": "Besturingssysteem",
   "recentEnrolledLabel": "Ingeschreven",
   "recentNoAutopilot": "Dit apparaat is niet geregistreerd in Windows Autopilot en heeft daarom geen groepstag en geen toegewezen gebruiker vanuit Autopilot.",
-  "recentGroupsFailed": "De groepen konden niet worden gelezen. Waarschijnlijk ontbreekt de machtiging Group.Read.All (zie Instellingen → Nieuwe apparaten aan groepen toevoegen)."
+  "recentGroupsFailed": "De groepen konden niet worden gelezen. Waarschijnlijk ontbreekt de machtiging Group.Read.All (zie Instellingen → Nieuwe apparaten aan groepen toevoegen).",
+  "hashCycleHint": "De codes wisselen vanzelf, standaard elke seconde. Eén ronde van {total} codes duurt op die snelheid ongeveer {seconds} seconden. Houd de camera op het scherm gericht totdat alle delen zijn verzameld.",
+  "hashMissingParts": "Nog ontbrekend: {parts}",
+  "hashStartOver": "Opnieuw beginnen",
+  "hashAutoScan": "Automatisch scannen: houd de camera stil voor het scherm. Ongeveer elke seconde wordt een beeld gecontroleerd."
 }

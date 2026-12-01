@@ -1692,4 +1692,21 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'குழுக்களைப் படிக்க முடியவில்லை. Group.Read.All அனுமதி இல்லாமல் இருக்கலாம் (அமைப்புகள் → புதிய சாதனங்களைக் குழுக்களில் சேர் என்பதைப் பார்க்கவும்).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'குறியீடுகள் தாமாகவே மாறும், இயல்பாக ஒவ்வொரு விநாடியும். $total குறியீடுகளின் ஒரு சுற்றுக்கு அந்த வேகத்தில் சுமார் $seconds விநாடிகள் ஆகும். அனைத்துப் பகுதிகளும் சேகரிக்கப்படும் வரை கேமராவைத் திரையை நோக்கியே வைத்திருக்கவும்.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'இன்னும் விடுபட்டவை: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'மீண்டும் தொடங்கு';
+
+  @override
+  String get hashAutoScan =>
+      'தானாக ஸ்கேன் செய்கிறது: கேமராவைத் திரைக்கு முன் அசையாமல் பிடித்திருக்கவும். சுமார் ஒவ்வொரு விநாடியும் ஒரு படம் சரிபார்க்கப்படுகிறது.';
 }

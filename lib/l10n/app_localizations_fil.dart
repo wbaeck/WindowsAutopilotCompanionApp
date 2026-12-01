@@ -1691,4 +1691,21 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Hindi nabasa ang mga grupo. Malamang na kulang ang pahintulot na Group.Read.All (tingnan ang Mga Setting → Magdagdag ng mga bagong device sa mga grupo).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Kusang nagbabago ang mga code, kada segundo bilang default. Ang isang round ng $total code ay tumatagal nang humigit-kumulang $seconds segundo sa bilis na iyon. Panatilihing nakatutok ang camera sa screen hanggang makolekta ang lahat ng bahagi.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Kulang pa: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Magsimulang muli';
+
+  @override
+  String get hashAutoScan =>
+      'Awtomatikong nag-i-scan: panatilihing nakatigil ang camera sa harap ng screen. Isang larawan ang sinusuri kada segundo.';
 }

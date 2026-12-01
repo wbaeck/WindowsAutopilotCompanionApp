@@ -20,6 +20,8 @@
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Registrierungswarteschlange: mehrere Geräte scannen, gemeinsam starten, Status je Gerät, Warten überspringen, Geräte entfernen (Abschnitt 5.2, Screenshots 33–38); neuer Reiter Zuletzt mit den in den letzten 30 Minuten bis 24 Stunden oder benutzerdefinierten Stunden registrierten Geräten (Abschnitt 5.3, Screenshots 39–40); Demo-Benutzer Peter Parker (peter@contoso.com) und Gruppentag Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Zuletzt: Tippen auf ein Gerät zeigt Gruppentag, zugewiesenen Benutzer und Gruppen (Abschnitt 5.3, Screenshot 41). |
 | 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Der Neustart eines bereiten Geräts geht auch mit `Restart-Computer` in PowerShell (Abschnitt 5.2, Schritt 7). |
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner für die wechselnden QR-Codes: Übersicht der Teile, fehlende Teile, Dauer einer Runde, Neu beginnen, automatische Aufnahme auf Windows (Abschnitt 5.2). |
+| 1.10.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Serie von 20 oder mehr QR-Codes (bis 100): Die Übersicht der Teile zeigt gescannte Teile grün und fehlende rot (Abschnitt 5.2). |
 
 Die Screenshots zeigen die deutsche Oberfläche auf einem Smartphone, sofern nichts anderes steht. Sie werden aus
 der App selbst erzeugt (`tool/generate_manual_screenshots.ps1`) und entsprechen deshalb der aktuellen Version.
@@ -306,6 +308,15 @@ Der Reiter enthält die Schritt-für-Schritt-Anleitung mit kopierbaren Befehlen:
 7. **Neu starten und mit Autopilot fortfahren.** Zeigt die Warteschlange für ein Gerät **Bereit**, starten Sie dieses Gerät
    neu (`Restart-Computer` in PowerShell, `shutdown /r /t 0` in der Eingabeaufforderung) und fahren Sie mit der Autopilot-Bereitstellung fort.
 <img src="screenshots/manual/de/31_hash_scanner.png" width="280">
+
+Ein Hardware-Hash hat etwa 4000 Zeichen oder mehr, deshalb zeigt das Skript 20 oder mehr QR-Codes nacheinander, jeden
+standardmäßig 1 Sekunde lang (`-QRDelay`), in einer Schleife. Halten Sie die Kamera auf den Bildschirm, bis alle Teile gesammelt sind. Der
+Scanner zeigt eine Übersicht der Teile als Zahlen: **grün** für gescannte Teile, **rot** für Teile, die noch fehlen; das zuletzt
+gescannte Teil hat einen Rahmen. Nach dem ersten Scan kennt der Scanner die Anzahl der Teile (aus „x von y“). Er nennt außerdem die fehlenden Nummern und sagt,
+wie lange eine Runde dauert (zum Beispiel 24 Codes etwa 24 Sekunden bei der Standardgeschwindigkeit). Sie können bei jedem Code beginnen, die Reihenfolge ist
+egal. Auf Windows macht die Kamera etwa jede Sekunde von selbst ein Bild; auf dem Smartphone bestätigt eine kurze Vibration
+jedes neue Teil. **Neu starten** verwirft die gesammelten Teile (das passiert auch automatisch, wenn Sie die Codes eines
+anderen Geräts scannen).
 
 Der Scanner hat dieselben Eingaben wie unter [Code scannen](#6-code-scannen): Live-Kamera auf Android und iOS, Einzelaufnahme
 auf Windows, **Bild importieren** sowie Tastatur- oder eingefügter Text. Zusätzlich liest **CSV-Datei importieren** die Datei,

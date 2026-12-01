@@ -1685,4 +1685,21 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'గ్రూప్‌లను చదవలేకపోయాము. Group.Read.All అనుమతి బహుశా లేకపోవచ్చు (సెట్టింగులు → కొత్త పరికరాలను గ్రూప్‌లకు జోడించండి చూడండి).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'కోడ్‌లు వాటంతట అవే మారుతాయి, డిఫాల్ట్‌గా ప్రతి సెకనుకు. $total కోడ్‌ల ఒక రౌండ్‌కు ఆ వేగంతో సుమారు $seconds సెకన్లు పడుతుంది. అన్ని భాగాలు సేకరించే వరకు కెమెరాను స్క్రీన్ వైపే ఉంచండి.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'ఇంకా లేనివి: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'మళ్లీ ప్రారంభించండి';
+
+  @override
+  String get hashAutoScan =>
+      'స్వయంచాలకంగా స్కాన్ చేస్తోంది: కెమెరాను స్క్రీన్ ముందు స్థిరంగా ఉంచండి. సుమారు ప్రతి సెకనుకు ఒక చిత్రం తనిఖీ చేయబడుతుంది.';
 }

@@ -20,6 +20,8 @@
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: scan several devices, start them together, status per device, skip the waiting, remove devices (section 5.2, screenshots 33–38); new Recent tab with the devices enrolled in the last 30 minutes to 24 hours or custom hours (section 5.3, screenshots 39–40); demo user Peter Parker (peter@contoso.com) and group tag Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 5.3, screenshot 41). |
 | 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | The restart of a ready device is also possible with `Restart-Computer` in PowerShell (section 5.2, step 7). |
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner for the rotating QR codes: part overview, missing parts, time of a round, start over, automatic capture on Windows (section 5.2). |
+| 1.10.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Series of 20 or more QR codes (up to 100): the part overview shows scanned parts in green and missing parts in red (section 5.2). |
 
 The screenshots show the English interface on a phone unless noted. They are generated from the app itself
 (`tool/generate_manual_screenshots.ps1`), so they match the current version.
@@ -298,6 +300,14 @@ The tab contains the step-by-step instructions, with copyable commands:
 7. **Restart and continue with Autopilot.** When the queue says **Ready** for a device, restart that device
    (`Restart-Computer` in PowerShell, `shutdown /r /t 0` in the command window) and continue with the Autopilot deployment.
 <img src="screenshots/manual/en/31_hash_scanner.png" width="280">
+
+A hardware hash has about 4,000 characters or more, so the script shows 20 or more QR codes one after the other,
+each for 1 second by default (`-QRDelay`), in a loop. Hold the camera on the screen until all parts are collected. The scanner shows a
+overview of the parts as numbers: **green** for parts that were scanned, **red** for parts that are still missing, and the part
+that was scanned last has an outline. After the first scan the scanner knows how many parts there are (from "x of y"). It also lists the missing numbers and says how long one
+round takes (for example 24 codes take about 24 seconds at the default speed). You can start at any code, the order does not matter. On Windows the
+camera takes pictures on its own about every second; on phones a short vibration confirms each new part. **Start over** forgets
+the parts that were collected (this also happens automatically when you scan the codes of another device).
 
 The scanner has the same inputs as in [Scan a code](#6-scan-a-code): live camera on Android and iOS, still capture on
 Windows, **Import image**, and keyboard or pasted text. In addition **Import CSV file** reads the file that

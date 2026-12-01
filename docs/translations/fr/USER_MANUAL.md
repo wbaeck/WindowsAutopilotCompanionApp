@@ -16,6 +16,7 @@
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du manuel anglais, version 1.5.0. |
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | File d’attente d’inscription : scanner plusieurs appareils, les lancer ensemble, état par appareil, ignorer l’attente, retirer des appareils (section 5.2, captures d’écran 33–38) ; nouvel onglet Récents avec les appareils inscrits au cours des 30 dernières minutes à 24 heures ou d’un nombre d’heures personnalisé (section 5.3, captures d’écran 39–40) ; utilisateur de démo Peter Parker (peter@contoso.com) et balise de groupe Bern_DE. |
 | 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mis à jour pour la version 1.7.0 du manuel anglais. Onglet Récents : appuyer sur un appareil affiche sa balise de groupe, l’utilisateur attribué et les groupes (section 5.3, capture d’écran 41). |
+| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mis à jour pour la version 1.9.0 du manuel anglais. Scanner des codes QR rotatifs : aperçu des parties, parties manquantes, durée d’un tour, recommencer, capture automatique sous Windows (section 5.2). |
 
 Les captures d’écran montrent l’interface anglaise sur un téléphone, sauf indication contraire. Elles sont générées par l’application elle-même
 (`tool/generate_manual_screenshots.ps1`) et correspondent donc à la version actuelle.
@@ -308,6 +309,8 @@ L’onglet contient les instructions pas à pas, avec des commandes copiables :
    (`Restart-Computer` / `shutdown /r /t 0`) et poursuivez le déploiement Autopilot.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Un hachage matériel (hardware hash) compte environ 4 000 caractères ou plus ; le script affiche donc jusqu’à environ onze codes QR l’un après l’autre, chacun pendant 1 seconde par défaut (`-QRDelay`), en boucle. Maintenez l’appareil photo sur l’écran jusqu’à ce que toutes les parties soient collectées. Le scanner affiche un aperçu numéroté des parties (les parties collectées passent au vert), indique les numéros encore manquants et précise la durée d’un tour (par exemple, 11 codes durent environ 11 secondes à la vitesse par défaut). Vous pouvez commencer par n’importe quel code, l’ordre n’a pas d’importance. Sous Windows, l’appareil photo prend des images de lui-même environ chaque seconde ; sur les téléphones, une courte vibration confirme chaque nouvelle partie. **Recommencer** oublie les parties collectées (cela se produit aussi automatiquement lorsque vous scannez les codes d’un autre appareil).
 
 Le scanner dispose des mêmes entrées que dans [Scanner un code](#sec-6) : appareil photo en direct sur Android et iOS, capture d’image sous
 Windows, **Importer une image**, ainsi que la saisie au clavier ou le texte collé. En outre, **Importer un fichier CSV** lit le fichier que

@@ -485,5 +485,9 @@
   "recentSystemLabel": "Betriebssystem",
   "recentEnrolledLabel": "Registriert",
   "recentNoAutopilot": "Dieses Gerät ist nicht in Windows Autopilot registriert und hat daher weder einen Gruppentag noch einen zugewiesenen Benutzer aus Autopilot.",
-  "recentGroupsFailed": "Die Gruppen konnten nicht gelesen werden. Wahrscheinlich fehlt die Berechtigung Group.Read.All (siehe Einstellungen → Neue Geräte zu Gruppen hinzufügen)."
+  "recentGroupsFailed": "Die Gruppen konnten nicht gelesen werden. Wahrscheinlich fehlt die Berechtigung Group.Read.All (siehe Einstellungen → Neue Geräte zu Gruppen hinzufügen).",
+  "hashCycleHint": "Die Codes wechseln von selbst, standardmäßig jede Sekunde. Ein Durchlauf von {total} Codes dauert bei dieser Geschwindigkeit etwa {seconds} Sekunden. Halten Sie die Kamera auf den Bildschirm gerichtet, bis alle Teile erfasst sind.",
+  "hashMissingParts": "Es fehlen noch: {parts}",
+  "hashStartOver": "Neu starten",
+  "hashAutoScan": "Automatisches Scannen: Halten Sie die Kamera ruhig vor den Bildschirm. Etwa jede Sekunde wird ein Bild geprüft."
   }

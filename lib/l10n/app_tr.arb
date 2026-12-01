@@ -487,5 +487,9 @@
   "recentSystemLabel": "İşletim sistemi",
   "recentEnrolledLabel": "Kayıt tarihi",
   "recentNoAutopilot": "Bu cihaz Windows Autopilot’ta kayıtlı değil, bu yüzden Autopilot’tan gelen bir grup etiketi ve atanan kullanıcısı yok.",
-  "recentGroupsFailed": "Gruplar okunamadı. Group.Read.All izni büyük olasılıkla eksik (bkz. Ayarlar → Yeni cihazları gruplara ekle)."
+  "recentGroupsFailed": "Gruplar okunamadı. Group.Read.All izni büyük olasılıkla eksik (bkz. Ayarlar → Yeni cihazları gruplara ekle).",
+  "hashCycleHint": "Kodlar kendiliğinden değişir, varsayılan olarak her saniye. {total} kodluk bir tur bu hızda yaklaşık {seconds} saniye sürer. Tüm parçalar toplanana kadar kamerayı ekranda tutun.",
+  "hashMissingParts": "Hâlâ eksik: {parts}",
+  "hashStartOver": "Baştan başla",
+  "hashAutoScan": "Otomatik taranıyor: kamerayı ekranın önünde sabit tutun. Yaklaşık her saniye bir görüntü kontrol edilir."
 }

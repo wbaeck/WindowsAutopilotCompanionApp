@@ -15,6 +15,8 @@
 // | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
 // | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Queue instead of
 // |         |            |                                   | the single run.
+// | 1.2.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Part overview
+// |         |            |                                   | of 20+ codes.
 // -----------------------------------------------------------------------------
 
 import 'package:autopilot_companion/data/demo_repository.dart';
@@ -25,6 +27,7 @@ import 'package:autopilot_companion/l10n/app_localizations.dart';
 import 'package:autopilot_companion/ui/enroll_queue_screen.dart';
 import 'package:autopilot_companion/ui/enroll_screen.dart';
 import 'package:autopilot_companion/ui/enroll_view.dart';
+import 'package:autopilot_companion/ui/scanner_screen.dart';
 import 'package:autopilot_companion/ui/workspace_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -275,6 +278,86 @@ void main() {
       }
       expect(find.text(l10n.enrollNewDeviceTitle), findsOneWidget);
     });
+
+    testWidgets('a rotating series shows the parts, the missing ones and the '
+        'time of a round', (tester) async {
+      final parts = hardwareHashParts(
+        record(groupTag: 'Bern_DE'),
+        partSize: 40,
+      );
+      final count = parts.length;
+      expect(count, greaterThan(3));
+      await pumpWorkspace(tester);
+      await tester.tap(find.text(l10n.enrollScanButton));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.hashStartOver), findsNothing);
+      // The camera joins in the middle of a round: part 3 comes first.
+      await enterAndUse(tester, parts[2]);
+      expect(find.text(l10n.hashProgress(1, count)), findsOneWidget);
+      expect(find.text(l10n.hashCycleHint(count, count)), findsOneWidget);
+      final missing = [
+        for (var i = 1; i <= count; i++)
+          if (i != 3) i,
+      ];
+      expect(
+        find.text(l10n.hashMissingParts(missing.join(', '))),
+        findsOneWidget,
+      );
+      await enterAndUse(tester, parts[0]);
+      expect(find.text(l10n.hashProgress(2, count)), findsOneWidget);
+      expect(
+        find.text(
+          l10n.hashMissingParts(
+            [
+              for (var i = 2; i <= count; i++)
+                if (i != 3) i,
+            ].join(', '),
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(l10n.hashStartOver));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.hashWaitingFirst), findsOneWidget);
+      expect(find.text(l10n.hashStartOver), findsNothing);
+    });
+    testWidgets(
+      '20 and more codes show green scanned and red missing numbers',
+      (tester) async {
+        // 9000 characters of hardware hash in parts of 400 give 23 codes.
+        final parts = hardwareHashParts(
+          HardwareHashRecord.validated(
+            serial: 'NEW-0001',
+            hardwareHash: 'QUJD' * 2250,
+            groupTag: 'Bern_DE',
+          ),
+          partSize: 400,
+        );
+        final count = parts.length;
+        expect(count, greaterThanOrEqualTo(20));
+        await pumpWorkspace(tester);
+        await tester.tap(find.text(l10n.enrollScanButton));
+        await tester.pumpAndSettle();
+        Color? colorOf(int i, String state) {
+          final box = tester.widget<Container>(
+            find.byKey(ValueKey('part-$i-$state')),
+          );
+          return (box.decoration as BoxDecoration).color;
+        }
+
+        await enterAndUse(tester, parts[6]);
+        expect(find.byKey(const ValueKey('part-7-ok')), findsOneWidget);
+        expect(colorOf(7, 'ok'), partScannedColor);
+        for (final i in [1, 8, count]) {
+          expect(colorOf(i, 'missing'), partMissingColor);
+        }
+        await enterAndUse(tester, parts[7]);
+        expect(find.byKey(const ValueKey('part-8-ok')), findsOneWidget);
+        expect(find.byKey(const ValueKey('part-8-missing')), findsNothing);
+        expect(find.byKey(const ValueKey('part-1-missing')), findsOneWidget);
+        expect(find.text(l10n.hashProgress(2, count)), findsOneWidget);
+      },
+    );
 
     testWidgets('text that is no hardware hash shows the reason', (
       tester,

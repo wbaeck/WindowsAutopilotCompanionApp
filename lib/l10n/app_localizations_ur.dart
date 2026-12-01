@@ -1664,4 +1664,21 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'گروپس پڑھے نہیں جا سکے۔ غالباً Group.Read.All کی اجازت موجود نہیں ہے (دیکھیں ترتیبات → نئی ڈیوائسز کو گروپس میں شامل کریں)۔';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'کوڈز خود بخود بدلتے ہیں، بطور ڈیفالٹ ہر سیکنڈ۔ $total کوڈز کے ایک دور میں اس رفتار پر تقریباً $seconds سیکنڈ لگتے ہیں۔ جب تک تمام حصے جمع نہ ہو جائیں، کیمرا اسکرین پر رکھیں۔';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'ابھی بھی غائب ہیں: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'دوبارہ شروع کریں';
+
+  @override
+  String get hashAutoScan =>
+      'خودکار اسکیننگ جاری ہے: کیمرا اسکرین کے سامنے ساکت رکھیں۔ تقریباً ہر سیکنڈ ایک تصویر جانچی جاتی ہے۔';
 }

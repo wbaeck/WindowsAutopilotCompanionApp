@@ -491,5 +491,9 @@
   "recentSystemLabel": "Operating system",
   "recentEnrolledLabel": "Naka-enroll",
   "recentNoAutopilot": "Hindi nakarehistro ang device na ito sa Windows Autopilot, kaya wala itong group tag at walang itinalagang user mula sa Autopilot.",
-  "recentGroupsFailed": "Hindi nabasa ang mga grupo. Malamang na kulang ang pahintulot na Group.Read.All (tingnan ang Mga Setting → Magdagdag ng mga bagong device sa mga grupo)."
+  "recentGroupsFailed": "Hindi nabasa ang mga grupo. Malamang na kulang ang pahintulot na Group.Read.All (tingnan ang Mga Setting → Magdagdag ng mga bagong device sa mga grupo).",
+  "hashCycleHint": "Kusang nagbabago ang mga code, kada segundo bilang default. Ang isang round ng {total} code ay tumatagal nang humigit-kumulang {seconds} segundo sa bilis na iyon. Panatilihing nakatutok ang camera sa screen hanggang makolekta ang lahat ng bahagi.",
+  "hashMissingParts": "Kulang pa: {parts}",
+  "hashStartOver": "Magsimulang muli",
+  "hashAutoScan": "Awtomatikong nag-i-scan: panatilihing nakatigil ang camera sa harap ng screen. Isang larawan ang sinusuri kada segundo."
 }

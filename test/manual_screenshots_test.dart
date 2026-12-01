@@ -425,9 +425,11 @@ void main() {
         await shot(tester, '30_enroll_guide');
 
         await _tap(tester, find.text(l10n.enrollScanButton));
-        _surface(tester, const Size(390, 1250));
+        _surface(tester, const Size(390, 1450));
         await tester.pumpAndSettle();
-        final parts = hardwareHashParts(demoHardwareHash(), partSize: 60);
+        // About 25 codes, as for a long real hardware hash.
+        final parts = hardwareHashParts(demoHardwareHash(), partSize: 12);
+        expect(parts.length, greaterThanOrEqualTo(20));
         Future<void> paste(String text) async {
           await tester.enterText(
             find.widgetWithText(TextField, l10n.hashManualLabel),
@@ -436,15 +438,13 @@ void main() {
           await _tap(tester, find.text(l10n.useText));
         }
 
-        await paste(parts[1]);
-        await paste(parts[3]);
-        await shot(tester, '31_hash_scanner');
-        for (final i in [
-          0,
-          2,
-          ...List.generate(parts.length - 4, (i) => i + 4),
-        ]) {
+        const seen = [1, 3, 4, 7, 8, 12, 13];
+        for (final i in seen) {
           await paste(parts[i]);
+        }
+        await shot(tester, '31_hash_scanner');
+        for (var i = 0; i < parts.length; i++) {
+          if (!seen.contains(i)) await paste(parts[i]);
         }
         await tester.pumpAndSettle();
         await shot(tester, '32_enroll_form');
