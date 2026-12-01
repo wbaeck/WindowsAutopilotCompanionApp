@@ -130,6 +130,7 @@ class SettingsRepository {
   static const methodKey = 'authMethod';
   static const rememberKey = 'rememberCredentials';
   static const appLockKey = 'appLockEnabled';
+  static const groupAccessKey = 'groupAccess';
   static const lockTimeoutKey = 'appLockTimeout';
 
   /// Secret store keys.
@@ -212,6 +213,16 @@ class SettingsRepository {
 
   Future<void> saveLockTimeout(AppLockTimeout timeout) async {
     await (await _prefs())?.setString(lockTimeoutKey, timeout.name);
+  }
+
+  /// Whether the browser sign-in also asks for the group permissions that
+  /// adding new devices to groups needs. Off by default, because the
+  /// permissions need admin consent and a missing consent blocks the sign-in.
+  Future<bool> loadGroupAccess() async =>
+      (await _prefs())?.getBool(groupAccessKey) ?? false;
+
+  Future<void> saveGroupAccess(bool enabled) async {
+    await (await _prefs())?.setBool(groupAccessKey, enabled);
   }
 
   /// Deletes saved secrets, saved IDs and the app lock, and switches "save

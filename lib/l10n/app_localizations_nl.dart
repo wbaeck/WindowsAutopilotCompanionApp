@@ -1202,4 +1202,491 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Tag maken';
+
+  @override
+  String get navEnroll => 'Inschrijven';
+
+  @override
+  String get enrollTitle => 'Nieuwe apparaten inschrijven';
+
+  @override
+  String get enrollIntro =>
+      'Registreer een gloednieuw apparaat in Windows Autopilot met de hardware-hash, zoals Get-WindowsAutopilotInfo -Online, en wacht tot alles klaar is.';
+
+  @override
+  String get enrollGuideTitle => 'Stap voor stap';
+
+  @override
+  String get enrollStep1Title =>
+      'Open een opdrachtvenster op het nieuwe apparaat';
+
+  @override
+  String get enrollStep1Body =>
+      'Druk tijdens de Windows-installatie (OOBE) op Shift+F10, typ powershell en druk op Enter. Open op een apparaat dat al draait Windows PowerShell als beheerder.';
+
+  @override
+  String get enrollStep2Title => 'Installeer het script';
+
+  @override
+  String get enrollStep2Body =>
+      'Voer deze opdracht uit. Hiermee installeert u de communityversie van Get-WindowsAutopilotInfo, die de hardware-hash als QR-codes kan tonen.';
+
+  @override
+  String get enrollStep3Title => 'Genereer de hardware-hash';
+
+  @override
+  String get enrollStep3Body =>
+      'Voer het script uit met -QRCode. Het leest de hardware-hash uit en toont die als reeks QR-codes op het scherm van het nieuwe apparaat. Groepstag, primaire gebruiker, apparaatnaam en groepen zijn optionele parameters; u kunt ze ook in de app kiezen.';
+
+  @override
+  String get enrollStep4Title => 'Scan de hardware-hash';
+
+  @override
+  String get enrollStep4Body =>
+      'Tik op “Hardware-hash scannen” en richt de camera op de QR-codes. De volgorde maakt niet uit. U kunt ook het CSV-bestand van Get-WindowsAutopilotInfo importeren of de tekst ervan plakken.';
+
+  @override
+  String get enrollStep5Title =>
+      'Wijs groepstag, primaire gebruiker en groepen toe';
+
+  @override
+  String get enrollStep5Body =>
+      'Controleer wat de QR-codes hebben meegebracht en kies de groepstag, de primaire gebruiker en de groepen van het nieuwe apparaat. Voeg het apparaat daarna toe aan de wachtrij. Herhaal stap 3 tot en met 5 voor elk volgend apparaat.';
+
+  @override
+  String get enrollStep6Title => 'Start de wachtrij en wacht tot deze klaar is';
+
+  @override
+  String get enrollStep6Body =>
+      'Start de wachtrij. De app importeert alle apparaten tegelijk, wacht tot ze zijn geregistreerd en past uw keuzes toe. De wachtrij toont de status van elk apparaat. U kunt het wachten overslaan of de pagina verlaten; de inschrijvingen gaan door zolang de app geopend blijft. Dit duurt meestal enkele minuten.';
+
+  @override
+  String get enrollStep7Title => 'Herstart en ga verder met Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Wanneer de wachtrij meldt dat een apparaat klaar is, herstart u dat apparaat en gaat u verder met de Autopilot-implementatie.';
+
+  @override
+  String get enrollCopy => 'Kopiëren';
+
+  @override
+  String get enrollCopied => 'Gekopieerd naar het klembord.';
+
+  @override
+  String get enrollScanButton => 'Hardware-hash scannen';
+
+  @override
+  String get enrollDemoSample => 'Voorbeeld-hardware-hash gebruiken (demo)';
+
+  @override
+  String get hashScanTitle => 'Hardware-hash scannen';
+
+  @override
+  String get hashScanNotice =>
+      'Richt de camera op de QR-codes op het nieuwe apparaat. Elke code is één deel van de hardware-hash. De volgorde maakt niet uit en herhaalde codes worden genegeerd.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Deel $received van $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Wachten op de eerste code …';
+
+  @override
+  String get hashImportCsv => 'CSV-bestand importeren';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV- of tekstbestand';
+
+  @override
+  String get hashManualHint =>
+      'Of plak de CSV-tekst van Get-WindowsAutopilotInfo, of de tekst van een code.';
+
+  @override
+  String get hashManualLabel => 'Hardware-hashgegevens';
+
+  @override
+  String get enrollNewDeviceTitle => 'Nieuw apparaat';
+
+  @override
+  String get enrollSerialLabel => 'Serienummer';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hardware-hash: $length tekens';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Kies wat het apparaat krijgt. Alles is optioneel. Waarden uit de QR-codes zijn al ingevuld.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Geplande apparaatnaam: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'De groepstag “$tag” uit de QR-codes wordt in deze tenant nog niet gebruikt.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Nieuwe groepstag controleren';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Niet gevonden in deze tenant, kies opnieuw: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Primaire gebruiker';
+
+  @override
+  String get enrollUserNone => 'Geen primaire gebruiker';
+
+  @override
+  String get enrollGroupsTitle => 'Groepen';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Het apparaat wordt aan deze beveiligingsgroepen toegevoegd zodra het is geregistreerd. Groepen met dynamisch lidmaatschap worden niet aangeboden.';
+
+  @override
+  String get enrollNoGroups => 'Geen groepen geselecteerd';
+
+  @override
+  String get enrollAddGroup => 'Groep toevoegen';
+
+  @override
+  String get enrollRemoveGroup => 'Groep verwijderen';
+
+  @override
+  String get groupPickerTitle => 'Groepen zoeken in tenant';
+
+  @override
+  String get groupPickerLabel => 'Groepsnaam (begin)';
+
+  @override
+  String get groupPickerLimit =>
+      'Maximaal 25 resultaten. Verfijn de zoekopdracht indien nodig.';
+
+  @override
+  String get enrollStart => 'Aan wachtrij toevoegen';
+
+  @override
+  String get enrollConfirmTitle => 'Inschrijving starten?';
+
+  @override
+  String get enrollConfirmAction => 'Starten';
+
+  @override
+  String get enrollStepCheck =>
+      'Controleren of het apparaat nog niet is geregistreerd';
+
+  @override
+  String get enrollStepImport => 'Hardware-hash importeren';
+
+  @override
+  String get enrollStepRegister => 'Wachten op de Autopilot-registratie';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Groepstag en geplande apparaatnaam instellen';
+
+  @override
+  String get enrollStepUser => 'Primaire gebruiker toewijzen';
+
+  @override
+  String get enrollStepGroups => 'Apparaat aan groepen toevoegen';
+
+  @override
+  String get enrollStepProfile => 'Wachten op het implementatieprofiel';
+
+  @override
+  String get enrollStatusWaiting => 'Wacht';
+
+  @override
+  String get enrollStatusRunning => 'Bezig';
+
+  @override
+  String get enrollStatusDone => 'Klaar';
+
+  @override
+  String get enrollStatusFailed => 'Mislukt';
+
+  @override
+  String get enrollStatusSkipped => 'Overgeslagen';
+
+  @override
+  String get enrollSkipWait => 'Niet langer wachten';
+
+  @override
+  String get enrollIncompleteTitle => 'Inschrijving met problemen voltooid';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Open de apparaten die aandacht nodig hebben en controleer de stappen die als mislukt zijn gemarkeerd. Een apparaat kan toch geregistreerd zijn; de rest kunt u afronden op de apparaatpagina.';
+
+  @override
+  String get enrollOpenDevice => 'Apparaatpagina openen';
+
+  @override
+  String get enrollWaitAgain => 'Opnieuw op het profiel wachten';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Dit zijn geen hardware-hashgegevens van Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Het serienummer in de hardware-hashgegevens ontbreekt of is ongeldig.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'De hardware-hash is onvolledig of geen geldige Base64-gegevens.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Deze QR-code is geen geldig deel van een hardware-hash.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'De gescande delen passen niet bij elkaar. Scan de reeks opnieuw vanaf het begin.';
+
+  @override
+  String get msgNoGroupsFound => 'Geen groepen gevonden.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Een apparaat met serienummer $serial is al geregistreerd in Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft heeft de hardware-hash geweigerd: $error (code $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Dit duurde te lang. De import kan nog op de achtergrond voltooid worden; controleer de apparatenlijst later.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Het apparaat kon niet aan de groep “$group” worden toegevoegd. Dynamische groepen kunnen niet rechtstreeks leden opnemen.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Het Entra-apparaatobject bestaat nog niet, dus er kon geen groep worden toegewezen. Voeg de groepen later toe.';
+
+  @override
+  String get groupAccessTitle => 'Nieuwe apparaten aan groepen toevoegen';
+
+  @override
+  String get groupAccessBody =>
+      'De aanmelding via de browser vraagt ook de machtigingen Group.Read.All en GroupMember.ReadWrite.All aan. Hiervoor is beheerderstoestemming nodig; zonder die toestemming wordt de aanmelding geblokkeerd. De andere aanmeldmethoden gebruiken de machtigingen van de app-registratie.';
+
+  @override
+  String get navRecent => 'Recent';
+
+  @override
+  String get enrollQueueTitle => 'Inschrijvingswachtrij';
+
+  @override
+  String get enrollQueueIntro =>
+      'Scan meerdere apparaten en voeg ze toe aan de wachtrij. Start ze daarna allemaal tegelijk. De apparaten worden parallel ingeschreven en u ziet hier de status van elk apparaat.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'De wachtrij is leeg. Scan een apparaat en voeg het toe aan de wachtrij.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial is toegevoegd aan de wachtrij.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Wachtrij openen';
+
+  @override
+  String get enrollQueueStartAll => 'Alles starten';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Te starten apparaten: $count.\n\nDe hardware-hashes worden geïmporteerd in Windows Autopilot van deze tenant en de apparaten worden parallel ingeschreven (maximaal $parallel tegelijk). De app moet geopend blijven tot de inschrijvingen klaar zijn.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Wachten op het implementatieprofiel';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Als dit is uitgeschakeld, is een apparaat klaar zodra het is geregistreerd en uw keuzes zijn toegepast, zonder te wachten op het implementatieprofiel. Geldt voor inschrijvingen die daarna starten.';
+
+  @override
+  String get enrollSkipWaitAll => 'Niet langer wachten (alle apparaten)';
+
+  @override
+  String get enrollQueueRemove => 'Uit wachtrij verwijderen';
+
+  @override
+  String get enrollQueueRemoveTitle =>
+      'Dit apparaat uit de wachtrij verwijderen?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial wordt uit de wachtrij verwijderd. Een lopende inschrijving wordt gestopt. Een apparaat dat al is geïmporteerd, blijft geregistreerd in Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Verwijderen';
+
+  @override
+  String get enrollQueueClear => 'Alles verwijderen';
+
+  @override
+  String get enrollQueueClearTitle =>
+      'Alle apparaten uit de wachtrij verwijderen?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Apparaten in de wachtrij: $count. Lopende inschrijvingen worden gestopt. Apparaten die al zijn geïmporteerd, blijven geregistreerd in Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Alle apparaten zijn klaar';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Herstart de nieuwe apparaten nu (in PowerShell: Restart-Computer, in het opdrachtvenster: shutdown /r /t 0) en ga verder met de Autopilot-implementatie.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'U kunt deze pagina verlaten. De inschrijvingen gaan door zolang de app geopend blijft.';
+
+  @override
+  String get enrollStateQueued => 'In de wachtrij';
+
+  @override
+  String get enrollStateRunning => 'Bezig';
+
+  @override
+  String get enrollStateReady => 'Klaar';
+
+  @override
+  String get enrollStateRegistered => 'Geregistreerd';
+
+  @override
+  String get enrollStateAttention => 'Aandacht nodig';
+
+  @override
+  String get enrollStateFailed => 'Mislukt';
+
+  @override
+  String get enrollStateStopped => 'Gestopt';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Stap $step van $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Herstart het apparaat (PowerShell: Restart-Computer) en ga verder met Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Geregistreerd en geconfigureerd. Er is niet gewacht op het implementatieprofiel.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Het apparaat $serial staat al in de wachtrij.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Voer een geheel aantal uren in van 1 tot 720.';
+
+  @override
+  String get recentTitle => 'Recent ingeschreven apparaten';
+
+  @override
+  String get recentIntro =>
+      'Apparaten die zich in de gekozen periode bij Intune hebben ingeschreven, nieuwste eerst.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours u';
+  }
+
+  @override
+  String get recentCustom => 'Aangepast';
+
+  @override
+  String get recentCustomLabel => 'Uren (1–720)';
+
+  @override
+  String get recentCustomApply => 'Tonen';
+
+  @override
+  String get recentRefresh => 'Vernieuwen';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Ingeschreven in de afgelopen $period: $count';
+  }
+
+  @override
+  String get recentEmpty => 'In deze periode is geen apparaat ingeschreven.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Er zijn slechts $count apparaten gelezen. Kies een kortere periode om alle apparaten te zien.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes min geleden';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours u geleden';
+  }
+
+  @override
+  String get recentComplianceOk => 'Voldoet aan beleid';
+
+  @override
+  String get recentComplianceNot => 'Voldoet niet aan beleid';
+
+  @override
+  String get recentComplianceUnknown => 'Naleving onbekend';
+
+  @override
+  String get recentDetailsTitle => 'Apparaatgegevens';
+
+  @override
+  String get recentHardwareLabel => 'Hardware';
+
+  @override
+  String get recentSystemLabel => 'Besturingssysteem';
+
+  @override
+  String get recentEnrolledLabel => 'Ingeschreven';
+
+  @override
+  String get recentNoAutopilot =>
+      'Dit apparaat is niet geregistreerd in Windows Autopilot en heeft daarom geen groepstag en geen toegewezen gebruiker vanuit Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'De groepen konden niet worden gelezen. Waarschijnlijk ontbreekt de machtiging Group.Read.All (zie Instellingen → Nieuwe apparaten aan groepen toevoegen).';
 }

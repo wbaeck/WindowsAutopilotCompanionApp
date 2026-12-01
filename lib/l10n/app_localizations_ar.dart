@@ -1183,4 +1183,485 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'إنشاء العلامة';
+
+  @override
+  String get navEnroll => 'تسجيل';
+
+  @override
+  String get enrollTitle => 'تسجيل أجهزة جديدة';
+
+  @override
+  String get enrollIntro =>
+      'سجّل جهازًا جديدًا في Windows Autopilot باستخدام تجزئة الأجهزة الخاصة به، كما يفعل Get-WindowsAutopilotInfo -Online، وانتظر حتى يصبح كل شيء جاهزًا.';
+
+  @override
+  String get enrollGuideTitle => 'خطوة بخطوة';
+
+  @override
+  String get enrollStep1Title => 'افتح نافذة الأوامر على الجهاز الجديد';
+
+  @override
+  String get enrollStep1Body =>
+      'أثناء إعداد Windows (OOBE) اضغط على Shift+F10، ثم اكتب powershell واضغط على Enter. على جهاز يعمل بالفعل، افتح Windows PowerShell كمسؤول.';
+
+  @override
+  String get enrollStep2Title => 'ثبّت البرنامج النصي';
+
+  @override
+  String get enrollStep2Body =>
+      'نفّذ هذا الأمر. يثبّت النسخة المجتمعية من Get-WindowsAutopilotInfo التي يمكنها عرض تجزئة الأجهزة على شكل رموز QR.';
+
+  @override
+  String get enrollStep3Title => 'أنشئ تجزئة الأجهزة';
+
+  @override
+  String get enrollStep3Body =>
+      'نفّذ البرنامج النصي مع -QRCode. يقرأ تجزئة الأجهزة ويعرضها على شكل سلسلة من رموز QR على شاشة الجهاز الجديد. علامة المجموعة والمستخدم الأساسي واسم الجهاز والمجموعات معاملات اختيارية؛ ويمكنك أيضًا اختيارها في التطبيق.';
+
+  @override
+  String get enrollStep4Title => 'امسح تجزئة الأجهزة ضوئيًا';
+
+  @override
+  String get enrollStep4Body =>
+      'اضغط على “مسح تجزئة الأجهزة” ووجّه الكاميرا إلى رموز QR. الترتيب غير مهم. يمكنك أيضًا استيراد ملف CSV الخاص بـ Get-WindowsAutopilotInfo أو لصق نصه.';
+
+  @override
+  String get enrollStep5Title =>
+      'عيّن علامة المجموعة والمستخدم الأساسي والمجموعات';
+
+  @override
+  String get enrollStep5Body =>
+      'تحقق مما حملته رموز QR واختر علامة المجموعة والمستخدم الأساسي ومجموعات الجهاز الجديد. ثم أضف الجهاز إلى قائمة الانتظار. كرّر الخطوات من 3 إلى 5 لكل جهاز آخر.';
+
+  @override
+  String get enrollStep6Title => 'ابدأ قائمة الانتظار وانتظر حتى تكتمل';
+
+  @override
+  String get enrollStep6Body =>
+      'ابدأ قائمة الانتظار. يستورد التطبيق جميع الأجهزة في وقت واحد وينتظر حتى تُسجَّل ثم يطبّق اختياراتك. تعرض قائمة الانتظار حالة كل جهاز. يمكنك تخطي الانتظار أو مغادرة الصفحة؛ تستمر عمليات التسجيل ما دام التطبيق مفتوحًا. يستغرق ذلك عادةً بضع دقائق.';
+
+  @override
+  String get enrollStep7Title => 'أعد التشغيل وتابع مع Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'عندما تعلن قائمة الانتظار أن جهازًا جاهز، أعد تشغيل ذلك الجهاز وتابع نشر Autopilot.';
+
+  @override
+  String get enrollCopy => 'نسخ';
+
+  @override
+  String get enrollCopied => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get enrollScanButton => 'مسح تجزئة الأجهزة';
+
+  @override
+  String get enrollDemoSample => 'استخدام تجزئة أجهزة نموذجية (تجريبي)';
+
+  @override
+  String get hashScanTitle => 'مسح تجزئة الأجهزة';
+
+  @override
+  String get hashScanNotice =>
+      'وجّه الكاميرا إلى رموز QR على الجهاز الجديد. كل رمز هو جزء واحد من تجزئة الأجهزة. الترتيب غير مهم، ويتم تجاهل الرموز المكررة.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'الجزء $received من $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'في انتظار الرمز الأول …';
+
+  @override
+  String get hashImportCsv => 'استيراد ملف CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'ملف CSV أو ملف نصي';
+
+  @override
+  String get hashManualHint =>
+      'أو الصق نص CSV الخاص بـ Get-WindowsAutopilotInfo، أو نص أحد الرموز.';
+
+  @override
+  String get hashManualLabel => 'بيانات تجزئة الأجهزة';
+
+  @override
+  String get enrollNewDeviceTitle => 'جهاز جديد';
+
+  @override
+  String get enrollSerialLabel => 'الرقم التسلسلي';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'تجزئة الأجهزة: $length حرفًا';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'اختر ما سيحصل عليه الجهاز. كل ذلك اختياري. القيم القادمة من رموز QR مملوءة مسبقًا.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'اسم الجهاز المخطط له: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'علامة المجموعة “$tag” الواردة من رموز QR غير مستخدمة بعد في هذا المستأجر.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'مراجعة علامة المجموعة الجديدة';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'لم يتم العثور عليها في هذا المستأجر، يُرجى الاختيار مرة أخرى: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'المستخدم الأساسي';
+
+  @override
+  String get enrollUserNone => 'بدون مستخدم أساسي';
+
+  @override
+  String get enrollGroupsTitle => 'المجموعات';
+
+  @override
+  String get enrollGroupsHelp =>
+      'تتم إضافة الجهاز إلى مجموعات الأمان هذه بمجرد تسجيله. لا تُعرض المجموعات ذات العضوية الديناميكية.';
+
+  @override
+  String get enrollNoGroups => 'لم يتم تحديد أي مجموعات';
+
+  @override
+  String get enrollAddGroup => 'إضافة مجموعة';
+
+  @override
+  String get enrollRemoveGroup => 'إزالة المجموعة';
+
+  @override
+  String get groupPickerTitle => 'البحث عن مجموعات في المستأجر';
+
+  @override
+  String get groupPickerLabel => 'اسم المجموعة (بداية الاسم)';
+
+  @override
+  String get groupPickerLimit => '25 نتيجة كحد أقصى. دقّق البحث عند الحاجة.';
+
+  @override
+  String get enrollStart => 'إضافة إلى قائمة الانتظار';
+
+  @override
+  String get enrollConfirmTitle => 'بدء التسجيل؟';
+
+  @override
+  String get enrollConfirmAction => 'بدء';
+
+  @override
+  String get enrollStepCheck => 'التحقق من أن الجهاز غير مسجّل بعد';
+
+  @override
+  String get enrollStepImport => 'استيراد تجزئة الأجهزة';
+
+  @override
+  String get enrollStepRegister => 'انتظار تسجيل Autopilot';
+
+  @override
+  String get enrollStepGroupTag => 'تعيين علامة المجموعة واسم الجهاز المخطط له';
+
+  @override
+  String get enrollStepUser => 'تعيين المستخدم الأساسي';
+
+  @override
+  String get enrollStepGroups => 'إضافة الجهاز إلى المجموعات';
+
+  @override
+  String get enrollStepProfile => 'انتظار ملف تعريف النشر';
+
+  @override
+  String get enrollStatusWaiting => 'في الانتظار';
+
+  @override
+  String get enrollStatusRunning => 'قيد التنفيذ';
+
+  @override
+  String get enrollStatusDone => 'تم';
+
+  @override
+  String get enrollStatusFailed => 'فشل';
+
+  @override
+  String get enrollStatusSkipped => 'تم تخطيه';
+
+  @override
+  String get enrollSkipWait => 'لا تنتظر أكثر';
+
+  @override
+  String get enrollIncompleteTitle => 'انتهى التسجيل مع وجود مشكلات';
+
+  @override
+  String get enrollIncompleteBody =>
+      'افتح الأجهزة التي تحتاج إلى انتباه وتحقق من الخطوات المعلّمة بأنها فشلت. قد يكون الجهاز مسجلًا مع ذلك؛ يمكنك إنهاء الباقي في صفحة الجهاز.';
+
+  @override
+  String get enrollOpenDevice => 'فتح صفحة الجهاز';
+
+  @override
+  String get enrollWaitAgain => 'انتظار ملف التعريف مجددًا';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'هذه ليست بيانات تجزئة أجهزة من Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'الرقم التسلسلي في بيانات تجزئة الأجهزة مفقود أو غير صالح.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'تجزئة الأجهزة غير مكتملة أو ليست بيانات Base64 صالحة.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'رمز QR هذا ليس جزءًا صالحًا من تجزئة الأجهزة.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'الأجزاء الممسوحة ضوئيًا غير متوافقة. امسح السلسلة من البداية مرة أخرى.';
+
+  @override
+  String get msgNoGroupsFound => 'لم يتم العثور على مجموعات.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'يوجد جهاز بالرقم التسلسلي $serial مسجّل بالفعل في Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'رفضت Microsoft تجزئة الأجهزة: $error (الرمز $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'استغرق هذا وقتًا طويلًا. قد يكتمل الاستيراد في الخلفية؛ تحقق من قائمة الأجهزة لاحقًا.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'تعذّرت إضافة الجهاز إلى المجموعة “$group”. لا يمكن للمجموعات الديناميكية قبول الأعضاء مباشرةً.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'كائن جهاز Entra غير موجود بعد، لذا تعذّر تعيين أي مجموعة.   أضف المجموعات لاحقًا.';
+
+  @override
+  String get groupAccessTitle => 'إضافة الأجهزة الجديدة إلى المجموعات';
+
+  @override
+  String get groupAccessBody =>
+      'يطلب تسجيل الدخول عبر المتصفح أيضًا الأذونات Group.Read.All وGroupMember.ReadWrite.All. وهي تحتاج إلى موافقة المسؤول؛ وبدونها يُحظر تسجيل الدخول. تستخدم طرق تسجيل الدخول الأخرى أذونات تسجيل التطبيق.';
+
+  @override
+  String get navRecent => 'الأحدث';
+
+  @override
+  String get enrollQueueTitle => 'قائمة انتظار التسجيل';
+
+  @override
+  String get enrollQueueIntro =>
+      'امسح عدة أجهزة ضوئيًا وأضفها إلى قائمة الانتظار، ثم ابدأها كلها دفعة واحدة. يتم تسجيل الأجهزة بالتوازي وترى هنا حالة كل جهاز.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'قائمة الانتظار فارغة. امسح جهازًا ضوئيًا وأضفه إلى قائمة الانتظار.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return 'تمت إضافة $serial إلى قائمة الانتظار.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'فتح قائمة الانتظار';
+
+  @override
+  String get enrollQueueStartAll => 'بدء الكل';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'الأجهزة المراد بدؤها: $count.\n\nيتم استيراد تجزئات الأجهزة إلى Windows Autopilot الخاص بهذا المستأجر ويتم تسجيل الأجهزة بالتوازي (بحد أقصى $parallel في الوقت نفسه). يجب أن يبقى التطبيق مفتوحًا حتى تكتمل عمليات التسجيل.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'انتظار ملف تعريف النشر';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'عند إيقاف التشغيل، يُعتبر الجهاز منتهيًا بمجرد تسجيله وتطبيق اختياراتك، دون انتظار ملف تعريف النشر. ينطبق على عمليات التسجيل التي تبدأ بعد ذلك.';
+
+  @override
+  String get enrollSkipWaitAll => 'عدم الانتظار أكثر (كل الأجهزة)';
+
+  @override
+  String get enrollQueueRemove => 'إزالة من قائمة الانتظار';
+
+  @override
+  String get enrollQueueRemoveTitle => 'إزالة هذا الجهاز من قائمة الانتظار؟';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return 'ستتم إزالة $serial من قائمة الانتظار. سيتم إيقاف عملية التسجيل الجارية. يبقى الجهاز الذي تم استيراده بالفعل مسجلًا في Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'إزالة';
+
+  @override
+  String get enrollQueueClear => 'إزالة الكل';
+
+  @override
+  String get enrollQueueClearTitle => 'إزالة كل الأجهزة من قائمة الانتظار؟';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'الأجهزة في قائمة الانتظار: $count. سيتم إيقاف عمليات التسجيل الجارية. تبقى الأجهزة التي تم استيرادها بالفعل مسجلة في Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'جميع الأجهزة جاهزة';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'أعد تشغيل الأجهزة الجديدة الآن (في PowerShell: Restart-Computer، في نافذة الأوامر: shutdown /r /t 0) وتابع نشر Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'يمكنك مغادرة هذه الصفحة. تستمر عمليات التسجيل ما دام التطبيق مفتوحًا.';
+
+  @override
+  String get enrollStateQueued => 'في قائمة الانتظار';
+
+  @override
+  String get enrollStateRunning => 'قيد التنفيذ';
+
+  @override
+  String get enrollStateReady => 'جاهز';
+
+  @override
+  String get enrollStateRegistered => 'مسجَّل';
+
+  @override
+  String get enrollStateAttention => 'يحتاج إلى انتباه';
+
+  @override
+  String get enrollStateFailed => 'فشل';
+
+  @override
+  String get enrollStateStopped => 'متوقف';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'الخطوة $step من $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'أعد تشغيل الجهاز (PowerShell: Restart-Computer) وتابع مع Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'تم التسجيل والتهيئة. لم يتم انتظار ملف تعريف النشر.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'الجهاز $serial موجود بالفعل في قائمة الانتظار.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'أدخل عددًا صحيحًا من الساعات بين 1 و720.';
+
+  @override
+  String get recentTitle => 'الأجهزة المسجلة حديثًا';
+
+  @override
+  String get recentIntro =>
+      'الأجهزة التي سُجّلت في Intune خلال الفترة المحددة، الأحدث أولًا.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours س';
+  }
+
+  @override
+  String get recentCustom => 'مخصص';
+
+  @override
+  String get recentCustomLabel => 'الساعات (1–720)';
+
+  @override
+  String get recentCustomApply => 'عرض';
+
+  @override
+  String get recentRefresh => 'تحديث';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'المسجَّلة خلال آخر $period: $count';
+  }
+
+  @override
+  String get recentEmpty => 'لم يتم تسجيل أي جهاز في هذه الفترة.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'تمت قراءة $count جهازًا فقط. اختر فترة أقصر لرؤية كل الأجهزة.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return 'منذ $minutes د';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return 'منذ $hours س';
+  }
+
+  @override
+  String get recentComplianceOk => 'متوافق';
+
+  @override
+  String get recentComplianceNot => 'غير متوافق';
+
+  @override
+  String get recentComplianceUnknown => 'حالة التوافق غير معروفة';
+
+  @override
+  String get recentDetailsTitle => 'تفاصيل الجهاز';
+
+  @override
+  String get recentHardwareLabel => 'الأجهزة';
+
+  @override
+  String get recentSystemLabel => 'نظام التشغيل';
+
+  @override
+  String get recentEnrolledLabel => 'تاريخ التسجيل';
+
+  @override
+  String get recentNoAutopilot =>
+      'هذا الجهاز غير مسجّل في Windows Autopilot، لذلك لا توجد له علامة مجموعة ولا مستخدم معيّن من Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'تعذّرت قراءة المجموعات. من المحتمل أن الإذن Group.Read.All مفقود (راجع الإعدادات ← إضافة الأجهزة الجديدة إلى المجموعات).';
 }

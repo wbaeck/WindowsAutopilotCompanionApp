@@ -21,6 +21,10 @@
 // | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Camera start and
 // |         |            |                                   | image picker keep
 // |         |            |                                   | the app lock quiet.
+// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Hardware hash
+// |         |            |                                   | mode: collects
+// |         |            |                                   | QR code series,
+// |         |            |                                   | CSV import.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
@@ -34,6 +38,7 @@ import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../data/barcode_decoder.dart';
+import '../domain/hardware_hash.dart';
 import '../domain/models.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/localized_messages.dart';
@@ -55,10 +60,15 @@ MessageCode? scanTextIssue(String raw) {
 }
 
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({super.key, this.title});
+  const ScannerScreen({super.key, this.title, this.collector});
 
   /// Page title; defaults to the localized "Scan code".
   final String? title;
+
+  /// Hardware hash mode: scanned codes are the parts of a hardware hash. The
+  /// page stays open until [HardwareHashCollector] is complete and then pops
+  /// the [HardwareHashRecord] instead of a text.
+  final HardwareHashCollector? collector;
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -148,6 +158,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
   /// Validates [raw] and closes the page with it (only once).
   void _finish(String raw) {
     if (_done || !mounted) return;
+    final collector = widget.collector;
+    if (collector != null) {
+      _collect(collector, raw);
+      return;
+    }
     final problem = scanTextIssue(raw);
     if (problem != null) {
       setState(() => _error = AppFailure.of(problem));
@@ -155,6 +170,70 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
     _done = true;
     Navigator.pop(context, raw.trim());
+  }
+
+  /// Hardware hash mode: adds [raw] to [collector] and closes the page with
+  /// the record as soon as all parts are there.
+  void _collect(HardwareHashCollector collector, String raw) {
+    try {
+      collector.add(raw);
+      setState(() => _error = null);
+      if (collector.isComplete) {
+        _done = true;
+        unawaited(_stopCamera());
+        Navigator.pop(context, collector.record);
+      }
+    } on AppFailure catch (error) {
+      setState(() => _error = error);
+    }
+  }
+
+  /// Hardware hash mode: reads a CSV or text file of Get-WindowsAutopilotInfo.
+  Future<void> _importCsv() async {
+    final typeLabel = AppLocalizations.of(context).hashCsvTypeLabel;
+    final lock = AppLockScope.read(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await _stopCamera();
+      Future<XFile?> pick() => openFile(
+        acceptedTypeGroups: [
+          XTypeGroup(
+            label: typeLabel,
+            extensions: const ['csv', 'txt'],
+            uniformTypeIdentifiers: const [
+              'public.comma-separated-values-text',
+              'public.plain-text',
+            ],
+          ),
+        ],
+      );
+      final file = await (lock == null ? pick() : lock.keepUnlocked(pick));
+      if (file != null) {
+        if (await file.length() > HardwareHashRecord.maxHashLength * 2) {
+          throw AppFailure.of(MessageCode.hashFormatInvalid);
+        }
+        _finish(await file.readAsString());
+      }
+    } on AppFailure catch (error) {
+      if (mounted) setState(() => _error = error);
+    } on FileSystemException {
+      if (mounted) {
+        setState(() => _error = AppFailure.of(MessageCode.imageFileUnopenable));
+      }
+    } on PlatformException catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = AppFailure.of(MessageCode.imageSelectionUnavailable, [
+            error.code,
+          ]),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<String> _readFile(XFile file) async {
@@ -257,8 +336,14 @@ class _ScannerScreenState extends State<ScannerScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final collector = widget.collector;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? l10n.scanCodeTitle)),
+      appBar: AppBar(
+        title: Text(
+          widget.title ??
+              (collector == null ? l10n.scanCodeTitle : l10n.hashScanTitle),
+        ),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -266,7 +351,13 @@ class _ScannerScreenState extends State<ScannerScreen> {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                Notice(l10n.scanNotice),
+                Notice(
+                  collector == null ? l10n.scanNotice : l10n.hashScanNotice,
+                ),
+                if (collector != null) ...[
+                  const SizedBox(height: 16),
+                  _progress(l10n, collector),
+                ],
                 const SizedBox(height: 20),
                 _preview(l10n),
                 const SizedBox(height: 16),
@@ -302,6 +393,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
                       icon: const Icon(Icons.image_outlined),
                       label: Text(l10n.importImage),
                     ),
+                    if (collector != null)
+                      OutlinedButton.icon(
+                        onPressed: _busy ? null : _importCsv,
+                        icon: const Icon(Icons.description_outlined),
+                        label: Text(l10n.hashImportCsv),
+                      ),
                   ],
                 ),
                 if (_error != null) ...[
@@ -310,27 +407,31 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 ],
                 const Divider(height: 48),
                 Text(
-                  l10n.manualTitle,
+                  collector == null ? l10n.manualTitle : l10n.hashManualLabel,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  l10n.manualHint,
+                  collector == null ? l10n.manualHint : l10n.hashManualHint,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _manual,
                   autofocus: false,
-                  maxLines: 3,
-                  minLines: 1,
-                  textInputAction: TextInputAction.done,
+                  maxLines: collector == null ? 3 : 6,
+                  minLines: collector == null ? 1 : 3,
+                  textInputAction: collector == null
+                      ? TextInputAction.done
+                      : TextInputAction.newline,
                   decoration: InputDecoration(
-                    labelText: l10n.codeContentLabel,
-                    hintText: l10n.codeContentHint,
+                    labelText: collector == null
+                        ? l10n.codeContentLabel
+                        : l10n.hashManualLabel,
+                    hintText: collector == null ? l10n.codeContentHint : null,
                     prefixIcon: const Icon(Icons.keyboard_outlined),
                   ),
-                  onSubmitted: _finish,
+                  onSubmitted: collector == null ? _finish : null,
                 ),
                 const SizedBox(height: 12),
                 FilledButton.tonalIcon(
@@ -345,6 +446,27 @@ class _ScannerScreenState extends State<ScannerScreen> {
       ),
     );
   }
+
+  /// Hardware hash mode: how many parts of the series were scanned so far.
+  Widget _progress(AppLocalizations l10n, HardwareHashCollector collector) =>
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                collector.fraction == null
+                    ? l10n.hashWaitingFirst
+                    : l10n.hashProgress(collector.received, collector.total),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 12),
+              LinearProgressIndicator(value: collector.fraction ?? 0),
+            ],
+          ),
+        ),
+      );
 
   Widget _preview(AppLocalizations l10n) => Semantics(
     label: _cameraEnabled ? l10n.cameraPreview : l10n.cameraOff,

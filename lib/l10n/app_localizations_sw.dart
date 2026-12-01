@@ -1204,4 +1204,486 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Unda tag';
+
+  @override
+  String get navEnroll => 'Sajili';
+
+  @override
+  String get enrollTitle => 'Sajili vifaa vipya';
+
+  @override
+  String get enrollIntro =>
+      'Sajili kifaa kipya kabisa katika Windows Autopilot kwa hash ya maunzi, kama Get-WindowsAutopilotInfo -Online, kisha subiri hadi kila kitu kiwe tayari.';
+
+  @override
+  String get enrollGuideTitle => 'Hatua kwa hatua';
+
+  @override
+  String get enrollStep1Title => 'Fungua dirisha la amri kwenye kifaa kipya';
+
+  @override
+  String get enrollStep1Body =>
+      'Wakati wa usanidi wa Windows (OOBE) bonyeza Shift+F10, kisha andika powershell na ubonyeze Enter. Kwenye kifaa kinachofanya kazi tayari, fungua Windows PowerShell kama msimamizi.';
+
+  @override
+  String get enrollStep2Title => 'Sakinisha hati';
+
+  @override
+  String get enrollStep2Body =>
+      'Endesha amri hii. Inasakinisha toleo la jamii la Get-WindowsAutopilotInfo, linaloweza kuonyesha hash ya maunzi kama misimbo ya QR.';
+
+  @override
+  String get enrollStep3Title => 'Tengeneza hash ya maunzi';
+
+  @override
+  String get enrollStep3Body =>
+      'Endesha hati kwa -QRCode. Inasoma hash ya maunzi na kuionyesha kama mfululizo wa misimbo ya QR kwenye skrini ya kifaa kipya. Group tag, mtumiaji mkuu, jina la kifaa na vikundi ni vigezo vya hiari; unaweza pia kuvichagua kwenye programu.';
+
+  @override
+  String get enrollStep4Title => 'Changanua hash ya maunzi';
+
+  @override
+  String get enrollStep4Body =>
+      'Gusa “Changanua hash ya maunzi” na uelekeze kamera kwenye misimbo ya QR. Mpangilio hauna umuhimu. Unaweza pia kuleta faili ya CSV ya Get-WindowsAutopilotInfo au kubandika maandishi yake.';
+
+  @override
+  String get enrollStep5Title => 'Gawa group tag, mtumiaji mkuu na vikundi';
+
+  @override
+  String get enrollStep5Body =>
+      'Kagua kilichokuja na misimbo ya QR kisha uchague group tag, mtumiaji mkuu na vikundi vya kifaa kipya. Kisha ongeza kifaa kwenye foleni. Rudia hatua 3 hadi 5 kwa kila kifaa kingine.';
+
+  @override
+  String get enrollStep6Title => 'Anza foleni na usubiri ikamilike';
+
+  @override
+  String get enrollStep6Body =>
+      'Anza foleni. Programu inaleta vifaa vyote kwa wakati mmoja, inasubiri hadi visajiliwe na kutekeleza chaguo zako. Foleni inaonyesha hali ya kila kifaa. Unaweza kuruka kusubiri au kuondoka kwenye ukurasa; usajili unaendelea programu ikiwa wazi. Kwa kawaida hii huchukua dakika chache.';
+
+  @override
+  String get enrollStep7Title => 'Anzisha upya na uendelee na Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Foleni ikisema kifaa kiko tayari, kianzishe upya kifaa hicho na uendelee na usambazaji wa Autopilot.';
+
+  @override
+  String get enrollCopy => 'Nakili';
+
+  @override
+  String get enrollCopied => 'Imenakiliwa kwenye ubao wa kunakili.';
+
+  @override
+  String get enrollScanButton => 'Changanua hash ya maunzi';
+
+  @override
+  String get enrollDemoSample => 'Tumia hash ya maunzi ya mfano (demo)';
+
+  @override
+  String get hashScanTitle => 'Changanua hash ya maunzi';
+
+  @override
+  String get hashScanNotice =>
+      'Elekeza kamera kwenye misimbo ya QR kwenye kifaa kipya. Kila msimbo ni sehemu moja ya hash ya maunzi. Mpangilio hauna umuhimu na misimbo inayojirudia hupuuzwa.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Sehemu $received kati ya $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Inasubiri msimbo wa kwanza …';
+
+  @override
+  String get hashImportCsv => 'Leta faili ya CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'Faili ya CSV au maandishi';
+
+  @override
+  String get hashManualHint =>
+      'Au bandika maandishi ya CSV ya Get-WindowsAutopilotInfo, au maandishi ya msimbo.';
+
+  @override
+  String get hashManualLabel => 'Data ya hash ya maunzi';
+
+  @override
+  String get enrollNewDeviceTitle => 'Kifaa kipya';
+
+  @override
+  String get enrollSerialLabel => 'Nambari ya ufuatiliaji';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hash ya maunzi: herufi $length';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Chagua kifaa kitapata nini. Yote haya ni ya hiari. Thamani kutoka kwenye misimbo ya QR zimejazwa tayari.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Jina lililopangwa la kifaa: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Group tag “$tag” kutoka kwenye misimbo ya QR bado haitumiki katika tenant hii.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Kagua group tag mpya';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Haipatikani katika tenant hii, tafadhali chagua tena: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Mtumiaji mkuu';
+
+  @override
+  String get enrollUserNone => 'Hakuna mtumiaji mkuu';
+
+  @override
+  String get enrollGroupsTitle => 'Vikundi';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Kifaa huongezwa kwenye vikundi hivi vya usalama kikishasajiliwa. Vikundi vyenye uanachama unaobadilika havitolewi.';
+
+  @override
+  String get enrollNoGroups => 'Hakuna kikundi kilichochaguliwa';
+
+  @override
+  String get enrollAddGroup => 'Ongeza kikundi';
+
+  @override
+  String get enrollRemoveGroup => 'Ondoa kikundi';
+
+  @override
+  String get groupPickerTitle => 'Tafuta vikundi katika tenant';
+
+  @override
+  String get groupPickerLabel => 'Jina la kikundi (kianzio)';
+
+  @override
+  String get groupPickerLimit =>
+      'Matokeo 25 kwa kiwango cha juu. Boresha utafutaji ikihitajika.';
+
+  @override
+  String get enrollStart => 'Ongeza kwenye foleni';
+
+  @override
+  String get enrollConfirmTitle => 'Kuanza usajili?';
+
+  @override
+  String get enrollConfirmAction => 'Anza';
+
+  @override
+  String get enrollStepCheck => 'Angalia kama kifaa hakijasajiliwa bado';
+
+  @override
+  String get enrollStepImport => 'Leta hash ya maunzi';
+
+  @override
+  String get enrollStepRegister => 'Subiri usajili wa Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Weka group tag na jina lililopangwa la kifaa';
+
+  @override
+  String get enrollStepUser => 'Gawa mtumiaji mkuu';
+
+  @override
+  String get enrollStepGroups => 'Ongeza kifaa kwenye vikundi';
+
+  @override
+  String get enrollStepProfile => 'Subiri wasifu wa usambazaji';
+
+  @override
+  String get enrollStatusWaiting => 'Inasubiri';
+
+  @override
+  String get enrollStatusRunning => 'Inaendelea';
+
+  @override
+  String get enrollStatusDone => 'Imekamilika';
+
+  @override
+  String get enrollStatusFailed => 'Imeshindwa';
+
+  @override
+  String get enrollStatusSkipped => 'Imerukwa';
+
+  @override
+  String get enrollSkipWait => 'Usisubiri tena';
+
+  @override
+  String get enrollIncompleteTitle => 'Usajili umeisha na matatizo';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Fungua vifaa vinavyohitaji umakini na ukague hatua zilizowekwa alama ya kushindwa. Kifaa kinaweza kuwa kimesajiliwa hata hivyo; unaweza kumalizia mengine kwenye ukurasa wa kifaa.';
+
+  @override
+  String get enrollOpenDevice => 'Fungua ukurasa wa kifaa';
+
+  @override
+  String get enrollWaitAgain => 'Subiri wasifu tena';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Hii si data ya hash ya maunzi kutoka Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Nambari ya ufuatiliaji katika data ya hash ya maunzi haipo au si sahihi.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Hash ya maunzi haijakamilika au si data sahihi ya Base64.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Msimbo huu wa QR si sehemu sahihi ya hash ya maunzi.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Sehemu zilizochanganuliwa hazilingani. Changanua mfululizo upya tangu mwanzo.';
+
+  @override
+  String get msgNoGroupsFound => 'Hakuna vikundi vilivyopatikana.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Kifaa chenye nambari ya ufuatiliaji $serial tayari kimesajiliwa katika Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft imekataa hash ya maunzi: $error (msimbo $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Hii imechukua muda mrefu sana. Uletaji unaweza bado kukamilika chinichini; kagua orodha ya vifaa baadaye.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Kifaa hakikuweza kuongezwa kwenye kikundi “$group”. Vikundi vinavyobadilika haviwezi kupokea wanachama moja kwa moja.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Kitu cha kifaa cha Entra bado hakipo, kwa hiyo hakuna kikundi kilichogawiwa. Ongeza vikundi baadaye.';
+
+  @override
+  String get groupAccessTitle => 'Ongeza vifaa vipya kwenye vikundi';
+
+  @override
+  String get groupAccessBody =>
+      'Kuingia kwa kivinjari pia huomba ruhusa Group.Read.All na GroupMember.ReadWrite.All. Zinahitaji idhini ya msimamizi; bila hiyo kuingia kunazuiwa. Njia nyingine za kuingia hutumia ruhusa za usajili wa programu.';
+
+  @override
+  String get navRecent => 'Za hivi karibuni';
+
+  @override
+  String get enrollQueueTitle => 'Foleni ya usajili';
+
+  @override
+  String get enrollQueueIntro =>
+      'Changanua vifaa kadhaa na uviongeze kwenye foleni, kisha uvianze vyote kwa pamoja. Vifaa husajiliwa kwa wakati mmoja na hapa unaona hali ya kila kifaa.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Foleni ni tupu. Changanua kifaa kisha ukiongeze kwenye foleni.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial kimeongezwa kwenye foleni.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Fungua foleni';
+
+  @override
+  String get enrollQueueStartAll => 'Anza vyote';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Vifaa vya kuanza: $count.\n\nHash za maunzi huletwa kwenye Windows Autopilot ya tenant hii na vifaa husajiliwa kwa wakati mmoja (visivyozidi $parallel kwa pamoja). Programu lazima ibaki wazi hadi usajili ukamilike.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Subiri wasifu wa usambazaji';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Ikizimwa, kifaa huchukuliwa kuwa kimekamilika mara tu kinaposajiliwa na chaguo zako kutekelezwa, bila kusubiri wasifu wa usambazaji. Inatumika kwa usajili utakaoanza baadaye.';
+
+  @override
+  String get enrollSkipWaitAll => 'Usisubiri tena (vifaa vyote)';
+
+  @override
+  String get enrollQueueRemove => 'Ondoa kwenye foleni';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Kuondoa kifaa hiki kwenye foleni?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial kinaondolewa kwenye foleni. Usajili unaoendelea unasimamishwa. Kifaa ambacho tayari kimeletwa kinabaki kimesajiliwa katika Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Ondoa';
+
+  @override
+  String get enrollQueueClear => 'Ondoa vyote';
+
+  @override
+  String get enrollQueueClearTitle => 'Kuondoa vifaa vyote kwenye foleni?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Vifaa kwenye foleni: $count. Usajili unaoendelea unasimamishwa. Vifaa ambavyo tayari vimeletwa vinabaki vimesajiliwa katika Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Vifaa vyote viko tayari';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Anzisha upya vifaa vipya sasa (kwenye PowerShell: Restart-Computer, kwenye dirisha la amri: shutdown /r /t 0) na uendelee na usambazaji wa Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Unaweza kuondoka kwenye ukurasa huu. Usajili unaendelea programu ikiwa wazi.';
+
+  @override
+  String get enrollStateQueued => 'Kwenye foleni';
+
+  @override
+  String get enrollStateRunning => 'Inaendelea';
+
+  @override
+  String get enrollStateReady => 'Tayari';
+
+  @override
+  String get enrollStateRegistered => 'Kimesajiliwa';
+
+  @override
+  String get enrollStateAttention => 'Kinahitaji umakini';
+
+  @override
+  String get enrollStateFailed => 'Imeshindwa';
+
+  @override
+  String get enrollStateStopped => 'Imesimamishwa';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Hatua $step kati ya $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Anzisha upya kifaa (PowerShell: Restart-Computer) na uendelee na Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Kimesajiliwa na kusanidiwa. Wasifu wa usambazaji haukusubiriwa.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Kifaa $serial tayari kiko kwenye foleni.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Weka nambari kamili ya saa kuanzia 1 hadi 720.';
+
+  @override
+  String get recentTitle => 'Vifaa vilivyosajiliwa hivi karibuni';
+
+  @override
+  String get recentIntro =>
+      'Vifaa vilivyosajiliwa katika Intune ndani ya kipindi kilichochaguliwa, vipya kwanza.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return 'dak $minutes';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return 'saa $hours';
+  }
+
+  @override
+  String get recentCustom => 'Maalum';
+
+  @override
+  String get recentCustomLabel => 'Saa (1–720)';
+
+  @override
+  String get recentCustomApply => 'Onyesha';
+
+  @override
+  String get recentRefresh => 'Onyesha upya';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Vilivyosajiliwa katika $period zilizopita: $count';
+  }
+
+  @override
+  String get recentEmpty => 'Hakuna kifaa kilichosajiliwa katika kipindi hiki.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Vifaa $count tu vilisomwa. Chagua kipindi kifupi zaidi ili kuona vifaa vyote.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return 'dak $minutes zilizopita';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return 'saa $hours zilizopita';
+  }
+
+  @override
+  String get recentComplianceOk => 'Inatii';
+
+  @override
+  String get recentComplianceNot => 'Haitii';
+
+  @override
+  String get recentComplianceUnknown => 'Utiifu haujulikani';
+
+  @override
+  String get recentDetailsTitle => 'Maelezo ya kifaa';
+
+  @override
+  String get recentHardwareLabel => 'Maunzi';
+
+  @override
+  String get recentSystemLabel => 'Mfumo wa uendeshaji';
+
+  @override
+  String get recentEnrolledLabel => 'Kimesajiliwa';
+
+  @override
+  String get recentNoAutopilot =>
+      'Kifaa hiki hakijasajiliwa katika Windows Autopilot, kwa hivyo hakina group tag wala mtumiaji aliyegawiwa kutoka Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Vikundi havikuweza kusomwa. Huenda ruhusa ya Group.Read.All haipo (angalia Mipangilio → Ongeza vifaa vipya kwenye vikundi).';
 }

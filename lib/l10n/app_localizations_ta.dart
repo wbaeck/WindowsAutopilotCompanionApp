@@ -1203,4 +1203,493 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'குறிச்சொல்லை உருவாக்கு';
+
+  @override
+  String get navEnroll => 'பதிவு';
+
+  @override
+  String get enrollTitle => 'புதிய சாதனங்களைப் பதிவுசெய்';
+
+  @override
+  String get enrollIntro =>
+      'Get-WindowsAutopilotInfo -Online போல, புதிய சாதனத்தை அதன் வன்பொருள் ஹாஷுடன் Windows Autopilot இல் பதிவுசெய்து, எல்லாம் தயாராகும் வரை காத்திருக்கவும்.';
+
+  @override
+  String get enrollGuideTitle => 'படிப்படியாக';
+
+  @override
+  String get enrollStep1Title =>
+      'புதிய சாதனத்தில் கட்டளை சாளரத்தைத் திறக்கவும்';
+
+  @override
+  String get enrollStep1Body =>
+      'Windows அமைவின் போது (OOBE) Shift+F10 ஐ அழுத்தி, powershell என தட்டச்சு செய்து Enter ஐ அழுத்தவும். ஏற்கெனவே இயங்கும் சாதனத்தில் Windows PowerShell ஐ நிர்வாகியாகத் திறக்கவும்.';
+
+  @override
+  String get enrollStep2Title => 'ஸ்கிரிப்டை நிறுவவும்';
+
+  @override
+  String get enrollStep2Body =>
+      'இந்தக் கட்டளையை இயக்கவும். வன்பொருள் ஹாஷை QR குறியீடுகளாகக் காட்டக்கூடிய Get-WindowsAutopilotInfo இன் சமூகப் பதிப்பை இது நிறுவும்.';
+
+  @override
+  String get enrollStep3Title => 'வன்பொருள் ஹாஷை உருவாக்கவும்';
+
+  @override
+  String get enrollStep3Body =>
+      'ஸ்கிரிப்டை -QRCode உடன் இயக்கவும். இது வன்பொருள் ஹாஷைப் படித்து, புதிய சாதனத்தின் திரையில் QR குறியீடுகளின் தொடராகக் காட்டும். குழு குறிச்சொல், முதன்மைப் பயனர், சாதனப் பெயர், குழுக்கள் ஆகியவை விருப்ப அளவுருக்கள்; அவற்றைப் பயன்பாட்டிலும் தேர்ந்தெடுக்கலாம்.';
+
+  @override
+  String get enrollStep4Title => 'வன்பொருள் ஹாஷை ஸ்கேன் செய்யவும்';
+
+  @override
+  String get enrollStep4Body =>
+      '“வன்பொருள் ஹாஷை ஸ்கேன் செய்” என்பதைத் தட்டி, கேமராவை QR குறியீடுகளை நோக்கிப் பிடிக்கவும். வரிசை முக்கியமில்லை. Get-WindowsAutopilotInfo இன் CSV கோப்பை இறக்குமதி செய்யலாம் அல்லது அதன் உரையை ஒட்டலாம்.';
+
+  @override
+  String get enrollStep5Title =>
+      'குழு குறிச்சொல், முதன்மைப் பயனர், குழுக்களை ஒதுக்கவும்';
+
+  @override
+  String get enrollStep5Body =>
+      'QR குறியீடுகள் கொண்டுவந்தவற்றைச் சரிபார்த்து, புதிய சாதனத்தின் குழு குறிச்சொல், முதன்மைப் பயனர், குழுக்களைத் தேர்ந்தெடுக்கவும். பிறகு சாதனத்தை வரிசையில் சேர்க்கவும். ஒவ்வொரு கூடுதல் சாதனத்துக்கும் படிகள் 3 முதல் 5 வரை மீண்டும் செய்யவும்.';
+
+  @override
+  String get enrollStep6Title =>
+      'வரிசையைத் தொடங்கி முடியும் வரை காத்திருக்கவும்';
+
+  @override
+  String get enrollStep6Body =>
+      'வரிசையைத் தொடங்கவும். பயன்பாடு அனைத்து சாதனங்களையும் ஒரே நேரத்தில் இறக்குமதி செய்து, அவை பதிவாகும் வரை காத்திருந்து, உங்கள் தேர்வுகளைப் பயன்படுத்தும். ஒவ்வொரு சாதனத்தின் நிலையையும் வரிசை காட்டும். காத்திருப்பைத் தவிர்க்கலாம் அல்லது பக்கத்தை விட்டு வெளியேறலாம்; பயன்பாடு திறந்திருக்கும் வரை பதிவுகள் தொடரும். இதற்குப் பொதுவாகச் சில நிமிடங்கள் ஆகும்.';
+
+  @override
+  String get enrollStep7Title => 'மறுதொடக்கம் செய்து Autopilot உடன் தொடரவும்';
+
+  @override
+  String get enrollStep7Body =>
+      'ஒரு சாதனம் தயார் என்று வரிசை காட்டியதும், அந்தச் சாதனத்தை மறுதொடக்கம் செய்து Autopilot வரிசைப்படுத்தலுடன் தொடரவும்.';
+
+  @override
+  String get enrollCopy => 'நகலெடு';
+
+  @override
+  String get enrollCopied => 'கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.';
+
+  @override
+  String get enrollScanButton => 'வன்பொருள் ஹாஷை ஸ்கேன் செய்';
+
+  @override
+  String get enrollDemoSample => 'மாதிரி வன்பொருள் ஹாஷைப் பயன்படுத்து (டெமோ)';
+
+  @override
+  String get hashScanTitle => 'வன்பொருள் ஹாஷை ஸ்கேன் செய்';
+
+  @override
+  String get hashScanNotice =>
+      'கேமராவைப் புதிய சாதனத்தில் உள்ள QR குறியீடுகளை நோக்கிப் பிடிக்கவும். ஒவ்வொரு குறியீடும் வன்பொருள் ஹாஷின் ஒரு பகுதி. வரிசை முக்கியமில்லை; திரும்ப வரும் குறியீடுகள் புறக்கணிக்கப்படும்.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'பகுதி $received / $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'முதல் குறியீட்டுக்காகக் காத்திருக்கிறது …';
+
+  @override
+  String get hashImportCsv => 'CSV கோப்பை இறக்குமதி செய்';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV அல்லது உரைக் கோப்பு';
+
+  @override
+  String get hashManualHint =>
+      'அல்லது Get-WindowsAutopilotInfo இன் CSV உரையை அல்லது ஒரு குறியீட்டின் உரையை ஒட்டவும்.';
+
+  @override
+  String get hashManualLabel => 'வன்பொருள் ஹாஷ் தரவு';
+
+  @override
+  String get enrollNewDeviceTitle => 'புதிய சாதனம்';
+
+  @override
+  String get enrollSerialLabel => 'வரிசை எண்';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'வன்பொருள் ஹாஷ்: $length எழுத்துகள்';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'சாதனம் எதைப் பெற வேண்டும் எனத் தேர்ந்தெடுக்கவும். இவை அனைத்தும் விருப்பத்திற்குரியவை. QR குறியீடுகளிலிருந்து வந்த மதிப்புகள் ஏற்கெனவே நிரப்பப்பட்டுள்ளன.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'திட்டமிட்ட சாதனப் பெயர்: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR குறியீடுகளில் உள்ள “$tag” குழு குறிச்சொல் இந்தக் குத்தகைதாரரில் இன்னும் பயன்படுத்தப்படவில்லை.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'புதிய குழு குறிச்சொல்லைப் பார்';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'இந்தக் குத்தகைதாரரில் கிடைக்கவில்லை, மீண்டும் தேர்ந்தெடுக்கவும்: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'முதன்மைப் பயனர்';
+
+  @override
+  String get enrollUserNone => 'முதன்மைப் பயனர் இல்லை';
+
+  @override
+  String get enrollGroupsTitle => 'குழுக்கள்';
+
+  @override
+  String get enrollGroupsHelp =>
+      'சாதனம் பதிவானதும் இந்தப் பாதுகாப்புக் குழுக்களில் சேர்க்கப்படும். டைனமிக் உறுப்பினர் உள்ள குழுக்கள் வழங்கப்படாது.';
+
+  @override
+  String get enrollNoGroups => 'குழுக்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை';
+
+  @override
+  String get enrollAddGroup => 'குழுவைச் சேர்';
+
+  @override
+  String get enrollRemoveGroup => 'குழுவை நீக்கு';
+
+  @override
+  String get groupPickerTitle => 'குத்தகைதாரரில் குழுக்களைத் தேடு';
+
+  @override
+  String get groupPickerLabel => 'குழுவின் பெயர் (முன்னொட்டு)';
+
+  @override
+  String get groupPickerLimit =>
+      'அதிகபட்சம் 25 முடிவுகள். தேவைப்பட்டால் தேடலைச் சுருக்கவும்.';
+
+  @override
+  String get enrollStart => 'வரிசையில் சேர்';
+
+  @override
+  String get enrollConfirmTitle => 'பதிவைத் தொடங்கவா?';
+
+  @override
+  String get enrollConfirmAction => 'தொடங்கு';
+
+  @override
+  String get enrollStepCheck => 'சாதனம் இன்னும் பதிவாகவில்லை என்பதைச் சரிபார்';
+
+  @override
+  String get enrollStepImport => 'வன்பொருள் ஹாஷை இறக்குமதி செய்';
+
+  @override
+  String get enrollStepRegister => 'Autopilot பதிவுக்காகக் காத்திரு';
+
+  @override
+  String get enrollStepGroupTag =>
+      'குழு குறிச்சொல்லையும் திட்டமிட்ட சாதனப் பெயரையும் அமை';
+
+  @override
+  String get enrollStepUser => 'முதன்மைப் பயனரை ஒதுக்கு';
+
+  @override
+  String get enrollStepGroups => 'சாதனத்தைக் குழுக்களில் சேர்';
+
+  @override
+  String get enrollStepProfile => 'வரிசைப்படுத்தல் சுயவிவரத்துக்காகக் காத்திரு';
+
+  @override
+  String get enrollStatusWaiting => 'காத்திருக்கிறது';
+
+  @override
+  String get enrollStatusRunning => 'இயங்குகிறது';
+
+  @override
+  String get enrollStatusDone => 'முடிந்தது';
+
+  @override
+  String get enrollStatusFailed => 'தோல்வி';
+
+  @override
+  String get enrollStatusSkipped => 'தவிர்க்கப்பட்டது';
+
+  @override
+  String get enrollSkipWait => 'இனி காத்திருக்காதே';
+
+  @override
+  String get enrollIncompleteTitle => 'பதிவு சிக்கல்களுடன் முடிந்தது';
+
+  @override
+  String get enrollIncompleteBody =>
+      'கவனம் தேவைப்படும் சாதனங்களைத் திறந்து, தோல்வி எனக் குறிக்கப்பட்ட படிகளைச் சரிபார்க்கவும். சாதனம் எப்படியும் பதிவாகியிருக்கலாம்; மீதமுள்ளவற்றைச் சாதனப் பக்கத்தில் முடிக்கலாம்.';
+
+  @override
+  String get enrollOpenDevice => 'சாதனப் பக்கத்தைத் திற';
+
+  @override
+  String get enrollWaitAgain => 'சுயவிவரத்துக்காக மீண்டும் காத்திரு';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'இது Get-WindowsAutopilotInfo இலிருந்து வந்த வன்பொருள் ஹாஷ் தரவு அல்ல.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'வன்பொருள் ஹாஷ் தரவில் உள்ள வரிசை எண் இல்லை அல்லது தவறானது.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'வன்பொருள் ஹாஷ் முழுமையற்றது அல்லது சரியான Base64 தரவு அல்ல.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'இந்த QR குறியீடு வன்பொருள் ஹாஷின் சரியான பகுதி அல்ல.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'ஸ்கேன் செய்த பகுதிகள் ஒன்றுக்கொன்று பொருந்தவில்லை. தொடரை மீண்டும் தொடக்கத்திலிருந்து ஸ்கேன் செய்யவும்.';
+
+  @override
+  String get msgNoGroupsFound => 'குழுக்கள் எதுவும் கிடைக்கவில்லை.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'வரிசை எண் $serial கொண்ட சாதனம் Autopilot இல் ஏற்கெனவே பதிவாகியுள்ளது.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'வன்பொருள் ஹாஷை Microsoft நிராகரித்தது: $error (குறியீடு $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'இதற்கு மிக நீண்ட நேரம் ஆனது. இறக்குமதி பின்னணியில் இன்னும் முடியலாம்; சாதனப் பட்டியலைப் பின்னர் சரிபார்க்கவும்.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'சாதனத்தை “$group” குழுவில் சேர்க்க முடியவில்லை. டைனமிக் குழுக்களில் நேரடியாக உறுப்பினர்களைச் சேர்க்க முடியாது.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Entra சாதனப் பொருள் இன்னும் இல்லை, அதனால் எந்தக் குழுவும் ஒதுக்கப்படவில்லை.   குழுக்களைப் பின்னர் சேர்க்கவும்.';
+
+  @override
+  String get groupAccessTitle => 'புதிய சாதனங்களைக் குழுக்களில் சேர்';
+
+  @override
+  String get groupAccessBody =>
+      'உலாவி மூலம் உள்நுழைவது Group.Read.All மற்றும் GroupMember.ReadWrite.All அனுமதிகளையும் கேட்கும். இவற்றுக்கு நிர்வாகி ஒப்புதல் தேவை; அது இல்லையெனில் உள்நுழைவு தடுக்கப்படும். மற்ற உள்நுழைவு முறைகள் பயன்பாட்டுப் பதிவின் அனுமதிகளைப் பயன்படுத்துகின்றன.';
+
+  @override
+  String get navRecent => 'சமீபத்தியவை';
+
+  @override
+  String get enrollQueueTitle => 'பதிவு வரிசை';
+
+  @override
+  String get enrollQueueIntro =>
+      'பல சாதனங்களை ஸ்கேன் செய்து வரிசையில் சேர்த்து, பிறகு அனைத்தையும் ஒரே நேரத்தில் தொடங்கவும். சாதனங்கள் இணையாகப் பதிவுசெய்யப்படும்; ஒவ்வொரு சாதனத்தின் நிலையையும் இங்கே காணலாம்.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'வரிசை காலியாக உள்ளது. ஒரு சாதனத்தை ஸ்கேன் செய்து வரிசையில் சேர்க்கவும்.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial வரிசையில் சேர்க்கப்பட்டது.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'வரிசையைத் திற';
+
+  @override
+  String get enrollQueueStartAll => 'அனைத்தையும் தொடங்கு';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'தொடங்க வேண்டிய சாதனங்கள்: $count.\n\nவன்பொருள் ஹாஷ்கள் இந்த டெனன்ட்டின் Windows Autopilot இல் இறக்குமதி செய்யப்படும்; சாதனங்கள் இணையாகப் பதிவுசெய்யப்படும் (ஒரே நேரத்தில் அதிகபட்சம் $parallel). பதிவுகள் முடியும் வரை பயன்பாடு திறந்திருக்க வேண்டும்.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle =>
+      'வரிசைப்படுத்தல் சுயவிவரத்துக்காகக் காத்திரு';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'அணைக்கப்பட்டிருந்தால், சாதனம் பதிவாகி உங்கள் தேர்வுகள் பயன்படுத்தப்பட்டவுடன், வரிசைப்படுத்தல் சுயவிவரத்துக்காகக் காத்திராமல் முடிந்துவிடும். இதற்குப் பிறகு தொடங்கும் பதிவுகளுக்குப் பொருந்தும்.';
+
+  @override
+  String get enrollSkipWaitAll =>
+      'இனி காத்திருக்க வேண்டாம் (அனைத்து சாதனங்கள்)';
+
+  @override
+  String get enrollQueueRemove => 'வரிசையிலிருந்து நீக்கு';
+
+  @override
+  String get enrollQueueRemoveTitle =>
+      'இந்தச் சாதனத்தை வரிசையிலிருந்து நீக்கவா?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial வரிசையிலிருந்து நீக்கப்படும். நடந்துகொண்டிருக்கும் பதிவு நிறுத்தப்படும். ஏற்கெனவே இறக்குமதி செய்யப்பட்ட சாதனம் Autopilot இல் பதிவானதாகவே இருக்கும்.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'நீக்கு';
+
+  @override
+  String get enrollQueueClear => 'அனைத்தையும் நீக்கு';
+
+  @override
+  String get enrollQueueClearTitle =>
+      'அனைத்துச் சாதனங்களையும் வரிசையிலிருந்து நீக்கவா?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'வரிசையில் உள்ள சாதனங்கள்: $count. நடந்துகொண்டிருக்கும் பதிவுகள் நிறுத்தப்படும். ஏற்கெனவே இறக்குமதி செய்யப்பட்ட சாதனங்கள் Autopilot இல் பதிவானவையாகவே இருக்கும்.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'அனைத்துச் சாதனங்களும் தயார்';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'புதிய சாதனங்களை இப்போது மறுதொடக்கம் செய்து (PowerShell இல்: Restart-Computer, கட்டளை சாளரத்தில்: shutdown /r /t 0) Autopilot வரிசைப்படுத்தலுடன் தொடரவும்.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'நீங்கள் இந்தப் பக்கத்தை விட்டு வெளியேறலாம். பயன்பாடு திறந்திருக்கும் வரை பதிவுகள் தொடரும்.';
+
+  @override
+  String get enrollStateQueued => 'வரிசையில்';
+
+  @override
+  String get enrollStateRunning => 'நடைபெறுகிறது';
+
+  @override
+  String get enrollStateReady => 'தயார்';
+
+  @override
+  String get enrollStateRegistered => 'பதிவானது';
+
+  @override
+  String get enrollStateAttention => 'கவனம் தேவை';
+
+  @override
+  String get enrollStateFailed => 'தோல்வி';
+
+  @override
+  String get enrollStateStopped => 'நிறுத்தப்பட்டது';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'படி $step / $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'சாதனத்தை மறுதொடக்கம் செய்து (PowerShell: Restart-Computer) Autopilot உடன் தொடரவும்.';
+
+  @override
+  String get enrollHintRegistered =>
+      'பதிவாகி உள்ளமைக்கப்பட்டது. வரிசைப்படுத்தல் சுயவிவரத்துக்காகக் காத்திருக்கவில்லை.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return '$serial சாதனம் ஏற்கெனவே வரிசையில் உள்ளது.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      '1 முதல் 720 வரையிலான முழு எண்ணாக மணிநேரத்தை உள்ளிடவும்.';
+
+  @override
+  String get recentTitle => 'சமீபத்தில் பதிவுசெய்யப்பட்ட சாதனங்கள்';
+
+  @override
+  String get recentIntro =>
+      'தேர்ந்தெடுத்த காலத்தில் Intune இல் பதிவான சாதனங்கள், புதியவை முதலில்.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes நிமி';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours ம';
+  }
+
+  @override
+  String get recentCustom => 'தனிப்பயன்';
+
+  @override
+  String get recentCustomLabel => 'மணிநேரம் (1–720)';
+
+  @override
+  String get recentCustomApply => 'காட்டு';
+
+  @override
+  String get recentRefresh => 'புதுப்பி';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'கடந்த $period இல் பதிவானவை: $count';
+  }
+
+  @override
+  String get recentEmpty => 'இந்தக் காலத்தில் எந்தச் சாதனமும் பதிவாகவில்லை.';
+
+  @override
+  String recentTruncated(Object count) {
+    return '$count சாதனங்கள் மட்டுமே படிக்கப்பட்டன. அனைத்துச் சாதனங்களையும் காண குறைவான காலத்தைத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes நிமி முன்';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours ம முன்';
+  }
+
+  @override
+  String get recentComplianceOk => 'இணங்குகிறது';
+
+  @override
+  String get recentComplianceNot => 'இணங்கவில்லை';
+
+  @override
+  String get recentComplianceUnknown => 'இணக்கம் தெரியவில்லை';
+
+  @override
+  String get recentDetailsTitle => 'சாதன விவரங்கள்';
+
+  @override
+  String get recentHardwareLabel => 'வன்பொருள்';
+
+  @override
+  String get recentSystemLabel => 'இயக்க முறைமை';
+
+  @override
+  String get recentEnrolledLabel => 'பதிவுசெய்யப்பட்டது';
+
+  @override
+  String get recentNoAutopilot =>
+      'இந்தச் சாதனம் Windows Autopilot-இல் பதிவு செய்யப்படவில்லை, எனவே Autopilot-இலிருந்து குழு குறிச்சொல்லும் ஒதுக்கப்பட்ட பயனரும் இல்லை.';
+
+  @override
+  String get recentGroupsFailed =>
+      'குழுக்களைப் படிக்க முடியவில்லை. Group.Read.All அனுமதி இல்லாமல் இருக்கலாம் (அமைப்புகள் → புதிய சாதனங்களைக் குழுக்களில் சேர் என்பதைப் பார்க்கவும்).';
 }

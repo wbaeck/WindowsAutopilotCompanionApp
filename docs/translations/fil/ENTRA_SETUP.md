@@ -11,6 +11,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Unang bersyon: mga paraan ng pag-sign in, mga pahintulot, mga naka-save na kredensyal. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock, pahintulot para sa paghahanap ng Intune app, tala sa pahintulot ng group tag. Isinalin sa 30 wika (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Pagsasalin ng gabay sa Ingles, bersyon 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.2.0 ng gabay sa Ingles (pag-enroll ng mga bagong device, mga pahintulot ng grupo). |
 
 Maaaring kumonekta ang app sa isang tenant sa apat na paraan. Piliin ang paraan sa **Mga Setting → Paraan ng authentication**.
 Gumagamit ng sarili ninyong app registration ang mga paraang browser at enterprise app; ang mga paraang code at password ay gumagamit ng
@@ -43,7 +44,14 @@ built-in na public client at hindi nangangailangan ng mga ID.
   `DeviceManagementApps.Read.All` (para lamang sa paghahanap sa **Mga App**), `Device.Read.All`. Magbigay ng admin consent.
 - Kailangan ng naka-sign in na user ng Intune role na maaaring mamahala ng mga Windows Autopilot device. Ang parehong role at ang
   parehong pahintulot (`DeviceManagementServiceConfig.ReadWrite.All`) ay ginagamit upang basahin ang mga group tag na iniaalok ng
-  pahina ng device sa drop-down na **Group Tag** nito (ang mga tag ng lahat ng Autopilot device ng tenant).
+  pahina ng device sa drop-down na **Group Tag** nito (ang mga tag ng lahat ng Autopilot device ng tenant) at upang
+  **mag-enroll ng mga bagong device** (pag-import ng hardware hash gamit ang Autopilot device import).
+- Upang magdagdag ng mga bagong device sa mga grupo sa tab na **I-enroll** (maghanap ng mga grupo, magdagdag ng mga miyembro),
+  kailangan din ng pag-sign in ng mga delegated na pahintulot na `Group.Read.All` at `GroupMember.ReadWrite.All`. Idagdag ang mga ito
+  sa app registration, magbigay ng admin consent, at i-on ang **Mga Setting → Magdagdag ng mga bagong device sa mga grupo**.
+  Naka-off ang switch bilang default dahil hinaharang ng kulang na consent ang pag-sign in sa browser. Dapat pahintulutan ang
+  naka-sign in na user na baguhin ang membership ng mga grupo (halimbawa group owner o isang role gaya ng *Groups Administrator*).
+  Hindi direktang makatanggap ng mga device ang mga grupong may dynamic membership at hindi sila iniaalok.
 
 <a id="device-code"></a>
 
@@ -87,7 +95,8 @@ Companion:
 - Nagsa-sign in ang app gamit ang public na *Microsoft Intune PowerShell* client
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) at humihiling ng mga pahintulot na may consent para dito
   (`https://graph.microsoft.com/.default`). Upang gumamit ng ibang public client, mag-build gamit ang
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Gumagana lamang ang pag-enroll ng mga bagong device sa mga grupo kung may consent
+  para sa client na iyon ang mga pahintulot ng grupo sa itaas.
 - Dapat payagan ng tenant ang app na iyon (consent ng user o admin para sa Intune PowerShell enterprise app) at
   kailangan ng user ng Intune role na maaaring mamahala ng mga Windows Autopilot device.
 - Hindi dapat mangailangan ang account ng MFA, passkey o patakaran ng Conditional Access na humaharang sa flow na ito.
@@ -105,7 +114,8 @@ Kumikilos ang app bilang mismong app registration, nang walang naka-sign in na u
   Magtakda ng maikling expiry at regular itong palitan.
 - **API permissions → Microsoft Graph → Application**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (para lamang sa paghahanap sa **Mga App**),
-  `Device.Read.All`, `User.Read.All`. Magbigay ng admin consent.
+  `Device.Read.All`, `User.Read.All`, at para sa pagdaragdag ng mga bagong device sa mga grupo ang `Group.Read.All` at
+  `GroupMember.ReadWrite.All`. Magbigay ng admin consent.
 - Gumamit ng nakalaang registration na may pinakamababang kinakailangang pahintulot. Nagbibigay ang secret ng access sa buong tenant sa
   sinumang may hawak nito.
 - Hinihiling ng app ang scope na `https://graph.microsoft.com/.default`, kaya eksaktong mga ibinigay na application
@@ -158,3 +168,4 @@ Para sa mga shared o mobile na device, i-on ang **Mga Setting → Proteksyon ng 
 | Di-wasto / nag-expire na ang client secret | AADSTS7000215 / 7000222: ilagay ang value ng secret o gumawa ng bago |
 | Hindi nakita ang Application ID sa tenant na ito | AADSTS700016: suriin ang client ID at tenant |
 | I-enable ang "Allow public client flows" | AADSTS7000218: hindi pinapayagan ng public client ng tenant ang user name at password |
+| Hindi maidagdag ang device sa grupo | Dynamic ang grupo, o hindi ibinigay / hindi hiniling ang `GroupMember.ReadWrite.All` (switch sa mga setting), o maaaring hindi pinapayagan ang user na baguhin ang grupo |

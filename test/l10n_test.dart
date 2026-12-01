@@ -24,6 +24,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:autopilot_companion/data/demo_repository.dart';
+import 'package:autopilot_companion/data/enrollment_queue.dart';
 import 'package:autopilot_companion/data/settings_repository.dart';
 import 'package:autopilot_companion/domain/models.dart';
 import 'package:autopilot_companion/l10n/app_localizations.dart';
@@ -448,6 +449,88 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      testWidgets('$language: enroll tab, scanner, queue and recent tab', (
+        tester,
+      ) async {
+        setSurface(tester, const Size(360, 2800));
+        final repo = DemoRepository();
+        final queue = EnrollmentQueue(
+          repo,
+          pollInterval: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(
+          hostFor(
+            WorkspaceScreen(
+              repository: repo,
+              tenant: tenantA,
+              user: 'Demo',
+              demo: true,
+              queue: queue,
+            ),
+            locale: locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.navEnroll));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.enrollScanButton), findsWidgets);
+        expect(find.text(l10n.enrollStep1Title), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // The scanner in hardware hash mode.
+        await tester.tap(find.text(l10n.enrollScanButton).first);
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.hashWaitingFirst), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        Navigator.of(tester.element(find.byType(ScannerScreen))).pop();
+        await tester.pumpAndSettle();
+
+        // The settings page of a sample device and "add to queue".
+        await tester.tap(find.text(l10n.enrollDemoSample));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.enrollStart), findsOneWidget);
+        expect(find.text('Peter Parker'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text(l10n.enrollStart));
+        await tester.pumpAndSettle();
+        expect(queue.items, hasLength(1));
+        expect(find.text(l10n.enrollQueueTitle), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // The queue page, the start dialog and the finished queue.
+        await tester.tap(find.text(l10n.enrollQueueOpen));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('${l10n.enrollQueueStartAll} (1)'));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.enrollConfirmTitle), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text(l10n.confirmDemo));
+        await tester.pump();
+        for (var i = 0; i < 80 && !queue.allDone; i++) {
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        await tester.pump();
+        expect(find.text(l10n.enrollQueueReadyTitle), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // The recently enrolled devices.
+        tester
+            .state<NavigatorState>(find.byType(Navigator).first)
+            .popUntil((route) => route.isFirst);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.navRecent));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.recentTitle), findsOneWidget);
+        expect(find.text(l10n.recentComplianceOk), findsWidgets);
+        expect(tester.takeException(), isNull);
+
+        // The details of a device.
+        await tester.tap(find.text('CC-BRN-021'));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.recentDetailsTitle), findsOneWidget);
+        expect(find.text('Bern_DE'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
       for (final method in AuthMethod.values) {
         testWidgets('$language: login with ${method.name}', (tester) async {
           SharedPreferences.setMockInitialValues({

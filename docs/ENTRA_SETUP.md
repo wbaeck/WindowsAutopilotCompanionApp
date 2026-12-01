@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version: sign-in methods, permissions, saved credentials. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock, Intune app lookup permission, group tag permission note. Translated into 30 languages (`translations/`). |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Permissions for enrolling new devices (hardware hash import, groups) and the settings switch for the group permissions. |
 
 The app can connect to a tenant in four ways. Choose the method in **Settings → Authentication method**.
 The browser and enterprise app methods use your own app registration; the code and password methods use the
@@ -34,7 +35,14 @@ built-in public client and need no IDs.
   `DeviceManagementApps.Read.All` (only for the **Apps** lookup), `Device.Read.All`. Grant admin consent.
 - The signed-in user needs an Intune role that may manage Windows Autopilot devices. The same role and the
   same permission (`DeviceManagementServiceConfig.ReadWrite.All`) are used to read the group tags that the
-  device page offers in its **Group Tag** drop-down (the tags of all Autopilot devices of the tenant).
+  device page offers in its **Group Tag** drop-down (the tags of all Autopilot devices of the tenant) and to
+  **enroll new devices** (importing the hardware hash with the Autopilot device import).
+- To add new devices to groups in the **Enroll** tab (search groups, add members) the sign-in also needs the delegated
+  permissions `Group.Read.All` and `GroupMember.ReadWrite.All`. Add them to the app registration, grant admin
+  consent, and switch on **Settings → Add new devices to groups**. The switch is off by default because a missing
+  consent blocks the browser sign-in. The signed-in user must be allowed to change the membership of the groups
+  (for example group owner or a role such as *Groups Administrator*). Groups with dynamic membership cannot take devices
+  directly and are not offered.
 
 ## User sign-in with code (MFA)
 
@@ -74,7 +82,8 @@ Companion did:
 - The app signs in with the public *Microsoft Intune PowerShell* client
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) and requests the permissions that are consented for it
   (`https://graph.microsoft.com/.default`). To use another public client, build with
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Enrolling new devices into groups works only when the group permissions
+  above are consented for that client.
 - The tenant must allow that app (user or admin consent for the Intune PowerShell enterprise app) and
   the user needs an Intune role that may manage Windows Autopilot devices.
 - The account must not require MFA, a passkey or a Conditional Access policy that blocks this flow.
@@ -90,7 +99,8 @@ The app acts as the app registration itself, without a signed-in user.
   Set a short expiry and rotate it regularly.
 - **API permissions → Microsoft Graph → Application**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (only for the **Apps** lookup),
-  `Device.Read.All`, `User.Read.All`. Grant admin consent.
+  `Device.Read.All`, `User.Read.All`, and for adding new devices to groups `Group.Read.All` and
+  `GroupMember.ReadWrite.All`. Grant admin consent.
 - Use a dedicated registration with the least privilege. The secret grants tenant-wide access to
   everyone who holds it.
 - The app requests the `https://graph.microsoft.com/.default` scope, so exactly the granted application
@@ -137,3 +147,4 @@ For shared or mobile devices switch on **Settings → App protection → Unlock 
 | Client secret is invalid / expired | AADSTS7000215 / 7000222: enter the secret value or create a new one |
 | Application ID not found in this tenant | AADSTS700016: check the client ID and tenant |
 | Enable "Allow public client flows" | AADSTS7000218: the public client of the tenant does not allow user name and password |
+| The device could not be added to the group | Group is dynamic, or `GroupMember.ReadWrite.All` is not granted / not requested (settings switch), or the user may not change the group |

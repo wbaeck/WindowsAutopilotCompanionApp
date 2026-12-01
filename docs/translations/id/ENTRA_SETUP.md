@@ -10,7 +10,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versi awal: metode masuk, izin, kredensial tersimpan. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kunci aplikasi, izin pencarian aplikasi Intune, catatan izin tag grup. Diterjemahkan ke 30 bahasa (`translations/`). |
 | 1.0.0 (terjemahan) | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan penyiapan bahasa Inggris, versi 1.1.0. |
-
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.2.0 (pendaftaran perangkat baru, izin grup). |
 Aplikasi dapat terhubung ke tenant dengan empat cara. Pilih metodenya di **Pengaturan → Metode autentikasi**.
 Metode browser dan aplikasi enterprise menggunakan pendaftaran aplikasi Anda sendiri; metode kode dan kata sandi menggunakan
 klien publik bawaan dan tidak memerlukan ID.
@@ -40,7 +40,14 @@ klien publik bawaan dan tidak memerlukan ID.
   `DeviceManagementApps.Read.All` (hanya untuk pencarian **Aplikasi**), `Device.Read.All`. Berikan persetujuan admin.
 - Pengguna yang masuk memerlukan peran Intune yang boleh mengelola perangkat Windows Autopilot. Peran yang sama dan
   izin yang sama (`DeviceManagementServiceConfig.ReadWrite.All`) digunakan untuk membaca tag grup yang
-  ditawarkan halaman perangkat di daftar tarik-turun **Tag grup** (tag dari semua perangkat Autopilot di tenant).
+  ditawarkan halaman perangkat di daftar tarik-turun **Tag grup** (tag dari semua perangkat Autopilot di tenant) dan untuk
+  **mendaftarkan perangkat baru** (mengimpor hash perangkat keras dengan impor perangkat Autopilot).
+- Untuk menambahkan perangkat baru ke grup di tab **Pendaftaran** (mencari grup, menambahkan anggota), proses masuk juga memerlukan izin
+  yang didelegasikan `Group.Read.All` dan `GroupMember.ReadWrite.All`. Tambahkan izin tersebut ke pendaftaran aplikasi, berikan
+  persetujuan admin, dan aktifkan **Pengaturan → Tambahkan perangkat baru ke grup**. Sakelar ini nonaktif secara default karena
+  persetujuan yang belum ada memblokir proses masuk melalui browser. Pengguna yang masuk harus diizinkan mengubah keanggotaan grup
+  (misalnya pemilik grup atau peran seperti *Groups Administrator*). Grup dengan keanggotaan dinamis tidak dapat menerima perangkat
+  secara langsung dan tidak ditawarkan.
 
 <a id="device-code"></a>
 ## Masuk pengguna dengan kode (MFA)
@@ -82,7 +89,8 @@ Companion yang asli:
 - Aplikasi masuk dengan klien publik *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) dan meminta izin yang telah disetujui untuknya
   (`https://graph.microsoft.com/.default`). Untuk menggunakan klien publik lain, build dengan
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Pendaftaran perangkat baru ke grup hanya berfungsi jika izin grup
+  di atas telah disetujui untuk klien tersebut.
 - Tenant harus mengizinkan aplikasi tersebut (persetujuan pengguna atau admin untuk aplikasi enterprise Intune PowerShell) dan
   pengguna memerlukan peran Intune yang boleh mengelola perangkat Windows Autopilot.
 - Akun tidak boleh memerlukan MFA, passkey, atau kebijakan Akses Bersyarat yang memblokir alur ini.
@@ -99,7 +107,8 @@ Aplikasi bertindak sebagai pendaftaran aplikasi itu sendiri, tanpa pengguna yang
   Tetapkan masa berlaku yang singkat dan rotasi secara berkala.
 - **Izin API → Microsoft Graph → Aplikasi**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (hanya untuk pencarian **Aplikasi**),
-  `Device.Read.All`, `User.Read.All`. Berikan persetujuan admin.
+  `Device.Read.All`, `User.Read.All`, dan untuk menambahkan perangkat baru ke grup `Group.Read.All` dan
+  `GroupMember.ReadWrite.All`. Berikan persetujuan admin.
 - Gunakan pendaftaran khusus dengan hak akses minimal. Rahasia memberikan akses ke seluruh tenant kepada
   siapa pun yang memegangnya.
 - Aplikasi meminta cakupan `https://graph.microsoft.com/.default`, sehingga tepat izin aplikasi yang
@@ -149,3 +158,4 @@ Untuk perangkat bersama atau seluler, aktifkan **Pengaturan → Perlindungan apl
 | Rahasia klien tidak valid / kedaluwarsa | AADSTS7000215 / 7000222: masukkan nilai rahasia atau buat yang baru |
 | ID aplikasi tidak ditemukan di tenant ini | AADSTS700016: periksa ID klien dan tenant |
 | Aktifkan "Izinkan alur klien publik" | AADSTS7000218: klien publik tenant tidak mengizinkan nama pengguna dan kata sandi |
+| Perangkat tidak dapat ditambahkan ke grup | Grup bersifat dinamis, atau `GroupMember.ReadWrite.All` belum diberikan / tidak diminta (sakelar di pengaturan), atau pengguna tidak boleh mengubah grup tersebut |

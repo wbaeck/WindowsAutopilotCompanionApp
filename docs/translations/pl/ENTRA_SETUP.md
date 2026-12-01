@@ -11,6 +11,7 @@ Oryginał angielski: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Wersja początkowa: metody logowania, uprawnienia, zapisane poświadczenia. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blokada aplikacji, uprawnienie do wyszukiwania aplikacji Intune, uwaga o uprawnieniu dla tagu grupy. Przetłumaczono na 30 języków (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tłumaczenie angielskiego przewodnika w wersji 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Zaktualizowano pod kątem angielskiego przewodnika w wersji 1.2.0 (rejestracja nowych urządzeń, uprawnienia dla grup). |
 
 Aplikacja może połączyć się z dzierżawą na cztery sposoby. Wybierz metodę w **Ustawienia → Metoda uwierzytelniania**.
 Metody przeglądarkowa i aplikacji firmowej używają Twojej własnej rejestracji aplikacji; metody z kodem i hasłem korzystają z
@@ -43,7 +44,14 @@ wbudowanego klienta publicznego i nie wymagają żadnych identyfikatorów.
   `DeviceManagementApps.Read.All` (tylko dla wyszukiwania na karcie **Aplikacje**), `Device.Read.All`. Udziel zgody administratora.
 - Zalogowany użytkownik potrzebuje roli Intune umożliwiającej zarządzanie urządzeniami Windows Autopilot. Ta sama rola i to samo
   uprawnienie (`DeviceManagementServiceConfig.ReadWrite.All`) służą do odczytu tagów grup, które
-  strona urządzenia oferuje na liście rozwijanej **Tag grupy** (tagi wszystkich urządzeń Autopilot w dzierżawie).
+  strona urządzenia oferuje na liście rozwijanej **Tag grupy** (tagi wszystkich urządzeń Autopilot w dzierżawie) oraz do
+  **rejestracji nowych urządzeń** (import skrótu sprzętowego za pomocą importu urządzeń Autopilot).
+- Aby dodawać nowe urządzenia do grup na karcie **Rejestracja** (wyszukiwanie grup, dodawanie członków), logowanie wymaga także delegowanych
+  uprawnień `Group.Read.All` i `GroupMember.ReadWrite.All`. Dodaj je do rejestracji aplikacji, udziel zgody
+  administratora i włącz **Ustawienia → Dodaj nowe urządzenia do grup**. Przełącznik jest domyślnie wyłączony, ponieważ brak
+  zgody blokuje logowanie w przeglądarce. Zalogowany użytkownik musi mieć prawo zmieniać członkostwo w grupach
+  (na przykład właściciel grupy lub rola, taka jak *Groups Administrator*). Grupy z członkostwem dynamicznym nie mogą bezpośrednio przyjmować urządzeń
+  i nie są oferowane.
 
 <a id="code-mfa"></a>
 
@@ -87,7 +95,8 @@ Companion:
 - Aplikacja loguje się za pomocą publicznego klienta *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) i żąda uprawnień, na które udzielono dla niego zgody
   (`https://graph.microsoft.com/.default`). Aby użyć innego klienta publicznego, skompiluj aplikację z opcją
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Rejestracja nowych urządzeń w grupach działa tylko wtedy, gdy powyższe uprawnienia dla grup
+  mają zgodę dla tego klienta.
 - Dzierżawa musi zezwalać na tę aplikację (zgoda użytkownika lub administratora dla aplikacji przedsiębiorstwa Intune PowerShell), a
   użytkownik potrzebuje roli Intune umożliwiającej zarządzanie urządzeniami Windows Autopilot.
 - Konto nie może wymagać MFA, klucza dostępu (passkey) ani zasad dostępu warunkowego blokujących ten przepływ.
@@ -105,7 +114,8 @@ Aplikacja działa jako sama rejestracja aplikacji, bez zalogowanego użytkownika
   Ustaw krótki okres ważności i regularnie go rotuj.
 - **Uprawnienia interfejsu API → Microsoft Graph → Aplikacji**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (tylko dla wyszukiwania na karcie **Aplikacje**),
-  `Device.Read.All`, `User.Read.All`. Udziel zgody administratora.
+  `Device.Read.All`, `User.Read.All` oraz, do dodawania nowych urządzeń do grup, `Group.Read.All` i
+  `GroupMember.ReadWrite.All`. Udziel zgody administratora.
 - Użyj dedykowanej rejestracji z najmniejszymi uprawnieniami. Wpis tajny zapewnia dostęp do całej dzierżawy
   każdemu, kto go posiada.
 - Aplikacja żąda zakresu `https://graph.microsoft.com/.default`, więc obowiązują dokładnie te uprawnienia aplikacji,
@@ -158,3 +168,4 @@ Na urządzeniach współdzielonych lub mobilnych włącz **Ustawienia → Ochron
 | Wpis tajny klienta jest nieprawidłowy / wygasł | AADSTS7000215 / 7000222: wprowadź wartość wpisu tajnego lub utwórz nowy |
 | Nie znaleziono identyfikatora aplikacji w tej dzierżawie | AADSTS700016: sprawdź identyfikator klienta i dzierżawę |
 | Włącz „Zezwalaj na publiczne przepływy klienta” | AADSTS7000218: publiczny klient dzierżawy nie zezwala na nazwę użytkownika i hasło |
+| Nie można dodać urządzenia do grupy | Grupa jest dynamiczna, albo `GroupMember.ReadWrite.All` nie ma zgody / nie jest żądane (przełącznik w ustawieniach), albo użytkownik nie może zmieniać tej grupy |

@@ -10,6 +10,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | İlk sürüm: oturum açma yöntemleri, izinler, kayıtlı kimlik bilgileri. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Uygulama kilidi, Intune uygulama araması izni, grup etiketi izni notu. 30 dile çevrildi (`translations/`). |
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.1.0 sürümünün çevirisi. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.2.0 sürümüne göre güncellendi (yeni cihazları kaydetme, grup izinleri). |
 
 Uygulama bir kiracıya dört yolla bağlanabilir. Yöntemi **Ayarlar → Kimlik doğrulama yöntemi** bölümünden seçin.
 Tarayıcı ve kurumsal uygulama yöntemleri kendi uygulama kaydınızı kullanır; kod ve parola yöntemleri
@@ -40,7 +41,14 @@ yerleşik genel istemciyi kullanır ve kimlik gerektirmez.
   `DeviceManagementApps.Read.All` (yalnızca **Uygulamalar** araması için), `Device.Read.All`. Yönetici onayı verin.
 - Oturum açan kullanıcının Windows Autopilot cihazlarını yönetebilen bir Intune rolüne sahip olması gerekir. Cihaz sayfasının
   **Grup etiketi** açılır listesinde sunulan grup etiketlerini (kiracıdaki tüm Autopilot cihazlarının etiketleri) okumak için de
-  aynı rol ve aynı izin (`DeviceManagementServiceConfig.ReadWrite.All`) kullanılır.
+  aynı rol ve aynı izin (`DeviceManagementServiceConfig.ReadWrite.All`) kullanılır ve **yeni cihazları kaydetmek** için
+  (donanım karmasını Autopilot cihaz içe aktarmasıyla içe aktarmak) de.
+- **Kayıt** sekmesinde yeni cihazları gruplara eklemek (grupları aramak, üye eklemek) için oturum açma ayrıca
+  `Group.Read.All` ve `GroupMember.ReadWrite.All` temsilci izinlerine ihtiyaç duyar. Bunları uygulama kaydına ekleyin, yönetici
+  onayı verin ve **Ayarlar → Yeni cihazları gruplara ekle** anahtarını açın. Eksik bir onay tarayıcı ile oturum açmayı
+  engelleyeceği için anahtar varsayılan olarak kapalıdır. Oturum açan kullanıcının grupların üyeliğini değiştirebilmesi gerekir
+  (örneğin grup sahibi veya *Groups Administrator* gibi bir rol). Dinamik üyeliği olan gruplar cihazları
+  doğrudan alamaz ve sunulmaz.
 
 <a id="sign-in-code"></a>
 ## Kodla kullanıcı oturumu (MFA)
@@ -82,7 +90,8 @@ Companion’ın yaptığını yapar:
 - Uygulama genel *Microsoft Intune PowerShell* istemcisiyle
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) oturum açar ve bu istemci için onaylanmış izinleri ister
   (`https://graph.microsoft.com/.default`). Başka bir genel istemci kullanmak için
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>` ile derleyin.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>` ile derleyin. Yeni cihazları gruplara kaydetme, yalnızca yukarıdaki grup izinleri
+  o istemci için onaylanmışsa çalışır.
 - Kiracının bu uygulamaya izin vermesi (Intune PowerShell kurumsal uygulaması için kullanıcı veya yönetici onayı) ve
   kullanıcının Windows Autopilot cihazlarını yönetebilen bir Intune rolüne sahip olması gerekir.
 - Hesap MFA, geçiş anahtarı (passkey) veya bu akışı engelleyen bir Koşullu Erişim ilkesi gerektirmemelidir.
@@ -99,7 +108,8 @@ Uygulama, oturum açmış bir kullanıcı olmadan uygulama kaydının kendisi ol
   Kısa bir son kullanma süresi belirleyin ve düzenli olarak yenileyin.
 - **API izinleri → Microsoft Graph → Uygulama izinleri**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (yalnızca **Uygulamalar** araması için),
-  `Device.Read.All`, `User.Read.All`. Yönetici onayı verin.
+  `Device.Read.All`, `User.Read.All` ve yeni cihazları gruplara eklemek için `Group.Read.All` ile
+  `GroupMember.ReadWrite.All`. Yönetici onayı verin.
 - En az ayrıcalıklı, ayrılmış bir kayıt kullanın. Gizli anahtar, ona sahip olan herkese kiracı genelinde
   erişim sağlar.
 - Uygulama `https://graph.microsoft.com/.default` kapsamını ister; bu nedenle tam olarak verilen uygulama
@@ -149,3 +159,4 @@ Paylaşılan veya mobil cihazlarda **Ayarlar → Uygulama koruması → Biyometr
 | İstemci gizli anahtarı geçersiz / süresi dolmuş | AADSTS7000215 / 7000222: gizli anahtar değerini girin veya yenisini oluşturun |
 | Uygulama kimliği bu kiracıda bulunamadı | AADSTS700016: istemci kimliğini ve kiracıyı kontrol edin |
 | "Genel istemci akışlarına izin ver" seçeneğini etkinleştirin | AADSTS7000218: kiracının genel istemcisi kullanıcı adı ve paroladan oturum açmaya izin vermiyor |
+| Cihaz gruba eklenemedi | Grup dinamik, ya da `GroupMember.ReadWrite.All` verilmemiş / istenmemiş (ayarlar anahtarı), ya da kullanıcı grubu değiştirme yetkisine sahip değil |

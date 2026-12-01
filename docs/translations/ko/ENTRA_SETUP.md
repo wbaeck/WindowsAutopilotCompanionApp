@@ -10,6 +10,8 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | 최초 버전: 로그인 방법, 권한, 저장된 자격 증명. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | 앱 잠금, Intune 앱 조회 권한, 그룹 태그 권한 참고 사항. 30개 언어로 번역됨(`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | 영어 문서 버전 1.1.0의 번역. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | 새 디바이스 등록(하드웨어 해시 가져오기, 그룹)에 필요한 권한과 그룹 권한용 설정 스위치. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | 영어 가이드 버전 1.2.0에 맞게 업데이트됨(새 디바이스 등록, 그룹 권한). |
 
 앱은 네 가지 방법으로 테넌트에 연결할 수 있습니다. 방법은 **설정 → 인증 방법**에서 선택합니다.
 브라우저 및 엔터프라이즈 앱 방법은 사용자 고유의 앱 등록을 사용하며, 코드 및 암호 방법은
@@ -40,7 +42,13 @@
   `DeviceManagementApps.Read.All`(**앱** 조회에만 해당), `Device.Read.All`. 관리자 동의를 부여합니다.
 - 로그인한 사용자에게는 Windows Autopilot 디바이스를 관리할 수 있는 Intune 역할이 필요합니다. 디바이스 페이지의
   **그룹 태그** 드롭다운에 표시되는 그룹 태그(테넌트의 모든 Autopilot 디바이스의 태그)를 읽을 때도
-  같은 역할과 같은 권한(`DeviceManagementServiceConfig.ReadWrite.All`)이 사용됩니다.
+  같은 역할과 같은 권한(`DeviceManagementServiceConfig.ReadWrite.All`)이 사용되며, **새 디바이스를 등록**할 때
+  (Autopilot 디바이스 가져오기로 하드웨어 해시를 가져올 때)도 사용됩니다.
+- **등록** 탭에서 새 디바이스를 그룹에 추가하려면(그룹 검색, 멤버 추가) 로그인에 위임된 권한
+  `Group.Read.All` 및 `GroupMember.ReadWrite.All`도 필요합니다. 앱 등록에 추가하고, 관리자 동의를 부여한 다음
+  **설정 → 새 디바이스를 그룹에 추가**를 켭니다. 동의가 없으면 브라우저 로그인이 차단되므로 이 스위치는 기본적으로
+  꺼져 있습니다. 로그인한 사용자는 그룹의 멤버십을 변경할 수 있어야 합니다(예: 그룹 소유자 또는
+  *그룹 관리자*와 같은 역할). 동적 멤버십 그룹은 디바이스를 직접 받을 수 없으므로 표시되지 않습니다.
 
 <a id="devicecode"></a>
 ## 코드를 사용한 사용자 로그인(MFA)
@@ -82,7 +90,8 @@ Companion과 동일하게 동작합니다.
 - 앱은 퍼블릭 *Microsoft Intune PowerShell* 클라이언트
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`)로 로그인하고 해당 클라이언트에 동의된 권한
   (`https://graph.microsoft.com/.default`)을 요청합니다. 다른 퍼블릭 클라이언트를 사용하려면
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`로 빌드하십시오.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`로 빌드하십시오. 새 디바이스를 그룹에 등록하는 기능은 위의 그룹 권한이
+  해당 클라이언트에 동의된 경우에만 작동합니다.
 - 테넌트에서 해당 앱을 허용해야 하며(Intune PowerShell 엔터프라이즈 앱에 대한 사용자 또는 관리자 동의),
   사용자에게는 Windows Autopilot 디바이스를 관리할 수 있는 Intune 역할이 필요합니다.
 - 계정에 MFA, 패스키 또는 이 흐름을 차단하는 조건부 액세스 정책이 필요하지 않아야 합니다.
@@ -99,7 +108,8 @@ Companion과 동일하게 동작합니다.
   만료 기간을 짧게 설정하고 정기적으로 교체하십시오.
 - **API 권한 → Microsoft Graph → 애플리케이션 권한**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All`(**앱** 조회에만 해당),
-  `Device.Read.All`, `User.Read.All`. 관리자 동의를 부여합니다.
+  `Device.Read.All`, `User.Read.All`, 그리고 새 디바이스를 그룹에 추가하려면 `Group.Read.All` 및
+  `GroupMember.ReadWrite.All`. 관리자 동의를 부여합니다.
 - 최소 권한이 부여된 전용 등록을 사용하십시오. 암호는 이를 보유한 모든 사람에게 테넌트 전체에 대한
   액세스 권한을 부여합니다.
 - 앱은 `https://graph.microsoft.com/.default` 범위를 요청하므로 부여된 애플리케이션 권한만 정확히
@@ -149,3 +159,4 @@ Companion과 동일하게 동작합니다.
 | 클라이언트 암호가 올바르지 않거나 만료됨 | AADSTS7000215 / 7000222: 암호 값을 입력하거나 새로 만들기 |
 | 이 테넌트에서 애플리케이션 ID를 찾을 수 없음 | AADSTS700016: 클라이언트 ID와 테넌트 확인 |
 | “퍼블릭 클라이언트 흐름 허용”을 사용하도록 설정 | AADSTS7000218: 테넌트의 퍼블릭 클라이언트에서 사용자 이름과 암호가 허용되지 않음 |
+| 디바이스를 그룹에 추가할 수 없음 | 그룹이 동적이거나, `GroupMember.ReadWrite.All`이 부여되지 않았거나 요청되지 않았거나(설정 스위치), 사용자에게 그룹을 변경할 권한이 없음 |

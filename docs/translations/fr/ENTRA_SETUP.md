@@ -10,6 +10,7 @@ Version originale en anglais : [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Version initiale : méthodes de connexion, autorisations, identifiants enregistrés. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Verrouillage de l’application, autorisation pour la recherche d’applications Intune, remarque sur l’autorisation de la balise de groupe. Traduit en 30 langues (`translations/`). |
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du guide anglais, version 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mise à jour pour la version 1.2.0 du guide anglais (inscription de nouveaux appareils, autorisations de groupe). |
 
 L’application peut se connecter à un locataire de quatre façons. Choisissez la méthode dans **Paramètres → Méthode d’authentification**.
 Les méthodes par navigateur et par application d’entreprise utilisent votre propre inscription d’application ; les méthodes par code et par mot de passe utilisent le
@@ -40,7 +41,14 @@ client public intégré et n’ont besoin d’aucun ID.
   `DeviceManagementApps.Read.All` (uniquement pour la recherche dans **Applications**), `Device.Read.All`. Accordez le consentement administrateur.
 - L’utilisateur connecté a besoin d’un rôle Intune autorisé à gérer les appareils Windows Autopilot. Le même rôle et la
   même autorisation (`DeviceManagementServiceConfig.ReadWrite.All`) sont utilisés pour lire les balises de groupe que la
-  page de l’appareil propose dans sa liste déroulante **Balise de groupe** (les balises de tous les appareils Autopilot du locataire).
+  page de l’appareil propose dans sa liste déroulante **Balise de groupe** (les balises de tous les appareils Autopilot du locataire) et pour
+  **inscrire de nouveaux appareils** (importation du hachage matériel avec l’importation d’appareils Autopilot).
+- Pour ajouter de nouveaux appareils à des groupes dans l’onglet **Inscrire** (rechercher des groupes, ajouter des membres), la connexion a aussi besoin des
+  autorisations déléguées `Group.Read.All` et `GroupMember.ReadWrite.All`. Ajoutez-les à l’inscription d’application, accordez le
+  consentement administrateur et activez **Paramètres → Ajouter de nouveaux appareils aux groupes**. Le commutateur est désactivé par défaut, car un
+  consentement manquant bloque la connexion par navigateur. L’utilisateur connecté doit avoir le droit de modifier l’appartenance aux groupes
+  (par exemple propriétaire du groupe ou rôle tel que *Administrateur de groupes*). Les groupes à appartenance dynamique ne peuvent pas recevoir
+  directement des appareils et ne sont pas proposés.
 
 <a id="sec-code"></a>
 ## Connexion utilisateur avec un code (MFA)
@@ -82,7 +90,8 @@ Companion d’origine :
 - L’application se connecte avec le client public *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) et demande les autorisations qui ont fait l’objet d’un consentement pour celui-ci
   (`https://graph.microsoft.com/.default`). Pour utiliser un autre client public, compilez avec
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. L’inscription de nouveaux appareils dans des groupes ne fonctionne que si les autorisations de groupe
+  ci-dessus ont fait l’objet d’un consentement pour ce client.
 - Le locataire doit autoriser cette application (consentement de l’utilisateur ou de l’administrateur pour l’application d’entreprise Intune PowerShell) et
   l’utilisateur a besoin d’un rôle Intune autorisé à gérer les appareils Windows Autopilot.
 - Le compte ne doit pas exiger MFA, une clé d’accès (passkey) ni une stratégie Conditional Access qui bloque ce flux.
@@ -99,7 +108,8 @@ L’application agit en tant qu’inscription d’application elle-même, sans u
   Définissez une durée de validité courte et renouvelez-le régulièrement.
 - **Autorisations de l’API → Microsoft Graph → Application** : `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (uniquement pour la recherche dans **Applications**),
-  `Device.Read.All`, `User.Read.All`. Accordez le consentement administrateur.
+  `Device.Read.All`, `User.Read.All`, et pour ajouter de nouveaux appareils à des groupes `Group.Read.All` et
+  `GroupMember.ReadWrite.All`. Accordez le consentement administrateur.
 - Utilisez une inscription dédiée avec le moindre privilège. Le secret donne un accès à l’échelle du locataire à
   quiconque le détient.
 - L’application demande l’étendue `https://graph.microsoft.com/.default`, de sorte que s’appliquent exactement les autorisations
@@ -149,3 +159,4 @@ Pour les appareils partagés ou mobiles, activez **Paramètres → Protection de
 | Le secret client n’est pas valide / a expiré | AADSTS7000215 / 7000222 : saisissez la valeur du secret ou créez-en un nouveau |
 | ID d’application introuvable dans ce locataire | AADSTS700016 : vérifiez l’ID client et le locataire |
 | Activez « Autoriser les flux de client public » | AADSTS7000218 : le client public du locataire n’autorise pas le nom d’utilisateur et le mot de passe |
+| L’appareil n’a pas pu être ajouté au groupe | Le groupe est dynamique, ou `GroupMember.ReadWrite.All` n’est pas accordée / pas demandée (commutateur dans les paramètres), ou l’utilisateur n’a pas le droit de modifier le groupe |

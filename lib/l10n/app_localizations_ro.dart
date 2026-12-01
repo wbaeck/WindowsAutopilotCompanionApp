@@ -1207,4 +1207,491 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Creare etichetă';
+
+  @override
+  String get navEnroll => 'Înrolare';
+
+  @override
+  String get enrollTitle => 'Înrolați dispozitive noi';
+
+  @override
+  String get enrollIntro =>
+      'Înregistrați un dispozitiv nou în Windows Autopilot cu hash-ul hardware, ca în Get-WindowsAutopilotInfo -Online, și așteptați până când totul este gata.';
+
+  @override
+  String get enrollGuideTitle => 'Pas cu pas';
+
+  @override
+  String get enrollStep1Title =>
+      'Deschideți o fereastră de comandă pe dispozitivul nou';
+
+  @override
+  String get enrollStep1Body =>
+      'În timpul configurării Windows (OOBE) apăsați Shift+F10, apoi tastați powershell și apăsați Enter. Pe un dispozitiv deja pornit, deschideți Windows PowerShell ca administrator.';
+
+  @override
+  String get enrollStep2Title => 'Instalați scriptul';
+
+  @override
+  String get enrollStep2Body =>
+      'Rulați această comandă. Ea instalează versiunea comunității a scriptului Get-WindowsAutopilotInfo, care poate afișa hash-ul hardware sub formă de coduri QR.';
+
+  @override
+  String get enrollStep3Title => 'Generați hash-ul hardware';
+
+  @override
+  String get enrollStep3Body =>
+      'Rulați scriptul cu -QRCode. Acesta citește hash-ul hardware și îl afișează ca o serie de coduri QR pe ecranul dispozitivului nou. Eticheta de grup, utilizatorul principal, numele dispozitivului și grupurile sunt parametri opționali; le puteți alege și în aplicație.';
+
+  @override
+  String get enrollStep4Title => 'Scanați hash-ul hardware';
+
+  @override
+  String get enrollStep4Body =>
+      'Atingeți „Scanare hash hardware” și îndreptați camera spre codurile QR. Ordinea nu contează. Puteți importa și fișierul CSV din Get-WindowsAutopilotInfo sau puteți lipi textul acestuia.';
+
+  @override
+  String get enrollStep5Title =>
+      'Atribuiți eticheta de grup, utilizatorul principal și grupurile';
+
+  @override
+  String get enrollStep5Body =>
+      'Verificați ce au furnizat codurile QR și alegeți eticheta de grup, utilizatorul principal și grupurile dispozitivului nou. Apoi adăugați dispozitivul în coadă. Repetați pașii 3–5 pentru fiecare dispozitiv suplimentar.';
+
+  @override
+  String get enrollStep6Title => 'Porniți coada și așteptați finalizarea';
+
+  @override
+  String get enrollStep6Body =>
+      'Porniți coada. Aplicația importă toate dispozitivele în același timp, așteaptă până când sunt înregistrate și aplică alegerile dumneavoastră. Coada afișează starea fiecărui dispozitiv. Puteți omite așteptarea sau părăsi pagina; înrolările continuă cât timp aplicația rămâne deschisă. De obicei durează câteva minute.';
+
+  @override
+  String get enrollStep7Title => 'Reporniți și continuați cu Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Când coada indică faptul că un dispozitiv este gata, reporniți-l și continuați cu implementarea Autopilot.';
+
+  @override
+  String get enrollCopy => 'Copiere';
+
+  @override
+  String get enrollCopied => 'Copiat în clipboard.';
+
+  @override
+  String get enrollScanButton => 'Scanare hash hardware';
+
+  @override
+  String get enrollDemoSample => 'Folosiți un hash hardware exemplu (demo)';
+
+  @override
+  String get hashScanTitle => 'Scanare hash hardware';
+
+  @override
+  String get hashScanNotice =>
+      'Îndreptați camera spre codurile QR de pe dispozitivul nou. Fiecare cod este o parte a hash-ului hardware. Ordinea nu contează, iar codurile repetate sunt ignorate.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Partea $received din $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Se așteaptă primul cod …';
+
+  @override
+  String get hashImportCsv => 'Import fișier CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'Fișier CSV sau text';
+
+  @override
+  String get hashManualHint =>
+      'Sau lipiți textul CSV din Get-WindowsAutopilotInfo ori textul unui cod.';
+
+  @override
+  String get hashManualLabel => 'Date hash hardware';
+
+  @override
+  String get enrollNewDeviceTitle => 'Dispozitiv nou';
+
+  @override
+  String get enrollSerialLabel => 'Număr de serie';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hash hardware: $length caractere';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Alegeți ce primește dispozitivul. Toate acestea sunt opționale. Valorile din codurile QR sunt deja completate.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Nume planificat al dispozitivului: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Eticheta de grup „$tag” din codurile QR nu este încă utilizată în acest chiriaș.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Verificare etichetă nouă';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Negăsite în acest chiriaș, alegeți din nou: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Utilizator principal';
+
+  @override
+  String get enrollUserNone => 'Fără utilizator principal';
+
+  @override
+  String get enrollGroupsTitle => 'Grupuri';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Dispozitivul este adăugat la aceste grupuri de securitate după înregistrare. Grupurile cu membri dinamici nu sunt oferite.';
+
+  @override
+  String get enrollNoGroups => 'Niciun grup selectat';
+
+  @override
+  String get enrollAddGroup => 'Adăugare grup';
+
+  @override
+  String get enrollRemoveGroup => 'Eliminare grup';
+
+  @override
+  String get groupPickerTitle => 'Căutare grupuri în chiriaș';
+
+  @override
+  String get groupPickerLabel => 'Nume grup (prefix)';
+
+  @override
+  String get groupPickerLimit =>
+      'Cel mult 25 de rezultate. Rafinați căutarea dacă este nevoie.';
+
+  @override
+  String get enrollStart => 'Adăugare în coadă';
+
+  @override
+  String get enrollConfirmTitle => 'Porniți înrolarea?';
+
+  @override
+  String get enrollConfirmAction => 'Pornire';
+
+  @override
+  String get enrollStepCheck =>
+      'Verificarea că dispozitivul nu este încă înregistrat';
+
+  @override
+  String get enrollStepImport => 'Importul hash-ului hardware';
+
+  @override
+  String get enrollStepRegister => 'Așteptarea înregistrării Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Setarea etichetei de grup și a numelui planificat';
+
+  @override
+  String get enrollStepUser => 'Atribuirea utilizatorului principal';
+
+  @override
+  String get enrollStepGroups => 'Adăugarea dispozitivului în grupuri';
+
+  @override
+  String get enrollStepProfile => 'Așteptarea profilului de implementare';
+
+  @override
+  String get enrollStatusWaiting => 'În așteptare';
+
+  @override
+  String get enrollStatusRunning => 'În curs';
+
+  @override
+  String get enrollStatusDone => 'Gata';
+
+  @override
+  String get enrollStatusFailed => 'Eșuat';
+
+  @override
+  String get enrollStatusSkipped => 'Omis';
+
+  @override
+  String get enrollSkipWait => 'Nu mai aștepta';
+
+  @override
+  String get enrollIncompleteTitle => 'Înrolare finalizată cu probleme';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Deschideți dispozitivele care necesită atenție și verificați pașii marcați ca eșuați. Un dispozitiv poate fi totuși înregistrat; restul îl puteți finaliza pe pagina dispozitivului.';
+
+  @override
+  String get enrollOpenDevice => 'Deschidere pagină dispozitiv';
+
+  @override
+  String get enrollWaitAgain => 'Așteptare profil din nou';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Acestea nu sunt date de hash hardware din Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Numărul de serie din datele hash hardware lipsește sau este nevalid.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Hash-ul hardware este incomplet sau nu sunt date Base64 valide.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Acest cod QR nu este o parte validă a unui hash hardware.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Părțile scanate nu se potrivesc. Scanați seria din nou de la început.';
+
+  @override
+  String get msgNoGroupsFound => 'Nu s-au găsit grupuri.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Un dispozitiv cu numărul de serie $serial este deja înregistrat în Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft a respins hash-ul hardware: $error (cod $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'A durat prea mult. Importul poate fi totuși finalizat în fundal; verificați lista de dispozitive mai târziu.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Dispozitivul nu a putut fi adăugat în grupul „$group”. Grupurile dinamice nu pot primi membri direct.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Obiectul de dispozitiv Entra nu există încă, deci nu a putut fi atribuit niciun grup.   Adăugați grupurile mai târziu.';
+
+  @override
+  String get groupAccessTitle => 'Adăugare dispozitive noi în grupuri';
+
+  @override
+  String get groupAccessBody =>
+      'Autentificarea prin browser solicită suplimentar permisiunile Group.Read.All și GroupMember.ReadWrite.All. Acestea necesită consimțământul administratorului; fără el, autentificarea este blocată. Celelalte metode de autentificare folosesc permisiunile înregistrării aplicației.';
+
+  @override
+  String get navRecent => 'Recente';
+
+  @override
+  String get enrollQueueTitle => 'Coada de înrolare';
+
+  @override
+  String get enrollQueueIntro =>
+      'Scanați mai multe dispozitive și adăugați-le în coadă, apoi porniți-le pe toate deodată. Dispozitivele sunt înrolate în paralel, iar aici vedeți starea fiecărui dispozitiv.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Coada este goală. Scanați un dispozitiv și adăugați-l în coadă.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial a fost adăugat în coadă.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Deschidere coadă';
+
+  @override
+  String get enrollQueueStartAll => 'Pornire toate';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Dispozitive de pornit: $count.\n\nHash-urile hardware sunt importate în Windows Autopilot al acestui tenant, iar dispozitivele sunt înrolate în paralel (cel mult $parallel în același timp). Aplicația trebuie să rămână deschisă până la finalizarea înrolărilor.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Așteptarea profilului de implementare';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Când este dezactivat, un dispozitiv este considerat finalizat imediat ce este înregistrat și alegerile dumneavoastră sunt aplicate, fără a aștepta profilul de implementare. Se aplică înrolărilor care pornesc ulterior.';
+
+  @override
+  String get enrollSkipWaitAll => 'Nu mai aștepta (toate dispozitivele)';
+
+  @override
+  String get enrollQueueRemove => 'Eliminare din coadă';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Eliminați acest dispozitiv din coadă?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial este eliminat din coadă. O înrolare în curs este oprită. Un dispozitiv deja importat rămâne înregistrat în Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Eliminare';
+
+  @override
+  String get enrollQueueClear => 'Eliminare toate';
+
+  @override
+  String get enrollQueueClearTitle =>
+      'Eliminați toate dispozitivele din coadă?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Dispozitive în coadă: $count. Înrolările în curs sunt oprite. Dispozitivele deja importate rămân înregistrate în Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Toate dispozitivele sunt gata';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Reporniți acum dispozitivele noi (în PowerShell: Restart-Computer, în fereastra de comandă: shutdown /r /t 0) și continuați cu implementarea Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Puteți părăsi această pagină. Înrolările continuă cât timp aplicația rămâne deschisă.';
+
+  @override
+  String get enrollStateQueued => 'În coadă';
+
+  @override
+  String get enrollStateRunning => 'În curs';
+
+  @override
+  String get enrollStateReady => 'Gata';
+
+  @override
+  String get enrollStateRegistered => 'Înregistrat';
+
+  @override
+  String get enrollStateAttention => 'Necesită atenție';
+
+  @override
+  String get enrollStateFailed => 'Eșuat';
+
+  @override
+  String get enrollStateStopped => 'Oprit';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Pasul $step din $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Reporniți dispozitivul (PowerShell: Restart-Computer) și continuați cu Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Înregistrat și configurat. Profilul de implementare nu a fost așteptat.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Dispozitivul $serial este deja în coadă.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Introduceți un număr întreg de ore între 1 și 720.';
+
+  @override
+  String get recentTitle => 'Dispozitive înrolate recent';
+
+  @override
+  String get recentIntro =>
+      'Dispozitive înrolate în Intune în perioada aleasă, cele mai noi primele.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get recentCustom => 'Personalizat';
+
+  @override
+  String get recentCustomLabel => 'Ore (1–720)';
+
+  @override
+  String get recentCustomApply => 'Afișare';
+
+  @override
+  String get recentRefresh => 'Reîmprospătare';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Înrolate în ultimele $period: $count';
+  }
+
+  @override
+  String get recentEmpty =>
+      'Niciun dispozitiv nu s-a înrolat în această perioadă.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Au fost citite doar $count dispozitive. Alegeți o perioadă mai scurtă pentru a vedea toate dispozitivele.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return 'acum $minutes min';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return 'acum $hours h';
+  }
+
+  @override
+  String get recentComplianceOk => 'Conform';
+
+  @override
+  String get recentComplianceNot => 'Neconform';
+
+  @override
+  String get recentComplianceUnknown => 'Conformitate necunoscută';
+
+  @override
+  String get recentDetailsTitle => 'Detalii dispozitiv';
+
+  @override
+  String get recentHardwareLabel => 'Hardware';
+
+  @override
+  String get recentSystemLabel => 'Sistem de operare';
+
+  @override
+  String get recentEnrolledLabel => 'Înrolat';
+
+  @override
+  String get recentNoAutopilot =>
+      'Acest dispozitiv nu este înregistrat în Windows Autopilot, deci nu are etichetă de grup și nici utilizator atribuit din Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Grupurile nu au putut fi citite. Probabil lipsește permisiunea Group.Read.All (consultați Setări → Adăugare dispozitive noi în grupuri).';
 }

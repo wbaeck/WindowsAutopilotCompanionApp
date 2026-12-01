@@ -14,6 +14,9 @@
 | Sürüm | Tarih | Yazar | Değişiklik |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.4.0 sürümünün çevirisi. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kayıt sekmesi için güncellendi, İngilizce kılavuzun 1.5.0 sürümü. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kayıt kuyruğu: birkaç cihazı tarama, birlikte başlatma, cihaz başına durum, beklemeyi atlama, cihazları kaldırma (bölüm 5.2, ekran görüntüleri 33–38); son 30 dakika ile 24 saat arasında veya özel saat sayısında kaydolan cihazları gösteren yeni Son sekmesi (bölüm 5.3, ekran görüntüleri 39–40); demo kullanıcısı Peter Parker (peter@contoso.com) ve grup etiketi Bern_DE; İngilizce kılavuzun 1.6.0 sürümü. |
+| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Son sekmesi: bir cihaza dokunarak grup etiketini, atanan kullanıcıyı ve gruplarını görme (bölüm 5.3, ekran görüntüsü 41); İngilizce kılavuzun 1.7.0 sürümü. |
 
 Ekran görüntüleri, aksi belirtilmedikçe telefondaki İngilizce arayüzü gösterir. Ekran görüntüleri uygulamanın kendisinden
 oluşturulur (`tool/generate_manual_screenshots.ps1`), bu nedenle geçerli sürümle eşleşir.
@@ -81,6 +84,7 @@ uygulamasının işlevlerini devralır. “–” işareti, işlevin o kaynakta 
 | Kullanıcıyı atama, değiştirme veya kaldırma | ✔ | ✔ | ✔ |
 | Intune / Entra cihaz ayrıntılarını gösterme | – | ✔ | ✔ |
 | Bir Intune uygulamasını kimliğiyle arama (ESP sorun giderme) | – | ✔ | ✔ ([5.1](#sec-5-1)), ayrıca ada göre |
+| Yeni bir cihazı (donanım karması) grup etiketi, kullanıcı ve gruplarla kaydetme | yalnızca `Get-WindowsAutopilotInfo -Online` betiği | – | ✔ ([5.2](#sec-5-2)), QR kodlarıyla, tamamlanana kadar bekler |
 | Tek kod tabanından Android, iOS ve Windows | Xamarin (artık desteklenmiyor) | Power Apps | ✔ Flutter |
 | Uygulama kilidi, 30 dil, çevrimdışı demo | – | – | ✔ |
 
@@ -181,7 +185,9 @@ Ayarları, oturum açma sayfasındaki dişli simgesiyle (veya *Kimlik doğrulama
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Kimlik doğrulama yöntemi** – dört yöntemden birini seçin. Seçim hemen kaydedilir ve oturum açma
-sayfasında kullanılır. Bazı yöntemler, örneğin Microsoft’un parolaları önermediği gibi, bir ipucu gösterir.
+sayfasında kullanılır. Bazı yöntemler, örneğin Microsoft’un parolaları önermediği gibi, bir ipucu gösterir. Tarayıcı ile oturum açmada
+**Yeni cihazları gruplara ekle** anahtarı ayrıca `Group.Read.All` ve
+`GroupMember.ReadWrite.All` izinlerini ister (yönetici onayı gerekir; varsayılan olarak kapalıdır, böylece mevcut oturum açmalar çalışmaya devam eder).
 
 **Kimlik bilgileri**
 
@@ -239,7 +245,8 @@ Oturum açtıktan sonra çalışma alanı, kiracınızın Autopilot cihazların�
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Çalışma alanının üç sekmesi vardır: **Çalışma alanı** (cihazlar), **Uygulamalar** (uygulama araması, aşağıya bakın) ve **Bağlantı**.
+Çalışma alanının beş sekmesi vardır: **Çalışma alanı** (cihazlar), **Kayıt** (yeni cihazlar, bkz. [5.2](#sec-5-2)),
+**Son** (yakın zamanda kaydolan cihazlar, bkz. [5.3](#sec-5-3)), **Uygulamalar** (uygulama araması, aşağıya bakın) ve **Bağlantı**.
 
 <a id="sec-5-1"></a>
 ### 5.1 Uygulamalar: bir Intune uygulamasını arama
@@ -267,6 +274,122 @@ Arama salt okunurdur. Uygulamaları okumak için Intune izni gerekir
 Geniş ekranda sekmeler bir yan çubuğa taşınır:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Yeni cihazları kaydetme
+
+**Kayıt** sekmesi, tamamen yeni bir cihazı `Get-WindowsAutopilotInfo -Online` gibi Windows Autopilot’a kaydeder, ancak
+yeni cihazda oturum açmadan: cihaz donanım karmasını QR kodları olarak gösterir, uygulama bunları kamerayla okur,
+cihazı Intune’a aktarır ve her şey bitene kadar bekler.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Sekme, kopyalanabilir komutlarla adım adım yönergeleri içerir:
+
+1. **Yeni cihazda bir komut penceresi açın**. Windows kurulumu (OOBE) sırasında Shift+F10 tuşlarına basın, ardından
+   `powershell` yazın. Çalışan bir cihazda Windows PowerShell’i yönetici olarak açın.
+2. **Betiği yükleyin**. `Set-ExecutionPolicy Bypass -Scope Process -Force` ve
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force` komutlarını çalıştırın.
+3. **Donanım karmasını oluşturun**. Şu komutu çalıştırın:
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Betik karmayı okur ve bir pencerede bir dizi QR kodu olarak gösterir. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` ve `-AddToGroup` isteğe bağlıdır ve QR kodlarına eklenir; bunları uygulamada da
+   seçebilirsiniz. `-QRCode` parametresi topluluk betiğinde yenidir
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). PowerShell Gallery’de yayımlanana kadar
+   `Community Version/get-windowsautopilotinfocommunity.ps1` betiğini `wbaeck/WindowsAutopilotInfo` deposunun
+   `feature/qrcode-for-companion-app` dalından indirin ve dosyadan çalıştırın.
+4. **Donanım karmasını tarayın**. **Donanım karmasını tara** düğmesine dokunun ve kamerayı kodlara doğrultun. Bir donanım karması
+   tek bir QR koduna sığmaz, bu nedenle pencere parçaları art arda gösterir. Sıranın önemi yoktur ve tekrarlanan
+   kodlar yok sayılır; bir ilerleme çubuğu kaç parçanın alındığını gösterir.
+5. **Grup etiketini, birincil kullanıcıyı ve grupları atayın** (aşağıya bakın) ve **Kuyruğa ekle** düğmesine dokunun. 3. ila 5. adımları her
+   yeni cihaz için tekrarlayın: **kuyruk** taranan tüm cihazları toplar.
+6. **Kuyruğu başlatın ve tamamlanmasını bekleyin**. Kuyruktaki tüm cihazlar aynı anda içe aktarılır ve kaydedilir.
+   Kuyruk her cihazın durumunu gösterir (aşağıya bakın). Beklemeyi atlayabilir veya sayfadan ayrılabilirsiniz.
+7. **Yeniden başlatın ve Autopilot ile devam edin**. Kuyruk bir cihaz için **Hazır** dediğinde o cihazı yeniden başlatın
+   (`Restart-Computer` / `shutdown /r /t 0`) ve Autopilot dağıtımıyla devam edin.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Tarayıcının girişleri [Kod tarama](#sec-6) bölümündekiyle aynıdır: Android ve iOS’ta canlı kamera, Windows’ta
+fotoğraf çekme, **Görüntü içe aktar** ve klavye ya da yapıştırılmış metin. Ek olarak **CSV dosyasını içe aktar**,
+`Get-WindowsAutopilotInfo -OutputFile` komutunun yazdığı dosyayı okur (başlıklı veya başlıksız, ayrıca **Group Tag** ve
+**Assigned User** sütunları) ve CSV metnini yapıştırabilirsiniz.
+
+**Yeni cihazın ayarları**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Grup etiketi**: [7.1](#sec-7-1) bölümündeki gibi Intune’da kullanılan etiketlerin açılır listesi. QR kodlarıyla gelen ve
+  kiracı için yeni olan bir grup etiketi otomatik olarak seçilmez: **Yeni grup etiketini incele** düğmesine dokunun ve
+  onaylayın.
+- **Birincil kullanıcı**: **Kullanıcı seç** kiracıda arama yapar. QR kodlarındaki bir kullanıcı UPN’siyle aranır.
+- **Gruplar**: **Grup ekle** güvenlik gruplarını ada göre arar. Cihaz, kaydedildikten sonra bunlara eklenir.
+  Dinamik üyeliği olan gruplar ve Microsoft 365 grupları, cihazları doğrudan alamadıkları için sunulmaz.
+- `-AssignedComputerName` ile planlanan cihaz adı gösterilir ve kayıttan sonra ayarlanır.
+- QR kodlarındaki ve kiracıda bulunmayan adlar listelenir ve yeniden seçebilirsiniz.
+
+**Kuyruğa ekle** düğmesine dokunun. Henüz Microsoft’a hiçbir şey gönderilmez: cihaz yalnızca kuyrukta bekler. Bir ileti cihazın
+eklendiğini onaylar ve **Kayıt** sekmesi kuyruğu, durum başına cihaz sayısıyla gösterir. Bir seri numarası kuyrukta yalnızca bir kez bulunabilir.
+
+**Kayıt kuyruğu**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+İstediğiniz kadar cihaz tarayın ve kuyruğa ekleyin. **Kuyruğu aç** tüm cihazları gösterir; **Tümünü başlat (n)** bekleyen cihazları
+başlatır.
+
+- **Başlat**: bir iletişim kutusu onay ister (ekran görüntüsü 35). Donanım karmaları ancak bundan sonra kiracının Windows
+  Autopilot’una aktarılır. Cihazlar **paralel** işlenir, aynı anda en fazla on tane; diğerleri boş bir yer için bekler.
+- **Cihaz başına durum**: her cihaz durumunu gösterir – *Kuyrukta*, geçerli adımla birlikte *Devam ediyor*
+  (“Adım 2 / 7: Donanım karmasını içe aktar” ve bir ilerleme çubuğu), *Hazır*, *Kayıtlı*, *Dikkat gerekiyor*, *Başarısız* veya
+  *Durduruldu*. Bir cihaza dokunarak grup etiketini, kullanıcıyı, grupları ve yedi adımın tümünü durumları ve sorunlarıyla görebilirsiniz.
+  Üstteki bir özet, cihazları durum başına sayar.
+- **Beklemeyi atlama**: **Dağıtım profilini bekle** (anahtar), bir cihazın dağıtım profili atanana kadar bekleyip beklemeyeceğini belirler.
+  Kapalıyken bir cihaz, içe aktarılıp seçimleriniz uygulanır uygulanmaz **Kayıtlı** olur.
+  **Daha fazla bekleme** (cihaz başına) ve **Daha fazla bekleme (tüm cihazlar)**, şu anda bekleyen cihazların Entra nesnesini veya
+  profilini bekleme işlemini sonlandırır. Kuyruk sayfasından ayrılıp çalışmaya devam da edebilirsiniz:
+  uygulama açık kaldığı sürece kayıtlar arka planda devam eder.
+- **Kaldırma**: çöp kutusu simgesi bir cihazı kaldırır, **Tümünü kaldır** kuyruğu boşaltır. İkisi de onay ister
+  (ekran görüntüsü 38). Çalışan bir kayıt, geçerli isteğinden sonra durdurulur; zaten içe aktarılmış bir cihaz
+  Autopilot’ta kayıtlı kalır.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Bir cihazın adımları şunlardır: seri numarasının henüz kayıtlı olmadığını denetleme, donanım karmasını içe aktarma,
+Autopilot kaydını bekleme, grup etiketini ve cihaz adını ayarlama, kullanıcıyı atama, cihazı gruplara ekleme ve
+dağıtım profilini bekleme. İlk üç adım başarılı olmalıdır; bir cihaz burada başarısız olursa **Başarısız** olarak işaretlenir ve diğer
+cihazlar devam eder. Sonraki bir adım başarısız olursa (örneğin bir grup), sorun o adımda gösterilir ve cihaz
+**Dikkat gerekiyor** durumuyla biter.
+
+Tüm cihazlar tamamlandığında ve her biri **Hazır** veya **Kayıtlı** olduğunda kuyruk **Tüm cihazlar hazır** der: yeni cihazları yeniden
+başlatın ve Autopilot ile devam edin. Aksi halde **Kayıt sorunlarla tamamlandı** der; dikkat gerektiren cihazları açın,
+kalanı düzeltmek için **Cihaz sayfasını aç**, yeniden beklemek için **Profili yeniden bekle** düğmesini kullanın
+(profil dinamik gruplarda daha uzun sürebilir). İçe aktarma ve atamalar Microsoft’ta yavaş süreçlerdir;
+birkaç dakikalık süreler normaldir. Kuyruk yalnızca bellekte tutulur: uygulama oturumunu bitirdiğinizde yeniden boşalır ve
+donanım karmaları hiçbir zaman diske yazılmaz.
+
+İzinler: içe aktarma için `DeviceManagementServiceConfig.ReadWrite.All` gerekir. Grupları aramak ve gruplara katılmak için tarayıcı
+ile oturum açma ayrıca `Group.Read.All` ve `GroupMember.ReadWrite.All` izinlerine ihtiyaç duyar; bunlar yönetici onayı gerektirdiğinden
+yalnızca **Ayarlar → Yeni cihazları gruplara ekle** anahtarını açtığınızda istenir (bkz. [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Demo modunda kuyruğa kurgusal bir cihaz (kullanıcı Peter Parker, peter@contoso.com, grup etiketi Bern_DE) ekleyen bir
+**Örnek donanım karması kullan (demo)** düğmesi vardır; birkaç cihazı kuyruğa almak için düğmeye birkaç kez basın.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Son kaydedilen cihazlar
+
+**Son** sekmesi, bir dönemde Intune’a kaydolan cihazları en yenisi başta olacak şekilde listeler. Bir partideki cihazların gerçekten
+ulaşıp ulaşmadığını denetlemeye yardımcı olur, örneğin onları Autopilot için yeniden başlattıktan sonra.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- **30 dk**, **1 sa**, **4 sa**, **12 sa** veya **24 sa** seçin ya da **Özel** seçip bir tam saat sayısı (1 ila 720) yazın ve
+  **Göster** düğmesine dokunun. **Yenile** (dairesel ok) listeyi yeniden yükler.
+- Her cihaz adını, seri numarasını, kullanıcıyı, üreticiyi, modeli, işletim sistemi sürümünü, kayıt zamanını (örneğin “12 dk önce”) ve
+  uyumluluk durumunu gösterir.
+- Bir cihaza dokunarak **Cihaz ayrıntıları** sayfasını açın (ekran görüntüsü 41): Intune'dan seri numarası, donanım, işletim sistemi ve kayıt zamanı; Autopilot'tan **Grup etiketi** ve atanan kullanıcı (Autopilot'ta yoksa Intune birincil kullanıcısı) ile cihazın üyesi olduğu **Gruplar**. Autopilot'ta kayıtlı olmayan bir cihaz bunu belirtir. Grupları okumak için `Group.Read.All` Graph izni gerekir (bkz. **Ayarlar → Yeni cihazları gruplara ekle**); bu izin yoksa sayfa bir ipucu ve diğer ayrıntıları gösterir.
 
 <a id="sec-6"></a>
 ## 6. Kod tarama
@@ -366,7 +489,8 @@ uygulama bazında da ayarlayabilirsiniz.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Görüntüler cihazda işlenir ve hiçbir zaman yüklenmez. Reklam yok, analiz yok.
-- Cihaz verileri yalnızca oturum açtığınız kiracıdaki Microsoft Graph ile paylaşılır.
+- Cihaz verileri yalnızca oturum açtığınız kiracıdaki Microsoft Graph ile paylaşılır. Yeni bir cihazın donanım karması
+  yalnızca kayıt kuyruğunu başlattığınızda Microsoft Graph’a gönderilir.
 - Belirteçler ve cihaz verileri bellekte kalır ve uygulama oturumu sona erdiğinde silinir.
 - Yalnızca kiracı kimliği, uygulama kimliği ve dil düz metin olarak saklanır. Parolalar ve istemci gizli anahtarları yalnızca
   **Kimlik bilgilerini kaydet** seçeneğini açarsanız ve o zaman da yalnızca işletim sistemi anahtar deposunda saklanır.
@@ -404,6 +528,15 @@ uygulama bazında da ayarlayabilirsiniz.
 | **Uygulamalar** sekmesinde HTTP 403. | Hesapta veya uygulama kaydında `DeviceManagementApps.Read.All` ya da uygulamaları okuyabilen bir Intune rolü yok. |
 | Grup etiketleri yüklenemedi (**Grup etiketlerini yeniden yükle** içeren hata). | Bağlantıyı ve Intune iznini kontrol edin, ardından **Grup etiketlerini yeniden yükle** düğmesine dokunun. Etiketi temizleme veya yeni etiket ekleme yine de çalışır. |
 | Uygulamanın kilidini artık açamıyorum. | Kilit ekranında **Kilit açılamıyor mu? Uygulamayı sıfırla** düğmesine dokunun (kayıtlı kimlik bilgilerini ve kimlikleri siler). |
+| Bu, Get-WindowsAutopilotInfo’dan gelen donanım karması verisi değil. / Donanım karması eksik veya geçerli bir Base64 verisi değil… | Metin, betiğin bir QR parçası veya CSV’si değil. `-QRCode` ile gösterilen QR kodlarını tarayın veya `-OutputFile` CSV’sini içe aktarın. |
+| Taranan parçalar birbirine uymuyor. | Bir kod hasarlıydı veya başka bir cihaza ait. Diziyi baştan yeniden tarayın. |
+| … seri numaralı bir cihaz Autopilot’ta zaten kayıtlı. | Cihaz zaten var. Yeniden kaydetmek yerine cihaz listesinde açın. |
+| … cihazı zaten kuyrukta. | Her seri numarası kuyrukta yalnızca bir kez bulunabilir. Görmek için kuyruğu açın veya önce kaldırın. |
+| 1 ile 720 arasında bir tam sayı girin. | **Son** sekmesinin özel dönemi 1 ile 720 saat arasında olmalıdır. |
+| Microsoft donanım karmasını reddetti… (kod …) | Microsoft içe aktarmayı reddetti, örneğin karma başka bir kiracıya ait olduğu için. Kodu Microsoft belgelerinde kontrol edin. |
+| Bu çok uzun sürdü. İçe aktarma arka planda yine de tamamlanabilir… | Microsoft yavaş. Birkaç dakika sonra cihaz listesini kontrol edin. |
+| Cihaz … grubuna eklenemedi… | Grup dinamik, ya da oturum açmada `GroupMember.ReadWrite.All` yok (ayarlarda **Yeni cihazları gruplara ekle** anahtarını açın ve yeniden oturum açın), ya da bu grubu değiştirme yetkiniz yok. |
+| Entra cihaz nesnesi henüz yok… | Kayıt henüz tamamlanmadı. Grupları daha sonra cihaz sayfasında veya Entra’da ekleyin. |
 
 Sorun devam ederse HTTP hatalarıyla birlikte gösterilen **İstek kimliğini** not edin ve yöneticinize iletin.
 Uygulama kaydının kurulumu [ENTRA_SETUP.md](ENTRA_SETUP.md) belgesinde açıklanmıştır.

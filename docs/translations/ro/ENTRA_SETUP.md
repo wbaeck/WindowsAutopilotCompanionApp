@@ -11,7 +11,7 @@ Original în engleză: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versiunea inițială: metode de conectare, permisiuni, credențiale salvate. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blocarea aplicației, permisiunea pentru căutarea aplicațiilor Intune, notă despre permisiunea pentru eticheta de grup. Tradus în 30 de limbi (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducerea ghidului în limba engleză, versiunea 1.1.0. |
-
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizat pentru ghidul în limba engleză, versiunea 1.2.0 (înrolarea dispozitivelor noi, permisiuni pentru grupuri). |
 Aplicația se poate conecta la un chiriaș în patru moduri. Alegeți metoda în **Setări → Metodă de autentificare**.
 Metodele prin browser și cu aplicație enterprise utilizează propria dvs. înregistrare de aplicație; metodele prin cod și prin parolă utilizează
 clientul public încorporat și nu necesită ID-uri.
@@ -43,7 +43,14 @@ clientul public încorporat și nu necesită ID-uri.
   `DeviceManagementApps.Read.All` (numai pentru căutarea din **Aplicații**), `Device.Read.All`. Acordați consimțământul administratorului.
 - Utilizatorul conectat are nevoie de un rol Intune care poate administra dispozitive Windows Autopilot. Același rol și aceeași
   permisiune (`DeviceManagementServiceConfig.ReadWrite.All`) sunt utilizate pentru a citi etichetele de grup pe care
-  pagina dispozitivului le oferă în lista verticală **Etichetă de grup** (etichetele tuturor dispozitivelor Autopilot ale chiriașului).
+  pagina dispozitivului le oferă în lista verticală **Etichetă de grup** (etichetele tuturor dispozitivelor Autopilot ale chiriașului) și pentru
+  **înrolarea dispozitivelor noi** (importul hash-ului hardware cu importul de dispozitive Autopilot).
+- Pentru a adăuga dispozitive noi în grupuri în fila **Înrolare** (căutarea grupurilor, adăugarea membrilor), conectarea necesită suplimentar
+  permisiunile delegate `Group.Read.All` și `GroupMember.ReadWrite.All`. Adăugați-le la înregistrarea aplicației, acordați consimțământul
+  administratorului și activați **Setări → Adăugare dispozitive noi în grupuri**. Comutatorul este dezactivat implicit, deoarece lipsa
+  consimțământului blochează conectarea prin browser. Utilizatorul conectat trebuie să aibă dreptul de a modifica membrii grupurilor
+  (de exemplu proprietar al grupului sau un rol precum *Administrator de grupuri*). Grupurile cu membri dinamici nu pot primi dispozitive
+  direct și nu sunt oferite.
 
 <a id="code"></a>
 
@@ -87,7 +94,8 @@ Companion:
 - Aplicația se conectează cu clientul public *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) și solicită permisiunile pentru care există consimțământ
   (`https://graph.microsoft.com/.default`). Pentru a utiliza un alt client public, compilați cu
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Înrolarea dispozitivelor noi în grupuri funcționează numai dacă permisiunile pentru grupuri
+    de mai sus au consimțământ pentru acel client.
 - Chiriașul trebuie să permită acea aplicație (consimțământ al utilizatorului sau al administratorului pentru aplicația enterprise Intune PowerShell), iar
   utilizatorul are nevoie de un rol Intune care poate administra dispozitive Windows Autopilot.
 - Contul nu trebuie să necesite MFA, o cheie de acces (passkey) sau o politică de Acces condiționat care blochează acest flux.
@@ -105,7 +113,8 @@ Aplicația acționează ca însăși înregistrarea de aplicație, fără un uti
   Setați o expirare scurtă și rotiți-l în mod regulat.
 - **Permisiuni API → Microsoft Graph → Aplicație**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (numai pentru căutarea din **Aplicații**),
-  `Device.Read.All`, `User.Read.All`. Acordați consimțământul administratorului.
+  `Device.Read.All`, `User.Read.All` și, pentru adăugarea dispozitivelor noi în grupuri, `Group.Read.All` și
+  `GroupMember.ReadWrite.All`. Acordați consimțământul administratorului.
 - Utilizați o înregistrare dedicată, cu privilegii minime. Secretul oferă acces la nivel de chiriaș
   oricui îl deține.
 - Aplicația solicită domeniul `https://graph.microsoft.com/.default`, astfel încât se aplică exact permisiunile
@@ -158,3 +167,4 @@ Pentru dispozitive partajate sau mobile activați **Setări → Protecția aplic
 | Secretul client este nevalid / a expirat | AADSTS7000215 / 7000222: introduceți valoarea secretului sau creați unul nou |
 | ID-ul aplicației nu a fost găsit în acest chiriaș | AADSTS700016: verificați ID-ul clientului și chiriașul |
 | Activați „Permitere fluxuri de client public” | AADSTS7000218: clientul public al chiriașului nu permite nume de utilizator și parolă |
+| Dispozitivul nu a putut fi adăugat în grup | Grupul este dinamic, sau `GroupMember.ReadWrite.All` nu este acordată / nu este solicitată (comutatorul din setări), sau utilizatorul nu are dreptul de a modifica grupul |

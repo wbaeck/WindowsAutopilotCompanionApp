@@ -1199,4 +1199,490 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Cipta tag';
+
+  @override
+  String get navEnroll => 'Daftar';
+
+  @override
+  String get enrollTitle => 'Daftarkan peranti baharu';
+
+  @override
+  String get enrollIntro =>
+      'Daftarkan peranti yang benar-benar baharu dalam Windows Autopilot dengan cincang perkakasan, seperti Get-WindowsAutopilotInfo -Online, dan tunggu sehingga semuanya siap.';
+
+  @override
+  String get enrollGuideTitle => 'Langkah demi langkah';
+
+  @override
+  String get enrollStep1Title => 'Buka tetingkap arahan pada peranti baharu';
+
+  @override
+  String get enrollStep1Body =>
+      'Semasa persediaan Windows (OOBE) tekan Shift+F10, kemudian taip powershell dan tekan Enter. Pada peranti yang sudah berjalan, buka Windows PowerShell sebagai pentadbir.';
+
+  @override
+  String get enrollStep2Title => 'Pasang skrip';
+
+  @override
+  String get enrollStep2Body =>
+      'Jalankan arahan ini. Ia memasang versi komuniti Get-WindowsAutopilotInfo, yang boleh memaparkan cincang perkakasan sebagai kod QR.';
+
+  @override
+  String get enrollStep3Title => 'Jana cincang perkakasan';
+
+  @override
+  String get enrollStep3Body =>
+      'Jalankan skrip dengan -QRCode. Ia membaca cincang perkakasan dan memaparkannya sebagai siri kod QR pada skrin peranti baharu. Tag kumpulan, pengguna utama, nama peranti dan kumpulan ialah parameter pilihan; anda juga boleh memilihnya dalam apl.';
+
+  @override
+  String get enrollStep4Title => 'Imbas cincang perkakasan';
+
+  @override
+  String get enrollStep4Body =>
+      'Ketik “Imbas cincang perkakasan” dan halakan kamera pada kod QR. Urutan tidak penting. Anda juga boleh mengimport fail CSV Get-WindowsAutopilotInfo atau menampal teksnya.';
+
+  @override
+  String get enrollStep5Title =>
+      'Tetapkan tag kumpulan, pengguna utama dan kumpulan';
+
+  @override
+  String get enrollStep5Body =>
+      'Semak apa yang dibawa oleh kod QR dan pilih tag kumpulan, pengguna utama serta kumpulan bagi peranti baharu. Kemudian tambahkan peranti ke dalam baris gilir. Ulangi langkah 3 hingga 5 untuk setiap peranti seterusnya.';
+
+  @override
+  String get enrollStep6Title =>
+      'Mulakan baris gilir dan tunggu sehingga selesai';
+
+  @override
+  String get enrollStep6Body =>
+      'Mulakan baris gilir. Apl mengimport semua peranti serentak, menunggu sehingga ia didaftarkan dan menggunakan pilihan anda. Baris gilir menunjukkan status setiap peranti. Anda boleh melangkau menunggu atau meninggalkan halaman; pendaftaran diteruskan selagi apl kekal terbuka. Ini biasanya mengambil masa beberapa minit.';
+
+  @override
+  String get enrollStep7Title => 'Mulakan semula dan teruskan dengan Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Apabila baris gilir menyatakan sesebuah peranti sudah siap, mulakan semula peranti itu dan teruskan dengan penggunaan Autopilot.';
+
+  @override
+  String get enrollCopy => 'Salin';
+
+  @override
+  String get enrollCopied => 'Disalin ke papan keratan.';
+
+  @override
+  String get enrollScanButton => 'Imbas cincang perkakasan';
+
+  @override
+  String get enrollDemoSample => 'Gunakan cincang perkakasan contoh (demo)';
+
+  @override
+  String get hashScanTitle => 'Imbas cincang perkakasan';
+
+  @override
+  String get hashScanNotice =>
+      'Halakan kamera pada kod QR di peranti baharu. Setiap kod ialah satu bahagian cincang perkakasan. Urutan tidak penting dan kod yang berulang diabaikan.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Bahagian $received daripada $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Menunggu kod pertama …';
+
+  @override
+  String get hashImportCsv => 'Import fail CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'Fail CSV atau teks';
+
+  @override
+  String get hashManualHint =>
+      'Atau tampal teks CSV Get-WindowsAutopilotInfo, atau teks sesuatu kod.';
+
+  @override
+  String get hashManualLabel => 'Data cincang perkakasan';
+
+  @override
+  String get enrollNewDeviceTitle => 'Peranti baharu';
+
+  @override
+  String get enrollSerialLabel => 'Nombor siri';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Cincang perkakasan: $length aksara';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Pilih apa yang diterima peranti. Semua ini adalah pilihan. Nilai daripada kod QR sudah diisi.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Nama peranti yang dirancang: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Tag kumpulan “$tag” daripada kod QR belum digunakan dalam penyewa ini.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Semak tag kumpulan baharu';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Tidak ditemui dalam penyewa ini, sila pilih semula: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Pengguna utama';
+
+  @override
+  String get enrollUserNone => 'Tiada pengguna utama';
+
+  @override
+  String get enrollGroupsTitle => 'Kumpulan';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Peranti ditambah ke kumpulan keselamatan ini sebaik sahaja ia didaftarkan. Kumpulan dengan keahlian dinamik tidak ditawarkan.';
+
+  @override
+  String get enrollNoGroups => 'Tiada kumpulan dipilih';
+
+  @override
+  String get enrollAddGroup => 'Tambah kumpulan';
+
+  @override
+  String get enrollRemoveGroup => 'Alih keluar kumpulan';
+
+  @override
+  String get groupPickerTitle => 'Cari kumpulan dalam penyewa';
+
+  @override
+  String get groupPickerLabel => 'Nama kumpulan (awalan)';
+
+  @override
+  String get groupPickerLimit =>
+      'Maksimum 25 hasil. Perhalusi carian jika perlu.';
+
+  @override
+  String get enrollStart => 'Tambah ke baris gilir';
+
+  @override
+  String get enrollConfirmTitle => 'Mulakan pendaftaran?';
+
+  @override
+  String get enrollConfirmAction => 'Mulakan';
+
+  @override
+  String get enrollStepCheck => 'Semak bahawa peranti belum didaftarkan';
+
+  @override
+  String get enrollStepImport => 'Import cincang perkakasan';
+
+  @override
+  String get enrollStepRegister => 'Tunggu pendaftaran Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Tetapkan tag kumpulan dan nama peranti yang dirancang';
+
+  @override
+  String get enrollStepUser => 'Tetapkan pengguna utama';
+
+  @override
+  String get enrollStepGroups => 'Tambah peranti ke kumpulan';
+
+  @override
+  String get enrollStepProfile => 'Tunggu profil penggunaan';
+
+  @override
+  String get enrollStatusWaiting => 'Menunggu';
+
+  @override
+  String get enrollStatusRunning => 'Berjalan';
+
+  @override
+  String get enrollStatusDone => 'Selesai';
+
+  @override
+  String get enrollStatusFailed => 'Gagal';
+
+  @override
+  String get enrollStatusSkipped => 'Dilangkau';
+
+  @override
+  String get enrollSkipWait => 'Jangan tunggu lagi';
+
+  @override
+  String get enrollIncompleteTitle => 'Pendaftaran selesai dengan masalah';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Buka peranti yang memerlukan perhatian dan semak langkah yang ditandakan gagal. Peranti mungkin tetap didaftarkan; anda boleh menyelesaikan selebihnya di halaman peranti tersebut.';
+
+  @override
+  String get enrollOpenDevice => 'Buka halaman peranti';
+
+  @override
+  String get enrollWaitAgain => 'Tunggu profil sekali lagi';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Ini bukan data cincang perkakasan daripada Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Nombor siri dalam data cincang perkakasan tiada atau tidak sah.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Cincang perkakasan tidak lengkap atau bukan data Base64 yang sah.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Kod QR ini bukan bahagian cincang perkakasan yang sah.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Bahagian yang diimbas tidak sepadan. Imbas semula siri itu dari awal.';
+
+  @override
+  String get msgNoGroupsFound => 'Tiada kumpulan ditemui.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Peranti dengan nombor siri $serial sudah didaftarkan dalam Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft menolak cincang perkakasan: $error (kod $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Ini mengambil masa terlalu lama. Import mungkin masih selesai di latar belakang; semak senarai peranti kemudian.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Peranti tidak dapat ditambah ke kumpulan “$group”. Kumpulan dinamik tidak boleh menerima ahli secara terus.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Objek peranti Entra belum wujud, jadi tiada kumpulan dapat ditetapkan. Tambah kumpulan kemudian.';
+
+  @override
+  String get groupAccessTitle => 'Tambah peranti baharu ke kumpulan';
+
+  @override
+  String get groupAccessBody =>
+      'Log masuk pelayar juga meminta kebenaran Group.Read.All dan GroupMember.ReadWrite.All. Ia memerlukan persetujuan pentadbir; tanpanya log masuk disekat. Kaedah log masuk yang lain menggunakan kebenaran pendaftaran aplikasi.';
+
+  @override
+  String get navRecent => 'Terkini';
+
+  @override
+  String get enrollQueueTitle => 'Baris gilir pendaftaran';
+
+  @override
+  String get enrollQueueIntro =>
+      'Imbas beberapa peranti dan tambahkannya ke baris gilir, kemudian mulakan semuanya serentak. Peranti didaftarkan secara selari dan anda melihat status setiap peranti di sini.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Baris gilir kosong. Imbas peranti dan tambahkannya ke baris gilir.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial telah ditambah ke baris gilir.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Buka baris gilir';
+
+  @override
+  String get enrollQueueStartAll => 'Mulakan semua';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Peranti untuk dimulakan: $count.\n\nCincang perkakasan diimport ke Windows Autopilot penyewa ini dan peranti didaftarkan secara selari (paling banyak $parallel serentak). Apl mesti kekal terbuka sehingga pendaftaran selesai.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Tunggu profil penggunaan';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Apabila dimatikan, peranti dianggap selesai sebaik sahaja ia didaftarkan dan pilihan anda digunakan, tanpa menunggu profil penggunaan. Terpakai untuk pendaftaran yang bermula selepas ini.';
+
+  @override
+  String get enrollSkipWaitAll => 'Jangan tunggu lagi (semua peranti)';
+
+  @override
+  String get enrollQueueRemove => 'Keluarkan daripada baris gilir';
+
+  @override
+  String get enrollQueueRemoveTitle =>
+      'Keluarkan peranti ini daripada baris gilir?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial dikeluarkan daripada baris gilir. Pendaftaran yang sedang berjalan dihentikan. Peranti yang sudah diimport kekal didaftarkan dalam Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Keluarkan';
+
+  @override
+  String get enrollQueueClear => 'Keluarkan semua';
+
+  @override
+  String get enrollQueueClearTitle =>
+      'Keluarkan semua peranti daripada baris gilir?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Peranti dalam baris gilir: $count. Pendaftaran yang sedang berjalan dihentikan. Peranti yang sudah diimport kekal didaftarkan dalam Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Semua peranti sudah siap';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Mulakan semula peranti baharu sekarang (dalam PowerShell: Restart-Computer, dalam tetingkap arahan: shutdown /r /t 0) dan teruskan dengan penggunaan Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Anda boleh meninggalkan halaman ini. Pendaftaran diteruskan selagi apl kekal terbuka.';
+
+  @override
+  String get enrollStateQueued => 'Dalam baris gilir';
+
+  @override
+  String get enrollStateRunning => 'Sedang berjalan';
+
+  @override
+  String get enrollStateReady => 'Siap';
+
+  @override
+  String get enrollStateRegistered => 'Didaftarkan';
+
+  @override
+  String get enrollStateAttention => 'Perlu perhatian';
+
+  @override
+  String get enrollStateFailed => 'Gagal';
+
+  @override
+  String get enrollStateStopped => 'Dihentikan';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Langkah $step daripada $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Mulakan semula peranti (PowerShell: Restart-Computer) dan teruskan dengan Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Didaftarkan dan dikonfigurasikan. Profil penggunaan tidak ditunggu.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Peranti $serial sudah ada dalam baris gilir.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Masukkan nombor bulat jam dari 1 hingga 720.';
+
+  @override
+  String get recentTitle => 'Peranti yang baru didaftarkan';
+
+  @override
+  String get recentIntro =>
+      'Peranti yang didaftarkan dalam Intune dalam tempoh yang dipilih, yang terbaharu dahulu.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours j';
+  }
+
+  @override
+  String get recentCustom => 'Tersuai';
+
+  @override
+  String get recentCustomLabel => 'Jam (1–720)';
+
+  @override
+  String get recentCustomApply => 'Tunjuk';
+
+  @override
+  String get recentRefresh => 'Muat semula';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Didaftarkan dalam $period yang lalu: $count';
+  }
+
+  @override
+  String get recentEmpty => 'Tiada peranti didaftarkan dalam tempoh ini.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Hanya $count peranti dibaca. Pilih tempoh yang lebih pendek untuk melihat semua peranti.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes min lalu';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours j lalu';
+  }
+
+  @override
+  String get recentComplianceOk => 'Mematuhi';
+
+  @override
+  String get recentComplianceNot => 'Tidak mematuhi';
+
+  @override
+  String get recentComplianceUnknown => 'Pematuhan tidak diketahui';
+
+  @override
+  String get recentDetailsTitle => 'Butiran peranti';
+
+  @override
+  String get recentHardwareLabel => 'Perkakasan';
+
+  @override
+  String get recentSystemLabel => 'Sistem pengendalian';
+
+  @override
+  String get recentEnrolledLabel => 'Didaftarkan';
+
+  @override
+  String get recentNoAutopilot =>
+      'Peranti ini tidak didaftarkan dalam Windows Autopilot, jadi ia tidak mempunyai tag kumpulan dan pengguna yang ditugaskan daripada Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Kumpulan tidak dapat dibaca. Kebenaran Group.Read.All mungkin tiada (lihat Tetapan → Tambah peranti baharu ke kumpulan).';
 }

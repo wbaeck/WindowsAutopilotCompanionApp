@@ -10,6 +10,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Toleo la awali: njia za kuingia, ruhusa, kitambulisho cha kuingia kilichohifadhiwa. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kufuli ya programu, ruhusa ya utafutaji wa programu za Intune, dokezo kuhusu ruhusa ya group tag. Imetafsiriwa katika lugha 30 (`translations/`). |
 | 1.1.0-sw | 2026-11-30 | Carecon Engineering (AI-assisted) | Tafsiri ya mwongozo wa Kiingereza, toleo 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Imesasishwa kwa toleo la Kiingereza la mwongozo 1.2.0 (kusajili vifaa vipya, ruhusa za vikundi). |
 
 Programu inaweza kuunganishwa na tenant kwa njia nne. Chagua njia katika **Mipangilio → Njia ya uthibitishaji**.
 Njia za kivinjari na programu ya biashara hutumia usajili wako wa programu; njia za msimbo na nenosiri hutumia
@@ -40,7 +41,14 @@ mteja wa umma uliojengewa ndani na hazihitaji vitambulisho.
   `DeviceManagementApps.Read.All` (kwa utafutaji wa **Programu** pekee), `Device.Read.All`. Toa idhini ya msimamizi.
 - Mtumiaji aliyeingia anahitaji jukumu la Intune linaloruhusiwa kusimamia vifaa vya Windows Autopilot. Jukumu hilo hilo na
   ruhusa hiyo hiyo (`DeviceManagementServiceConfig.ReadWrite.All`) hutumika kusoma group tag ambazo
-  ukurasa wa kifaa hutoa katika orodha kunjuzi ya **Group Tag** (tag za vifaa vyote vya Autopilot vya tenant).
+  ukurasa wa kifaa hutoa katika orodha kunjuzi ya **Group Tag** (tag za vifaa vyote vya Autopilot vya tenant) na
+  **kusajili vifaa vipya** (kuleta hash ya maunzi kwa uletaji wa kifaa wa Autopilot).
+- Ili kuongeza vifaa vipya kwenye vikundi katika kichupo cha **Sajili** (kutafuta vikundi, kuongeza wanachama) kuingia
+  kunahitaji pia ruhusa za delegated `Group.Read.All` na `GroupMember.ReadWrite.All`. Ziongeze kwenye usajili wa programu,
+  toa idhini ya msimamizi, na uwashe **Mipangilio → Ongeza vifaa vipya kwenye vikundi**. Swichi imezimwa kwa chaguo-msingi
+  kwa sababu idhini isiyokuwepo huzuia kuingia kwa kivinjari. Mtumiaji aliyeingia lazima aruhusiwe kubadilisha uanachama wa
+  vikundi (kwa mfano mmiliki wa kikundi au jukumu kama *Groups Administrator*). Vikundi vyenye uanachama unaobadilika
+  haviwezi kupokea vifaa moja kwa moja na havitolewi.
 
 <a id="code"></a>
 ## Kuingia kwa mtumiaji kwa msimbo (MFA)
@@ -82,7 +90,8 @@ Companion ya awali ilifanya:
 - Programu huingia kwa mteja wa umma wa *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) na kuomba ruhusa ambazo zimeidhinishwa kwa ajili yake
   (`https://graph.microsoft.com/.default`). Ili kutumia mteja mwingine wa umma, jenga kwa
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Kusajili vifaa vipya kwenye vikundi kunafanya kazi tu ikiwa ruhusa za vikundi
+  zilizo hapo juu zimeidhinishwa kwa mteja huyo.
 - Tenant lazima iruhusu programu hiyo (idhini ya mtumiaji au msimamizi kwa programu ya biashara ya Intune PowerShell) na
   mtumiaji anahitaji jukumu la Intune linaloruhusiwa kusimamia vifaa vya Windows Autopilot.
 - Akaunti isihitaji MFA, passkey wala sera ya Conditional Access inayozuia mtiririko huu.
@@ -99,7 +108,8 @@ Programu hufanya kazi kama usajili wa programu wenyewe, bila mtumiaji aliyeingia
   Weka muda mfupi wa kuisha na ibadilishe mara kwa mara.
 - **API permissions → Microsoft Graph → Application**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (kwa utafutaji wa **Programu** pekee),
-  `Device.Read.All`, `User.Read.All`. Toa idhini ya msimamizi.
+  `Device.Read.All`, `User.Read.All`, na kwa kuongeza vifaa vipya kwenye vikundi `Group.Read.All` na
+  `GroupMember.ReadWrite.All`. Toa idhini ya msimamizi.
 - Tumia usajili maalum wenye ruhusa chache kabisa. Siri hutoa ufikiaji wa tenant nzima kwa
   yeyote anayeishikilia.
 - Programu huomba scope ya `https://graph.microsoft.com/.default`, kwa hiyo ni ruhusa za programu zilizotolewa tu
@@ -149,3 +159,4 @@ Kwa vifaa vya kushirikiwa au vya mkononi washa **Mipangilio → Ulinzi wa progra
 | Siri ya mteja si sahihi / imeisha muda | AADSTS7000215 / 7000222: weka thamani ya siri au unda mpya |
 | Kitambulisho cha programu hakijapatikana katika tenant hii | AADSTS700016: kagua kitambulisho cha mteja na tenant |
 | Washa "Allow public client flows" | AADSTS7000218: mteja wa umma wa tenant haukubali jina la mtumiaji na nenosiri |
+| Kifaa hakikuweza kuongezwa kwenye kikundi | Kikundi kinabadilika, au `GroupMember.ReadWrite.All` haijatolewa / haikuombwa (swichi ya mipangilio), au mtumiaji haruhusiwi kubadilisha kikundi |

@@ -14,6 +14,9 @@
 // | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Font fallback
 // |         |            |                                   | for the scripts
 // |         |            |                                   | of 30 languages.
+// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | BrandMark shows
+// |         |            |                                   | the QR-flight logo
+// |         |            |                                   | (assets/brand).
 // -----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';
@@ -119,21 +122,20 @@ class BrandMark extends StatelessWidget {
 
   final double size;
 
+  /// The logo (QR code with a navigation arrow); source: assets/brand/logo.svg.
+  static const asset = 'assets/brand/logo.png';
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: AppLocalizations.of(context).brandLogoLabel,
-    child: Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [brandBlue, Color(0xFF7776ED)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(size * .28),
+    image: true,
+    child: ExcludeSemantics(
+      child: Image.asset(
+        asset,
+        width: size,
+        height: size,
+        filterQuality: FilterQuality.high,
       ),
-      child: Icon(Icons.near_me_rounded, color: Colors.white, size: size * .55),
     ),
   );
 }

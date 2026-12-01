@@ -154,6 +154,29 @@ void main() {
       expect(q['scope']!.split(' '), containsAll(AuthService.scopes));
     });
 
+    test(
+      'asks for the group permissions only when they are switched on',
+      () async {
+        final h = Harness((_) async => tokenResponse('AT1'));
+        await h.auth.signIn(config);
+        expect(
+          h.session.lastAuthorizeUrl!.queryParameters['scope']!.split(' '),
+          isNot(contains('GroupMember.ReadWrite.All')),
+        );
+
+        final withGroups = Harness((_) async => tokenResponse('AT2'));
+        withGroups.auth.requestGroupAccess = true;
+        await withGroups.auth.signIn(config);
+        final scopes = withGroups
+            .session
+            .lastAuthorizeUrl!
+            .queryParameters['scope']!
+            .split(' ');
+        expect(scopes, containsAll(AuthService.scopes));
+        expect(scopes, containsAll(AuthService.groupScopes));
+      },
+    );
+
     test('redeems the code with the matching verifier and no secret', () async {
       final h = Harness((_) async => tokenResponse('AT1'));
       await h.auth.signIn(config);

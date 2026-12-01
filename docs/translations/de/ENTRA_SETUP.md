@@ -1,3 +1,4 @@
+<a id="top"></a>
 # Microsoft-Entra-Einrichtung für Autopilot Companion
 
 Englisches Original: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
@@ -9,6 +10,7 @@ Englisches Original: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Erstversion: Anmeldemethoden, Berechtigungen, gespeicherte Anmeldedaten. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App-Sperre, Berechtigung für die Intune-App-Suche, Hinweis zur Berechtigung für Gruppentags. In 30 Sprachen übersetzt (`translations/`). |
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Übersetzung der englischen Anleitung (Version 1.1.0). |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aktualisiert für die englische Anleitung, Version 1.2.0 (Registrieren neuer Geräte, Gruppenberechtigungen). |
 
 Die App kann sich auf vier Arten mit einem Mandanten verbinden. Wählen Sie die Methode unter **Einstellungen → Authentifizierungsmethode**.
 Die Methoden Browser und Unternehmens-App verwenden Ihre eigene App-Registrierung; die Methoden Code und Kennwort verwenden den
@@ -39,7 +41,14 @@ integrierten öffentlichen Client und benötigen keine IDs.
   `DeviceManagementApps.Read.All` (nur für die Suche im Reiter **Apps**), `Device.Read.All`. Erteilen Sie die Administratoreinwilligung.
 - Der angemeldete Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf. Dieselbe Rolle und dieselbe
   Berechtigung (`DeviceManagementServiceConfig.ReadWrite.All`) werden verwendet, um die Gruppentags zu lesen, die die
-  Geräteseite in der Auswahlliste **Gruppentag** anbietet (die Tags aller Autopilot-Geräte des Mandanten).
+  Geräteseite in der Auswahlliste **Gruppentag** anbietet (die Tags aller Autopilot-Geräte des Mandanten) und um
+  **neue Geräte zu registrieren** (Import des Hardware-Hashs mit dem Autopilot-Geräteimport).
+- Um im Reiter **Registrieren** neue Geräte zu Gruppen hinzuzufügen (Gruppen suchen, Mitglieder hinzufügen), benötigt die Anmeldung zusätzlich die
+  delegierten Berechtigungen `Group.Read.All` und `GroupMember.ReadWrite.All`. Fügen Sie sie der App-Registrierung hinzu, erteilen Sie die
+  Administratoreinwilligung und schalten Sie **Einstellungen → Neue Geräte zu Gruppen hinzufügen** ein. Der Schalter ist standardmäßig aus, weil eine fehlende
+  Einwilligung die Browser-Anmeldung blockiert. Der angemeldete Benutzer muss die Mitgliedschaft der Gruppen ändern dürfen
+  (zum Beispiel als Gruppenbesitzer oder mit einer Rolle wie *Gruppenadministrator*). Gruppen mit dynamischer Mitgliedschaft können Geräte nicht
+  direkt aufnehmen und werden nicht angeboten.
 
 <a id="sec-devicecode"></a>
 ## Benutzeranmeldung mit Code (MFA)
@@ -81,7 +90,8 @@ Companion:
 - Die App meldet sich mit dem öffentlichen Client *Microsoft Intune PowerShell* an
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) und fordert die Berechtigungen an, für die eine Einwilligung vorliegt
   (`https://graph.microsoft.com/.default`). Um einen anderen öffentlichen Client zu verwenden, erstellen Sie die App mit
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Das Registrieren neuer Geräte in Gruppen funktioniert nur, wenn die oben genannten Gruppenberechtigungen
+  für diesen Client eingewilligt sind.
 - Der Mandant muss diese App zulassen (Benutzer- oder Administratoreinwilligung für die Unternehmensanwendung Intune PowerShell), und
   der Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf.
 - Das Konto darf weder MFA, einen Passkey noch eine Conditional-Access-Richtlinie verlangen, die diesen Flow blockiert.
@@ -98,7 +108,8 @@ Die App handelt als die App-Registrierung selbst, ohne angemeldeten Benutzer.
   Legen Sie ein kurzes Ablaufdatum fest und erneuern Sie es regelmäßig.
 - **API-Berechtigungen → Microsoft Graph → Anwendungsberechtigungen**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (nur für die Suche im Reiter **Apps**),
-  `Device.Read.All`, `User.Read.All`. Erteilen Sie die Administratoreinwilligung.
+  `Device.Read.All`, `User.Read.All` und, um neue Geräte zu Gruppen hinzuzufügen, `Group.Read.All` und
+  `GroupMember.ReadWrite.All`. Erteilen Sie die Administratoreinwilligung.
 - Verwenden Sie eine eigene Registrierung mit minimalen Rechten. Das Geheimnis gewährt jedem, der es besitzt,
   mandantenweiten Zugriff.
 - Die App fordert den Bereich `https://graph.microsoft.com/.default` an, sodass genau die erteilten Anwendungsberechtigungen
@@ -148,3 +159,4 @@ Schalten Sie für gemeinsam genutzte oder mobile Geräte **Einstellungen → App
 | Clientgeheimnis ist ungültig / abgelaufen | AADSTS7000215 / 7000222: den Wert des Geheimnisses eingeben oder ein neues erstellen |
 | Anwendungs-ID in diesem Mandanten nicht gefunden | AADSTS700016: Client-ID und Mandant prüfen |
 | „Öffentliche Clientflows zulassen“ aktivieren | AADSTS7000218: Der öffentliche Client des Mandanten erlaubt keine Anmeldung mit Benutzername und Kennwort |
+| Das Gerät konnte der Gruppe nicht hinzugefügt werden | Die Gruppe ist dynamisch, oder `GroupMember.ReadWrite.All` ist nicht erteilt bzw. nicht angefordert (Schalter in den Einstellungen), oder der Benutzer darf die Gruppe nicht ändern |
