@@ -94,7 +94,7 @@ Autopilot Companion हे IT कर्मचाऱ्यांना **Windows 
 | प्लॅटफॉर्म | कसे |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` चालवा, किंवा `AutopilotCompanion-1.1.0-Windows-x64.zip` अनझिप करा आणि `autopilot_companion.exe` सुरू करा. |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` फोनवर कॉपी करा, उघडा आणि तुमच्या फाइल मॅनेजरसाठी “Install unknown apps” ला परवानगी द्या. स्कॅनरने विचारल्यावर कॅमेराला परवानगी द्या. |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` फोनवर कॉपी करा, उघडा आणि तुमच्या फाइल मॅनेजरसाठी “Install unknown apps” ला परवानगी द्या. स्कॅनरने विचारल्यावर कॅमेराला परवानगी द्या. |
 | **iOS** | Mac वर Xcode ने तयार केलेले आणि TestFlight किंवा App Store द्वारे वितरित केलेले. |
 
 डाउनलोड तपासण्यासाठी फाइल्स `SHA256SUMS.txt` सह `dist` फोल्डरमध्ये आहेत.

@@ -94,7 +94,7 @@ Intune / Autopilot คุณสามารถ:
 | แพลตฟอร์ม | วิธีการ |
 |---|---|
 | **Windows 10/11 (x64)** | เรียกใช้ `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` หรือแตกไฟล์ `AutopilotCompanion-1.1.0-Windows-x64.zip` แล้วเริ่ม `autopilot_companion.exe` |
-| **Android 7.0+** | คัดลอก `AutopilotCompanion-1.1.0-Android-debug.apk` ไปยังโทรศัพท์ เปิดไฟล์ และอนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับตัวจัดการไฟล์ของคุณ อนุญาตกล้องเมื่อเครื่องสแกนร้องขอ |
+| **Android 7.0+** | คัดลอก `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ไปยังโทรศัพท์ เปิดไฟล์ และอนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับตัวจัดการไฟล์ของคุณ อนุญาตกล้องเมื่อเครื่องสแกนร้องขอ |
 | **iOS** | สร้างด้วย Xcode บน Mac และเผยแพร่ผ่าน TestFlight หรือ App Store |
 
 ไฟล์อยู่ในโฟลเดอร์ `dist` พร้อมกับ `SHA256SUMS.txt` สำหรับตรวจสอบไฟล์ที่ดาวน์โหลด

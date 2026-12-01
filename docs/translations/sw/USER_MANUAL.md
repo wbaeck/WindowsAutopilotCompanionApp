@@ -95,7 +95,7 @@ ya Mike’s MDM Blog. “–” inamaanisha kazi hiyo haijaelezwa katika chanzo 
 | Jukwaa | Jinsi |
 |---|---|
 | **Windows 10/11 (x64)** | Endesha `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, au toa faili kutoka `AutopilotCompanion-1.1.0-Windows-x64.zip` na uanzishe `autopilot_companion.exe`. |
-| **Android 7.0+** | Nakili `AutopilotCompanion-1.1.0-Android-debug.apk` kwenye simu, ifungue na uruhusu “Install unknown apps” kwa kidhibiti chako cha faili. Ruhusu kamera kichanganuzi kitakapoomba. |
+| **Android 7.0+** | Nakili `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` kwenye simu, ifungue na uruhusu “Install unknown apps” kwa kidhibiti chako cha faili. Ruhusu kamera kichanganuzi kitakapoomba. |
 | **iOS** | Hujengwa kwa Xcode kwenye Mac na husambazwa kupitia TestFlight au App Store. |
 
 Faili ziko kwenye folda ya `dist` pamoja na `SHA256SUMS.txt` ili kuthibitisha vipakuliwa.
