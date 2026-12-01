@@ -7,10 +7,10 @@ Original en inglés: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versión inicial: métodos de inicio de sesión, permisos, credenciales guardadas. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bloqueo de la aplicación, permiso de búsqueda de aplicaciones de Intune, nota sobre el permiso de la etiqueta de grupo. Traducida a 30 idiomas (`translations/`). |
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducción de la guía en inglés, versión 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizada para la versión 1.2.0 de la guía en inglés (inscripción de dispositivos nuevos, permisos de grupo). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versión inicial: métodos de inicio de sesión, permisos, credenciales guardadas. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Bloqueo de la aplicación, permiso de búsqueda de aplicaciones de Intune, nota sobre el permiso de la etiqueta de grupo. Traducida a 30 idiomas (`translations/`). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traducción de la guía en inglés, versión 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Actualizada para la versión 1.2.0 de la guía en inglés (inscripción de dispositivos nuevos, permisos de grupo). |
 
 La aplicación puede conectarse a un inquilino de cuatro maneras. Elija el método en **Configuración → Método de autenticación**.
 Los métodos de navegador y de aplicación empresarial utilizan su propio registro de aplicación; los métodos de código y de contraseña utilizan el

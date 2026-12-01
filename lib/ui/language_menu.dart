@@ -8,7 +8,7 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.0.0   | 2026-10-24 | Wolfgang Bäck                     | Initial version.
 // -----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';

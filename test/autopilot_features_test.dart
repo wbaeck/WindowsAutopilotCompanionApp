@@ -8,8 +8,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tags come
+// | 1.0.0   | 2026-11-30 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | Group tags come
 // |         |            |                                   | from Intune; the
 // |         |            |                                   | settings list is
 // |         |            |                                   | gone.

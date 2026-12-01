@@ -11,25 +11,25 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, docs,
 // |         |            |                                   | shared validators.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Failures carry a
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Failures carry a
 // |         |            |                                   | [MessageCode] for
 // |         |            |                                   | localization.
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Intune app lookup
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Intune app lookup
 // |         |            |                                   | (app, apps).
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tags already
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Group tags already
 // |         |            |                                   | used in the tenant
 // |         |            |                                   | (groupTags).
-// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment: hash
+// | 1.5.0   | 2026-12-01 | Wolfgang Bäck                     | Enrollment: hash
 // |         |            |                                   | import, import
 // |         |            |                                   | state, sync,
 // |         |            |                                   | groups.
-// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Recently enrolled
+// | 1.6.0   | 2026-12-01 | Wolfgang Bäck                     | Recently enrolled
 // |         |            |                                   | Intune devices
 // |         |            |                                   | (enrolledSince).
-// | 1.7.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Details of an
+// | 1.7.0   | 2026-12-01 | Wolfgang Bäck                     | Details of an
 // |         |            |                                   | enrolled device
 // |         |            |                                   | (enrolledDetails).
 // -----------------------------------------------------------------------------

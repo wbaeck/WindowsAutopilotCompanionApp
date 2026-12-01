@@ -8,10 +8,10 @@
 
 | Versie | Datum | Auteur | Wijziging |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Eerste versie: aanmeldmethoden, machtigingen, opgeslagen referenties. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App-vergrendeling, machtiging voor het opzoeken van Intune-apps, opmerking over de machtiging voor groepstags. Vertaald in 30 talen (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Vertaling van de Engelse handleiding, versie 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Bijgewerkt voor Engelse handleiding versie 1.2.0 (nieuwe apparaten inschrijven, groepsmachtigingen). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Eerste versie: aanmeldmethoden, machtigingen, opgeslagen referenties. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App-vergrendeling, machtiging voor het opzoeken van Intune-apps, opmerking over de machtiging voor groepstags. Vertaald in 30 talen (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Vertaling van de Engelse handleiding, versie 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Bijgewerkt voor Engelse handleiding versie 1.2.0 (nieuwe apparaten inschrijven, groepsmachtigingen). |
 
 De app kan op vier manieren verbinding maken met een tenant. Kies de methode via **Instellingen → Verificatiemethode**.
 De methoden via de browser en de enterprise-app gebruiken uw eigen app-registratie; de methoden met code en wachtwoord gebruiken de

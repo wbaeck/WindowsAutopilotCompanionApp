@@ -14,11 +14,11 @@
 
 | Versiune | Data | Autor | Modificare |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducerea manualului în limba engleză, versiunea 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizat pentru fila Înrolare, versiunea 1.5.0 a manualului în limba engleză. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Coada de înrolare: scanarea mai multor dispozitive, pornirea lor împreună, starea fiecărui dispozitiv, omiterea așteptării, eliminarea dispozitivelor (secțiunea 5.2, capturile de ecran 33–38); filă nouă Recente cu dispozitivele înrolate în ultimele 30 de minute până la 24 de ore sau în numărul de ore ales (secțiunea 5.3, capturile de ecran 39–40); utilizatorul demo Peter Parker (peter@contoso.com) și eticheta de grup Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Fila Recente: atingeți un dispozitiv pentru a vedea eticheta de grup, utilizatorul atribuit și grupurile (secțiunea 5.3, captura de ecran 41); versiunea 1.7.0 a manualului în limba engleză. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scaner pentru codurile QR rotative: prezentarea părților, părțile lipsă, durata unei runde, începeți din nou, captură automată pe Windows (secțiunea 5.2); versiunea 1.9.0 a manualului în limba engleză. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traducerea manualului în limba engleză, versiunea 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Actualizat pentru fila Înrolare, versiunea 1.5.0 a manualului în limba engleză. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Coada de înrolare: scanarea mai multor dispozitive, pornirea lor împreună, starea fiecărui dispozitiv, omiterea așteptării, eliminarea dispozitivelor (secțiunea 5.2, capturile de ecran 33–38); filă nouă Recente cu dispozitivele înrolate în ultimele 30 de minute până la 24 de ore sau în numărul de ore ales (secțiunea 5.3, capturile de ecran 39–40); utilizatorul demo Peter Parker (peter@contoso.com) și eticheta de grup Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Fila Recente: atingeți un dispozitiv pentru a vedea eticheta de grup, utilizatorul atribuit și grupurile (secțiunea 5.3, captura de ecran 41); versiunea 1.7.0 a manualului în limba engleză. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scaner pentru codurile QR rotative: prezentarea părților, părțile lipsă, durata unei runde, începeți din nou, captură automată pe Windows (secțiunea 5.2); versiunea 1.9.0 a manualului în limba engleză. |
 Capturile de ecran arată interfața pe un telefon, dacă nu se specifică altfel. Ele sunt generate chiar din aplicație
 (`tool/generate_manual_screenshots.ps1`), deci corespund versiunii curente.
 

@@ -14,7 +14,7 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.0.0   | 2026-11-30 | Wolfgang Bäck                     | Initial version.
 // -----------------------------------------------------------------------------
 
 import 'package:autopilot_companion/data/app_lock_controller.dart';

@@ -11,17 +11,17 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 1.0.0 | 2026-11-21 | Carecon Engineering (AI-assisted) | Initial version. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Added section 4.1 App protection (biometric unlock), privacy and troubleshooting entries, screenshots 23–25. |
-| 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Product title and reference links on the sign-in page, comparison with the Microsoft sample and the Power Apps companion, section 5.1 Apps (Intune app lookup), screenshots 26–27. |
-| 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag is a drop-down of the tags used in Intune with a clear entry and confirmed new tags (section 7.1, screenshots 28–29); the Settings group tag list was removed. |
-| 1.4.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | The app and its documentation are available in 30 languages (section 9); translations of this manual in `translations/`. |
-| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab: enroll new devices with the hardware hash from `Get-WindowsAutopilotInfo -QRCode` (section 5.2, screenshots 30–34), settings switch for group permissions, troubleshooting entries. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: scan several devices, start them together, status per device, skip the waiting, remove devices (section 5.2, screenshots 33–38); new Recent tab with the devices enrolled in the last 30 minutes to 24 hours or custom hours (section 5.3, screenshots 39–40); demo user Peter Parker (peter@contoso.com) and group tag Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 5.3, screenshot 41). |
-| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | The restart of a ready device is also possible with `Restart-Computer` in PowerShell (section 5.2, step 7). |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner for the rotating QR codes: part overview, missing parts, time of a round, start over, automatic capture on Windows (section 5.2). |
-| 1.10.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Series of 20 or more QR codes (up to 100): the part overview shows scanned parts in green and missing parts in red (section 5.2). |
+| 1.0.0 | 2026-11-21 | Wolfgang Bäck                     | Initial version. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Added section 4.1 App protection (biometric unlock), privacy and troubleshooting entries, screenshots 23–25. |
+| 1.2.0 | 2026-11-30 | Wolfgang Bäck                     | Product title and reference links on the sign-in page, comparison with the Microsoft sample and the Power Apps companion, section 5.1 Apps (Intune app lookup), screenshots 26–27. |
+| 1.3.0 | 2026-11-30 | Wolfgang Bäck                     | Group tag is a drop-down of the tags used in Intune with a clear entry and confirmed new tags (section 7.1, screenshots 28–29); the Settings group tag list was removed. |
+| 1.4.0 | 2026-11-30 | Wolfgang Bäck                     | The app and its documentation are available in 30 languages (section 9); translations of this manual in `translations/`. |
+| 1.5.0 | 2026-12-01 | Wolfgang Bäck                     | Enroll tab: enroll new devices with the hardware hash from `Get-WindowsAutopilotInfo -QRCode` (section 5.2, screenshots 30–34), settings switch for group permissions, troubleshooting entries. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Enrollment queue: scan several devices, start them together, status per device, skip the waiting, remove devices (section 5.2, screenshots 33–38); new Recent tab with the devices enrolled in the last 30 minutes to 24 hours or custom hours (section 5.3, screenshots 39–40); demo user Peter Parker (peter@contoso.com) and group tag Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Recent tab: tap a device to see its group tag, assigned user and groups (section 5.3, screenshot 41). |
+| 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | The restart of a ready device is also possible with `Restart-Computer` in PowerShell (section 5.2, step 7). |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner for the rotating QR codes: part overview, missing parts, time of a round, start over, automatic capture on Windows (section 5.2). |
+| 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Series of 20 or more QR codes (up to 100): the part overview shows scanned parts in green and missing parts in red (section 5.2). |
 
 The screenshots show the English interface on a phone unless noted. They are generated from the app itself
 (`tool/generate_manual_screenshots.ps1`), so they match the current version.

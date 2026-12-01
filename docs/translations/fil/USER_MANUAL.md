@@ -14,11 +14,11 @@
 
 | Bersyon | Petsa | May-akda | Pagbabago |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Pagsasalin ng gabay sa Ingles, bersyon 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa tab na I-enroll, bersyon 1.5.0 ng gabay sa Ingles. |
-| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: mag-scan ng ilang device, simulan ang mga ito nang sabay, status bawat device, laktawan ang paghihintay, mag-alis ng mga device (seksyon 5.2, mga screenshot 33–38); bagong tab na Kamakailan na may mga device na na-enroll sa nakalipas na 30 minuto hanggang 24 na oras o custom na oras (seksyon 5.3, mga screenshot 39–40); demo user na si Peter Parker (peter@contoso.com) at group tag na Bern_DE. |
-| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.7.0 ng gabay sa Ingles. Tab na Kamakailan: i-tap ang isang device para makita ang group tag, nakatalagang user at mga grupo nito (seksyon 5.3, screenshot 41). |
-| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.9.0 ng gabay sa Ingles. Scanner para sa mga umiikot na QR code: overview ng mga bahagi, mga kulang na bahagi, tagal ng isang ikot, magsimulang muli, awtomatikong capture sa Windows (seksyon 5.2). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Pagsasalin ng gabay sa Ingles, bersyon 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa tab na I-enroll, bersyon 1.5.0 ng gabay sa Ingles. |
+| 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Enrollment queue: mag-scan ng ilang device, simulan ang mga ito nang sabay, status bawat device, laktawan ang paghihintay, mag-alis ng mga device (seksyon 5.2, mga screenshot 33–38); bagong tab na Kamakailan na may mga device na na-enroll sa nakalipas na 30 minuto hanggang 24 na oras o custom na oras (seksyon 5.3, mga screenshot 39–40); demo user na si Peter Parker (peter@contoso.com) at group tag na Bern_DE. |
+| 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.7.0 ng gabay sa Ingles. Tab na Kamakailan: i-tap ang isang device para makita ang group tag, nakatalagang user at mga grupo nito (seksyon 5.3, screenshot 41). |
+| 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.9.0 ng gabay sa Ingles. Scanner para sa mga umiikot na QR code: overview ng mga bahagi, mga kulang na bahagi, tagal ng isang ikot, magsimulang muli, awtomatikong capture sa Windows (seksyon 5.2). |
 
 Ipinapakita ng mga screenshot ang interface sa Ingles sa isang telepono maliban kung nakasaad. Nabuo ang mga ito mula mismo sa app
 (`tool/generate_manual_screenshots.ps1`), kaya tugma ang mga ito sa kasalukuyang bersyon.

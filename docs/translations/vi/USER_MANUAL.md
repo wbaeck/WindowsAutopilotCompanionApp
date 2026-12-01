@@ -13,11 +13,11 @@
 
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bản dịch của hướng dẫn sử dụng tiếng Anh, phiên bản 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cập nhật cho tab Đăng ký, hướng dẫn sử dụng tiếng Anh phiên bản 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Hàng đợi đăng ký: quét nhiều thiết bị, bắt đầu chúng cùng lúc, trạng thái của từng thiết bị, bỏ qua việc chờ, xóa thiết bị (mục 5.2, ảnh chụp màn hình 33–38); tab Gần đây mới với các thiết bị đã đăng ký trong 30 phút đến 24 giờ qua hoặc số giờ tùy chỉnh (mục 5.3, ảnh chụp màn hình 39–40); người dùng demo Peter Parker (peter@contoso.com) và thẻ nhóm Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tab Gần đây: nhấn vào một thiết bị để xem thẻ nhóm, người dùng được gán và các nhóm của thiết bị (mục 5.3, ảnh chụp màn hình 41); hướng dẫn sử dụng tiếng Anh phiên bản 1.7.0. |
-| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Trình quét cho các mã QR xoay vòng: tổng quan các phần, các phần còn thiếu, thời gian của một vòng, bắt đầu lại, tự động chụp trên Windows (mục 5.2); hướng dẫn sử dụng tiếng Anh phiên bản 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Bản dịch của hướng dẫn sử dụng tiếng Anh, phiên bản 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Cập nhật cho tab Đăng ký, hướng dẫn sử dụng tiếng Anh phiên bản 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Hàng đợi đăng ký: quét nhiều thiết bị, bắt đầu chúng cùng lúc, trạng thái của từng thiết bị, bỏ qua việc chờ, xóa thiết bị (mục 5.2, ảnh chụp màn hình 33–38); tab Gần đây mới với các thiết bị đã đăng ký trong 30 phút đến 24 giờ qua hoặc số giờ tùy chỉnh (mục 5.3, ảnh chụp màn hình 39–40); người dùng demo Peter Parker (peter@contoso.com) và thẻ nhóm Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tab Gần đây: nhấn vào một thiết bị để xem thẻ nhóm, người dùng được gán và các nhóm của thiết bị (mục 5.3, ảnh chụp màn hình 41); hướng dẫn sử dụng tiếng Anh phiên bản 1.7.0. |
+| 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Trình quét cho các mã QR xoay vòng: tổng quan các phần, các phần còn thiếu, thời gian của một vòng, bắt đầu lại, tự động chụp trên Windows (mục 5.2); hướng dẫn sử dụng tiếng Anh phiên bản 1.9.0. |
 
 Ảnh chụp màn hình hiển thị giao diện tiếng Anh trên điện thoại, trừ khi có ghi chú khác. Chúng được tạo từ chính ứng dụng
 (`tool/generate_manual_screenshots.ps1`), nên khớp với phiên bản hiện tại.

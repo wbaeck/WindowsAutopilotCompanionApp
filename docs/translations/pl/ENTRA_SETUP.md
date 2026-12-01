@@ -8,10 +8,10 @@ Oryginał angielski: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Wersja | Data | Autor | Zmiana |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Wersja początkowa: metody logowania, uprawnienia, zapisane poświadczenia. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blokada aplikacji, uprawnienie do wyszukiwania aplikacji Intune, uwaga o uprawnieniu dla tagu grupy. Przetłumaczono na 30 języków (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tłumaczenie angielskiego przewodnika w wersji 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Zaktualizowano pod kątem angielskiego przewodnika w wersji 1.2.0 (rejestracja nowych urządzeń, uprawnienia dla grup). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Wersja początkowa: metody logowania, uprawnienia, zapisane poświadczenia. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blokada aplikacji, uprawnienie do wyszukiwania aplikacji Intune, uwaga o uprawnieniu dla tagu grupy. Przetłumaczono na 30 języków (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Tłumaczenie angielskiego przewodnika w wersji 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Zaktualizowano pod kątem angielskiego przewodnika w wersji 1.2.0 (rejestracja nowych urządzeń, uprawnienia dla grup). |
 
 Aplikacja może połączyć się z dzierżawą na cztery sposoby. Wybierz metodę w **Ustawienia → Metoda uwierzytelniania**.
 Metody przeglądarkowa i aplikacji firmowej używają Twojej własnej rejestracji aplikacji; metody z kodem i hasłem korzystają z

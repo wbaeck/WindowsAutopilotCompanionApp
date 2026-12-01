@@ -8,22 +8,22 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, docs,
 // |         |            |                                   | validation parity.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localizable
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localizable
 // |         |            |                                   | failure codes.
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Demo apps for the
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Demo apps for the
 // |         |            |                                   | app lookup.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tags used by
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Group tags used by
 // |         |            |                                   | the demo devices.
-// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Demo enrollment:
+// | 1.5.0   | 2026-12-01 | Wolfgang Bäck                     | Demo enrollment:
 // |         |            |                                   | import, groups.
-// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Demo user Peter
+// | 1.6.0   | 2026-12-01 | Wolfgang Bäck                     | Demo user Peter
 // |         |            |                                   | Parker, tag
 // |         |            |                                   | Bern_DE, recently
 // |         |            |                                   | enrolled devices.
-// | 1.7.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Details of the
+// | 1.7.0   | 2026-12-01 | Wolfgang Bäck                     | Details of the
 // |         |            |                                   | recently enrolled
 // |         |            |                                   | demo devices.
 // -----------------------------------------------------------------------------

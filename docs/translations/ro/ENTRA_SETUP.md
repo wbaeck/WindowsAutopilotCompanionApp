@@ -8,10 +8,10 @@ Original în engleză: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Versiune | Data | Autor | Modificare |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versiunea inițială: metode de conectare, permisiuni, credențiale salvate. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blocarea aplicației, permisiunea pentru căutarea aplicațiilor Intune, notă despre permisiunea pentru eticheta de grup. Tradus în 30 de limbi (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducerea ghidului în limba engleză, versiunea 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizat pentru ghidul în limba engleză, versiunea 1.2.0 (înrolarea dispozitivelor noi, permisiuni pentru grupuri). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versiunea inițială: metode de conectare, permisiuni, credențiale salvate. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blocarea aplicației, permisiunea pentru căutarea aplicațiilor Intune, notă despre permisiunea pentru eticheta de grup. Tradus în 30 de limbi (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Traducerea ghidului în limba engleză, versiunea 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Actualizat pentru ghidul în limba engleză, versiunea 1.2.0 (înrolarea dispozitivelor noi, permisiuni pentru grupuri). |
 Aplicația se poate conecta la un chiriaș în patru moduri. Alegeți metoda în **Setări → Metodă de autentificare**.
 Metodele prin browser și cu aplicație enterprise utilizează propria dvs. înregistrare de aplicație; metodele prin cod și prin parolă utilizează
 clientul public încorporat și nu necesită ID-uri.

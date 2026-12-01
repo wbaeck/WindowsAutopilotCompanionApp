@@ -9,22 +9,22 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English UI, docs.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localized texts,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English UI, docs.
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localized texts,
 // |         |            |                                   | language menu.
-// | 1.3.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Authentication
+// | 1.3.0   | 2026-10-24 | Wolfgang Bäck                     | Authentication
 // |         |            |                                   | method, optional
 // |         |            |                                   | saved credentials,
 // |         |            |                                   | settings entry.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Sign-in runs
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Sign-in runs
 // |         |            |                                   | without triggering
 // |         |            |                                   | the app lock.
-// | 1.5.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Product title,
+// | 1.5.0   | 2026-11-30 | Wolfgang Bäck                     | Product title,
 // |         |            |                                   | reference links
 // |         |            |                                   | and trademark
 // |         |            |                                   | notice.
-// | 1.6.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Right-to-left safe
+// | 1.6.0   | 2026-11-30 | Wolfgang Bäck                     | Right-to-left safe
 // |         |            |                                   | hero padding.
 // -----------------------------------------------------------------------------
 

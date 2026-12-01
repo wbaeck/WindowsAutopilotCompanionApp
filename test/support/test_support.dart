@@ -13,9 +13,9 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | FakeAuthenticator.
-// | 1.2.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag hooks of
+// | 1.0.0   | 2026-10-22 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | FakeAuthenticator.
+// | 1.2.0   | 2026-11-30 | Wolfgang Bäck                     | Group tag hooks of
 // |         |            |                                   | ScriptedRepository.
 // -----------------------------------------------------------------------------
 

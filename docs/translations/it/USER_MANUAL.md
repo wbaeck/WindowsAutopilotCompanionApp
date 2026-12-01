@@ -13,11 +13,11 @@
 
 | Versione | Data | Autore | Modifica |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduzione del manuale inglese, versione 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la scheda Registra, versione 1.5.0 del manuale inglese. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Coda di registrazione: scansione di più dispositivi, avvio simultaneo, stato per dispositivo, salto dell’attesa, rimozione dei dispositivi (sezione 5.2, schermate 33–38); nuova scheda Recenti con i dispositivi registrati negli ultimi 30 minuti fino a 24 ore o in un numero di ore personalizzato (sezione 5.3, schermate 39–40); utente demo Peter Parker (peter@contoso.com) e tag di gruppo Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.7.0 del manuale inglese. Scheda Recenti: toccando un dispositivo si vedono tag di gruppo, utente assegnato e gruppi (sezione 5.3, schermata 41). |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.9.0 del manuale inglese. Scanner per i codici QR a rotazione: panoramica delle parti, parti mancanti, durata di un giro, ricomincia, acquisizione automatica su Windows (sezione 5.2). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduzione del manuale inglese, versione 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la scheda Registra, versione 1.5.0 del manuale inglese. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Coda di registrazione: scansione di più dispositivi, avvio simultaneo, stato per dispositivo, salto dell’attesa, rimozione dei dispositivi (sezione 5.2, schermate 33–38); nuova scheda Recenti con i dispositivi registrati negli ultimi 30 minuti fino a 24 ore o in un numero di ore personalizzato (sezione 5.3, schermate 39–40); utente demo Peter Parker (peter@contoso.com) e tag di gruppo Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.7.0 del manuale inglese. Scheda Recenti: toccando un dispositivo si vedono tag di gruppo, utente assegnato e gruppi (sezione 5.3, schermata 41). |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.9.0 del manuale inglese. Scanner per i codici QR a rotazione: panoramica delle parti, parti mancanti, durata di un giro, ricomincia, acquisizione automatica su Windows (sezione 5.2). |
 
 Salvo diversa indicazione, le schermate mostrano l’interfaccia inglese su uno smartphone. Vengono generate dall’app
 stessa (`tool/generate_manual_screenshots.ps1`) e corrispondono quindi alla versione attuale.

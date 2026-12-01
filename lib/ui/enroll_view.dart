@@ -12,12 +12,12 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Queue summary,
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Queue summary,
 // |         |            |                                   | demo user Peter
 // |         |            |                                   | Parker and tag
 // |         |            |                                   | Bern_DE.
-// | 1.2.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Step 7 also shows
+// | 1.2.0   | 2026-12-01 | Wolfgang Bäck                     | Step 7 also shows
 // |         |            |                                   | Restart-Computer.
 // -----------------------------------------------------------------------------
 

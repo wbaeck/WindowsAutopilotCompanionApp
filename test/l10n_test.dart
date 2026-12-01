@@ -14,8 +14,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | 30 languages,
+// | 1.0.0   | 2026-10-24 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | 30 languages,
 // |         |            |                                   | right-to-left
 // |         |            |                                   | check.
 // -----------------------------------------------------------------------------

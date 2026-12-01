@@ -8,10 +8,10 @@ Asal bahasa Inggeris: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Versi | Tarikh | Pengarang | Perubahan |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versi awal: kaedah log masuk, kebenaran, bukti kelayakan yang disimpan. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kunci aplikasi, kebenaran carian aplikasi Intune, nota kebenaran tag kumpulan. Diterjemahkan ke dalam 30 bahasa (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan bahasa Inggeris, versi 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dikemas kini untuk panduan bahasa Inggeris versi 1.2.0 (mendaftarkan peranti baharu, kebenaran kumpulan). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versi awal: kaedah log masuk, kebenaran, bukti kelayakan yang disimpan. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kunci aplikasi, kebenaran carian aplikasi Intune, nota kebenaran tag kumpulan. Diterjemahkan ke dalam 30 bahasa (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Terjemahan panduan bahasa Inggeris, versi 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Dikemas kini untuk panduan bahasa Inggeris versi 1.2.0 (mendaftarkan peranti baharu, kebenaran kumpulan). |
 
 Aplikasi boleh disambungkan ke penyewa dengan empat cara. Pilih kaedah dalam **Tetapan → Kaedah pengesahan**.
 Kaedah pelayar dan aplikasi perusahaan menggunakan pendaftaran aplikasi anda sendiri; kaedah kod dan kata laluan menggunakan

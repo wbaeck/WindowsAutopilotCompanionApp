@@ -22,17 +22,17 @@ Flutter code base for **Android, iOS and Windows**.
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Initial version. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Added the MIT license. |
-| 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tour of the app: every screenshot with an explanation, plus the German screens. |
-| 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App, manuals and Entra guide in 30 languages; German version of this README ([README.de.md](README.de.md)) with the German screenshots. |
-| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab: enroll new devices from the hardware hash that `get-windowsautopilotinfocommunity -QRCode` shows as QR codes (section 3.6, screenshots 30–34). |
-| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue (scan several devices, start them together, status per device, skip the waiting, remove devices; section 3.6, screenshots 33–38), Recent tab with the recently enrolled devices (section 3.7, screenshots 39–40), demo user Peter Parker and group tag Bern_DE. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 3.7, screenshot 41). |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | New app logo (QR code with a navigation arrow) in the app, the launcher icons of Android, iOS and Windows and this page; source in `assets/brand/logo.svg`. |
-| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Android: release APKs of about 13 MB instead of the 207 MB debug build (R8, split per CPU type, compressed libraries, Google Play services barcode model) and an app bundle; the launcher icons now really show the new logo. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner for the rotating QR codes (20 or more codes of 1 second each): part overview, missing parts, time of a round, start over, automatic capture on Windows. |
-| 1.10.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Series of 20 or more QR codes (up to 100); part overview in green (scanned) and red (missing). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Initial version. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Added the MIT license. |
+| 1.2.0 | 2026-11-30 | Wolfgang Bäck                     | Tour of the app: every screenshot with an explanation, plus the German screens. |
+| 1.3.0 | 2026-11-30 | Wolfgang Bäck                     | App, manuals and Entra guide in 30 languages; German version of this README ([README.de.md](README.de.md)) with the German screenshots. |
+| 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Enroll tab: enroll new devices from the hardware hash that `get-windowsautopilotinfocommunity -QRCode` shows as QR codes (section 3.6, screenshots 30–34). |
+| 1.5.0 | 2026-12-01 | Wolfgang Bäck                     | Enrollment queue (scan several devices, start them together, status per device, skip the waiting, remove devices; section 3.6, screenshots 33–38), Recent tab with the recently enrolled devices (section 3.7, screenshots 39–40), demo user Peter Parker and group tag Bern_DE. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Recent tab: tap a device to see its group tag, assigned user and groups (section 3.7, screenshot 41). |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | New app logo (QR code with a navigation arrow) in the app, the launcher icons of Android, iOS and Windows and this page; source in `assets/brand/logo.svg`. |
+| 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Android: release APKs of about 13 MB instead of the 207 MB debug build (R8, split per CPU type, compressed libraries, Google Play services barcode model) and an app bundle; the launcher icons now really show the new logo. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner for the rotating QR codes (20 or more codes of 1 second each): part overview, missing parts, time of a round, start over, automatic capture on Windows. |
+| 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Series of 20 or more QR codes (up to 100); part overview in green (scanned) and red (missing). |
 
 <p align="center">
   <img src="docs/screenshots/manual/en/01_login_browser.png" width="220" alt="Sign-in page">

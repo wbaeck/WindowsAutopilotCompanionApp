@@ -14,11 +14,11 @@
 
 | Versie | Datum | Auteur | Wijziging |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Vertaling van de Engelse handleiding, versie 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Bijgewerkt voor het tabblad Inschrijven, Engelse handleiding versie 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Inschrijvingswachtrij: meerdere apparaten scannen, samen starten, status per apparaat, het wachten overslaan, apparaten verwijderen (paragraaf 5.2, schermafbeeldingen 33–38); nieuw tabblad Recent met de apparaten die in de afgelopen 30 minuten tot 24 uur of een aangepast aantal uren zijn ingeschreven (paragraaf 5.3, schermafbeeldingen 39–40); demogebruiker Peter Parker (peter@contoso.com) en groepstag Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tabblad Recent: tik op een apparaat om de groepstag, de toegewezen gebruiker en de groepen te zien (paragraaf 5.3, schermafbeelding 41); Engelse handleiding versie 1.7.0. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner voor de roterende QR-codes: overzicht van de delen, ontbrekende delen, duur van een ronde, opnieuw beginnen, automatische opname op Windows (paragraaf 5.2); Engelse handleiding versie 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Vertaling van de Engelse handleiding, versie 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Bijgewerkt voor het tabblad Inschrijven, Engelse handleiding versie 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Inschrijvingswachtrij: meerdere apparaten scannen, samen starten, status per apparaat, het wachten overslaan, apparaten verwijderen (paragraaf 5.2, schermafbeeldingen 33–38); nieuw tabblad Recent met de apparaten die in de afgelopen 30 minuten tot 24 uur of een aangepast aantal uren zijn ingeschreven (paragraaf 5.3, schermafbeeldingen 39–40); demogebruiker Peter Parker (peter@contoso.com) en groepstag Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tabblad Recent: tik op een apparaat om de groepstag, de toegewezen gebruiker en de groepen te zien (paragraaf 5.3, schermafbeelding 41); Engelse handleiding versie 1.7.0. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner voor de roterende QR-codes: overzicht van de delen, ontbrekende delen, duur van een ronde, opnieuw beginnen, automatische opname op Windows (paragraaf 5.2); Engelse handleiding versie 1.9.0. |
 De schermafbeeldingen tonen standaard de Engelstalige interface op een telefoon, tenzij anders vermeld. Ze worden gegenereerd door de app zelf
 (`tool/generate_manual_screenshots.ps1`), zodat ze overeenkomen met de actuele versie.
 

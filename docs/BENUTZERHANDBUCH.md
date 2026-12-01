@@ -11,17 +11,17 @@
 
 | Version | Datum | Autor | Änderung |
 |---|---|---|---|
-| 1.0.0 | 2026-11-21 | Carecon Engineering (AI-assisted) | Erste Version. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Abschnitt 4.1 App-Schutz (Entsperren mit Biometrie), Einträge zu Datenschutz und Fehlerbehebung, Screenshots 23–25. |
-| 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Produkttitel und Verweise auf der Anmeldeseite, Vergleich mit dem Microsoft-Beispiel und der Power-Apps-Companion-App, Abschnitt 5.1 Apps (Intune-App-Suche), Screenshots 26–27. |
-| 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Gruppentag ist eine Auswahlliste der in Intune verwendeten Tags mit Eintrag zum Entfernen und bestätigten neuen Tags (Abschnitt 7.1, Screenshots 28–29); die Gruppentag-Liste in den Einstellungen entfällt. |
-| 1.4.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Die App und ihre Dokumentation sind in 30 Sprachen verfügbar (Abschnitt 9); Übersetzungen dieses Handbuchs in `translations/`. |
-| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Registrieren: neue Geräte mit dem Hardware-Hash von `Get-WindowsAutopilotInfo -QRCode` registrieren (Abschnitt 5.2, Screenshots 30–34), Einstellung für Gruppenberechtigungen, Einträge zur Fehlerbehebung. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Registrierungswarteschlange: mehrere Geräte scannen, gemeinsam starten, Status je Gerät, Warten überspringen, Geräte entfernen (Abschnitt 5.2, Screenshots 33–38); neuer Reiter Zuletzt mit den in den letzten 30 Minuten bis 24 Stunden oder benutzerdefinierten Stunden registrierten Geräten (Abschnitt 5.3, Screenshots 39–40); Demo-Benutzer Peter Parker (peter@contoso.com) und Gruppentag Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Zuletzt: Tippen auf ein Gerät zeigt Gruppentag, zugewiesenen Benutzer und Gruppen (Abschnitt 5.3, Screenshot 41). |
-| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Der Neustart eines bereiten Geräts geht auch mit `Restart-Computer` in PowerShell (Abschnitt 5.2, Schritt 7). |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner für die wechselnden QR-Codes: Übersicht der Teile, fehlende Teile, Dauer einer Runde, Neu beginnen, automatische Aufnahme auf Windows (Abschnitt 5.2). |
-| 1.10.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Serie von 20 oder mehr QR-Codes (bis 100): Die Übersicht der Teile zeigt gescannte Teile grün und fehlende rot (Abschnitt 5.2). |
+| 1.0.0 | 2026-11-21 | Wolfgang Bäck                     | Erste Version. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Abschnitt 4.1 App-Schutz (Entsperren mit Biometrie), Einträge zu Datenschutz und Fehlerbehebung, Screenshots 23–25. |
+| 1.2.0 | 2026-11-30 | Wolfgang Bäck                     | Produkttitel und Verweise auf der Anmeldeseite, Vergleich mit dem Microsoft-Beispiel und der Power-Apps-Companion-App, Abschnitt 5.1 Apps (Intune-App-Suche), Screenshots 26–27. |
+| 1.3.0 | 2026-11-30 | Wolfgang Bäck                     | Gruppentag ist eine Auswahlliste der in Intune verwendeten Tags mit Eintrag zum Entfernen und bestätigten neuen Tags (Abschnitt 7.1, Screenshots 28–29); die Gruppentag-Liste in den Einstellungen entfällt. |
+| 1.4.0 | 2026-11-30 | Wolfgang Bäck                     | Die App und ihre Dokumentation sind in 30 Sprachen verfügbar (Abschnitt 9); Übersetzungen dieses Handbuchs in `translations/`. |
+| 1.5.0 | 2026-12-01 | Wolfgang Bäck                     | Reiter Registrieren: neue Geräte mit dem Hardware-Hash von `Get-WindowsAutopilotInfo -QRCode` registrieren (Abschnitt 5.2, Screenshots 30–34), Einstellung für Gruppenberechtigungen, Einträge zur Fehlerbehebung. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Registrierungswarteschlange: mehrere Geräte scannen, gemeinsam starten, Status je Gerät, Warten überspringen, Geräte entfernen (Abschnitt 5.2, Screenshots 33–38); neuer Reiter Zuletzt mit den in den letzten 30 Minuten bis 24 Stunden oder benutzerdefinierten Stunden registrierten Geräten (Abschnitt 5.3, Screenshots 39–40); Demo-Benutzer Peter Parker (peter@contoso.com) und Gruppentag Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Reiter Zuletzt: Tippen auf ein Gerät zeigt Gruppentag, zugewiesenen Benutzer und Gruppen (Abschnitt 5.3, Screenshot 41). |
+| 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Der Neustart eines bereiten Geräts geht auch mit `Restart-Computer` in PowerShell (Abschnitt 5.2, Schritt 7). |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner für die wechselnden QR-Codes: Übersicht der Teile, fehlende Teile, Dauer einer Runde, Neu beginnen, automatische Aufnahme auf Windows (Abschnitt 5.2). |
+| 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Serie von 20 oder mehr QR-Codes (bis 100): Die Übersicht der Teile zeigt gescannte Teile grün und fehlende rot (Abschnitt 5.2). |
 
 Die Screenshots zeigen die deutsche Oberfläche auf einem Smartphone, sofern nichts anderes steht. Sie werden aus
 der App selbst erzeugt (`tool/generate_manual_screenshots.ps1`) und entsprechen deshalb der aktuellen Version.

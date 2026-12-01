@@ -8,8 +8,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, one group
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, one group
 // |         |            |                                   | per function, more
 // |         |            |                                   | edge cases.
 // -----------------------------------------------------------------------------

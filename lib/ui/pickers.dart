@@ -8,7 +8,7 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Extracted from
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Extracted from
 // |         |            |                                   | device_screen;
 // |         |            |                                   | group picker.
 // -----------------------------------------------------------------------------

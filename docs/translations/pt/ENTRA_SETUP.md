@@ -7,10 +7,10 @@
 
 | Versão | Data | Autor | Alteração |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versão inicial: métodos de entrada, permissões, credenciais salvas. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bloqueio do aplicativo, permissão para a pesquisa de aplicativos do Intune, observação sobre a permissão da marca de grupo. Traduzido para 30 idiomas (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tradução do documento em inglês, versão 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Atualizado para a versão 1.2.0 do guia em inglês (registro de novos dispositivos, permissões de grupo). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versão inicial: métodos de entrada, permissões, credenciais salvas. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Bloqueio do aplicativo, permissão para a pesquisa de aplicativos do Intune, observação sobre a permissão da marca de grupo. Traduzido para 30 idiomas (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Tradução do documento em inglês, versão 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Atualizado para a versão 1.2.0 do guia em inglês (registro de novos dispositivos, permissões de grupo). |
 
 O aplicativo pode se conectar a um locatário de quatro maneiras. Escolha o método em **Configurações → Método de autenticação**.
 Os métodos de navegador e de aplicativo corporativo usam o seu próprio registro de aplicativo; os métodos de código e de senha usam o

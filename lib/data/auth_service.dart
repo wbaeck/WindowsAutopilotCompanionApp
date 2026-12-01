@@ -12,20 +12,20 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, docs,
 // |         |            |                                   | injectable browser
 // |         |            |                                   | session for tests.
-// | 1.1.1   | 2026-10-22 | Carecon Engineering (AI-assisted) | Loopback timeout
+// | 1.1.1   | 2026-10-22 | Wolfgang Bäck                     | Loopback timeout
 // |         |            |                                   | raises AppFailure.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Failures carry a
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Failures carry a
 // |         |            |                                   | [MessageCode] for
 // |         |            |                                   | localization.
-// | 1.3.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Methods: browser,
+// | 1.3.0   | 2026-10-24 | Wolfgang Bäck                     | Methods: browser,
 // |         |            |                                   | user name/password
 // |         |            |                                   | and enterprise app
 // |         |            |                                   | (client secret).
-// | 1.4.0   | 2026-11-21 | Carecon Engineering (AI-assisted) | Device code flow
+// | 1.4.0   | 2026-11-21 | Wolfgang Bäck                     | Device code flow
 // |         |            |                                   | (MFA without IDs).
 // -----------------------------------------------------------------------------
 

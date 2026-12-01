@@ -7,35 +7,35 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English messages,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English messages,
 // |         |            |                                   | documentation,
 // |         |            |                                   | copyWith helper.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localizable
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localizable
 // |         |            |                                   | [MessageCode],
 // |         |            |                                   | [AppFailure.of].
-// | 1.3.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | [AuthMethod] and
+// | 1.3.0   | 2026-10-24 | Wolfgang Bäck                     | [AuthMethod] and
 // |         |            |                                   | sign-in message
 // |         |            |                                   | codes.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | [AppLockTimeout]
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | [AppLockTimeout]
 // |         |            |                                   | and biometric
 // |         |            |                                   | message codes.
-// | 1.5.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | [IntuneApp],
+// | 1.5.0   | 2026-11-30 | Wolfgang Bäck                     | [IntuneApp],
 // |         |            |                                   | [extractGuid].
-// | 1.6.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | [findGroupTag] and
+// | 1.6.0   | 2026-11-30 | Wolfgang Bäck                     | [findGroupTag] and
 // |         |            |                                   | [newGroupTagIssue]
 // |         |            |                                   | for the group tag
 // |         |            |                                   | dropdown.
-// | 1.7.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment:
+// | 1.7.0   | 2026-12-01 | Wolfgang Bäck                     | Enrollment:
 // |         |            |                                   | [DirectoryGroup],
 // |         |            |                                   | [ImportState],
 // |         |            |                                   | hardware hash
 // |         |            |                                   | message codes.
-// | 1.8.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | [EnrolledDevice],
+// | 1.8.0   | 2026-12-01 | Wolfgang Bäck                     | [EnrolledDevice],
 // |         |            |                                   | [EnrolledList],
 // |         |            |                                   | queue message
 // |         |            |                                   | codes.
-// | 1.9.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | [EnrolledDetails]
+// | 1.9.0   | 2026-12-01 | Wolfgang Bäck                     | [EnrolledDetails]
 // |         |            |                                   | and the Entra
 // |         |            |                                   | device ID of an
 // |         |            |                                   | [EnrolledDevice].

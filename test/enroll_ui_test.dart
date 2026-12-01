@@ -12,10 +12,10 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Queue instead of
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Queue instead of
 // |         |            |                                   | the single run.
-// | 1.2.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Part overview
+// | 1.2.0   | 2026-12-01 | Wolfgang Bäck                     | Part overview
 // |         |            |                                   | of 20+ codes.
 // -----------------------------------------------------------------------------
 

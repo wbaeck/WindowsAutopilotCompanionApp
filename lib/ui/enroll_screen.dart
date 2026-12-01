@@ -13,8 +13,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Settings only;
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Settings only;
 // |         |            |                                   | "Add to queue"
 // |         |            |                                   | replaces the
 // |         |            |                                   | immediate start.

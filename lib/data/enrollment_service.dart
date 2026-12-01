@@ -18,8 +18,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Optional wait for
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Optional wait for
 // |         |            |                                   | the profile,
 // |         |            |                                   | canSkip, cancelled.
 // -----------------------------------------------------------------------------

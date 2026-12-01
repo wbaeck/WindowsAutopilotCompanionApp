@@ -12,26 +12,26 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-11-21 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock screens
+// | 1.0.0   | 2026-11-21 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | App lock screens
 // |         |            |                                   | (23-25), taller
 // |         |            |                                   | settings page.
-// | 1.2.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Apps tab and
+// | 1.2.0   | 2026-11-30 | Wolfgang Bäck                     | Apps tab and
 // |         |            |                                   | group tag list
 // |         |            |                                   | screens (26-29).
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Screens 28-29 show
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Screens 28-29 show
 // |         |            |                                   | the group tag
 // |         |            |                                   | dropdown and the
 // |         |            |                                   | new tag dialog.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Loads Windows
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Loads Windows
 // |         |            |                                   | script fonts for
 // |         |            |                                   | the 30-language
 // |         |            |                                   | menu (07).
-// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue
+// | 1.5.0   | 2026-12-01 | Wolfgang Bäck                     | Enrollment queue
 // |         |            |                                   | (33-38) and the
 // |         |            |                                   | recent devices
 // |         |            |                                   | (39-40).
-// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Device details of
+// | 1.6.0   | 2026-12-01 | Wolfgang Bäck                     | Device details of
 // |         |            |                                   | the recent list
 // |         |            |                                   | (41).
 // -----------------------------------------------------------------------------

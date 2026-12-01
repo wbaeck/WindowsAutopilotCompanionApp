@@ -13,11 +13,11 @@
 
 | Sürüm | Tarih | Yazar | Değişiklik |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.4.0 sürümünün çevirisi. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kayıt sekmesi için güncellendi, İngilizce kılavuzun 1.5.0 sürümü. |
-| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kayıt kuyruğu: birkaç cihazı tarama, birlikte başlatma, cihaz başına durum, beklemeyi atlama, cihazları kaldırma (bölüm 5.2, ekran görüntüleri 33–38); son 30 dakika ile 24 saat arasında veya özel saat sayısında kaydolan cihazları gösteren yeni Son sekmesi (bölüm 5.3, ekran görüntüleri 39–40); demo kullanıcısı Peter Parker (peter@contoso.com) ve grup etiketi Bern_DE; İngilizce kılavuzun 1.6.0 sürümü. |
-| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Son sekmesi: bir cihaza dokunarak grup etiketini, atanan kullanıcıyı ve gruplarını görme (bölüm 5.3, ekran görüntüsü 41); İngilizce kılavuzun 1.7.0 sürümü. |
-| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dönen QR kodları için tarayıcı: parçaların genel görünümü, eksik parçalar, bir turun süresi, baştan başlama, Windows’ta otomatik yakalama (bölüm 5.2); İngilizce kılavuzun 1.9.0 sürümü. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | İngilizce kılavuzun 1.4.0 sürümünün çevirisi. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Kayıt sekmesi için güncellendi, İngilizce kılavuzun 1.5.0 sürümü. |
+| 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Kayıt kuyruğu: birkaç cihazı tarama, birlikte başlatma, cihaz başına durum, beklemeyi atlama, cihazları kaldırma (bölüm 5.2, ekran görüntüleri 33–38); son 30 dakika ile 24 saat arasında veya özel saat sayısında kaydolan cihazları gösteren yeni Son sekmesi (bölüm 5.3, ekran görüntüleri 39–40); demo kullanıcısı Peter Parker (peter@contoso.com) ve grup etiketi Bern_DE; İngilizce kılavuzun 1.6.0 sürümü. |
+| 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Son sekmesi: bir cihaza dokunarak grup etiketini, atanan kullanıcıyı ve gruplarını görme (bölüm 5.3, ekran görüntüsü 41); İngilizce kılavuzun 1.7.0 sürümü. |
+| 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Dönen QR kodları için tarayıcı: parçaların genel görünümü, eksik parçalar, bir turun süresi, baştan başlama, Windows’ta otomatik yakalama (bölüm 5.2); İngilizce kılavuzun 1.9.0 sürümü. |
 
 Ekran görüntüleri, aksi belirtilmedikçe telefondaki İngilizce arayüzü gösterir. Ekran görüntüleri uygulamanın kendisinden
 oluşturulur (`tool/generate_manual_screenshots.ps1`), bu nedenle geçerli sürümle eşleşir.

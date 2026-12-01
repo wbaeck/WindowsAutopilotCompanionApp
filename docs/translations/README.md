@@ -10,7 +10,7 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Index of the user manual and the Microsoft Entra setup guide in 30 languages. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Index of the user manual and the Microsoft Entra setup guide in 30 languages. |
 
 The app itself is available in the same 30 languages (see `lib/l10n/`). English and German are the maintained
 originals; the other 28 manuals were translated with AI assistance and should be reviewed by a native speaker before

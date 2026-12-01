@@ -9,11 +9,11 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | Initial version; replaces ui_test.dart.
-// | 1.1.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | German and French
+// | 1.0.0   | 2026-10-22 | Wolfgang Bäck                     | Initial version; replaces ui_test.dart.
+// | 1.1.0   | 2026-10-24 | Wolfgang Bäck                     | German and French
 // |         |            |                                   | baselines.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Settings baseline.
-// | 1.3.0   | 2026-11-21 | Carecon Engineering (AI-assisted) | Device code dialog
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Settings baseline.
+// | 1.3.0   | 2026-11-21 | Wolfgang Bäck                     | Device code dialog
 // |         |            |                                   | baseline.
 // -----------------------------------------------------------------------------
 

@@ -14,11 +14,11 @@
 
 | Versi | Tarikh | Pengarang | Perubahan |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan manual bahasa Inggeris, versi 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dikemas kini untuk tab Daftar, manual bahasa Inggeris versi 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Baris gilir pendaftaran: imbas beberapa peranti, mulakan bersama-sama, status bagi setiap peranti, langkau penantian, keluarkan peranti (bahagian 5.2, tangkapan skrin 33–38); tab Terkini baharu dengan peranti yang didaftarkan dalam 30 minit hingga 24 jam yang lalu atau jam tersuai (bahagian 5.3, tangkapan skrin 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag kumpulan Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tab Terkini: ketik peranti untuk melihat tag kumpulan, pengguna yang ditetapkan dan kumpulannya (bahagian 5.3, tangkapan skrin 41); manual bahasa Inggeris versi 1.7.0. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Pengimbas untuk kod QR berputar: gambaran keseluruhan bahagian, bahagian yang tiada, masa satu pusingan, mulakan semula, tangkapan automatik pada Windows (bahagian 5.2); manual bahasa Inggeris versi 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Terjemahan manual bahasa Inggeris, versi 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Dikemas kini untuk tab Daftar, manual bahasa Inggeris versi 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Baris gilir pendaftaran: imbas beberapa peranti, mulakan bersama-sama, status bagi setiap peranti, langkau penantian, keluarkan peranti (bahagian 5.2, tangkapan skrin 33–38); tab Terkini baharu dengan peranti yang didaftarkan dalam 30 minit hingga 24 jam yang lalu atau jam tersuai (bahagian 5.3, tangkapan skrin 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag kumpulan Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tab Terkini: ketik peranti untuk melihat tag kumpulan, pengguna yang ditetapkan dan kumpulannya (bahagian 5.3, tangkapan skrin 41); manual bahasa Inggeris versi 1.7.0. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Pengimbas untuk kod QR berputar: gambaran keseluruhan bahagian, bahagian yang tiada, masa satu pusingan, mulakan semula, tangkapan automatik pada Windows (bahagian 5.2); manual bahasa Inggeris versi 1.9.0. |
 Tangkapan skrin menunjukkan antara muka bahasa Inggeris pada telefon melainkan dinyatakan sebaliknya. Tangkapan skrin ini dijana daripada aplikasi itu sendiri
 (`tool/generate_manual_screenshots.ps1`), jadi ia sepadan dengan versi semasa.
 

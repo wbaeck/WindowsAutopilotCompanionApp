@@ -7,14 +7,14 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Texts moved to
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, docs.
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Texts moved to
 // |         |            |                                   | ARB (localized).
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Font fallback
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Font fallback
 // |         |            |                                   | for the scripts
 // |         |            |                                   | of 30 languages.
-// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | BrandMark shows
+// | 1.4.0   | 2026-12-01 | Wolfgang Bäck                     | BrandMark shows
 // |         |            |                                   | the QR-flight logo
 // |         |            |                                   | (assets/brand).
 // -----------------------------------------------------------------------------

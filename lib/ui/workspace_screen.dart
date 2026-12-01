@@ -10,16 +10,16 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English UI, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English UI, docs,
 // |         |            |                                   | metric overflow fix.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localized texts,
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localized texts,
 // |         |            |                                   | language menu.
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Apps tab (Intune
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Apps tab (Intune
 // |         |            |                                   | app lookup).
-// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab (new
+// | 1.4.0   | 2026-12-01 | Wolfgang Bäck                     | Enroll tab (new
 // |         |            |                                   | devices).
-// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Owns the
+// | 1.5.0   | 2026-12-01 | Wolfgang Bäck                     | Owns the
 // |         |            |                                   | enrollment queue;
 // |         |            |                                   | Recent tab.
 // -----------------------------------------------------------------------------

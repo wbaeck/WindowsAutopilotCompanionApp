@@ -11,7 +11,7 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';

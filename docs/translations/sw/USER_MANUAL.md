@@ -13,11 +13,11 @@
 
 | Toleo | Tarehe | Mwandishi | Badiliko |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tafsiri ya mwongozo wa Kiingereza, toleo 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Imesasishwa kwa kichupo cha Sajili, toleo la Kiingereza la mwongozo 1.5.0. |
-| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Foleni ya usajili: changanua vifaa kadhaa, vianze pamoja, hali ya kila kifaa, kuruka kusubiri, kuondoa vifaa (sehemu ya 5.2, picha za skrini 33–38); kichupo kipya cha Za hivi karibuni chenye vifaa vilivyosajiliwa katika dakika 30 hadi saa 24 zilizopita au saa maalum (sehemu ya 5.3, picha za skrini 39–40); mtumiaji wa onyesho Peter Parker (peter@contoso.com) na group tag Bern_DE; toleo la Kiingereza la mwongozo 1.6.0. |
-| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kichupo cha Za hivi karibuni: gusa kifaa ili kuona group tag yake, mtumiaji aliyekabidhiwa na vikundi (sehemu ya 5.3, picha ya skrini 41); toleo la Kiingereza la mwongozo 1.7.0. |
-| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kichanganuzi cha misimbo QR inayozunguka: muhtasari wa sehemu, sehemu zinazokosekana, muda wa raundi moja, kuanza upya, kunasa kiotomatiki kwenye Windows (sehemu ya 5.2); toleo la Kiingereza la mwongozo 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Tafsiri ya mwongozo wa Kiingereza, toleo 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Imesasishwa kwa kichupo cha Sajili, toleo la Kiingereza la mwongozo 1.5.0. |
+| 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Foleni ya usajili: changanua vifaa kadhaa, vianze pamoja, hali ya kila kifaa, kuruka kusubiri, kuondoa vifaa (sehemu ya 5.2, picha za skrini 33–38); kichupo kipya cha Za hivi karibuni chenye vifaa vilivyosajiliwa katika dakika 30 hadi saa 24 zilizopita au saa maalum (sehemu ya 5.3, picha za skrini 39–40); mtumiaji wa onyesho Peter Parker (peter@contoso.com) na group tag Bern_DE; toleo la Kiingereza la mwongozo 1.6.0. |
+| 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Kichupo cha Za hivi karibuni: gusa kifaa ili kuona group tag yake, mtumiaji aliyekabidhiwa na vikundi (sehemu ya 5.3, picha ya skrini 41); toleo la Kiingereza la mwongozo 1.7.0. |
+| 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Kichanganuzi cha misimbo QR inayozunguka: muhtasari wa sehemu, sehemu zinazokosekana, muda wa raundi moja, kuanza upya, kunasa kiotomatiki kwenye Windows (sehemu ya 5.2); toleo la Kiingereza la mwongozo 1.9.0. |
 
 Picha za skrini zinaonyesha kiolesura cha Kiingereza kwenye simu isipokuwa pale inapotajwa vinginevyo. Zinatengenezwa
 kutoka kwenye programu yenyewe (`tool/generate_manual_screenshots.ps1`), kwa hiyo zinalingana na toleo la sasa.

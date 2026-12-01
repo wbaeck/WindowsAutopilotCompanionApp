@@ -13,10 +13,10 @@
 #
 # History:
 # | Version | Date       | Author                            | Change
-# | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-# | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | Header, version from pubspec, stale artifact cleanup.
-# | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Trust plugins in third_party/ (local secure storage copy).
-# | 1.3.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Android release build (split APKs and app bundle) when
+# | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+# | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | Header, version from pubspec, stale artifact cleanup.
+# | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Trust plugins in third_party/ (local secure storage copy).
+# | 1.3.0   | 2026-12-01 | Wolfgang Bäck                     | Android release build (split APKs and app bundle) when
 # |         |            |                                   | key.properties exists; icons are no longer regenerated.
 # -----------------------------------------------------------------------------
 param([switch]$SkipTests)

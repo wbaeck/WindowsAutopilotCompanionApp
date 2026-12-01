@@ -7,10 +7,10 @@ Bản gốc tiếng Anh: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Phiên bản đầu tiên: các phương thức đăng nhập, quyền, thông tin xác thực đã lưu. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Khóa ứng dụng, quyền tra cứu ứng dụng Intune, ghi chú về quyền thẻ nhóm. Được dịch sang 30 ngôn ngữ (`translations/`). |
-| 1.1.0-vi | 2026-11-30 | Carecon Engineering (AI-assisted) | Bản dịch của hướng dẫn tiếng Anh, phiên bản 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cập nhật theo hướng dẫn tiếng Anh phiên bản 1.2.0 (đăng ký thiết bị mới, quyền nhóm). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Phiên bản đầu tiên: các phương thức đăng nhập, quyền, thông tin xác thực đã lưu. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Khóa ứng dụng, quyền tra cứu ứng dụng Intune, ghi chú về quyền thẻ nhóm. Được dịch sang 30 ngôn ngữ (`translations/`). |
+| 1.1.0-vi | 2026-11-30 | Wolfgang Bäck                     | Bản dịch của hướng dẫn tiếng Anh, phiên bản 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Cập nhật theo hướng dẫn tiếng Anh phiên bản 1.2.0 (đăng ký thiết bị mới, quyền nhóm). |
 
 Ứng dụng có thể kết nối với một người thuê theo bốn cách. Hãy chọn phương thức trong **Cài đặt → Phương thức xác thực**.
 Các phương thức trình duyệt và ứng dụng doanh nghiệp dùng đăng ký ứng dụng của riêng bạn; các phương thức mã và mật khẩu dùng

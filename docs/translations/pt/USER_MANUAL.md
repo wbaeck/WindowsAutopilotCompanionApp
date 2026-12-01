@@ -13,10 +13,10 @@
 
 | Versão | Data | Autor | Alteração |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tradução do manual em inglês, versão 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Fila de registro: escanear vários dispositivos, iniciá-los juntos, status por dispositivo, pular a espera, remover dispositivos (seção 5.2, capturas de tela 33–38); nova guia Recentes com os dispositivos registrados nos últimos 30 minutos a 24 horas ou em horas personalizadas (seção 5.3, capturas de tela 39–40); usuário de demonstração Peter Parker (peter@contoso.com) e marca de grupo Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Guia Recentes: toque em um dispositivo para ver sua marca de grupo, o usuário atribuído e os grupos (seção 5.3, captura de tela 41); manual em inglês versão 1.7.0. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Scanner para os códigos QR rotativos: visão geral das partes, partes que faltam, duração de uma rodada, recomeçar, captura automática no Windows (seção 5.2); manual em inglês versão 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Tradução do manual em inglês, versão 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Fila de registro: escanear vários dispositivos, iniciá-los juntos, status por dispositivo, pular a espera, remover dispositivos (seção 5.2, capturas de tela 33–38); nova guia Recentes com os dispositivos registrados nos últimos 30 minutos a 24 horas ou em horas personalizadas (seção 5.3, capturas de tela 39–40); usuário de demonstração Peter Parker (peter@contoso.com) e marca de grupo Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Guia Recentes: toque em um dispositivo para ver sua marca de grupo, o usuário atribuído e os grupos (seção 5.3, captura de tela 41); manual em inglês versão 1.7.0. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner para os códigos QR rotativos: visão geral das partes, partes que faltam, duração de uma rodada, recomeçar, captura automática no Windows (seção 5.2); manual em inglês versão 1.9.0. |
 As capturas de tela mostram a interface em inglês em um smartphone, salvo indicação em contrário. Elas são geradas
 pelo próprio aplicativo (`tool/generate_manual_screenshots.ps1`), portanto correspondem à versão atual.
 

@@ -13,11 +13,11 @@
 
 | Versi | Tanggal | Penulis | Perubahan |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan bahasa Inggris, versi 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk tab Pendaftaran, panduan bahasa Inggris versi 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Antrean pendaftaran: pindai beberapa perangkat, mulai bersamaan, status per perangkat, lewati penantian, hapus perangkat (bagian 5.2, tangkapan layar 33–38); tab Terbaru yang baru dengan perangkat yang terdaftar dalam 30 menit hingga 24 jam terakhir atau jumlah jam kustom (bagian 5.3, tangkapan layar 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag grup Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.7.0. Tab Terbaru: ketuk perangkat untuk melihat tag grup, pengguna yang ditetapkan, dan grupnya (bagian 5.3, tangkapan layar 41). |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.9.0. Pemindai untuk kode QR yang berputar: ikhtisar bagian, bagian yang kurang, lama satu putaran, mulai ulang, pengambilan otomatis di Windows (bagian 5.2). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Terjemahan panduan bahasa Inggris, versi 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk tab Pendaftaran, panduan bahasa Inggris versi 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Antrean pendaftaran: pindai beberapa perangkat, mulai bersamaan, status per perangkat, lewati penantian, hapus perangkat (bagian 5.2, tangkapan layar 33–38); tab Terbaru yang baru dengan perangkat yang terdaftar dalam 30 menit hingga 24 jam terakhir atau jumlah jam kustom (bagian 5.3, tangkapan layar 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag grup Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.7.0. Tab Terbaru: ketuk perangkat untuk melihat tag grup, pengguna yang ditetapkan, dan grupnya (bagian 5.3, tangkapan layar 41). |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.9.0. Pemindai untuk kode QR yang berputar: ikhtisar bagian, bagian yang kurang, lama satu putaran, mulai ulang, pengambilan otomatis di Windows (bagian 5.2). |
 
 Tangkapan layar menampilkan antarmuka bahasa Inggris di ponsel, kecuali dinyatakan lain. Tangkapan layar dibuat dari
 aplikasi itu sendiri (`tool/generate_manual_screenshots.ps1`), sehingga sesuai dengan versi saat ini.

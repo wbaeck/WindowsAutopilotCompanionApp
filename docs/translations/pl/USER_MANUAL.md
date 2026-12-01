@@ -14,11 +14,11 @@
 
 | Wersja | Data | Autor | Zmiana |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tłumaczenie angielskiej instrukcji w wersji 1.4.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Zaktualizowano pod kątem karty Rejestracja, angielska instrukcja w wersji 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kolejka rejestracji: skanowanie kilku urządzeń, uruchamianie ich razem, stan każdego urządzenia, pomijanie oczekiwania, usuwanie urządzeń (sekcja 5.2, zrzuty ekranu 33–38); nowa karta Ostatnie z urządzeniami zarejestrowanymi w ciągu ostatnich 30 minut do 24 godzin lub własnej liczby godzin (sekcja 5.3, zrzuty ekranu 39–40); użytkownik demo Peter Parker (peter@contoso.com) i tag grupy Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Karta Ostatnie: dotknięcie urządzenia pokazuje jego tag grupy, przypisanego użytkownika i grupy (sekcja 5.3, zrzut ekranu 41); angielska instrukcja w wersji 1.7.0. |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Skaner wirujących kodów QR: przegląd części, brakujące części, czas jednej rundy, zacznij od nowa, automatyczne przechwytywanie w systemie Windows (sekcja 5.2); angielska instrukcja w wersji 1.9.0. |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Tłumaczenie angielskiej instrukcji w wersji 1.4.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | Zaktualizowano pod kątem karty Rejestracja, angielska instrukcja w wersji 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Kolejka rejestracji: skanowanie kilku urządzeń, uruchamianie ich razem, stan każdego urządzenia, pomijanie oczekiwania, usuwanie urządzeń (sekcja 5.2, zrzuty ekranu 33–38); nowa karta Ostatnie z urządzeniami zarejestrowanymi w ciągu ostatnich 30 minut do 24 godzin lub własnej liczby godzin (sekcja 5.3, zrzuty ekranu 39–40); użytkownik demo Peter Parker (peter@contoso.com) i tag grupy Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Karta Ostatnie: dotknięcie urządzenia pokazuje jego tag grupy, przypisanego użytkownika i grupy (sekcja 5.3, zrzut ekranu 41); angielska instrukcja w wersji 1.7.0. |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Skaner wirujących kodów QR: przegląd części, brakujące części, czas jednej rundy, zacznij od nowa, automatyczne przechwytywanie w systemie Windows (sekcja 5.2); angielska instrukcja w wersji 1.9.0. |
 Zrzuty ekranu przedstawiają interfejs w języku angielskim na telefonie, o ile nie zaznaczono inaczej. Są generowane z samej aplikacji
 (`tool/generate_manual_screenshots.ps1`), więc odpowiadają bieżącej wersji.
 Zrzuty ekranu pokazują interfejs w języku angielskim; nazwy przycisków i pól w tekście podano w języku polskim, tak jak w aplikacji.

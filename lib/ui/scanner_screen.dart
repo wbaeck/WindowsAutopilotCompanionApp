@@ -12,30 +12,30 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English UI, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English UI, docs,
 // |         |            |                                   | temp file cleanup.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localized texts;
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localized texts;
 // |         |            |                                   | errors keep their
 // |         |            |                                   | [MessageCode].
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Camera start and
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Camera start and
 // |         |            |                                   | image picker keep
 // |         |            |                                   | the app lock quiet.
-// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Hardware hash
+// | 1.4.0   | 2026-12-01 | Wolfgang Bäck                     | Hardware hash
 // |         |            |                                   | mode: collects
 // |         |            |                                   | QR code series,
 // |         |            |                                   | CSV import.
-// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Rotating QR series:
+// | 1.5.0   | 2026-12-01 | Wolfgang Bäck                     | Rotating QR series:
 // |         |            |                                   | part overview,
 // |         |            |                                   | cycle hint, start
 // |         |            |                                   | over, haptics,
 // |         |            |                                   | automatic capture
 // |         |            |                                   | on Windows.
-// | 1.5.1   | 2026-12-01 | Carecon Engineering (AI-assisted) | The script shows
+// | 1.5.1   | 2026-12-01 | Wolfgang Bäck                     | The script shows
 // |         |            |                                   | a code for 1 second
 // |         |            |                                   | by default: hint and
 // |         |            |                                   | capture rate.
-// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Part overview as
+// | 1.6.0   | 2026-12-01 | Wolfgang Bäck                     | Part overview as
 // |         |            |                                   | green (scanned) and
 // |         |            |                                   | red (missing) numbers,
 // |         |            |                                   | last part outlined.

@@ -4,9 +4,9 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version: sign-in methods, permissions, saved credentials. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock, Intune app lookup permission, group tag permission note. Translated into 30 languages (`translations/`). |
-| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Permissions for enrolling new devices (hardware hash import, groups) and the settings switch for the group permissions. |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Initial version: sign-in methods, permissions, saved credentials. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App lock, Intune app lookup permission, group tag permission note. Translated into 30 languages (`translations/`). |
+| 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Permissions for enrolling new devices (hardware hash import, groups) and the settings switch for the group permissions. |
 
 The app can connect to a tenant in four ways. Choose the method in **Settings → Authentication method**.
 The browser and enterprise app methods use your own app registration; the code and password methods use the

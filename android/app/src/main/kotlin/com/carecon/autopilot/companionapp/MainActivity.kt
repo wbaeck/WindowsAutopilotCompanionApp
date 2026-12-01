@@ -8,7 +8,7 @@
 //   Version  Date        Author                            Change
 //   1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
 //   1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
-//   1.2.0    2026-11-30  Carecon Engineering (AI-assisted) FragmentActivity for the biometric prompt (local_auth).
+//   1.2.0    2026-11-30  Wolfgang Bäck                     FragmentActivity for the biometric prompt (local_auth).
 // =============================================================================
 
 package com.carecon.autopilot.companionapp

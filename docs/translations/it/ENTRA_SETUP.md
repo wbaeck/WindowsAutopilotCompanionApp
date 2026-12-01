@@ -7,10 +7,10 @@ Originale inglese: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Versione | Data | Autore | Modifica |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versione iniziale: metodi di accesso, autorizzazioni, credenziali salvate. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blocco dell’app, autorizzazione per la ricerca delle app Intune, nota sull’autorizzazione per il tag di gruppo. Tradotto in 30 lingue (`translations/`). |
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduzione della guida inglese, versione 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.2.0 della guida inglese (registrazione di nuovi dispositivi, autorizzazioni per i gruppi). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versione iniziale: metodi di accesso, autorizzazioni, credenziali salvate. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blocco dell’app, autorizzazione per la ricerca delle app Intune, nota sull’autorizzazione per il tag di gruppo. Tradotto in 30 lingue (`translations/`). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduzione della guida inglese, versione 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.2.0 della guida inglese (registrazione di nuovi dispositivi, autorizzazioni per i gruppi). |
 
 L’app può connettersi a un tenant in quattro modi. Scelga il metodo in **Impostazioni → Metodo di autenticazione**.
 I metodi tramite browser e tramite app aziendale utilizzano la Sua registrazione dell’app; i metodi con codice e con password utilizzano il

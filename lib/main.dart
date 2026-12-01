@@ -7,16 +7,16 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English UI, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English UI, docs,
 // |         |            |                                   | injectable services.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localization:
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localization:
 // |         |            |                                   | en, de, fr, es, it
 // |         |            |                                   | with language menu.
-// | 1.3.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Injectable
-// | 1.3.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Injectable
+// | 1.3.0   | 2026-10-24 | Wolfgang Bäck                     | Injectable
+// | 1.3.0   | 2026-10-24 | Wolfgang Bäck                     | Injectable
 // |         |            |                                   | settings repository.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Optional app lock
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Optional app lock
 // |         |            |                                   | (biometric gate).
 // -----------------------------------------------------------------------------
 

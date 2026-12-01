@@ -12,7 +12,7 @@
 #
 # History:
 # | Version | Date       | Author                            | Change
-# | 1.0.0   | 2026-11-21 | Carecon Engineering (AI-assisted) | Initial version.
+# | 1.0.0   | 2026-11-21 | Wolfgang Bäck                     | Initial version.
 # -----------------------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

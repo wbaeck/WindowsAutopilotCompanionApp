@@ -13,10 +13,10 @@
 
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducción del manual en inglés, versión 1.5.0. |
-| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cola de inscripción: escanear varios dispositivos, iniciarlos juntos, estado por dispositivo, omitir la espera, quitar dispositivos (sección 5.2, capturas 33–38); nueva pestaña Recientes con los dispositivos inscritos en los últimos 30 minutos hasta 24 horas o en horas personalizadas (sección 5.3, capturas 39–40); usuario de demostración Peter Parker (peter@contoso.com) y etiqueta de grupo Bern_DE. |
-| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizado para la versión 1.7.0 del manual en inglés. Pestaña Recientes: al pulsar un dispositivo se muestran su etiqueta de grupo, el usuario asignado y los grupos (sección 5.3, captura 41). |
-| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizado para la versión 1.9.0 del manual en inglés. Escáner de los códigos QR rotativos: vista general de las partes, partes que faltan, duración de una vuelta, empezar de nuevo y captura automática en Windows (sección 5.2). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traducción del manual en inglés, versión 1.5.0. |
+| 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Cola de inscripción: escanear varios dispositivos, iniciarlos juntos, estado por dispositivo, omitir la espera, quitar dispositivos (sección 5.2, capturas 33–38); nueva pestaña Recientes con los dispositivos inscritos en los últimos 30 minutos hasta 24 horas o en horas personalizadas (sección 5.3, capturas 39–40); usuario de demostración Peter Parker (peter@contoso.com) y etiqueta de grupo Bern_DE. |
+| 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Actualizado para la versión 1.7.0 del manual en inglés. Pestaña Recientes: al pulsar un dispositivo se muestran su etiqueta de grupo, el usuario asignado y los grupos (sección 5.3, captura 41). |
+| 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Actualizado para la versión 1.9.0 del manual en inglés. Escáner de los códigos QR rotativos: vista general de las partes, partes que faltan, duración de una vuelta, empezar de nuevo y captura automática en Windows (sección 5.2). |
 
 Las capturas de pantalla muestran la interfaz en inglés en un teléfono, salvo que se indique lo contrario. Se generan a partir de la propia aplicación
 (`tool/generate_manual_screenshots.ps1`), por lo que coinciden con la versión actual.

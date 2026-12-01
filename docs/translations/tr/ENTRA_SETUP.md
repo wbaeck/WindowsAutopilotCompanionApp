@@ -7,10 +7,10 @@
 
 | Sürüm | Tarih | Yazar | Değişiklik |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | İlk sürüm: oturum açma yöntemleri, izinler, kayıtlı kimlik bilgileri. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Uygulama kilidi, Intune uygulama araması izni, grup etiketi izni notu. 30 dile çevrildi (`translations/`). |
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.1.0 sürümünün çevirisi. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | İngilizce kılavuzun 1.2.0 sürümüne göre güncellendi (yeni cihazları kaydetme, grup izinleri). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | İlk sürüm: oturum açma yöntemleri, izinler, kayıtlı kimlik bilgileri. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Uygulama kilidi, Intune uygulama araması izni, grup etiketi izni notu. 30 dile çevrildi (`translations/`). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | İngilizce kılavuzun 1.1.0 sürümünün çevirisi. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | İngilizce kılavuzun 1.2.0 sürümüne göre güncellendi (yeni cihazları kaydetme, grup izinleri). |
 
 Uygulama bir kiracıya dört yolla bağlanabilir. Yöntemi **Ayarlar → Kimlik doğrulama yöntemi** bölümünden seçin.
 Tarayıcı ve kurumsal uygulama yöntemleri kendi uygulama kaydınızı kullanır; kod ve parola yöntemleri

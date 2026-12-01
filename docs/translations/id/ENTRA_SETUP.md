@@ -7,10 +7,10 @@
 
 | Versi | Tanggal | Penulis | Perubahan |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versi awal: metode masuk, izin, kredensial tersimpan. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kunci aplikasi, izin pencarian aplikasi Intune, catatan izin tag grup. Diterjemahkan ke 30 bahasa (`translations/`). |
-| 1.0.0 (terjemahan) | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan penyiapan bahasa Inggris, versi 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.2.0 (pendaftaran perangkat baru, izin grup). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Versi awal: metode masuk, izin, kredensial tersimpan. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kunci aplikasi, izin pencarian aplikasi Intune, catatan izin tag grup. Diterjemahkan ke 30 bahasa (`translations/`). |
+| 1.0.0 (terjemahan) | 2026-11-30 | Wolfgang Bäck                     | Terjemahan panduan penyiapan bahasa Inggris, versi 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.2.0 (pendaftaran perangkat baru, izin grup). |
 Aplikasi dapat terhubung ke tenant dengan empat cara. Pilih metodenya di **Pengaturan → Metode autentikasi**.
 Metode browser dan aplikasi enterprise menggunakan pendaftaran aplikasi Anda sendiri; metode kode dan kata sandi menggunakan
 klien publik bawaan dan tidak memerlukan ID.

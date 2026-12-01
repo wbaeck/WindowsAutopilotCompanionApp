@@ -7,10 +7,10 @@ Englisches Original: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Version | Datum | Autor | Änderung |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Erstversion: Anmeldemethoden, Berechtigungen, gespeicherte Anmeldedaten. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App-Sperre, Berechtigung für die Intune-App-Suche, Hinweis zur Berechtigung für Gruppentags. In 30 Sprachen übersetzt (`translations/`). |
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Übersetzung der englischen Anleitung (Version 1.1.0). |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aktualisiert für die englische Anleitung, Version 1.2.0 (Registrieren neuer Geräte, Gruppenberechtigungen). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Erstversion: Anmeldemethoden, Berechtigungen, gespeicherte Anmeldedaten. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App-Sperre, Berechtigung für die Intune-App-Suche, Hinweis zur Berechtigung für Gruppentags. In 30 Sprachen übersetzt (`translations/`). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Übersetzung der englischen Anleitung (Version 1.1.0). |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Aktualisiert für die englische Anleitung, Version 1.2.0 (Registrieren neuer Geräte, Gruppenberechtigungen). |
 
 Die App kann sich auf vier Arten mit einem Mandanten verbinden. Wählen Sie die Methode unter **Einstellungen → Authentifizierungsmethode**.
 Die Methoden Browser und Unternehmens-App verwenden Ihre eigene App-Registrierung; die Methoden Code und Kennwort verwenden den

@@ -7,10 +7,10 @@
 
 | Toleo | Tarehe | Mwandishi | Badiliko |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Toleo la awali: njia za kuingia, ruhusa, kitambulisho cha kuingia kilichohifadhiwa. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kufuli ya programu, ruhusa ya utafutaji wa programu za Intune, dokezo kuhusu ruhusa ya group tag. Imetafsiriwa katika lugha 30 (`translations/`). |
-| 1.1.0-sw | 2026-11-30 | Carecon Engineering (AI-assisted) | Tafsiri ya mwongozo wa Kiingereza, toleo 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Imesasishwa kwa toleo la Kiingereza la mwongozo 1.2.0 (kusajili vifaa vipya, ruhusa za vikundi). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Toleo la awali: njia za kuingia, ruhusa, kitambulisho cha kuingia kilichohifadhiwa. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kufuli ya programu, ruhusa ya utafutaji wa programu za Intune, dokezo kuhusu ruhusa ya group tag. Imetafsiriwa katika lugha 30 (`translations/`). |
+| 1.1.0-sw | 2026-11-30 | Wolfgang Bäck                     | Tafsiri ya mwongozo wa Kiingereza, toleo 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Imesasishwa kwa toleo la Kiingereza la mwongozo 1.2.0 (kusajili vifaa vipya, ruhusa za vikundi). |
 
 Programu inaweza kuunganishwa na tenant kwa njia nne. Chagua njia katika **Mipangilio → Njia ya uthibitishaji**.
 Njia za kivinjari na programu ya biashara hutumia usajili wako wa programu; njia za msimbo na nenosiri hutumia

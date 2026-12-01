@@ -8,10 +8,10 @@
 
 | Bersyon | Petsa | May-akda | Pagbabago |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Unang bersyon: mga paraan ng pag-sign in, mga pahintulot, mga naka-save na kredensyal. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock, pahintulot para sa paghahanap ng Intune app, tala sa pahintulot ng group tag. Isinalin sa 30 wika (`translations/`). |
-| 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Pagsasalin ng gabay sa Ingles, bersyon 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.2.0 ng gabay sa Ingles (pag-enroll ng mga bagong device, mga pahintulot ng grupo). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Unang bersyon: mga paraan ng pag-sign in, mga pahintulot, mga naka-save na kredensyal. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App lock, pahintulot para sa paghahanap ng Intune app, tala sa pahintulot ng group tag. Isinalin sa 30 wika (`translations/`). |
+| 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Pagsasalin ng gabay sa Ingles, bersyon 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.2.0 ng gabay sa Ingles (pag-enroll ng mga bagong device, mga pahintulot ng grupo). |
 
 Maaaring kumonekta ang app sa isang tenant sa apat na paraan. Piliin ang paraan sa **Mga Setting → Paraan ng authentication**.
 Gumagamit ng sarili ninyong app registration ang mga paraang browser at enterprise app; ang mga paraang code at password ay gumagamit ng

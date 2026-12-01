@@ -12,9 +12,9 @@
     Version  Date        Author                            Change
     1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
     1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments; translated texts to English.
-    1.2.0    2026-10-24  Carecon Engineering (AI-assisted) Declared supported languages (CFBundleLocalizations).
-    1.3.0    2026-11-30  Carecon Engineering (AI-assisted) NSFaceIDUsageDescription for the optional app lock.
-    1.4.0    2026-11-30  Carecon Engineering (AI-assisted) 30 supported languages (CFBundleLocalizations).
+    1.2.0    2026-10-24  Wolfgang Bäck                     Declared supported languages (CFBundleLocalizations).
+    1.3.0    2026-11-30  Wolfgang Bäck                     NSFaceIDUsageDescription for the optional app lock.
+    1.4.0    2026-11-30  Wolfgang Bäck                     30 supported languages (CFBundleLocalizations).
   =============================================================================
 -->
 <plist version="1.0">

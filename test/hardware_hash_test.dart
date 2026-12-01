@@ -8,8 +8,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Missing parts, long
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Missing parts, long
 // |         |            |                                   | rotating series.
 // -----------------------------------------------------------------------------
 

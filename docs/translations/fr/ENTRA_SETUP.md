@@ -7,10 +7,10 @@ Version originale en anglais : [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
-| 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Version initiale : méthodes de connexion, autorisations, identifiants enregistrés. |
-| 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Verrouillage de l’application, autorisation pour la recherche d’applications Intune, remarque sur l’autorisation de la balise de groupe. Traduit en 30 langues (`translations/`). |
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du guide anglais, version 1.1.0. |
-| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mise à jour pour la version 1.2.0 du guide anglais (inscription de nouveaux appareils, autorisations de groupe). |
+| 1.0.0 | 2026-10-24 | Wolfgang Bäck                     | Version initiale : méthodes de connexion, autorisations, identifiants enregistrés. |
+| 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Verrouillage de l’application, autorisation pour la recherche d’applications Intune, remarque sur l’autorisation de la balise de groupe. Traduit en 30 langues (`translations/`). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduction du guide anglais, version 1.1.0. |
+| 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Mise à jour pour la version 1.2.0 du guide anglais (inscription de nouveaux appareils, autorisations de groupe). |
 
 L’application peut se connecter à un locataire de quatre façons. Choisissez la méthode dans **Paramètres → Méthode d’authentification**.
 Les méthodes par navigateur et par application d’entreprise utilisent votre propre inscription d’application ; les méthodes par code et par mot de passe utilisent le

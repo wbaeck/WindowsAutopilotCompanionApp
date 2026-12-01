@@ -8,7 +8,7 @@
 //   Version  Date        Author                            Change
 //   1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
 //   1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
-//   1.2.0    2026-12-01  Carecon Engineering (AI-assisted) Release: R8 minify and resource shrinking, compressed native libraries.
+//   1.2.0    2026-12-01  Wolfgang Bäck                     Release: R8 minify and resource shrinking, compressed native libraries.
 // =============================================================================
 
 import java.util.Properties

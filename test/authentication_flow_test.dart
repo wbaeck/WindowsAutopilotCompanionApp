@@ -12,8 +12,8 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | User name and
+// | 1.0.0   | 2026-10-24 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-24 | Wolfgang Bäck                     | User name and
 // |         |            |                                   | password sign-in
 // |         |            |                                   | without tenant ID
 // |         |            |                                   | and app ID.

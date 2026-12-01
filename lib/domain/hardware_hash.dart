@@ -22,9 +22,9 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Collector: missing parts.
-// | 1.2.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Collector: lastIndex;
+// | 1.0.0   | 2026-12-01 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-01 | Wolfgang Bäck                     | Collector: missing parts.
+// | 1.2.0   | 2026-12-01 | Wolfgang Bäck                     | Collector: lastIndex;
 // |         |            |                                   | series of 20+ parts.
 // -----------------------------------------------------------------------------
 

@@ -8,10 +8,10 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English, docs,
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, docs,
 // |         |            |                                   | format/size guard.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localizable
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localizable
 // |         |            |                                   | failure codes.
 // -----------------------------------------------------------------------------
 

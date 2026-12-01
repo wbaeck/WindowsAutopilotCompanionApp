@@ -16,12 +16,12 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | App protection
+// | 1.0.0   | 2026-10-24 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | App protection
 // |         |            |                                   | section and hint.
-// | 1.2.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag list
+// | 1.2.0   | 2026-11-30 | Wolfgang Bäck                     | Group tag list
 // |         |            |                                   | editor.
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Removed the group
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Removed the group
 // |         |            |                                   | tag list editor:
 // |         |            |                                   | tags now come from
 // |         |            |                                   | Intune.

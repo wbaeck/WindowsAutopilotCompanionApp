@@ -13,10 +13,10 @@
 
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du manuel anglais, version 1.5.0. |
-| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | File d’attente d’inscription : scanner plusieurs appareils, les lancer ensemble, état par appareil, ignorer l’attente, retirer des appareils (section 5.2, captures d’écran 33–38) ; nouvel onglet Récents avec les appareils inscrits au cours des 30 dernières minutes à 24 heures ou d’un nombre d’heures personnalisé (section 5.3, captures d’écran 39–40) ; utilisateur de démo Peter Parker (peter@contoso.com) et balise de groupe Bern_DE. |
-| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mis à jour pour la version 1.7.0 du manuel anglais. Onglet Récents : appuyer sur un appareil affiche sa balise de groupe, l’utilisateur attribué et les groupes (section 5.3, capture d’écran 41). |
-| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mis à jour pour la version 1.9.0 du manuel anglais. Scanner des codes QR rotatifs : aperçu des parties, parties manquantes, durée d’un tour, recommencer, capture automatique sous Windows (section 5.2). |
+| 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduction du manuel anglais, version 1.5.0. |
+| 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | File d’attente d’inscription : scanner plusieurs appareils, les lancer ensemble, état par appareil, ignorer l’attente, retirer des appareils (section 5.2, captures d’écran 33–38) ; nouvel onglet Récents avec les appareils inscrits au cours des 30 dernières minutes à 24 heures ou d’un nombre d’heures personnalisé (section 5.3, captures d’écran 39–40) ; utilisateur de démo Peter Parker (peter@contoso.com) et balise de groupe Bern_DE. |
+| 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Mis à jour pour la version 1.7.0 du manuel anglais. Onglet Récents : appuyer sur un appareil affiche sa balise de groupe, l’utilisateur attribué et les groupes (section 5.3, capture d’écran 41). |
+| 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Mis à jour pour la version 1.9.0 du manuel anglais. Scanner des codes QR rotatifs : aperçu des parties, parties manquantes, durée d’un tour, recommencer, capture automatique sous Windows (section 5.2). |
 
 Les captures d’écran montrent l’interface anglaise sur un téléphone, sauf indication contraire. Elles sont générées par l’application elle-même
 (`tool/generate_manual_screenshots.ps1`) et correspondent donc à la version actuelle.

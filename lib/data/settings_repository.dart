@@ -17,13 +17,13 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | App lock settings,
+// | 1.0.0   | 2026-10-24 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-11-30 | Wolfgang Bäck                     | App lock settings,
 // |         |            |                                   | resetAll, shared
 // |         |            |                                   | ID preference keys.
-// | 1.2.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag quick
+// | 1.2.0   | 2026-11-30 | Wolfgang Bäck                     | Group tag quick
 // |         |            |                                   | choice list.
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Removed the quick
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Removed the quick
 // |         |            |                                   | choice list: group
 // |         |            |                                   | tags now come from
 // |         |            |                                   | Intune.

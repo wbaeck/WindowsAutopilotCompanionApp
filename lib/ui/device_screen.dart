@@ -12,14 +12,14 @@
 //
 // History:
 // | Version | Date       | Author                            | Change
-// | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
-// | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | English UI, docs.
-// | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localized texts;
+// | 1.0.0   | 2026-10-20 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English UI, docs.
+// | 1.2.0   | 2026-10-24 | Wolfgang Bäck                     | Localized texts;
 // |         |            |                                   | errors keep their
 // |         |            |                                   | [MessageCode].
-// | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag quick
+// | 1.3.0   | 2026-11-30 | Wolfgang Bäck                     | Group tag quick
 // |         |            |                                   | choice chips.
-// | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag is a
+// | 1.4.0   | 2026-11-30 | Wolfgang Bäck                     | Group tag is a
 // |         |            |                                   | dropdown of the
 // |         |            |                                   | tags used in
 // |         |            |                                   | Intune; new tags
