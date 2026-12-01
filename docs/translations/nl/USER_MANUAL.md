@@ -15,6 +15,9 @@
 | Versie | Datum | Auteur | Wijziging |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Vertaling van de Engelse handleiding, versie 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Bijgewerkt voor het tabblad Inschrijven, Engelse handleiding versie 1.5.0. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Inschrijvingswachtrij: meerdere apparaten scannen, samen starten, status per apparaat, het wachten overslaan, apparaten verwijderen (paragraaf 5.2, schermafbeeldingen 33–38); nieuw tabblad Recent met de apparaten die in de afgelopen 30 minuten tot 24 uur of een aangepast aantal uren zijn ingeschreven (paragraaf 5.3, schermafbeeldingen 39–40); demogebruiker Peter Parker (peter@contoso.com) en groepstag Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tabblad Recent: tik op een apparaat om de groepstag, de toegewezen gebruiker en de groepen te zien (paragraaf 5.3, schermafbeelding 41); Engelse handleiding versie 1.7.0. |
 
 De schermafbeeldingen tonen standaard de Engelstalige interface op een telefoon, tenzij anders vermeld. Ze worden gegenereerd door de app zelf
 (`tool/generate_manual_screenshots.ps1`), zodat ze overeenkomen met de actuele versie.
@@ -85,6 +88,7 @@ van Mike’s MDM Blog. “–” betekent dat de functie in die bron niet wordt 
 | De gebruiker toewijzen, wijzigen of verwijderen | ✔ | ✔ | ✔ |
 | Intune-/Entra-apparaatgegevens weergeven | – | ✔ | ✔ |
 | Een Intune-app opzoeken via id (ESP-probleemoplossing) | – | ✔ | ✔ ([5.1](#sec-5-1)), ook op naam |
+| Een nieuw apparaat inschrijven (hardware-hash) met groepstag, gebruiker en groepen | alleen het script `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), via QR-codes, wacht tot alles klaar is |
 | Android, iOS en Windows vanuit één codebasis | Xamarin (niet langer ondersteund) | Power Apps | ✔ Flutter |
 | App-vergrendeling, 30 talen, offlinedemo | – | – | ✔ |
 
@@ -193,7 +197,9 @@ Open de instellingen met het tandwielpictogram op de aanmeldpagina (of **Wijzige
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Verificatiemethode** – selecteer een van de vier methoden. De keuze wordt direct opgeslagen en door de
-aanmeldpagina gebruikt. Sommige methoden tonen een hint, bijvoorbeeld dat Microsoft wachtwoorden afraadt.
+aanmeldpagina gebruikt. Sommige methoden tonen een hint, bijvoorbeeld dat Microsoft wachtwoorden afraadt. Bij de aanmelding via de browser
+vraagt de schakelaar **Nieuwe apparaten aan groepen toevoegen** ook de machtigingen `Group.Read.All` en
+`GroupMember.ReadWrite.All` aan (beheerderstoestemming nodig; standaard uitgeschakeld, zodat bestaande aanmeldingen blijven werken).
 
 **Referenties**
 
@@ -253,7 +259,8 @@ Na het aanmelden toont de werkruimte de Autopilot-apparaten van uw tenant.
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-De werkruimte heeft drie tabbladen: **Werkruimte** (apparaten), **Apps** (apps opzoeken, zie hieronder) en **Verbinding**.
+De werkruimte heeft vijf tabbladen: **Werkruimte** (apparaten), **Inschrijven** (nieuwe apparaten, zie [5.2](#sec-5-2)),
+**Recent** (recent ingeschreven apparaten, zie [5.3](#sec-5-3)), **Apps** (apps opzoeken, zie hieronder) en **Verbinding**.
 
 <a id="sec-5-1"></a>
 
@@ -282,6 +289,125 @@ Het tabblad **Verbinding** toont de tenant, het account en wat de app wel en nie
 Op een breed scherm verplaatsen de tabbladen zich naar een zijbalk:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Nieuwe apparaten inschrijven
+
+Het tabblad **Inschrijven** registreert een gloednieuw apparaat in Windows Autopilot, zoals `Get-WindowsAutopilotInfo -Online`, maar
+zonder dat u zich op het nieuwe apparaat hoeft aan te melden: het apparaat toont zijn hardware-hash als QR-codes, en de app leest die
+met de camera, importeert het apparaat in Intune en wacht tot alles klaar is.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Het tabblad bevat de stapsgewijze instructies, met commando’s die u kunt kopiëren:
+
+1. **Open een opdrachtvenster op het nieuwe apparaat.** Druk tijdens de Windows-installatie (OOBE) op Shift+F10 en typ vervolgens
+   `powershell`. Open op een apparaat dat al in gebruik is Windows PowerShell als beheerder.
+2. **Installeer het script.** Voer `Set-ExecutionPolicy Bypass -Scope Process -Force` en
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force` uit.
+3. **Genereer de hardware-hash.** Voer
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"` uit.
+   Het script leest de hash en toont die als een reeks QR-codes in een venster. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` en `-AddToGroup` zijn optioneel en worden in de QR-codes opgenomen; u kunt ze ook in
+   de app kiezen. De parameter `-QRCode` is nieuw in het communityscript
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Zolang het nog niet in de PowerShell Gallery is gepubliceerd, downloadt u
+   het script `Community Version/get-windowsautopilotinfocommunity.ps1` uit de branch `feature/qrcode-for-companion-app`
+   van `wbaeck/WindowsAutopilotInfo` en voert u het uit het bestand uit.
+4. **Scan de hardware-hash.** Tik op **Hardware-hash scannen** en richt de camera op de codes. Een hardware-hash
+   past niet in één QR-code, dus het venster toont de delen na elkaar. De volgorde maakt niet uit en herhaalde
+   codes worden genegeerd; een voortgangsbalk toont hoeveel delen er zijn.
+5. **Wijs groepstag, primaire gebruiker en groepen toe** (zie hieronder) en tik op **Aan wachtrij toevoegen**. Herhaal
+   stap 3 tot en met 5 voor elk volgend apparaat: de **wachtrij** verzamelt alle gescande apparaten.
+6. **Start de wachtrij en wacht tot alles klaar is.** Alle apparaten in de wachtrij worden tegelijk geïmporteerd en
+   ingeschreven. De wachtrij toont de status van elk apparaat (zie hieronder). U kunt het wachten overslaan of de pagina verlaten.
+7. **Herstart en ga verder met Autopilot.** Wanneer de wachtrij bij een apparaat **Klaar** meldt, herstart u dat apparaat
+   (`Restart-Computer` / `shutdown /r /t 0`) en gaat u verder met de Autopilot-implementatie.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+De scanner heeft dezelfde invoermogelijkheden als bij [Een code scannen](#sec-6): live camera op Android en iOS, een opname
+op Windows, **Afbeelding importeren** en tekst via het toetsenbord of geplakte tekst. Daarnaast leest **CSV-bestand importeren** het bestand dat
+`Get-WindowsAutopilotInfo -OutputFile` schrijft (met of zonder koptekst, ook de kolommen **Group Tag** en **Assigned User**),
+en u kunt de CSV-tekst plakken.
+
+**Instellingen van het nieuwe apparaat**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Groepstag**: de keuzelijst met de tags die in Intune worden gebruikt, precies zoals in [7.1](#sec-7-1). Een groepstag die
+  met de QR-codes is meegekomen en nieuw is voor de tenant, wordt **niet** automatisch geselecteerd: tik op **Nieuwe groepstag controleren** en
+  bevestig de tag.
+- **Primaire gebruiker**: met **Gebruiker selecteren** doorzoekt u de tenant. Een gebruiker uit de QR-codes wordt opgezocht via zijn of haar UPN.
+- **Groepen**: met **Groep toevoegen** zoekt u beveiligingsgroepen op naam. Het apparaat wordt eraan toegevoegd zodra het is geregistreerd.
+  Groepen met dynamisch lidmaatschap en Microsoft 365-groepen worden niet aangeboden, omdat ze geen apparaten rechtstreeks kunnen opnemen.
+- De geplande apparaatnaam uit `-AssignedComputerName` wordt getoond en na de registratie ingesteld.
+- Namen uit de QR-codes die niet in de tenant bestaan, worden vermeld en u kunt opnieuw kiezen.
+
+Tik op **Aan wachtrij toevoegen**. Er wordt nog niets naar Microsoft gestuurd: het apparaat wacht alleen in de wachtrij.
+Een melding bevestigt dat het apparaat is toegevoegd en het tabblad **Inschrijven** toont de wachtrij met het aantal apparaten
+per status. Een serienummer kan maar één keer in de wachtrij staan.
+
+**De inschrijvingswachtrij**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Scan zoveel apparaten als u wilt en voeg ze toe aan de wachtrij. **Wachtrij openen** toont alle apparaten; **Alles starten (n)** start
+de apparaten die wachten.
+
+- **Starten**: een dialoogvenster vraagt om bevestiging (schermafbeelding 35). Pas daarna worden de hardware-hashes in
+  Windows Autopilot van de tenant geïmporteerd. De apparaten worden **parallel** verwerkt, maximaal tien tegelijk; de andere
+  wachten op een vrije plek.
+- **Status per apparaat**: elk apparaat toont zijn status – *In de wachtrij*, *Bezig* met de huidige stap
+  (“Stap 2 van 7: De hardware-hash importeren” en een voortgangsbalk), *Klaar*, *Geregistreerd*, *Aandacht nodig*, *Mislukt* of
+  *Gestopt*. Tik op een apparaat om de groepstag, gebruiker, groepen en alle zeven stappen met hun status en problemen te zien.
+  Een samenvatting bovenaan telt de apparaten per status.
+- **Het wachten overslaan**: **Wachten op het implementatieprofiel** (schakelaar) bepaalt of een apparaat wacht tot het
+  implementatieprofiel is toegewezen. Uitgeschakeld is een apparaat **Geregistreerd** zodra het is geïmporteerd en uw keuzes
+  zijn toegepast. **Niet langer wachten** (per apparaat) en **Niet langer wachten (alle apparaten)** beëindigen het wachten op
+  het Entra-object of het profiel van apparaten die op dat moment wachten. U kunt de wachtrijpagina ook verlaten en
+  verder werken: de inschrijvingen gaan op de achtergrond door zolang de app geopend blijft.
+- **Verwijderen**: het prullenbakpictogram verwijdert één apparaat, **Alles verwijderen** maakt de wachtrij leeg. Beide vragen
+  om bevestiging (schermafbeelding 38). Een lopende inschrijving wordt na de huidige aanvraag gestopt; een apparaat dat al is
+  geïmporteerd blijft geregistreerd in Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+De stappen van een apparaat zijn: controleren of het serienummer nog niet is geregistreerd, de hardware-hash importeren, wachten op de
+Autopilot-registratie, groepstag en apparaatnaam instellen, de gebruiker toewijzen, het apparaat aan de groepen toevoegen en wachten op het
+implementatieprofiel. De eerste drie stappen moeten slagen; als een apparaat daar mislukt, wordt het als **Mislukt** gemarkeerd en
+gaan de andere apparaten door. Als een latere stap mislukt (bijvoorbeeld een groep), wordt het probleem bij die stap getoond en eindigt
+het apparaat als **Aandacht nodig**.
+
+Wanneer alle apparaten klaar zijn en elk apparaat **Klaar** of **Geregistreerd** is, meldt de wachtrij **Alle apparaten zijn klaar**: herstart
+de nieuwe apparaten en ga verder met Autopilot. Anders meldt ze **Inschrijving met problemen voltooid**; open de apparaten
+die aandacht nodig hebben, corrigeer de rest met **Apparaatpagina openen** en wacht opnieuw met **Opnieuw op het profiel wachten**
+(het profiel kan bij dynamische groepen langer duren). De import en de toewijzingen zijn trage processen
+bij Microsoft; wachttijden van enkele minuten zijn normaal. De wachtrij wordt alleen in het geheugen bewaard: ze is weer leeg
+nadat u de app-sessie beëindigt, en hardware-hashes worden nooit naar schijf geschreven.
+
+Machtigingen: importeren vereist `DeviceManagementServiceConfig.ReadWrite.All`. Om groepen te zoeken en eraan toe te voegen, heeft de aanmelding via de browser
+daarnaast `Group.Read.All` en `GroupMember.ReadWrite.All` nodig; die worden alleen aangevraagd wanneer u
+**Instellingen → Nieuwe apparaten aan groepen toevoegen** inschakelt, omdat ze beheerderstoestemming vereisen (zie [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+De demomodus heeft een knop **Voorbeeld-hardware-hash gebruiken (demo)** die een fictief apparaat (gebruiker Peter Parker,
+peter@contoso.com, groepstag Bern_DE) aan de wachtrij toevoegt; druk er meerdere keren op om meerdere apparaten in de wachtrij te zetten.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Recent ingeschreven apparaten
+
+Het tabblad **Recent** toont de apparaten die zich in een bepaalde periode bij Intune hebben ingeschreven, nieuwste eerst. Het helpt
+om te controleren of de apparaten van een batch echt zijn aangekomen, bijvoorbeeld nadat u ze voor Autopilot hebt herstart.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Kies **30 min**, **1 u**, **4 u**, **12 u** of **24 u**, of **Aangepast**, typ een geheel aantal uren (1 tot 720) en
+  tik op **Tonen**. **Vernieuwen** (cirkelvormige pijl) laadt de lijst opnieuw.
+- Elk apparaat toont zijn naam, serienummer, gebruiker, fabrikant, model, versie van het besturingssysteem, het tijdstip van de
+  inschrijving (bijvoorbeeld “5 min geleden”) en of het apparaat **Voldoet aan beleid** of **Voldoet niet aan beleid**. Een samenvatting
+  bovenaan telt de apparaten in de periode. Zijn het er te veel, dan wordt maar een deel gelezen en stelt de app een kortere periode voor.
+- Tik op een apparaat om de **Apparaatgegevens** te openen (schermafbeelding 41): serienummer, hardware, besturingssysteem en inschrijvingstijdstip uit Intune, en uit Autopilot de **Groepstag** en de toegewezen gebruiker (de primaire Intune-gebruiker als Autopilot er geen heeft), plus de **Groepen** waarvan het apparaat lid is. Een apparaat dat niet in Autopilot is geregistreerd, vermeldt dat. Voor het lezen van de groepen is de Graph-machtiging `Group.Read.All` nodig (zie **Instellingen → Nieuwe apparaten aan groepen toevoegen**); zonder die machtiging toont de pagina een melding en de overige gegevens.
 
 <a id="sec-6"></a>
 
@@ -387,7 +513,8 @@ per app instellen in de systeeminstellingen.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Afbeeldingen worden op het apparaat verwerkt en nooit geüpload. Geen advertenties, geen analyses.
-- Apparaatgegevens worden alleen uitgewisseld met Microsoft Graph in de tenant waarbij u bent aangemeld.
+- Apparaatgegevens worden alleen uitgewisseld met Microsoft Graph in de tenant waarbij u bent aangemeld. De hardware-hash van een nieuw
+  apparaat wordt pas naar Microsoft Graph gestuurd nadat u de inschrijvingswachtrij start.
 - Tokens en apparaatgegevens blijven in het geheugen en worden verwijderd wanneer de app-sessie eindigt.
 - Alleen de tenant-id, de app-id en de taal worden als leesbare tekst opgeslagen. Wachtwoorden en clientgeheimen worden
   alleen opgeslagen als u **Referenties opslaan** inschakelt, en dan alleen in de sleutelopslag van het besturingssysteem.
@@ -426,6 +553,15 @@ per app instellen in de systeeminstellingen.
 | HTTP 403 op het tabblad **Apps**. | Het account of de app-registratie mist `DeviceManagementApps.Read.All` of een Intune-rol die apps mag lezen. |
 | Groepstags konden niet worden geladen (fout met **Groepstags opnieuw laden**). | Controleer de verbinding en de Intune-machtiging en tik daarna op **Groepstags opnieuw laden**. Het wissen van de tag of het toevoegen van een nieuwe tag werkt nog steeds. |
 | Ik kan de app niet meer ontgrendelen. | Tik op het vergrendelscherm op **Kunt u niet ontgrendelen? App resetten** (verwijdert opgeslagen referenties en id’s). |
+| Dit zijn geen hardware-hashgegevens van Get-WindowsAutopilotInfo. / De hardware-hash is onvolledig… | De tekst is geen QR-deel of CSV van het script. Scan de QR-codes die `-QRCode` toont of importeer de CSV van `-OutputFile`. |
+| De gescande delen passen niet bij elkaar. | Een code was beschadigd of hoort bij een ander apparaat. Scan de reeks opnieuw vanaf het begin. |
+| Een apparaat met serienummer … is al geregistreerd in Autopilot. | Het apparaat bestaat al. Open het in de apparatenlijst in plaats van het opnieuw in te schrijven. |
+| Het apparaat … staat al in de wachtrij. | Elk serienummer kan maar één keer in de wachtrij staan. Open de wachtrij om het te zien, of verwijder het eerst. |
+| Voer een geheel aantal uren in van 1 tot 720. | De aangepaste periode van het tabblad **Recent** moet tussen 1 en 720 uur liggen. |
+| Microsoft heeft de hardware-hash geweigerd… (code …) | Microsoft heeft de import geweigerd, bijvoorbeeld omdat de hash bij een andere tenant hoort. Zoek de code op in de Microsoft-documentatie. |
+| Dit duurde te lang. De import kan nog op de achtergrond voltooid worden… | Microsoft is traag. Controleer de apparatenlijst na enkele minuten. |
+| Het apparaat kon niet aan de groep … worden toegevoegd… | De groep is dynamisch, of de aanmelding mist `GroupMember.ReadWrite.All` (schakel **Nieuwe apparaten aan groepen toevoegen** in de instellingen in en meld u opnieuw aan), of u mag deze groep niet wijzigen. |
+| Het Entra-apparaatobject bestaat nog niet… | De registratie is nog niet voltooid. Voeg de groepen later toe op de apparaatpagina of in Entra. |
 
 Als een probleem blijft bestaan, noteer dan de **Aanvraag-id** die bij HTTP-fouten wordt getoond en geef deze aan uw beheerder.
 De inrichting van de app-registratie wordt beschreven in [ENTRA_SETUP.md](ENTRA_SETUP.md).

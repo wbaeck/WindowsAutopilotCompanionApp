@@ -14,6 +14,9 @@
 | Versione | Data | Autore | Modifica |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduzione del manuale inglese, versione 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la scheda Registra, versione 1.5.0 del manuale inglese. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Coda di registrazione: scansione di più dispositivi, avvio simultaneo, stato per dispositivo, salto dell’attesa, rimozione dei dispositivi (sezione 5.2, schermate 33–38); nuova scheda Recenti con i dispositivi registrati negli ultimi 30 minuti fino a 24 ore o in un numero di ore personalizzato (sezione 5.3, schermate 39–40); utente demo Peter Parker (peter@contoso.com) e tag di gruppo Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.7.0 del manuale inglese. Scheda Recenti: toccando un dispositivo si vedono tag di gruppo, utente assegnato e gruppi (sezione 5.3, schermata 41). |
 
 Salvo diversa indicazione, le schermate mostrano l’interfaccia inglese su uno smartphone. Vengono generate dall’app
 stessa (`tool/generate_manual_screenshots.ps1`) e corrispondono quindi alla versione attuale.
@@ -81,6 +84,7 @@ di Mike’s MDM Blog. «–» significa che la funzione non è descritta in tale
 | Assegnazione, modifica o rimozione dell’utente | ✔ | ✔ | ✔ |
 | Visualizzazione dei dettagli del dispositivo in Intune / Entra | – | ✔ | ✔ |
 | Ricerca di un’app Intune tramite ID (risoluzione dei problemi ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), anche per nome |
+| Registrazione di un nuovo dispositivo (hash hardware) con tag di gruppo, utente e gruppi | Solo lo script `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), tramite codici QR, attende il completamento |
 | Android, iOS e Windows da un’unica base di codice | Xamarin (non più supportato) | Power Apps | ✔ Flutter |
 | Blocco dell’app, 30 lingue, demo offline | – | – | ✔ |
 
@@ -184,7 +188,10 @@ Apra le impostazioni con l’icona a forma di ingranaggio nella pagina di access
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Metodo di autenticazione** – selezioni uno dei quattro metodi. La scelta viene salvata subito e utilizzata dalla
-pagina di accesso. Alcuni metodi mostrano un’avvertenza, ad esempio che Microsoft sconsiglia le password.
+pagina di accesso. Alcuni metodi mostrano un’avvertenza, ad esempio che Microsoft sconsiglia le password. Con l’accesso
+tramite browser, l’interruttore **Aggiungi nuovi dispositivi ai gruppi** richiede anche le autorizzazioni
+`Group.Read.All` e `GroupMember.ReadWrite.All` (richiede il consenso dell’amministratore; disattivato per impostazione
+predefinita, in modo che gli accessi esistenti continuino a funzionare).
 
 **Credenziali**
 
@@ -248,7 +255,8 @@ Dopo l’accesso il workspace mostra i dispositivi Autopilot del Suo tenant.
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Il workspace ha tre schede: **Workspace** (dispositivi), **App** (ricerca delle app, vedere più avanti) e **Connessione**.
+Il workspace ha cinque schede: **Workspace** (dispositivi), **Registra** (nuovi dispositivi, vedere [5.2](#sec-5-2)),
+**Recenti** (dispositivi registrati di recente, vedere [5.3](#sec-5-3)), **App** (ricerca delle app, vedere più avanti) e **Connessione**.
 
 <a id="sec-5-1"></a>
 ### 5.1 App: ricerca di un’app Intune
@@ -276,6 +284,123 @@ La scheda **Connessione** mostra tenant, account e ciò che l’app può e non p
 Su uno schermo ampio le schede si spostano in una barra laterale:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+### 5.2 Registrazione di nuovi dispositivi
+
+La scheda **Registra** registra un dispositivo nuovo in Windows Autopilot, come `Get-WindowsAutopilotInfo -Online`, ma
+senza accedere sul nuovo dispositivo: il dispositivo mostra il proprio hash hardware sotto forma di codici QR e l’app li legge con la
+fotocamera, importa il dispositivo in Intune e attende che tutto sia completato.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+La scheda contiene le istruzioni passo dopo passo, con comandi copiabili:
+
+1. **Aprire una finestra di comando sul nuovo dispositivo**. Durante la configurazione di Windows (OOBE) prema Shift+F10, poi digiti
+   `powershell`. Su un dispositivo già in esecuzione apra Windows PowerShell come amministratore.
+2. **Installare lo script**. Esegua `Set-ExecutionPolicy Bypass -Scope Process -Force` e
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Generare l’hash hardware**. Esegua
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Lo script legge l’hash e lo mostra come serie di codici QR in una finestra. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` e `-AddToGroup` sono facoltativi e vengono inseriti nei codici QR; può sceglierli anche
+   nell’app. Il parametro `-QRCode` è una novità dello script della community
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Finché non è pubblicato nella PowerShell Gallery, scarichi
+   lo script `Community Version/get-windowsautopilotinfocommunity.ps1` dal ramo `feature/qrcode-for-companion-app`
+   di `wbaeck/WindowsAutopilotInfo` e lo esegua dal file.
+4. **Scansionare l’hash hardware**. Tocchi **Scansiona hash hardware** e inquadri i codici con la fotocamera. Un hash hardware non
+   sta in un solo codice QR, perciò la finestra mostra le parti una dopo l’altra. L’ordine non è importante e i codici
+   ripetuti vengono ignorati; una barra di avanzamento mostra quante parti sono state lette.
+5. **Assegnare tag di gruppo, utente principale e gruppi** (vedere più avanti) e toccare **Aggiungi alla coda**. Ripeta i passaggi da 3 a 5 per ogni
+   altro dispositivo: la **coda** raccoglie tutti i dispositivi scansionati.
+6. **Avviare la coda e attendere il completamento**. Tutti i dispositivi della coda vengono importati e registrati contemporaneamente.
+   La coda mostra lo stato di ogni dispositivo (vedere più avanti). Può saltare l’attesa o lasciare la pagina.
+7. **Riavviare e proseguire con Autopilot**. Quando la coda indica **Pronto** per un dispositivo, riavvii quel dispositivo
+   (`Restart-Computer` / `shutdown /r /t 0`) e prosegua con la distribuzione Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Lo scanner offre gli stessi input della [scansione di un codice](#sec-6): fotocamera dal vivo su Android e iOS, acquisizione di
+un’immagine su Windows, **Importa immagine** e testo digitato con la tastiera o incollato. Inoltre **Importa file CSV** legge il file che
+`Get-WindowsAutopilotInfo -OutputFile` scrive (con o senza intestazione, anche le colonne **Group Tag** e **Assigned User**), e può
+incollare il testo CSV.
+
+**Impostazioni del nuovo dispositivo**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Tag di gruppo**: l’elenco a discesa dei tag utilizzati in Intune, esattamente come in [7.1](#sec-7-1). Un tag di gruppo
+  arrivato con i codici QR e nuovo per il tenant **non** viene selezionato automaticamente: tocchi **Controlla nuovo tag di gruppo** e
+  lo confermi.
+- **Utente principale**: **Seleziona utente** cerca nel tenant. Un utente indicato nei codici QR viene cercato tramite il suo UPN.
+- **Gruppi**: **Aggiungi gruppo** cerca i gruppi di sicurezza per nome. Il dispositivo viene aggiunto ad essi dopo la registrazione.
+  I gruppi con appartenenza dinamica e i gruppi Microsoft 365 non vengono proposti, perché non possono accettare dispositivi direttamente.
+- Il nome pianificato del dispositivo indicato con `-AssignedComputerName` viene mostrato e impostato dopo la registrazione.
+- I nomi dei codici QR che non esistono nel tenant vengono elencati e può sceglierli di nuovo.
+
+Tocchi **Aggiungi alla coda**. Per ora non viene inviato nulla a Microsoft: il dispositivo resta soltanto in attesa nella coda. Un messaggio conferma che il
+dispositivo è stato aggiunto e la scheda **Registra** mostra la coda con il numero di dispositivi per stato. Un numero di serie può essere
+presente nella coda una sola volta.
+
+**La coda di registrazione**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Scansioni tutti i dispositivi che desidera e li aggiunga alla coda. **Apri coda** mostra tutti i dispositivi; **Avvia tutti (n)** avvia
+i dispositivi in attesa.
+
+- **Avvia**: una finestra di dialogo chiede conferma (schermata 35). Solo dopo gli hash hardware vengono importati in Windows
+  Autopilot del tenant. I dispositivi vengono elaborati **in parallelo**, al massimo dieci alla volta; gli altri attendono
+  un posto libero.
+- **Stato per dispositivo**: ogni dispositivo mostra il proprio stato – *In coda*, *In corso* con il passaggio attuale
+  («Passaggio 2 di 7: Importa l’hash hardware» e una barra di avanzamento), *Pronto*, *Registrato*, *Richiede attenzione*, *Non riuscito* o
+  *Interrotto*. Tocchi un dispositivo per vedere tag di gruppo, utente, gruppi e tutti e sette i passaggi con il loro stato e i problemi.
+  Un riepilogo in alto conta i dispositivi per stato.
+- **Saltare l’attesa**: **Attendi il profilo di distribuzione** (interruttore) stabilisce se un dispositivo attende finché il
+  profilo di distribuzione non è assegnato. Se è disattivato, un dispositivo risulta **Registrato** non appena è importato e le Sue scelte
+  sono applicate. **Non attendere oltre** (per dispositivo) e **Non attendere oltre (tutti i dispositivi)** terminano l’attesa
+  dell’oggetto Entra o del profilo dei dispositivi che stanno attendendo in quel momento. Può anche lasciare la pagina della coda e continuare a lavorare:
+  le registrazioni proseguono in background finché l’app resta aperta.
+- **Rimuovere**: l’icona del cestino rimuove un dispositivo, **Rimuovi tutti** svuota la coda. Entrambi chiedono conferma
+  (schermata 38). Una registrazione in corso viene interrotta dopo la richiesta corrente; un dispositivo già importato resta
+  registrato in Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+I passaggi di un dispositivo sono: verifica che il numero di serie non sia ancora registrato, importazione dell’hash hardware, attesa della
+registrazione Autopilot, impostazione del tag di gruppo e del nome del dispositivo, assegnazione dell’utente, aggiunta del dispositivo ai gruppi e attesa del
+profilo di distribuzione. I primi tre passaggi devono riuscire; se un dispositivo fallisce in uno di essi, viene contrassegnato come **Non riuscito** e gli altri
+dispositivi proseguono. Se un passaggio successivo non riesce (ad esempio un gruppo), il problema viene mostrato in quel passaggio e il dispositivo termina come
+**Richiede attenzione**.
+
+Quando tutti i dispositivi sono completati e ciascuno è **Pronto** o **Registrato**, la coda indica **Tutti i dispositivi sono pronti**: riavvii
+i nuovi dispositivi e prosegua con Autopilot. In caso contrario indica **Registrazione terminata con problemi**; apra i dispositivi
+che richiedono attenzione, usi **Apri pagina dispositivo** per correggere il resto e **Attendi di nuovo il profilo** per attendere di nuovo
+(il profilo può richiedere più tempo per i gruppi dinamici). L’importazione e le assegnazioni sono processi lenti
+presso Microsoft; tempi di diversi minuti sono normali. La coda è conservata solo in memoria: è di nuovo vuota dopo che termina la sessione
+dell’app e gli hash hardware non vengono mai scritti su disco.
+
+Autorizzazioni: l’importazione richiede `DeviceManagementServiceConfig.ReadWrite.All`. Per cercare i gruppi e aggiungervi dispositivi,
+l’accesso tramite browser richiede inoltre `Group.Read.All` e `GroupMember.ReadWrite.All`; vengono richieste solo quando attiva
+**Impostazioni → Aggiungi nuovi dispositivi ai gruppi**, perché necessitano del consenso dell’amministratore (vedere [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+La modalità demo ha un pulsante **Usa un hash hardware di esempio (demo)** che aggiunge alla coda un dispositivo fittizio (utente Peter Parker,
+peter@contoso.com, tag di gruppo Bern_DE); lo prema più volte per mettere in coda più dispositivi.
+
+<a id="sec-5-3"></a>
+### 5.3 Dispositivi registrati di recente
+
+La scheda **Recenti** elenca i dispositivi che si sono registrati in Intune in un periodo, dal più recente. Aiuta a verificare che
+i dispositivi di un gruppo siano davvero arrivati, ad esempio dopo averli riavviati per Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Scelga **30 min**, **1 h**, **4 h**, **12 h** o **24 h**, oppure **Personalizzato**, digiti un numero intero di ore (da 1 a 720) e
+  tocchi **Mostra**. **Aggiorna** (freccia circolare) ricarica l’elenco.
+- Ogni dispositivo mostra nome, numero di serie, utente, produttore, modello, versione del sistema operativo, ora di registrazione
+  (ad esempio «12 min fa») e stato di conformità.
+- Se il periodo contiene troppi dispositivi, ne viene letta solo una parte e un avviso chiede di scegliere un periodo più breve.
+- Tocchi un dispositivo per aprirne i **Dettagli del dispositivo** (schermata 41): numero di serie, hardware, sistema operativo e ora di registrazione da Intune e, da Autopilot, il **Tag di gruppo** e l’utente assegnato (l’utente principale di Intune se Autopilot non ne ha uno), oltre ai **Gruppi** di cui il dispositivo è membro. Un dispositivo non registrato in Autopilot viene segnalato come tale. La lettura dei gruppi richiede l’autorizzazione Graph `Group.Read.All` (vedere **Impostazioni → Aggiungi nuovi dispositivi ai gruppi**); senza di essa la pagina mostra un suggerimento e il resto dei dettagli.
 
 <a id="sec-6"></a>
 ## 6. Scansione di un codice
@@ -376,7 +501,8 @@ impostare la lingua per singola app nelle impostazioni di sistema.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Le immagini vengono elaborate sul dispositivo e non vengono mai caricate. Nessuna pubblicità, nessuna analisi.
-- I dati dei dispositivi vengono scambiati solo con Microsoft Graph nel tenant al quale ha effettuato l’accesso.
+- I dati dei dispositivi vengono scambiati solo con Microsoft Graph nel tenant al quale ha effettuato l’accesso. L’hash
+  hardware di un nuovo dispositivo viene inviato a Microsoft Graph solo quando Lei avvia la coda di registrazione.
 - I token e i dati dei dispositivi rimangono in memoria e vengono eliminati al termine della sessione dell’app.
 - Solo l’ID tenant, l’ID app e la lingua vengono memorizzati in chiaro. Le password e i segreti client vengono memorizzati
   solo se attiva **Salva credenziali**, e in tal caso solo nell’archivio chiavi del sistema operativo.
@@ -414,6 +540,15 @@ impostare la lingua per singola app nelle impostazioni di sistema.
 | HTTP 403 nella scheda **App**. | All’account o alla registrazione dell’app manca `DeviceManagementApps.Read.All` oppure un ruolo Intune autorizzato a leggere le app. |
 | Impossibile caricare i tag di gruppo (errore con **Ricarica tag di gruppo**). | Controlli la connessione e l’autorizzazione Intune, quindi tocchi **Ricarica tag di gruppo**. Cancellare il tag o aggiungerne uno nuovo continua a funzionare. |
 | Non riesco più a sbloccare l’app. | Tocchi **Impossibile sbloccare? Reimposti l’app** nella schermata di blocco (elimina le credenziali e gli ID salvati). |
+| Questi non sono dati dell’hash hardware di Get-WindowsAutopilotInfo. / L’hash hardware è incompleto… | Il testo non è una parte di un codice QR né un CSV dello script. Scansioni i codici QR mostrati da `-QRCode` oppure importi il CSV di `-OutputFile`. |
+| Le parti scansionate non corrispondono. | Un codice era danneggiato oppure appartiene a un altro dispositivo. Scansioni di nuovo la serie dall’inizio. |
+| Un dispositivo con numero di serie … è già registrato in Autopilot. | Il dispositivo esiste già. Lo apra nell’elenco dei dispositivi invece di registrarlo di nuovo. |
+| Il dispositivo … è già in coda. | Ogni numero di serie può essere presente nella coda una sola volta. Apra la coda per vederlo oppure lo rimuova prima. |
+| Inserisca un numero intero di ore da 1 a 720. | Il periodo personalizzato della scheda **Recenti** deve essere compreso tra 1 e 720 ore. |
+| Microsoft ha rifiutato l’hash hardware… (codice …) | Microsoft ha rifiutato l’importazione, ad esempio perché l’hash appartiene a un altro tenant. Controlli il codice nella documentazione di Microsoft. |
+| L’operazione ha richiesto troppo tempo. L’importazione potrebbe comunque concludersi… | Microsoft è lenta. Controlli l’elenco dei dispositivi dopo alcuni minuti. |
+| Impossibile aggiungere il dispositivo al gruppo… | Il gruppo è dinamico, oppure all’accesso manca `GroupMember.ReadWrite.All` (attivi **Aggiungi nuovi dispositivi ai gruppi** nelle impostazioni e acceda di nuovo), oppure Lei non può modificare questo gruppo. |
+| L’oggetto dispositivo Entra non esiste ancora… | La registrazione non è ancora terminata. Aggiunga i gruppi più tardi nella pagina del dispositivo o in Entra. |
 
 Se il problema persiste, annoti l’**ID richiesta** mostrato con gli errori HTTP e lo comunichi al Suo amministratore.
 La configurazione della registrazione dell’app è descritta in [ENTRA_SETUP.md](ENTRA_SETUP.md).

@@ -13,7 +13,9 @@
 
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
-| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du manuel anglais, version 1.4.0. |
+| 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduction du manuel anglais, version 1.5.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | File d’attente d’inscription : scanner plusieurs appareils, les lancer ensemble, état par appareil, ignorer l’attente, retirer des appareils (section 5.2, captures d’écran 33–38) ; nouvel onglet Récents avec les appareils inscrits au cours des 30 dernières minutes à 24 heures ou d’un nombre d’heures personnalisé (section 5.3, captures d’écran 39–40) ; utilisateur de démo Peter Parker (peter@contoso.com) et balise de groupe Bern_DE. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Mis à jour pour la version 1.7.0 du manuel anglais. Onglet Récents : appuyer sur un appareil affiche sa balise de groupe, l’utilisateur attribué et les groupes (section 5.3, capture d’écran 41). |
 
 Les captures d’écran montrent l’interface anglaise sur un téléphone, sauf indication contraire. Elles sont générées par l’application elle-même
 (`tool/generate_manual_screenshots.ps1`) et correspondent donc à la version actuelle.
@@ -80,6 +82,7 @@ de Mike’s MDM Blog. « – » signifie que la fonction n’est pas décrite da
 | Attribuer, modifier ou supprimer l’utilisateur | ✔ | ✔ | ✔ |
 | Afficher les détails de l’appareil Intune / Entra | – | ✔ | ✔ |
 | Rechercher une application Intune par ID (dépannage de l’ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), également par nom |
+| Inscrire un nouvel appareil (hachage matériel) avec balise de groupe, utilisateur et groupes | Uniquement le script `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), par codes QR, attend la fin |
 | Android, iOS et Windows à partir d’une seule base de code | Xamarin (n’est plus pris en charge) | Power Apps | ✔ Flutter |
 | Verrouillage de l’application, 30 langues, démo hors ligne | – | – | ✔ |
 
@@ -180,7 +183,9 @@ Ouvrez les paramètres avec l’icône en forme d’engrenage de la page de conn
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Méthode d’authentification** – sélectionnez l’une des quatre méthodes. Le choix est enregistré immédiatement et utilisé par la page de
-connexion. Certaines méthodes affichent une remarque, par exemple que Microsoft déconseille les mots de passe.
+connexion. Certaines méthodes affichent une remarque, par exemple que Microsoft déconseille les mots de passe. Avec la connexion par navigateur,
+le commutateur **Ajouter de nouveaux appareils aux groupes** demande en plus les autorisations `Group.Read.All` et
+`GroupMember.ReadWrite.All` (consentement de l’administrateur nécessaire ; désactivé par défaut afin que les connexions existantes continuent de fonctionner).
 
 **Identifiants**
 
@@ -238,7 +243,8 @@ Après la connexion, l’espace de travail affiche les appareils Autopilot de vo
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-L’espace de travail comporte trois onglets : **Espace de travail** (appareils), **Applications** (recherche d’applications, voir ci-dessous) et **Connexion**.
+L’espace de travail comporte cinq onglets : **Espace de travail** (appareils), **Inscrire** (nouveaux appareils, voir [5.2](#sec-5-2)),
+**Récents** (appareils récemment inscrits, voir [5.3](#sec-5-3)), **Applications** (recherche d’applications, voir ci-dessous) et **Connexion**.
 
 <a id="sec-5-1"></a>
 ### 5.1 Applications : rechercher une application Intune
@@ -266,6 +272,122 @@ L’onglet **Connexion** affiche le locataire, le compte et ce que l’applicati
 Sur un écran large, les onglets se déplacent vers une barre latérale :
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+### 5.2 Inscrire de nouveaux appareils
+
+L’onglet **Inscrire** enregistre un tout nouvel appareil dans Windows Autopilot, comme `Get-WindowsAutopilotInfo -Online`, mais
+sans connexion sur le nouvel appareil : l’appareil affiche son hachage matériel sous forme de codes QR, et l’application les lit avec
+l’appareil photo, importe l’appareil dans Intune et attend que tout soit terminé.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+L’onglet contient les instructions pas à pas, avec des commandes copiables :
+
+1. **Ouvrir une fenêtre de commande sur le nouvel appareil.** Pendant la configuration de Windows (OOBE), appuyez sur Shift+F10, puis tapez
+   `powershell`. Sur un appareil déjà en service, ouvrez Windows PowerShell en tant qu’administrateur.
+2. **Installer le script.** Exécutez `Set-ExecutionPolicy Bypass -Scope Process -Force` et
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Générer le hachage matériel.** Exécutez
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Le script lit le hachage et l’affiche sous forme d’une série de codes QR dans une fenêtre. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` et `-AddToGroup` sont facultatifs et sont intégrés aux codes QR ; vous pouvez aussi les choisir dans
+   l’application. Le paramètre `-QRCode` est nouveau dans le script communautaire
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Tant qu’il n’est pas publié dans la PowerShell Gallery, téléchargez
+   le script `Community Version/get-windowsautopilotinfocommunity.ps1` depuis la branche `feature/qrcode-for-companion-app`
+   de `wbaeck/WindowsAutopilotInfo` et exécutez-le à partir du fichier.
+4. **Scanner le hachage matériel.** Appuyez sur **Scanner le hachage matériel** et dirigez l’appareil photo vers les codes. Un hachage matériel ne
+   tient pas dans un seul code QR : la fenêtre affiche donc les parties les unes après les autres. L’ordre n’a pas d’importance et les codes
+   répétés sont ignorés ; une barre de progression indique combien de parties sont déjà là.
+5. **Attribuer la balise de groupe, l’utilisateur principal et les groupes** (voir ci-dessous) et appuyer sur **Ajouter à la file**. Répétez les étapes 3 à 5 pour chaque
+   autre appareil : la **file d’attente** rassemble tous les appareils scannés.
+6. **Lancer la file d’attente et attendre la fin.** Tous les appareils de la file sont importés et inscrits en même temps.
+   La file affiche l’état de chaque appareil (voir ci-dessous). Vous pouvez ignorer l’attente ou quitter la page.
+7. **Redémarrer et poursuivre avec Autopilot.** Lorsque la file indique **Prêt** pour un appareil, redémarrez cet appareil
+   (`Restart-Computer` / `shutdown /r /t 0`) et poursuivez le déploiement Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Le scanner dispose des mêmes entrées que dans [Scanner un code](#sec-6) : appareil photo en direct sur Android et iOS, capture d’image sous
+Windows, **Importer une image**, ainsi que la saisie au clavier ou le texte collé. En outre, **Importer un fichier CSV** lit le fichier que
+`Get-WindowsAutopilotInfo -OutputFile` écrit (avec ou sans en-tête, y compris les colonnes **Group Tag** et **Assigned User**),
+et vous pouvez coller le texte CSV.
+
+**Paramètres du nouvel appareil**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Balise de groupe** : la liste déroulante des balises utilisées dans Intune, exactement comme en [7.1](#sec-7-1). Une balise de groupe provenant
+  des codes QR et nouvelle pour le locataire n’est **pas** sélectionnée automatiquement : appuyez sur **Vérifier la nouvelle balise** et
+  confirmez-la.
+- **Utilisateur principal** : **Sélectionner un utilisateur** effectue la recherche dans le locataire. Un utilisateur issu des codes QR est recherché par son UPN.
+- **Groupes** : **Ajouter un groupe** recherche les groupes de sécurité par nom. L’appareil y est ajouté dès qu’il est enregistré.
+  Les groupes à appartenance dynamique et les groupes Microsoft 365 ne sont pas proposés, car ils ne peuvent pas recevoir directement des appareils.
+- Le nom d’appareil prévu issu de `-AssignedComputerName` est affiché et défini après l’enregistrement.
+- Les noms issus des codes QR qui n’existent pas dans le locataire sont listés, et vous pouvez choisir à nouveau.
+
+Appuyez sur **Ajouter à la file**. Rien n’est encore envoyé à Microsoft : l’appareil attend simplement dans la file. Un message confirme que
+l’appareil a été ajouté, et l’onglet **Inscrire** affiche la file avec le nombre d’appareils par état. Un numéro de série ne peut figurer
+qu’une seule fois dans la file.
+
+**La file d’attente d’inscription**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Scannez autant d’appareils que vous le souhaitez et ajoutez-les à la file. **Ouvrir la file** affiche tous les appareils ; **Tout lancer (n)** lance
+les appareils en attente.
+
+- **Lancer** : une boîte de dialogue demande confirmation (capture d’écran 35). Ce n’est qu’alors que les hachages matériels sont importés dans Windows
+  Autopilot du locataire. Les appareils sont traités **en parallèle**, dix au maximum en même temps ; les autres attendent
+  qu’une place se libère.
+- **État par appareil** : chaque appareil affiche son état – *En file d’attente*, *En cours* avec l’étape actuelle
+  (« Étape 2 sur 7 : Importer le hachage matériel » et une barre de progression), *Prêt*, *Enregistré*, *À vérifier*, *Échec* ou
+  *Arrêté*. Appuyez sur un appareil pour voir sa balise de groupe, son utilisateur, ses groupes et les sept étapes avec leur état et leurs problèmes.
+  Un récapitulatif en haut compte les appareils par état.
+- **Ignorer l’attente** : **Attendre le profil de déploiement** (interrupteur) détermine si un appareil attend que le profil de
+  déploiement soit attribué. Désactivé, un appareil est **Enregistré** dès qu’il est importé et que vos choix
+  sont appliqués. **Ne plus attendre** (par appareil) et **Ne plus attendre (tous les appareils)** mettent fin à l’attente de l’objet
+  Entra ou du profil pour les appareils qui attendent à ce moment-là. Vous pouvez aussi quitter la page de la file et continuer à travailler :
+  les inscriptions se poursuivent en arrière-plan tant que l’application reste ouverte.
+- **Retirer** : l’icône de corbeille retire un appareil, **Tout retirer** vide la file. Les deux demandent confirmation
+  (capture d’écran 38). Une inscription en cours s’arrête après sa requête en cours ; un appareil déjà importé reste
+  enregistré dans Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Les étapes d’un appareil sont les suivantes : vérifier que le numéro de série n’est pas encore enregistré, importer le hachage matériel, attendre l’enregistrement
+Autopilot, définir la balise de groupe et le nom d’appareil, attribuer l’utilisateur, ajouter l’appareil aux groupes et attendre le profil de
+déploiement. Les trois premières étapes doivent réussir ; si un appareil échoue à ce stade, il est marqué **Échec** et les autres
+appareils se poursuivent. Si une étape suivante échoue (par exemple un groupe), le problème est affiché à cette étape et l’appareil se termine
+avec l’état **À vérifier**.
+
+Lorsque tous les appareils sont traités et que chacun est **Prêt** ou **Enregistré**, la file indique **Tous les appareils sont prêts** : redémarrez
+les nouveaux appareils et poursuivez avec Autopilot. Sinon, elle indique **Inscription terminée avec des problèmes** ; ouvrez les appareils
+à vérifier, utilisez **Ouvrir la page de l’appareil** pour corriger le reste et **Attendre à nouveau le profil** pour attendre de nouveau
+(le profil peut prendre plus de temps pour les groupes dynamiques). L’importation et les attributions sont des processus lents
+chez Microsoft ; des durées de plusieurs minutes sont normales. La file n’est conservée qu’en mémoire : elle est de nouveau vide après la fin de la
+session de l’application, et les hachages matériels ne sont jamais écrits sur le disque.
+
+Autorisations : l’importation nécessite `DeviceManagementServiceConfig.ReadWrite.All`. Pour rechercher des groupes et en devenir membre, la connexion par navigateur
+a en outre besoin de `Group.Read.All` et `GroupMember.ReadWrite.All` ; elles ne sont demandées que lorsque vous activez
+**Paramètres → Ajouter de nouveaux appareils aux groupes**, car elles nécessitent le consentement de l’administrateur (voir [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Le mode démo propose un bouton **Utiliser un hachage matériel d’exemple (démo)** qui ajoute à la file un appareil fictif (utilisateur Peter Parker,
+peter@contoso.com, balise de groupe Bern_DE) ; appuyez dessus plusieurs fois pour mettre plusieurs appareils en file.
+
+<a id="sec-5-3"></a>
+### 5.3 Appareils récemment inscrits
+
+L’onglet **Récents** liste les appareils qui se sont inscrits dans Intune au cours d’une période, du plus récent au plus ancien. Il permet de vérifier que les
+appareils d’un lot sont bien arrivés, par exemple après les avoir redémarrés pour Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Choisissez **30 min**, **1 h**, **4 h**, **12 h** ou **24 h**, ou **Personnalisé**, saisissez un nombre entier d’heures (1 à 720) et
+  appuyez sur **Afficher**. **Actualiser** (flèche circulaire) recharge la liste.
+- Chaque appareil affiche son nom, son numéro de série, son utilisateur, son fabricant, son modèle, la version du système d’exploitation, l’heure d’inscription
+  (par exemple « il y a 12 min ») et son état de conformité (**Conforme** ou **Non conforme**).
+- Appuyez sur un appareil pour ouvrir ses **Détails de l’appareil** (capture d’écran 41) : numéro de série, matériel, système d’exploitation et heure d’inscription provenant d’Intune, et, depuis Autopilot, la **Balise de groupe** et l’utilisateur attribué (l’utilisateur principal d’Intune si Autopilot n’en a pas), ainsi que les **Groupes** dont l’appareil est membre. Un appareil non enregistré dans Autopilot est signalé comme tel. La lecture des groupes nécessite l’autorisation Graph `Group.Read.All` (voir **Paramètres → Ajouter de nouveaux appareils aux groupes**) ; sans elle, la page affiche une indication et le reste des détails.
 
 <a id="sec-6"></a>
 ## 6. Scanner un code
@@ -365,7 +487,8 @@ définir la langue par application dans les paramètres du système.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Les images sont traitées sur l’appareil et ne sont jamais envoyées. Pas de publicité, pas d’analyse.
-- Les données des appareils sont échangées uniquement avec Microsoft Graph dans le locataire auquel vous êtes connecté.
+- Les données des appareils sont échangées uniquement avec Microsoft Graph dans le locataire auquel vous êtes connecté. Le hachage matériel d’un nouvel
+  appareil n’est envoyé à Microsoft Graph que lorsque vous lancez la file d’attente d’inscription.
 - Les jetons et les données des appareils restent en mémoire et sont supprimés à la fin de la session de l’application.
 - Seuls l’ID du locataire, l’ID de l’application et la langue sont stockés en clair. Les mots de passe et les secrets client ne sont stockés
   que si vous activez **Enregistrer les identifiants**, et alors uniquement dans le magasin de clés du système d’exploitation.
@@ -403,6 +526,15 @@ définir la langue par application dans les paramètres du système.
 | HTTP 403 dans l’onglet **Applications**. | Le compte ou l’inscription d’application ne dispose pas de `DeviceManagementApps.Read.All` ou d’un rôle Intune autorisé à lire les applications. |
 | Impossible de charger les balises de groupe (erreur avec **Recharger les balises**). | Vérifiez la connexion et l’autorisation Intune, puis appuyez sur **Recharger les balises**. Effacer la balise ou en ajouter une nouvelle fonctionne toujours. |
 | Je ne parviens plus à déverrouiller l’application. | Appuyez sur **Déverrouillage impossible ? Réinitialiser l’application** sur l’écran de verrouillage (supprime les identifiants et les ID enregistrés). |
+| Il ne s’agit pas de données de hachage matériel de Get-WindowsAutopilotInfo. / Le hachage matériel est incomplet… | Le texte n’est ni une partie de code QR ni le CSV du script. Scannez les codes QR affichés par `-QRCode` ou importez le CSV de `-OutputFile`. |
+| Les parties scannées ne correspondent pas. | Un code est endommagé ou appartient à un autre appareil. Scannez à nouveau la série depuis le début. |
+| Un appareil portant le numéro de série … est déjà enregistré dans Autopilot. | L’appareil existe déjà. Ouvrez-le dans la liste des appareils au lieu de l’inscrire de nouveau. |
+| L’appareil … est déjà dans la file d’attente. | Chaque numéro de série ne peut figurer qu’une seule fois dans la file. Ouvrez la file pour le voir, ou retirez-le d’abord. |
+| Saisissez un nombre entier d’heures de 1 à 720. | La période personnalisée de l’onglet **Récents** doit être comprise entre 1 et 720 heures. |
+| Microsoft a rejeté le hachage matériel… (code …) | Microsoft a refusé l’importation, par exemple parce que le hachage appartient à un autre locataire. Consultez le code dans la documentation Microsoft. |
+| Cela a pris trop de temps. L’importation peut encore aboutir… | Microsoft est lent. Consultez la liste des appareils après quelques minutes. |
+| L’appareil n’a pas pu être ajouté au groupe… | Le groupe est dynamique, ou la connexion n’a pas `GroupMember.ReadWrite.All` (activez **Ajouter de nouveaux appareils aux groupes** dans les paramètres et reconnectez-vous), ou vous n’avez pas le droit de modifier ce groupe. |
+| L’objet appareil Entra n’existe pas encore… | L’enregistrement n’est pas terminé. Ajoutez les groupes plus tard sur la page de l’appareil ou dans Entra. |
 
 Si un problème persiste, notez l’**ID de requête** affiché avec les erreurs HTTP et communiquez-le à votre administrateur.
 La configuration de l’inscription d’application est décrite dans [ENTRA_SETUP.md](ENTRA_SETUP.md).

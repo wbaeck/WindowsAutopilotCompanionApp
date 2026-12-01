@@ -346,7 +346,7 @@ void main() {
   group('DemoRepository group tags', () {
     test('are the tags of the demo devices', () async {
       expect(await DemoRepository().groupTags(), [
-        'Bern',
+        'Bern_DE',
         'Zurich • Engineering',
       ]);
     });
@@ -354,7 +354,7 @@ void main() {
       final repo = DemoRepository();
       final device = await repo.device(tenantA);
       await repo.update(device, device.name, 'Lab');
-      expect(await repo.groupTags(), ['Bern', 'Lab']);
+      expect(await repo.groupTags(), ['Bern_DE', 'Lab']);
     });
   });
 

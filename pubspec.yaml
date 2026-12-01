@@ -12,6 +12,8 @@
 # |         |            |                                   | docs, version bump.
 # | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Localization
 # |         |            |                                   | (en, de, fr, es, it).
+# | 1.3.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Logo asset
+# |         |            |                                   | (assets/brand).
 # -----------------------------------------------------------------------------
 name: autopilot_companion
 description: Carecon Autopilot Companion for Windows Autopilot pre-provisioning.
@@ -70,6 +72,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/brand/logo.png
   fonts:
     - family: Inter
       fonts:

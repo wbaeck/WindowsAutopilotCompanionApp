@@ -15,6 +15,9 @@
 | Versiune | Data | Autor | Modificare |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducerea manualului în limba engleză, versiunea 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizat pentru fila Înrolare, versiunea 1.5.0 a manualului în limba engleză. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Coada de înrolare: scanarea mai multor dispozitive, pornirea lor împreună, starea fiecărui dispozitiv, omiterea așteptării, eliminarea dispozitivelor (secțiunea 5.2, capturile de ecran 33–38); filă nouă Recente cu dispozitivele înrolate în ultimele 30 de minute până la 24 de ore sau în numărul de ore ales (secțiunea 5.3, capturile de ecran 39–40); utilizatorul demo Peter Parker (peter@contoso.com) și eticheta de grup Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Fila Recente: atingeți un dispozitiv pentru a vedea eticheta de grup, utilizatorul atribuit și grupurile (secțiunea 5.3, captura de ecran 41); versiunea 1.7.0 a manualului în limba engleză. |
 
 Capturile de ecran arată interfața pe un telefon, dacă nu se specifică altfel. Ele sunt generate chiar din aplicație
 (`tool/generate_manual_screenshots.ps1`), deci corespund versiunii curente.
@@ -85,6 +88,7 @@ de la Mike’s MDM Blog. „–” înseamnă că funcția nu este descrisă în
 | Atribuirea, modificarea sau eliminarea utilizatorului | ✔ | ✔ | ✔ |
 | Afișarea detaliilor dispozitivului Intune / Entra | – | ✔ | ✔ |
 | Căutarea unei aplicații Intune după ID (depanare ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), și după nume |
+| Înrolarea unui dispozitiv nou (hash hardware) cu etichetă de grup, utilizator și grupuri | numai scriptul `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), prin coduri QR, așteaptă până la finalizare |
 | Android, iOS și Windows dintr-o singură bază de cod | Xamarin (nu mai este acceptat) | Power Apps | ✔ Flutter |
 | Blocarea aplicației, 30 de limbi, demo offline | – | – | ✔ |
 
@@ -193,7 +197,9 @@ Deschideți setările cu pictograma roată dințată din pagina de conectare (sa
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Metodă de autentificare** – selectați una dintre cele patru metode. Alegerea este salvată imediat și utilizată de
-pagina de conectare. Unele metode afișează un indiciu, de exemplu că Microsoft descurajează utilizarea parolelor.
+pagina de conectare. Unele metode afișează un indiciu, de exemplu că Microsoft descurajează utilizarea parolelor. Cu conectarea prin browser,
+comutatorul **Adăugare dispozitive noi în grupuri** solicită suplimentar permisiunile `Group.Read.All` și
+`GroupMember.ReadWrite.All` (necesită consimțământul administratorului; dezactivat implicit, astfel încât conectările existente să continue să funcționeze).
 
 **Credențiale**
 
@@ -253,7 +259,8 @@ După conectare, spațiul de lucru afișează dispozitivele Autopilot ale chiria
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Spațiul de lucru are trei file: **Spațiu de lucru** (dispozitive), **Aplicații** (căutare aplicații, consultați mai jos) și **Conexiune**.
+Spațiul de lucru are cinci file: **Spațiu de lucru** (dispozitive), **Înrolare** (dispozitive noi, consultați [5.2](#sec-5-2)),
+**Recente** (dispozitive înrolate recent, consultați [5.3](#sec-5-3)), **Aplicații** (căutare aplicații, consultați mai jos) și **Conexiune**.
 
 <a id="sec-5-1"></a>
 
@@ -282,6 +289,123 @@ Fila **Conexiune** afișează chiriașul, contul și ce poate și ce nu poate fa
 Pe un ecran lat, filele se mută într-o bară laterală:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Înrolarea dispozitivelor noi
+
+Fila **Înrolare** înregistrează un dispozitiv complet nou în Windows Autopilot, ca `Get-WindowsAutopilotInfo -Online`, dar
+fără conectare pe dispozitivul nou: dispozitivul afișează hash-ul hardware sub formă de coduri QR, iar aplicația le citește cu
+camera, importă dispozitivul în Intune și așteaptă până când totul este gata.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Fila conține instrucțiunile pas cu pas, cu comenzi care pot fi copiate:
+
+1. **Deschideți o fereastră de comandă pe dispozitivul nou.** În timpul configurării Windows (OOBE) apăsați Shift+F10, apoi tastați
+   `powershell`. Pe un dispozitiv deja pornit, deschideți Windows PowerShell ca administrator.
+2. **Instalați scriptul.** Rulați `Set-ExecutionPolicy Bypass -Scope Process -Force` și
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Generați hash-ul hardware.** Rulați
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Scriptul citește hash-ul și îl afișează ca o serie de coduri QR într-o fereastră. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` și `-AddToGroup` sunt opționale și sunt incluse în codurile QR; le puteți alege și în
+   aplicație. Parametrul `-QRCode` este nou în scriptul comunității
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Până când este publicat în PowerShell Gallery, descărcați
+   scriptul `Community Version/get-windowsautopilotinfocommunity.ps1` din ramura `feature/qrcode-for-companion-app`
+   a `wbaeck/WindowsAutopilotInfo` și rulați-l din fișier.
+4. **Scanați hash-ul hardware.** Atingeți **Scanare hash hardware** și îndreptați camera spre coduri. Un hash hardware
+   nu încape într-un singur cod QR, deci fereastra afișează părțile una după alta. Ordinea nu contează, iar codurile
+   repetate sunt ignorate; o bară de progres arată câte părți au fost citite.
+5. **Atribuiți eticheta de grup, utilizatorul principal și grupurile** (consultați mai jos) și atingeți **Adăugare în coadă**. Repetați pașii 3–5 pentru fiecare
+   dispozitiv suplimentar: **coada** colectează toate dispozitivele scanate.
+6. **Porniți coada și așteptați finalizarea.** Toate dispozitivele din coadă sunt importate și înrolate în același timp.
+   Coada afișează starea fiecărui dispozitiv (consultați mai jos). Puteți omite așteptarea sau părăsi pagina.
+7. **Reporniți și continuați cu Autopilot.** Când coada indică **Gata** pentru un dispozitiv, reporniți dispozitivul respectiv
+   (`Restart-Computer` / `shutdown /r /t 0`) și continuați cu implementarea Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Scanerul are aceleași intrări ca în [Scanarea unui cod](#sec-6): cameră live pe Android și iOS, captură statică pe
+Windows, **Import imagine**, precum și text introdus de la tastatură sau lipit. În plus, **Import fișier CSV** citește fișierul pe care
+`Get-WindowsAutopilotInfo -OutputFile` îl scrie (cu sau fără antet, inclusiv coloanele **Group Tag** și **Assigned User**),
+și puteți lipi textul CSV.
+
+**Setările dispozitivului nou**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Etichetă de grup**: lista verticală cu etichetele utilizate în Intune, exact ca în [7.1](#sec-7-1). O etichetă de grup care a
+  venit cu codurile QR și este nouă pentru chiriaș **nu** este selectată automat: atingeți **Verificare etichetă nouă** și
+  confirmați-o.
+- **Utilizator principal**: **Selectare utilizator** caută în chiriaș. Un utilizator din codurile QR este căutat după UPN-ul său.
+- **Grupuri**: **Adăugare grup** caută grupuri de securitate după nume. Dispozitivul este adăugat în ele după ce este înregistrat.
+  Grupurile cu membri dinamici și grupurile Microsoft 365 nu sunt oferite, deoarece nu pot primi dispozitive direct.
+- Numele planificat al dispozitivului din `-AssignedComputerName` este afișat și setat după înregistrare.
+- Numele din codurile QR care nu există în chiriaș sunt listate și puteți alege din nou.
+
+Atingeți **Adăugare în coadă**. Încă nu se trimite nimic la Microsoft: dispozitivul doar așteaptă în coadă. Un mesaj confirmă că
+dispozitivul a fost adăugat, iar fila **Înrolare** afișează coada cu numărul de dispozitive pe stare. Un număr de serie poate fi
+în coadă o singură dată.
+
+**Coada de înrolare**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Scanați câte dispozitive doriți și adăugați-le în coadă. **Deschidere coadă** afișează toate dispozitivele; **Pornire toate (n)** pornește
+dispozitivele care așteaptă.
+
+- **Pornire**: o casetă de dialog cere confirmarea (captura de ecran 35). Abia apoi hash-urile hardware sunt importate în Windows
+  Autopilot al chiriașului. Dispozitivele sunt procesate **în paralel**, cel mult zece în același timp; celelalte așteaptă un loc liber.
+- **Starea fiecărui dispozitiv**: fiecare dispozitiv își afișează starea – *În coadă*, *În curs* cu pasul curent
+  („Pasul 2 din 7: Importul hash-ului hardware” și o bară de progres), *Gata*, *Înregistrat*, *Necesită atenție*, *Eșuat* sau
+  *Oprit*. Atingeți un dispozitiv pentru a vedea eticheta de grup, utilizatorul, grupurile și toți cei șapte pași cu starea și problemele lor.
+  Un rezumat din partea de sus numără dispozitivele pe stare.
+- **Omiterea așteptării**: **Așteptarea profilului de implementare** (comutator) stabilește dacă un dispozitiv așteaptă până când profilul de
+  implementare este atribuit. Dezactivat, un dispozitiv este **Înregistrat** imediat ce este importat și alegerile dvs.
+  sunt aplicate. **Nu mai aștepta** (per dispozitiv) și **Nu mai aștepta (toate dispozitivele)** încheie așteptarea obiectului
+  Entra sau a profilului pentru dispozitivele care așteaptă chiar acum. Puteți și să părăsiți pagina cozii și să lucrați mai departe:
+  înrolările continuă în fundal cât timp aplicația rămâne deschisă.
+- **Eliminare**: pictograma coș (**Eliminare din coadă**) elimină un dispozitiv, **Eliminare toate** golește coada. Ambele cer confirmare
+  (captura de ecran 38). O înrolare în curs este oprită după cererea curentă; un dispozitiv deja importat rămâne
+  înregistrat în Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Pașii unui dispozitiv sunt: verificarea că numărul de serie nu este încă înregistrat, importul hash-ului hardware, așteptarea
+înregistrării Autopilot, setarea etichetei de grup și a numelui dispozitivului, atribuirea utilizatorului, adăugarea dispozitivului în grupuri și așteptarea
+profilului de implementare. Primii trei pași trebuie să reușească; dacă un dispozitiv eșuează la ei, este marcat **Eșuat**, iar celelalte
+dispozitive merg mai departe. Dacă un pas ulterior eșuează (de exemplu un grup), problema este afișată la acel pas, iar dispozitivul se încheie ca
+**Necesită atenție**.
+
+Când toate dispozitivele sunt finalizate și fiecare este **Gata** sau **Înregistrat**, coada indică **Toate dispozitivele sunt gata**: reporniți
+dispozitivele noi și continuați cu Autopilot. Altfel indică **Înrolare finalizată cu probleme**; deschideți dispozitivele
+care necesită atenție, folosiți **Deschidere pagină dispozitiv** pentru a corecta restul și **Așteptare profil din nou** pentru a aștepta din nou
+(profilul poate dura mai mult pentru grupurile dinamice). Importul și atribuirile sunt procese lente la Microsoft;
+durate de câteva minute sunt normale. Coada este păstrată numai în memorie: este din nou goală după ce încheiați sesiunea aplicației,
+iar hash-urile hardware nu sunt niciodată scrise pe disc.
+
+Permisiuni: importul necesită `DeviceManagementServiceConfig.ReadWrite.All`. Pentru a căuta grupuri și a adăuga dispozitive în ele, conectarea prin browser
+necesită suplimentar `Group.Read.All` și `GroupMember.ReadWrite.All`; acestea sunt solicitate numai când activați
+**Setări → Adăugare dispozitive noi în grupuri**, deoarece necesită consimțământul administratorului (consultați [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Modul demo are un buton **Folosiți un hash hardware exemplu (demo)** care adaugă în coadă un dispozitiv fictiv (utilizatorul Peter Parker,
+peter@contoso.com, eticheta de grup Bern_DE); apăsați-l de mai multe ori pentru a pune în coadă mai multe dispozitive.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Dispozitive înrolate recent
+
+Fila **Recente** listează dispozitivele care s-au înrolat în Intune într-o perioadă, cel mai nou primul. Ajută la verificarea faptului că
+dispozitivele unui lot au ajuns cu adevărat, de exemplu după ce le-ați repornit pentru Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Alegeți **30 min**, **1 h**, **4 h**, **12 h** sau **24 h**, ori **Personalizat**, introduceți un număr întreg de ore (de la 1 la 720) și
+  atingeți **Afișare**. **Reîmprospătare** (săgeată circulară) încarcă lista din nou.
+- Fiecare dispozitiv afișează numele, numărul de serie, utilizatorul, producătorul, modelul, versiunea sistemului de operare, momentul înrolării
+  (de exemplu „acum 5 min”) și starea de conformitate.
+- Atingeți un dispozitiv pentru a deschide **Detalii dispozitiv** (captura de ecran 41): numărul de serie, hardware-ul, sistemul de operare și momentul înrolării din Intune și, din Autopilot, **Eticheta de grup** și utilizatorul atribuit (utilizatorul principal din Intune, dacă Autopilot nu are unul), plus **Grupurile** din care face parte dispozitivul. Un dispozitiv care nu este înregistrat în Autopilot indică acest lucru. Citirea grupurilor necesită permisiunea Graph `Group.Read.All` (consultați **Setări → Adăugare dispozitive noi în grupuri**); fără ea, pagina afișează un indiciu și restul detaliilor.
 
 <a id="sec-6"></a>
 
@@ -387,7 +511,8 @@ setați limba pentru fiecare aplicație în setările sistemului.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Imaginile sunt procesate pe dispozitiv și nu sunt niciodată încărcate. Fără reclame, fără analiză.
-- Datele dispozitivelor sunt schimbate numai cu Microsoft Graph în chiriașul în care v-ați conectat.
+- Datele dispozitivelor sunt schimbate numai cu Microsoft Graph în chiriașul în care v-ați conectat. Hash-ul hardware al unui dispozitiv
+  nou este trimis la Microsoft Graph numai după ce porniți coada de înrolare.
 - Jetoanele și datele dispozitivelor rămân în memorie și sunt eliminate la încheierea sesiunii aplicației.
 - Numai ID-ul chiriașului, ID-ul aplicației și limba sunt stocate în text clar. Parolele și secretele client sunt stocate
   numai dacă activați **Salvare credențiale**, și atunci numai în depozitul de chei al sistemului de operare.
@@ -426,6 +551,15 @@ setați limba pentru fiecare aplicație în setările sistemului.
 | HTTP 403 în fila **Aplicații**. | Contului sau înregistrării aplicației îi lipsește `DeviceManagementApps.Read.All` sau un rol Intune care poate citi aplicații. |
 | Etichetele de grup nu au putut fi încărcate (eroare cu **Reîncărcare etichete de grup**). | Verificați conexiunea și permisiunea Intune, apoi atingeți **Reîncărcare etichete de grup**. Eliminarea etichetei sau adăugarea uneia noi funcționează în continuare. |
 | Nu mai pot debloca aplicația. | Atingeți **Nu puteți debloca? Resetați aplicația** pe ecranul de blocare (șterge credențialele și ID-urile salvate). |
+| Acestea nu sunt date de hash hardware din Get-WindowsAutopilotInfo. / Hash-ul hardware este incomplet… | Textul nu este o parte de cod QR sau un CSV al scriptului. Scanați codurile QR afișate de `-QRCode` sau importați CSV-ul din `-OutputFile`. |
+| Părțile scanate nu se potrivesc. | Un cod a fost deteriorat sau aparține altui dispozitiv. Scanați seria din nou de la început. |
+| Un dispozitiv cu numărul de serie … este deja înregistrat în Autopilot. | Dispozitivul există deja. Deschideți-l în lista de dispozitive în loc să îl înrolați din nou. |
+| Dispozitivul … este deja în coadă. | Fiecare număr de serie poate fi în coadă o singură dată. Deschideți coada pentru a-l vedea sau eliminați-l mai întâi. |
+| Introduceți un număr întreg de ore între 1 și 720. | Perioada personalizată a filei **Recente** trebuie să fie între 1 și 720 de ore. |
+| Microsoft a respins hash-ul hardware… (cod …) | Microsoft a refuzat importul, de exemplu pentru că hash-ul aparține altui chiriaș. Verificați codul în documentația Microsoft. |
+| A durat prea mult. Importul poate fi totuși finalizat… | Microsoft este lent. Verificați lista de dispozitive după câteva minute. |
+| Dispozitivul nu a putut fi adăugat în grup… | Grupul este dinamic, sau conectarea nu are `GroupMember.ReadWrite.All` (activați **Adăugare dispozitive noi în grupuri** în setări și conectați-vă din nou), sau nu aveți dreptul de a modifica acest grup. |
+| Obiectul de dispozitiv Entra nu există încă… | Înregistrarea nu este finalizată. Adăugați grupurile mai târziu, pe pagina dispozitivului sau în Entra. |
 
 Dacă o problemă persistă, notați **ID cerere** afișat împreună cu erorile HTTP și transmiteți-l administratorului dvs.
 Configurarea înregistrării aplicației este descrisă în [ENTRA_SETUP.md](ENTRA_SETUP.md).

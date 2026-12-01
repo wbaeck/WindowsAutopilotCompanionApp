@@ -1192,4 +1192,486 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Створити тег';
+
+  @override
+  String get navEnroll => 'Реєстрація';
+
+  @override
+  String get enrollTitle => 'Реєстрація нових пристроїв';
+
+  @override
+  String get enrollIntro =>
+      'Зареєструйте цілком новий пристрій у Windows Autopilot за його апаратним хешем, як це робить Get-WindowsAutopilotInfo -Online, і зачекайте, доки все буде готово.';
+
+  @override
+  String get enrollGuideTitle => 'Крок за кроком';
+
+  @override
+  String get enrollStep1Title => 'Відкрийте вікно команд на новому пристрої';
+
+  @override
+  String get enrollStep1Body =>
+      'Під час налаштування Windows (OOBE) натисніть Shift+F10, потім введіть powershell і натисніть Enter. На пристрої, який уже працює, відкрийте Windows PowerShell від імені адміністратора.';
+
+  @override
+  String get enrollStep2Title => 'Установіть скрипт';
+
+  @override
+  String get enrollStep2Body =>
+      'Виконайте цю команду. Вона встановлює спільнотну версію Get-WindowsAutopilotInfo, яка вміє показувати апаратний хеш у вигляді QR-кодів.';
+
+  @override
+  String get enrollStep3Title => 'Створіть апаратний хеш';
+
+  @override
+  String get enrollStep3Body =>
+      'Запустіть скрипт з параметром -QRCode. Він зчитає апаратний хеш і покаже його серією QR-кодів на екрані нового пристрою. Тег групи, основний користувач, ім’я пристрою та групи — необов’язкові параметри; їх також можна вибрати в програмі.';
+
+  @override
+  String get enrollStep4Title => 'Скануйте апаратний хеш';
+
+  @override
+  String get enrollStep4Body =>
+      'Торкніться «Сканувати апаратний хеш» і наведіть камеру на QR-коди. Порядок не має значення. Також можна імпортувати CSV-файл Get-WindowsAutopilotInfo або вставити його текст.';
+
+  @override
+  String get enrollStep5Title =>
+      'Призначте тег групи, основного користувача та групи';
+
+  @override
+  String get enrollStep5Body =>
+      'Перевірте, що містили QR-коди, і виберіть тег групи, основного користувача та групи нового пристрою. Потім додайте пристрій до черги. Повторіть кроки з 3 по 5 для кожного наступного пристрою.';
+
+  @override
+  String get enrollStep6Title => 'Запустіть чергу та зачекайте на завершення';
+
+  @override
+  String get enrollStep6Body =>
+      'Запустіть чергу. Програма імпортує всі пристрої одночасно, чекає, доки їх буде зареєстровано, і застосовує ваш вибір. Черга показує стан кожного пристрою. Можна пропустити очікування або залишити сторінку; реєстрація триває, поки програма відкрита. Зазвичай це займає кілька хвилин.';
+
+  @override
+  String get enrollStep7Title => 'Перезавантажте й продовжте з Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Коли черга повідомить, що пристрій готовий, перезавантажте його та продовжте розгортання Autopilot.';
+
+  @override
+  String get enrollCopy => 'Копіювати';
+
+  @override
+  String get enrollCopied => 'Скопійовано в буфер обміну.';
+
+  @override
+  String get enrollScanButton => 'Сканувати апаратний хеш';
+
+  @override
+  String get enrollDemoSample => 'Використати зразок апаратного хешу (демо)';
+
+  @override
+  String get hashScanTitle => 'Сканування апаратного хешу';
+
+  @override
+  String get hashScanNotice =>
+      'Наведіть камеру на QR-коди на новому пристрої. Кожен код — це одна частина апаратного хешу. Порядок не має значення, а повторювані коди ігноруються.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Частина $received з $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Очікування першого коду …';
+
+  @override
+  String get hashImportCsv => 'Імпортувати CSV-файл';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV або текстовий файл';
+
+  @override
+  String get hashManualHint =>
+      'Або вставте CSV-текст із Get-WindowsAutopilotInfo чи текст коду.';
+
+  @override
+  String get hashManualLabel => 'Дані апаратного хешу';
+
+  @override
+  String get enrollNewDeviceTitle => 'Новий пристрій';
+
+  @override
+  String get enrollSerialLabel => 'Серійний номер';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Апаратний хеш: $length символів';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Виберіть, що отримає пристрій. Усе це необов’язково. Значення з QR-кодів уже заповнено.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Заплановане ім’я пристрою: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Тег групи «$tag» із QR-кодів ще не використовується в цьому орендарі.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Перевірити новий тег групи';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Не знайдено в цьому орендарі, виберіть знову: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Основний користувач';
+
+  @override
+  String get enrollUserNone => 'Без основного користувача';
+
+  @override
+  String get enrollGroupsTitle => 'Групи';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Після реєстрації пристрій буде додано до цих груп безпеки. Групи з динамічним членством не пропонуються.';
+
+  @override
+  String get enrollNoGroups => 'Груп не вибрано';
+
+  @override
+  String get enrollAddGroup => 'Додати групу';
+
+  @override
+  String get enrollRemoveGroup => 'Видалити групу';
+
+  @override
+  String get groupPickerTitle => 'Пошук груп в орендарі';
+
+  @override
+  String get groupPickerLabel => 'Назва групи (початок)';
+
+  @override
+  String get groupPickerLimit =>
+      'Не більше 25 результатів. За потреби уточніть пошук.';
+
+  @override
+  String get enrollStart => 'Додати до черги';
+
+  @override
+  String get enrollConfirmTitle => 'Почати реєстрацію?';
+
+  @override
+  String get enrollConfirmAction => 'Почати';
+
+  @override
+  String get enrollStepCheck => 'Перевірити, що пристрій ще не зареєстровано';
+
+  @override
+  String get enrollStepImport => 'Імпортувати апаратний хеш';
+
+  @override
+  String get enrollStepRegister => 'Зачекати на реєстрацію в Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Задати тег групи та заплановане ім’я пристрою';
+
+  @override
+  String get enrollStepUser => 'Призначити основного користувача';
+
+  @override
+  String get enrollStepGroups => 'Додати пристрій до груп';
+
+  @override
+  String get enrollStepProfile => 'Зачекати на профіль розгортання';
+
+  @override
+  String get enrollStatusWaiting => 'Очікує';
+
+  @override
+  String get enrollStatusRunning => 'Виконується';
+
+  @override
+  String get enrollStatusDone => 'Готово';
+
+  @override
+  String get enrollStatusFailed => 'Помилка';
+
+  @override
+  String get enrollStatusSkipped => 'Пропущено';
+
+  @override
+  String get enrollSkipWait => 'Більше не чекати';
+
+  @override
+  String get enrollIncompleteTitle => 'Реєстрацію завершено з проблемами';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Відкрийте пристрої, які потребують уваги, і перевірте кроки, позначені як невдалі. Пристрій усе одно міг бути зареєстрований; решту можна завершити на сторінці пристрою.';
+
+  @override
+  String get enrollOpenDevice => 'Відкрити сторінку пристрою';
+
+  @override
+  String get enrollWaitAgain => 'Знову зачекати на профіль';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Це не дані апаратного хешу з Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Серійний номер у даних апаратного хешу відсутній або недійсний.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Апаратний хеш неповний або не є дійсними даними Base64.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Цей QR-код не є дійсною частиною апаратного хешу.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Відскановані частини не збігаються між собою. Скануйте серію знову з початку.';
+
+  @override
+  String get msgNoGroupsFound => 'Груп не знайдено.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Пристрій із серійним номером $serial уже зареєстровано в Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft відхилила апаратний хеш: $error (код $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Це тривало надто довго. Імпорт ще може завершитися у фоновому режимі; перевірте список пристроїв пізніше.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Не вдалося додати пристрій до групи «$group». Динамічні групи не можуть напряму приймати учасників.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Об’єкта пристрою Entra ще не існує, тому жодну групу призначити не вдалося. Додайте групи пізніше.';
+
+  @override
+  String get groupAccessTitle => 'Додавати нові пристрої до груп';
+
+  @override
+  String get groupAccessBody =>
+      'Вхід через браузер також запитує дозволи Group.Read.All і GroupMember.ReadWrite.All. Вони потребують згоди адміністратора; без неї вхід блокується. Інші способи входу використовують дозволи реєстрації програми.';
+
+  @override
+  String get navRecent => 'Нещодавні';
+
+  @override
+  String get enrollQueueTitle => 'Черга реєстрації';
+
+  @override
+  String get enrollQueueIntro =>
+      'Скануйте кілька пристроїв і додайте їх до черги, а потім запустіть усі одразу. Пристрої реєструються паралельно, а стан кожного з них ви бачите тут.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Черга порожня. Скануйте пристрій і додайте його до черги.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial додано до черги.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Відкрити чергу';
+
+  @override
+  String get enrollQueueStartAll => 'Запустити все';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Пристроїв для запуску: $count.\n\nАпаратні хеші імпортуються в Windows Autopilot цього орендаря, а пристрої реєструються паралельно (не більше $parallel одночасно). Програма має залишатися відкритою, доки реєстрацію не буде завершено.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Чекати на профіль розгортання';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Якщо вимкнено, пристрій вважається завершеним одразу після реєстрації та застосування вашого вибору, без очікування профілю розгортання. Стосується реєстрацій, які почнуться пізніше.';
+
+  @override
+  String get enrollSkipWaitAll => 'Більше не чекати (усі пристрої)';
+
+  @override
+  String get enrollQueueRemove => 'Видалити з черги';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Видалити цей пристрій з черги?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial буде видалено з черги. Реєстрацію, що виконується, буде зупинено. Пристрій, який уже імпортовано, залишається зареєстрованим в Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Видалити';
+
+  @override
+  String get enrollQueueClear => 'Видалити все';
+
+  @override
+  String get enrollQueueClearTitle => 'Видалити всі пристрої з черги?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Пристроїв у черзі: $count. Реєстрації, що виконуються, буде зупинено. Пристрої, які вже імпортовано, залишаються зареєстрованими в Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Усі пристрої готові';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Перезавантажте нові пристрої зараз (у PowerShell: Restart-Computer, у вікні команд: shutdown /r /t 0) і продовжте розгортання Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Можна залишити цю сторінку. Реєстрація триває, поки програма відкрита.';
+
+  @override
+  String get enrollStateQueued => 'У черзі';
+
+  @override
+  String get enrollStateRunning => 'Виконується';
+
+  @override
+  String get enrollStateReady => 'Готово';
+
+  @override
+  String get enrollStateRegistered => 'Зареєстровано';
+
+  @override
+  String get enrollStateAttention => 'Потрібна увага';
+
+  @override
+  String get enrollStateFailed => 'Помилка';
+
+  @override
+  String get enrollStateStopped => 'Зупинено';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Крок $step з $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Перезавантажте пристрій (PowerShell: Restart-Computer) і продовжте з Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Зареєстровано та налаштовано. Профіль розгортання не очікувався.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Пристрій $serial уже в черзі.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid => 'Введіть ціле число годин від 1 до 720.';
+
+  @override
+  String get recentTitle => 'Нещодавно зареєстровані пристрої';
+
+  @override
+  String get recentIntro =>
+      'Пристрої, зареєстровані в Intune за вибраний період, спочатку найновіші.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes хв';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours год';
+  }
+
+  @override
+  String get recentCustom => 'Свій';
+
+  @override
+  String get recentCustomLabel => 'Години (1–720)';
+
+  @override
+  String get recentCustomApply => 'Показати';
+
+  @override
+  String get recentRefresh => 'Оновити';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Зареєстровано за останні $period: $count';
+  }
+
+  @override
+  String get recentEmpty => 'За цей період жоден пристрій не реєструвався.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Прочитано лише $count пристроїв. Виберіть коротший період, щоб побачити всі пристрої.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes хв тому';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours год тому';
+  }
+
+  @override
+  String get recentComplianceOk => 'Відповідає вимогам';
+
+  @override
+  String get recentComplianceNot => 'Не відповідає вимогам';
+
+  @override
+  String get recentComplianceUnknown => 'Відповідність невідома';
+
+  @override
+  String get recentDetailsTitle => 'Відомості про пристрій';
+
+  @override
+  String get recentHardwareLabel => 'Обладнання';
+
+  @override
+  String get recentSystemLabel => 'Операційна система';
+
+  @override
+  String get recentEnrolledLabel => 'Зареєстровано';
+
+  @override
+  String get recentNoAutopilot =>
+      'Цей пристрій не зареєстровано в Windows Autopilot, тому в нього немає тегу групи й призначеного користувача з Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Не вдалося прочитати групи. Ймовірно, бракує дозволу Group.Read.All (див. Налаштування → Додавати нові пристрої до груп).';
 }

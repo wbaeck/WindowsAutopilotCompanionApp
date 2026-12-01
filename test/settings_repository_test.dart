@@ -63,6 +63,22 @@ void main() {
     });
   });
 
+  group('group permission switch', () {
+    test('is off by default and stored', () async {
+      expect(await settings.loadGroupAccess(), isFalse);
+      await settings.saveGroupAccess(true);
+      expect(await settings.loadGroupAccess(), isTrue);
+      await settings.saveGroupAccess(false);
+      expect(await settings.loadGroupAccess(), isFalse);
+    });
+
+    test('survives resetting the app lock data', () async {
+      await settings.saveGroupAccess(true);
+      await settings.resetAll();
+      expect(await settings.loadGroupAccess(), isTrue);
+    });
+  });
+
   group('save credentials switch', () {
     test('is off by default', () async {
       expect(await settings.loadRemember(), isFalse);

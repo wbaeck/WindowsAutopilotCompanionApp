@@ -11,6 +11,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Eerste versie: aanmeldmethoden, machtigingen, opgeslagen referenties. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App-vergrendeling, machtiging voor het opzoeken van Intune-apps, opmerking over de machtiging voor groepstags. Vertaald in 30 talen (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Vertaling van de Engelse handleiding, versie 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Bijgewerkt voor Engelse handleiding versie 1.2.0 (nieuwe apparaten inschrijven, groepsmachtigingen). |
 
 De app kan op vier manieren verbinding maken met een tenant. Kies de methode via **Instellingen → Verificatiemethode**.
 De methoden via de browser en de enterprise-app gebruiken uw eigen app-registratie; de methoden met code en wachtwoord gebruiken de
@@ -43,7 +44,14 @@ ingebouwde openbare client en hebben geen id’s nodig.
   `DeviceManagementApps.Read.All` (alleen voor het opzoeken in **Apps**), `Device.Read.All`. Verleen beheerderstoestemming.
 - De aangemelde gebruiker heeft een Intune-rol nodig die Windows Autopilot-apparaten mag beheren. Dezelfde rol en dezelfde
   machtiging (`DeviceManagementServiceConfig.ReadWrite.All`) worden gebruikt om de groepstags te lezen die de
-  apparaatpagina aanbiedt in de keuzelijst **Groepstag** (de tags van alle Autopilot-apparaten van de tenant).
+  apparaatpagina aanbiedt in de keuzelijst **Groepstag** (de tags van alle Autopilot-apparaten van de tenant) en om
+  **nieuwe apparaten in te schrijven** (de hardware-hash importeren met de Autopilot-apparaatimport).
+- Om nieuwe apparaten aan groepen toe te voegen op het tabblad **Inschrijven** (groepen zoeken, leden toevoegen) heeft de aanmelding ook de gedelegeerde
+  machtigingen `Group.Read.All` en `GroupMember.ReadWrite.All` nodig. Voeg ze toe aan de app-registratie, verleen
+  beheerderstoestemming en schakel **Instellingen → Nieuwe apparaten aan groepen toevoegen** in. De schakelaar staat standaard uit, omdat ontbrekende
+  toestemming de aanmelding via de browser blokkeert. De aangemelde gebruiker moet het lidmaatschap van de groepen mogen wijzigen
+  (bijvoorbeeld als groepseigenaar of met een rol zoals *Groups Administrator*). Groepen met dynamisch lidmaatschap kunnen geen apparaten
+  rechtstreeks opnemen en worden niet aangeboden.
 
 <a id="code"></a>
 
@@ -87,7 +95,8 @@ Companion deed:
 - De app meldt zich aan met de openbare client *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) en vraagt de machtigingen aan waarvoor toestemming is verleend
   (`https://graph.microsoft.com/.default`). Om een andere openbare client te gebruiken, bouwt u met
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Nieuwe apparaten inschrijven in groepen werkt alleen als de bovenstaande groepsmachtigingen
+  voor die client zijn toegestaan.
 - De tenant moet die app toestaan (toestemming van gebruiker of beheerder voor de enterprise-app Intune PowerShell) en
   de gebruiker heeft een Intune-rol nodig die Windows Autopilot-apparaten mag beheren.
 - Het account mag geen MFA, passkey of beleid voor Voorwaardelijke toegang vereisen dat deze stroom blokkeert.
@@ -105,7 +114,8 @@ De app handelt als de app-registratie zelf, zonder aangemelde gebruiker.
   Stel een korte geldigheidsduur in en roteer het geheim regelmatig.
 - **API-machtigingen → Microsoft Graph → Toepassing**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (alleen voor het opzoeken in **Apps**),
-  `Device.Read.All`, `User.Read.All`. Verleen beheerderstoestemming.
+  `Device.Read.All`, `User.Read.All` en, om nieuwe apparaten aan groepen toe te voegen, `Group.Read.All` en
+  `GroupMember.ReadWrite.All`. Verleen beheerderstoestemming.
 - Gebruik een eigen registratie met minimale rechten. Het geheim geeft toegang tot de hele tenant aan
   iedereen die het bezit.
 - De app vraagt het bereik `https://graph.microsoft.com/.default` aan, dus precies de verleende toepassingsmachtigingen
@@ -158,3 +168,4 @@ Schakel voor gedeelde of mobiele apparaten **Instellingen → App-beveiliging �
 | Clientgeheim is ongeldig / verlopen | AADSTS7000215 / 7000222: voer de waarde van het geheim in of maak een nieuw geheim aan |
 | Toepassings-id niet gevonden in deze tenant | AADSTS700016: controleer de client-id en de tenant |
 | Schakel "Openbare clientstromen toestaan" in | AADSTS7000218: de openbare client van de tenant staat gebruikersnaam en wachtwoord niet toe |
+| Het apparaat kon niet aan de groep worden toegevoegd | De groep is dynamisch, of `GroupMember.ReadWrite.All` is niet verleend / niet aangevraagd (schakelaar in de instellingen), of de gebruiker mag deze groep niet wijzigen |

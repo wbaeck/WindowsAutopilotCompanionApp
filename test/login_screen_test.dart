@@ -16,6 +16,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:autopilot_companion/data/auth_service.dart';
+import 'package:autopilot_companion/data/settings_repository.dart';
 import 'package:autopilot_companion/main.dart';
 import 'package:autopilot_companion/ui/login_screen.dart';
 import 'package:flutter/material.dart';
@@ -146,6 +147,30 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(tenantIdKey), tenantA);
       expect(prefs.getString(clientIdKey), clientId);
+    });
+
+    testWidgets('the browser sign-in asks for group permissions only if set', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(1440, 1000));
+      for (final enabled in [false, true]) {
+        SharedPreferences.setMockInitialValues({
+          if (enabled) SettingsRepository.groupAccessKey: true,
+        });
+        final sessions = <FakeSession>[];
+        await tester.pumpWidget(app(microsoft(), sessions: sessions));
+        await tester.pumpAndSettle();
+        await enterIds(tester);
+        await tapText(tester, 'Sign in with Microsoft');
+        final scope =
+            sessions.single.lastAuthorizeUrl!.queryParameters['scope']!;
+        expect(scope.contains('GroupMember.ReadWrite.All'), enabled);
+        expect(
+          scope.contains('DeviceManagementServiceConfig.ReadWrite.All'),
+          isTrue,
+        );
+        await tester.pumpWidget(const SizedBox());
+      }
     });
 
     testWidgets('failed token request shows a safe error', (tester) async {

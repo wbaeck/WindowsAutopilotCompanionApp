@@ -1192,4 +1192,485 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Tạo thẻ';
+
+  @override
+  String get navEnroll => 'Đăng ký';
+
+  @override
+  String get enrollTitle => 'Đăng ký thiết bị mới';
+
+  @override
+  String get enrollIntro =>
+      'Đăng ký một thiết bị hoàn toàn mới vào Windows Autopilot bằng mã băm phần cứng của nó, giống như Get-WindowsAutopilotInfo -Online, rồi chờ cho đến khi mọi thứ sẵn sàng.';
+
+  @override
+  String get enrollGuideTitle => 'Từng bước';
+
+  @override
+  String get enrollStep1Title => 'Mở cửa sổ dòng lệnh trên thiết bị mới';
+
+  @override
+  String get enrollStep1Body =>
+      'Trong quá trình cài đặt Windows (OOBE), nhấn Shift+F10, rồi nhập powershell và nhấn Enter. Trên thiết bị đang chạy, hãy mở Windows PowerShell với quyền quản trị viên.';
+
+  @override
+  String get enrollStep2Title => 'Cài đặt tập lệnh';
+
+  @override
+  String get enrollStep2Body =>
+      'Chạy lệnh này. Lệnh cài đặt phiên bản cộng đồng của Get-WindowsAutopilotInfo, có thể hiển thị mã băm phần cứng dưới dạng mã QR.';
+
+  @override
+  String get enrollStep3Title => 'Tạo mã băm phần cứng';
+
+  @override
+  String get enrollStep3Body =>
+      'Chạy tập lệnh với -QRCode. Tập lệnh đọc mã băm phần cứng và hiển thị dưới dạng một chuỗi mã QR trên màn hình của thiết bị mới. Thẻ nhóm, người dùng chính, tên thiết bị và các nhóm là tham số tùy chọn; bạn cũng có thể chọn chúng trong ứng dụng.';
+
+  @override
+  String get enrollStep4Title => 'Quét mã băm phần cứng';
+
+  @override
+  String get enrollStep4Body =>
+      'Nhấn “Quét mã băm phần cứng” và hướng camera vào các mã QR. Thứ tự không quan trọng. Bạn cũng có thể nhập tệp CSV của Get-WindowsAutopilotInfo hoặc dán văn bản của tệp đó.';
+
+  @override
+  String get enrollStep5Title => 'Gán thẻ nhóm, người dùng chính và các nhóm';
+
+  @override
+  String get enrollStep5Body =>
+      'Kiểm tra những gì mã QR mang theo rồi chọn thẻ nhóm, người dùng chính và các nhóm cho thiết bị mới. Sau đó thêm thiết bị vào hàng đợi. Lặp lại các bước từ 3 đến 5 cho từng thiết bị khác.';
+
+  @override
+  String get enrollStep6Title => 'Bắt đầu hàng đợi và chờ cho đến khi hoàn tất';
+
+  @override
+  String get enrollStep6Body =>
+      'Bắt đầu hàng đợi. Ứng dụng nhập tất cả thiết bị cùng một lúc, chờ cho đến khi chúng được đăng ký và áp dụng các lựa chọn của bạn. Hàng đợi hiển thị trạng thái của từng thiết bị. Bạn có thể bỏ qua việc chờ hoặc rời khỏi trang; việc đăng ký vẫn tiếp tục khi ứng dụng còn mở. Việc này thường mất vài phút.';
+
+  @override
+  String get enrollStep7Title => 'Khởi động lại và tiếp tục với Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Khi hàng đợi báo một thiết bị đã sẵn sàng, hãy khởi động lại thiết bị đó và tiếp tục triển khai Autopilot.';
+
+  @override
+  String get enrollCopy => 'Sao chép';
+
+  @override
+  String get enrollCopied => 'Đã sao chép vào bảng nhớ tạm.';
+
+  @override
+  String get enrollScanButton => 'Quét mã băm phần cứng';
+
+  @override
+  String get enrollDemoSample => 'Dùng mã băm phần cứng mẫu (demo)';
+
+  @override
+  String get hashScanTitle => 'Quét mã băm phần cứng';
+
+  @override
+  String get hashScanNotice =>
+      'Hướng camera vào các mã QR trên thiết bị mới. Mỗi mã là một phần của mã băm phần cứng. Thứ tự không quan trọng và các mã lặp lại sẽ bị bỏ qua.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Phần $received/$total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Đang chờ mã đầu tiên …';
+
+  @override
+  String get hashImportCsv => 'Nhập tệp CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'Tệp CSV hoặc văn bản';
+
+  @override
+  String get hashManualHint =>
+      'Hoặc dán văn bản CSV của Get-WindowsAutopilotInfo, hoặc văn bản của một mã.';
+
+  @override
+  String get hashManualLabel => 'Dữ liệu mã băm phần cứng';
+
+  @override
+  String get enrollNewDeviceTitle => 'Thiết bị mới';
+
+  @override
+  String get enrollSerialLabel => 'Số sê-ri';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Mã băm phần cứng: $length ký tự';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Chọn những gì thiết bị sẽ nhận. Tất cả đều tùy chọn. Các giá trị từ mã QR đã được điền sẵn.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Tên thiết bị dự kiến: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Thẻ nhóm “$tag” từ mã QR chưa được dùng trong người thuê này.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Xem lại thẻ nhóm mới';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Không tìm thấy trong người thuê này, vui lòng chọn lại: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Người dùng chính';
+
+  @override
+  String get enrollUserNone => 'Không có người dùng chính';
+
+  @override
+  String get enrollGroupsTitle => 'Nhóm';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Thiết bị được thêm vào các nhóm bảo mật này sau khi được đăng ký. Các nhóm có tư cách thành viên động sẽ không được đề xuất.';
+
+  @override
+  String get enrollNoGroups => 'Chưa chọn nhóm';
+
+  @override
+  String get enrollAddGroup => 'Thêm nhóm';
+
+  @override
+  String get enrollRemoveGroup => 'Xóa nhóm';
+
+  @override
+  String get groupPickerTitle => 'Tìm nhóm trong người thuê';
+
+  @override
+  String get groupPickerLabel => 'Tên nhóm (tiền tố)';
+
+  @override
+  String get groupPickerLimit =>
+      'Tối đa 25 kết quả. Hãy thu hẹp tìm kiếm nếu cần.';
+
+  @override
+  String get enrollStart => 'Thêm vào hàng đợi';
+
+  @override
+  String get enrollConfirmTitle => 'Bắt đầu đăng ký?';
+
+  @override
+  String get enrollConfirmAction => 'Bắt đầu';
+
+  @override
+  String get enrollStepCheck => 'Kiểm tra thiết bị chưa được đăng ký';
+
+  @override
+  String get enrollStepImport => 'Nhập mã băm phần cứng';
+
+  @override
+  String get enrollStepRegister => 'Chờ đăng ký Autopilot';
+
+  @override
+  String get enrollStepGroupTag => 'Đặt thẻ nhóm và tên thiết bị dự kiến';
+
+  @override
+  String get enrollStepUser => 'Gán người dùng chính';
+
+  @override
+  String get enrollStepGroups => 'Thêm thiết bị vào các nhóm';
+
+  @override
+  String get enrollStepProfile => 'Chờ hồ sơ triển khai';
+
+  @override
+  String get enrollStatusWaiting => 'Đang chờ';
+
+  @override
+  String get enrollStatusRunning => 'Đang chạy';
+
+  @override
+  String get enrollStatusDone => 'Xong';
+
+  @override
+  String get enrollStatusFailed => 'Không thành công';
+
+  @override
+  String get enrollStatusSkipped => 'Đã bỏ qua';
+
+  @override
+  String get enrollSkipWait => 'Không chờ nữa';
+
+  @override
+  String get enrollIncompleteTitle => 'Đăng ký hoàn tất nhưng có sự cố';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Hãy mở các thiết bị cần chú ý và kiểm tra các bước được đánh dấu không thành công. Thiết bị vẫn có thể đã được đăng ký; bạn có thể hoàn tất phần còn lại trên trang thiết bị của nó.';
+
+  @override
+  String get enrollOpenDevice => 'Mở trang thiết bị';
+
+  @override
+  String get enrollWaitAgain => 'Chờ hồ sơ lại';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Đây không phải dữ liệu mã băm phần cứng từ Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Số sê-ri trong dữ liệu mã băm phần cứng bị thiếu hoặc không hợp lệ.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Mã băm phần cứng không đầy đủ hoặc không phải dữ liệu Base64 hợp lệ.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Mã QR này không phải là một phần hợp lệ của mã băm phần cứng.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Các phần đã quét không khớp với nhau. Hãy quét lại chuỗi mã từ đầu.';
+
+  @override
+  String get msgNoGroupsFound => 'Không tìm thấy nhóm nào.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Thiết bị có số sê-ri $serial đã được đăng ký trong Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft đã từ chối mã băm phần cứng: $error (mã $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Việc này mất quá nhiều thời gian. Quá trình nhập vẫn có thể hoàn tất trong nền; hãy kiểm tra danh sách thiết bị sau.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Không thể thêm thiết bị vào nhóm “$group”. Nhóm động không thể nhận thành viên trực tiếp.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Đối tượng thiết bị Entra chưa tồn tại nên không thể gán nhóm nào.   Hãy thêm nhóm sau.';
+
+  @override
+  String get groupAccessTitle => 'Thêm thiết bị mới vào nhóm';
+
+  @override
+  String get groupAccessBody =>
+      'Đăng nhập bằng trình duyệt cũng yêu cầu các quyền Group.Read.All và GroupMember.ReadWrite.All. Các quyền này cần được quản trị viên đồng ý; nếu không có sự đồng ý đó, quá trình đăng nhập sẽ bị chặn. Các phương thức đăng nhập khác dùng quyền của đăng ký ứng dụng.';
+
+  @override
+  String get navRecent => 'Gần đây';
+
+  @override
+  String get enrollQueueTitle => 'Hàng đợi đăng ký';
+
+  @override
+  String get enrollQueueIntro =>
+      'Quét nhiều thiết bị và thêm chúng vào hàng đợi, rồi bắt đầu tất cả cùng một lúc. Các thiết bị được đăng ký song song và bạn thấy trạng thái của từng thiết bị tại đây.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Hàng đợi trống. Hãy quét một thiết bị và thêm vào hàng đợi.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial đã được thêm vào hàng đợi.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Mở hàng đợi';
+
+  @override
+  String get enrollQueueStartAll => 'Bắt đầu tất cả';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Số thiết bị sẽ bắt đầu: $count.\n\nMã băm phần cứng được nhập vào Windows Autopilot của người thuê này và các thiết bị được đăng ký song song (tối đa $parallel thiết bị cùng lúc). Ứng dụng phải luôn mở cho đến khi việc đăng ký hoàn tất.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Chờ hồ sơ triển khai';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Khi tắt, một thiết bị được coi là hoàn tất ngay khi được đăng ký và các lựa chọn của bạn được áp dụng, mà không chờ hồ sơ triển khai. Áp dụng cho các lần đăng ký bắt đầu sau đó.';
+
+  @override
+  String get enrollSkipWaitAll => 'Không chờ nữa (tất cả thiết bị)';
+
+  @override
+  String get enrollQueueRemove => 'Xóa khỏi hàng đợi';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Xóa thiết bị này khỏi hàng đợi?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial sẽ bị xóa khỏi hàng đợi. Quá trình đăng ký đang chạy sẽ bị dừng. Thiết bị đã được nhập vẫn được đăng ký trong Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Xóa';
+
+  @override
+  String get enrollQueueClear => 'Xóa tất cả';
+
+  @override
+  String get enrollQueueClearTitle => 'Xóa tất cả thiết bị khỏi hàng đợi?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Số thiết bị trong hàng đợi: $count. Các quá trình đăng ký đang chạy sẽ bị dừng. Các thiết bị đã được nhập vẫn được đăng ký trong Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Tất cả thiết bị đã sẵn sàng';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Hãy khởi động lại các thiết bị mới ngay bây giờ (trong PowerShell: Restart-Computer, trong cửa sổ dòng lệnh: shutdown /r /t 0) và tiếp tục triển khai Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Bạn có thể rời khỏi trang này. Việc đăng ký vẫn tiếp tục khi ứng dụng còn mở.';
+
+  @override
+  String get enrollStateQueued => 'Trong hàng đợi';
+
+  @override
+  String get enrollStateRunning => 'Đang thực hiện';
+
+  @override
+  String get enrollStateReady => 'Sẵn sàng';
+
+  @override
+  String get enrollStateRegistered => 'Đã đăng ký';
+
+  @override
+  String get enrollStateAttention => 'Cần chú ý';
+
+  @override
+  String get enrollStateFailed => 'Không thành công';
+
+  @override
+  String get enrollStateStopped => 'Đã dừng';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Bước $step/$total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Hãy khởi động lại thiết bị (PowerShell: Restart-Computer) và tiếp tục với Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Đã đăng ký và cấu hình. Không chờ hồ sơ triển khai.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Thiết bị $serial đã có trong hàng đợi.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid => 'Nhập một số nguyên giờ từ 1 đến 720.';
+
+  @override
+  String get recentTitle => 'Thiết bị đăng ký gần đây';
+
+  @override
+  String get recentIntro =>
+      'Các thiết bị đã đăng ký vào Intune trong khoảng thời gian đã chọn, mới nhất trước.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String get recentCustom => 'Tùy chỉnh';
+
+  @override
+  String get recentCustomLabel => 'Số giờ (1–720)';
+
+  @override
+  String get recentCustomApply => 'Hiển thị';
+
+  @override
+  String get recentRefresh => 'Làm mới';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Đã đăng ký trong $period qua: $count';
+  }
+
+  @override
+  String get recentEmpty =>
+      'Không có thiết bị nào đăng ký trong khoảng thời gian này.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Chỉ đọc được $count thiết bị. Hãy chọn khoảng thời gian ngắn hơn để xem tất cả thiết bị.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes phút trước';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours giờ trước';
+  }
+
+  @override
+  String get recentComplianceOk => 'Tuân thủ';
+
+  @override
+  String get recentComplianceNot => 'Không tuân thủ';
+
+  @override
+  String get recentComplianceUnknown => 'Chưa rõ tuân thủ';
+
+  @override
+  String get recentDetailsTitle => 'Chi tiết thiết bị';
+
+  @override
+  String get recentHardwareLabel => 'Phần cứng';
+
+  @override
+  String get recentSystemLabel => 'Hệ điều hành';
+
+  @override
+  String get recentEnrolledLabel => 'Đã đăng ký';
+
+  @override
+  String get recentNoAutopilot =>
+      'Thiết bị này chưa được đăng ký trong Windows Autopilot, nên không có thẻ nhóm và người dùng được gán từ Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Không thể đọc các nhóm. Có thể thiếu quyền Group.Read.All (xem Cài đặt → Thêm thiết bị mới vào nhóm).';
 }

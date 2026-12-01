@@ -253,11 +253,40 @@ void main() {
       expect(find.textContaining('app-wide access'), findsOneWidget);
     });
 
+    testWidgets('the group permission switch is off, stored and browser only', (
+      tester,
+    ) async {
+      await pumpSettings(tester);
+      final group = find.widgetWithText(
+        SwitchListTile,
+        'Add new devices to groups',
+      );
+      expect(tester.widget<SwitchListTile>(group).value, isFalse);
+      await tester.tap(group);
+      await tester.pumpAndSettle();
+      expect(await settings.loadGroupAccess(), isTrue);
+      expect(tester.widget<SwitchListTile>(group).value, isTrue);
+
+      // The other sign-in methods do not request scopes, so no switch there.
+      await tester.tap(find.text('User name & password'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add new devices to groups'), findsNothing);
+    });
+
+    /// The "Save credentials" switch (the page has more than one switch).
+    Finder rememberSwitch() => find.descendant(
+      of: find.widgetWithText(
+        SwitchListTile,
+        'Save credentials on this device',
+      ),
+      matching: find.byType(Switch),
+    );
+
     testWidgets('saving credentials is off by default and nothing is stored', (
       tester,
     ) async {
       await pumpSettings(tester);
-      expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+      expect(tester.widget<Switch>(rememberSwitch()).value, isFalse);
       expect(find.text('No credentials are saved.'), findsOneWidget);
       final delete = find.widgetWithText(
         OutlinedButton,
@@ -275,13 +304,13 @@ void main() {
         const SavedCredentials(username: username, password: password),
       );
       await pumpSettings(tester);
-      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+      expect(tester.widget<Switch>(rememberSwitch()).value, isTrue);
       expect(
         find.text('Credentials are saved on this device.'),
         findsOneWidget,
       );
 
-      await tester.tap(find.byType(Switch));
+      await tester.tap(rememberSwitch());
       await tester.pumpAndSettle();
       expect(await settings.loadRemember(), isFalse);
       expect(secrets.keys, isEmpty);

@@ -1194,4 +1194,486 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Etiket oluştur';
+
+  @override
+  String get navEnroll => 'Kayıt';
+
+  @override
+  String get enrollTitle => 'Yeni cihazları kaydet';
+
+  @override
+  String get enrollIntro =>
+      'Yeni bir cihazı donanım karmasıyla Windows Autopilot’a kaydedin (Get-WindowsAutopilotInfo -Online gibi) ve her şey hazır olana kadar bekleyin.';
+
+  @override
+  String get enrollGuideTitle => 'Adım adım';
+
+  @override
+  String get enrollStep1Title => 'Yeni cihazda bir komut penceresi açın';
+
+  @override
+  String get enrollStep1Body =>
+      'Windows kurulumu (OOBE) sırasında Shift+F10 tuşlarına basın, ardından powershell yazıp Enter’a basın. Zaten çalışan bir cihazda Windows PowerShell’i yönetici olarak açın.';
+
+  @override
+  String get enrollStep2Title => 'Betiği yükleyin';
+
+  @override
+  String get enrollStep2Body =>
+      'Bu komutu çalıştırın. Donanım karmasını QR kodları olarak gösterebilen Get-WindowsAutopilotInfo’nun topluluk sürümünü yükler.';
+
+  @override
+  String get enrollStep3Title => 'Donanım karmasını oluşturun';
+
+  @override
+  String get enrollStep3Body =>
+      'Betiği -QRCode ile çalıştırın. Donanım karmasını okur ve yeni cihazın ekranında bir QR kodu dizisi olarak gösterir. Grup etiketi, birincil kullanıcı, cihaz adı ve gruplar isteğe bağlı parametrelerdir; bunları uygulamada da seçebilirsiniz.';
+
+  @override
+  String get enrollStep4Title => 'Donanım karmasını tarayın';
+
+  @override
+  String get enrollStep4Body =>
+      '“Donanım karmasını tara”ya dokunun ve kamerayı QR kodlarına doğrultun. Sıranın önemi yoktur. Get-WindowsAutopilotInfo’nun CSV dosyasını da içe aktarabilir veya metnini yapıştırabilirsiniz.';
+
+  @override
+  String get enrollStep5Title =>
+      'Grup etiketini, birincil kullanıcıyı ve grupları atayın';
+
+  @override
+  String get enrollStep5Body =>
+      'QR kodlarının getirdiklerini kontrol edin; yeni cihazın grup etiketini, birincil kullanıcısını ve gruplarını seçin. Ardından cihazı kuyruğa ekleyin. Her yeni cihaz için 3. ila 5. adımları tekrarlayın.';
+
+  @override
+  String get enrollStep6Title => 'Kuyruğu başlatın ve tamamlanmasını bekleyin';
+
+  @override
+  String get enrollStep6Body =>
+      'Kuyruğu başlatın. Uygulama tüm cihazları aynı anda içe aktarır, kaydedilmelerini bekler ve seçimlerinizi uygular. Kuyruk her cihazın durumunu gösterir. Beklemeyi atlayabilir veya sayfadan ayrılabilirsiniz; uygulama açık kaldığı sürece kayıtlar devam eder. Bu genellikle birkaç dakika sürer.';
+
+  @override
+  String get enrollStep7Title => 'Yeniden başlatın ve Autopilot ile devam edin';
+
+  @override
+  String get enrollStep7Body =>
+      'Kuyruk bir cihazın hazır olduğunu bildirdiğinde o cihazı yeniden başlatın ve Autopilot dağıtımıyla devam edin.';
+
+  @override
+  String get enrollCopy => 'Kopyala';
+
+  @override
+  String get enrollCopied => 'Panoya kopyalandı.';
+
+  @override
+  String get enrollScanButton => 'Donanım karmasını tara';
+
+  @override
+  String get enrollDemoSample => 'Örnek donanım karması kullan (demo)';
+
+  @override
+  String get hashScanTitle => 'Donanım karmasını tara';
+
+  @override
+  String get hashScanNotice =>
+      'Kamerayı yeni cihazdaki QR kodlarına doğrultun. Her kod donanım karmasının bir parçasıdır. Sıranın önemi yoktur ve tekrarlanan kodlar yok sayılır.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Parça $received / $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'İlk kod bekleniyor …';
+
+  @override
+  String get hashImportCsv => 'CSV dosyasını içe aktar';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV veya metin dosyası';
+
+  @override
+  String get hashManualHint =>
+      'Veya Get-WindowsAutopilotInfo’nun CSV metnini ya da bir kodun metnini yapıştırın.';
+
+  @override
+  String get hashManualLabel => 'Donanım karması verileri';
+
+  @override
+  String get enrollNewDeviceTitle => 'Yeni cihaz';
+
+  @override
+  String get enrollSerialLabel => 'Seri numarası';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Donanım karması: $length karakter';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Cihazın alacağı ayarları seçin. Hepsi isteğe bağlıdır. QR kodlarındaki değerler zaten doldurulmuştur.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Planlanan cihaz adı: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR kodlarındaki “$tag” grup etiketi bu kiracıda henüz kullanılmıyor.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Yeni grup etiketini incele';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Bu kiracıda bulunamadı, lütfen yeniden seçin: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Birincil kullanıcı';
+
+  @override
+  String get enrollUserNone => 'Birincil kullanıcı yok';
+
+  @override
+  String get enrollGroupsTitle => 'Gruplar';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Cihaz, kaydedildikten sonra bu güvenlik gruplarına eklenir. Dinamik üyeliği olan gruplar sunulmaz.';
+
+  @override
+  String get enrollNoGroups => 'Grup seçilmedi';
+
+  @override
+  String get enrollAddGroup => 'Grup ekle';
+
+  @override
+  String get enrollRemoveGroup => 'Grubu kaldır';
+
+  @override
+  String get groupPickerTitle => 'Kiracıda grup ara';
+
+  @override
+  String get groupPickerLabel => 'Grup adı (önek)';
+
+  @override
+  String get groupPickerLimit =>
+      'En fazla 25 sonuç. Gerekirse aramayı daraltın.';
+
+  @override
+  String get enrollStart => 'Kuyruğa ekle';
+
+  @override
+  String get enrollConfirmTitle => 'Kayıt başlatılsın mı?';
+
+  @override
+  String get enrollConfirmAction => 'Başlat';
+
+  @override
+  String get enrollStepCheck => 'Cihazın henüz kayıtlı olmadığını kontrol et';
+
+  @override
+  String get enrollStepImport => 'Donanım karmasını içe aktar';
+
+  @override
+  String get enrollStepRegister => 'Autopilot kaydını bekle';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Grup etiketini ve planlanan cihaz adını ayarla';
+
+  @override
+  String get enrollStepUser => 'Birincil kullanıcıyı ata';
+
+  @override
+  String get enrollStepGroups => 'Cihazı gruplara ekle';
+
+  @override
+  String get enrollStepProfile => 'Dağıtım profilini bekle';
+
+  @override
+  String get enrollStatusWaiting => 'Bekliyor';
+
+  @override
+  String get enrollStatusRunning => 'Çalışıyor';
+
+  @override
+  String get enrollStatusDone => 'Tamamlandı';
+
+  @override
+  String get enrollStatusFailed => 'Başarısız';
+
+  @override
+  String get enrollStatusSkipped => 'Atlandı';
+
+  @override
+  String get enrollSkipWait => 'Daha fazla bekleme';
+
+  @override
+  String get enrollIncompleteTitle => 'Kayıt sorunlarla tamamlandı';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Dikkat gerektiren cihazları açın ve başarısız olarak işaretlenen adımları kontrol edin. Bir cihaz yine de kaydedilmiş olabilir; geri kalanını cihazın sayfasında tamamlayabilirsiniz.';
+
+  @override
+  String get enrollOpenDevice => 'Cihaz sayfasını aç';
+
+  @override
+  String get enrollWaitAgain => 'Profili yeniden bekle';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Bu, Get-WindowsAutopilotInfo’dan gelen donanım karması verisi değil.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Donanım karması verisindeki seri numarası eksik veya geçersiz.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Donanım karması eksik veya geçerli bir Base64 verisi değil.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Bu QR kodu bir donanım karmasının geçerli bir parçası değil.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Taranan parçalar birbirine uymuyor. Diziyi baştan yeniden tarayın.';
+
+  @override
+  String get msgNoGroupsFound => 'Grup bulunamadı.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return '$serial seri numaralı bir cihaz Autopilot’ta zaten kayıtlı.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft donanım karmasını reddetti: $error (kod $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Bu çok uzun sürdü. İçe aktarma arka planda yine de tamamlanabilir; cihaz listesini daha sonra kontrol edin.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Cihaz “$group” grubuna eklenemedi. Dinamik gruplara doğrudan üye eklenemez.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Entra cihaz nesnesi henüz yok, bu yüzden hiçbir grup atanamadı.   Grupları daha sonra ekleyin.';
+
+  @override
+  String get groupAccessTitle => 'Yeni cihazları gruplara ekle';
+
+  @override
+  String get groupAccessBody =>
+      'Tarayıcı ile oturum açma ayrıca Group.Read.All ve GroupMember.ReadWrite.All izinlerini ister. Bunlar için yönetici onayı gerekir; onay yoksa oturum açma engellenir. Diğer oturum açma yöntemleri uygulama kaydının izinlerini kullanır.';
+
+  @override
+  String get navRecent => 'Son';
+
+  @override
+  String get enrollQueueTitle => 'Kayıt kuyruğu';
+
+  @override
+  String get enrollQueueIntro =>
+      'Birkaç cihazı tarayıp kuyruğa ekleyin, sonra hepsini birden başlatın. Cihazlar paralel olarak kaydedilir ve her cihazın durumunu burada görürsünüz.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Kuyruk boş. Bir cihazı tarayın ve kuyruğa ekleyin.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial kuyruğa eklendi.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Kuyruğu aç';
+
+  @override
+  String get enrollQueueStartAll => 'Tümünü başlat';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Başlatılacak cihaz sayısı: $count.\n\nDonanım karmaları bu kiracının Windows Autopilot’una içe aktarılır ve cihazlar paralel olarak kaydedilir (aynı anda en fazla $parallel). Kayıtlar tamamlanana kadar uygulamanın açık kalması gerekir.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Dağıtım profilini bekle';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Kapalıyken bir cihaz, kaydedilip seçimleriniz uygulanır uygulanmaz, dağıtım profilini beklemeden tamamlanır. Sonradan başlayan kayıtlar için geçerlidir.';
+
+  @override
+  String get enrollSkipWaitAll => 'Daha fazla bekleme (tüm cihazlar)';
+
+  @override
+  String get enrollQueueRemove => 'Kuyruktan kaldır';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Bu cihaz kuyruktan kaldırılsın mı?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial kuyruktan kaldırılır. Çalışan bir kayıt durdurulur. Zaten içe aktarılmış bir cihaz Autopilot’ta kayıtlı kalır.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Kaldır';
+
+  @override
+  String get enrollQueueClear => 'Tümünü kaldır';
+
+  @override
+  String get enrollQueueClearTitle => 'Tüm cihazlar kuyruktan kaldırılsın mı?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Kuyruktaki cihaz sayısı: $count. Çalışan kayıtlar durdurulur. Zaten içe aktarılmış cihazlar Autopilot’ta kayıtlı kalır.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Tüm cihazlar hazır';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Yeni cihazları şimdi yeniden başlatın (PowerShell’de: Restart-Computer, komut penceresinde: shutdown /r /t 0) ve Autopilot dağıtımıyla devam edin.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Bu sayfadan ayrılabilirsiniz. Uygulama açık kaldığı sürece kayıtlar devam eder.';
+
+  @override
+  String get enrollStateQueued => 'Kuyrukta';
+
+  @override
+  String get enrollStateRunning => 'Devam ediyor';
+
+  @override
+  String get enrollStateReady => 'Hazır';
+
+  @override
+  String get enrollStateRegistered => 'Kayıtlı';
+
+  @override
+  String get enrollStateAttention => 'Dikkat gerekiyor';
+
+  @override
+  String get enrollStateFailed => 'Başarısız';
+
+  @override
+  String get enrollStateStopped => 'Durduruldu';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Adım $step / $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Cihazı yeniden başlatın (PowerShell: Restart-Computer) ve Autopilot ile devam edin.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Kaydedildi ve yapılandırıldı. Dağıtım profili beklenmedi.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return '$serial cihazı zaten kuyrukta.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid => '1 ile 720 arasında bir tam sayı girin.';
+
+  @override
+  String get recentTitle => 'Son kaydedilen cihazlar';
+
+  @override
+  String get recentIntro =>
+      'Seçilen dönemde Intune’a kaydolan cihazlar, en yenisi başta.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String get recentCustom => 'Özel';
+
+  @override
+  String get recentCustomLabel => 'Saat (1–720)';
+
+  @override
+  String get recentCustomApply => 'Göster';
+
+  @override
+  String get recentRefresh => 'Yenile';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Son $period içinde kaydedilen: $count';
+  }
+
+  @override
+  String get recentEmpty => 'Bu dönemde kaydedilen cihaz yok.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Yalnızca $count cihaz okundu. Tüm cihazları görmek için daha kısa bir dönem seçin.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes dk önce';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours sa önce';
+  }
+
+  @override
+  String get recentComplianceOk => 'Uyumlu';
+
+  @override
+  String get recentComplianceNot => 'Uyumsuz';
+
+  @override
+  String get recentComplianceUnknown => 'Uyumluluk bilinmiyor';
+
+  @override
+  String get recentDetailsTitle => 'Cihaz ayrıntıları';
+
+  @override
+  String get recentHardwareLabel => 'Donanım';
+
+  @override
+  String get recentSystemLabel => 'İşletim sistemi';
+
+  @override
+  String get recentEnrolledLabel => 'Kayıt tarihi';
+
+  @override
+  String get recentNoAutopilot =>
+      'Bu cihaz Windows Autopilot’ta kayıtlı değil, bu yüzden Autopilot’tan gelen bir grup etiketi ve atanan kullanıcısı yok.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Gruplar okunamadı. Group.Read.All izni büyük olasılıkla eksik (bkz. Ayarlar → Yeni cihazları gruplara ekle).';
 }
