@@ -34,6 +34,8 @@ import '../data/graph_repository.dart';
 import '../domain/models.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/localized_messages.dart';
+import 'group_tag_field.dart';
+import 'pickers.dart';
 import 'scanner_screen.dart';
 import 'theme.dart';
 
@@ -56,20 +58,12 @@ class DeviceScreen extends StatefulWidget {
 }
 
 class _DeviceScreenState extends State<DeviceScreen> {
-  /// Dropdown value of the "Add new group tag" entry (never a real tag).
-  static const _addNewValue = '\u0000add-new-group-tag';
-
   final _form = GlobalKey<FormState>();
+  final _tagField = GlobalKey<GroupTagFieldState>();
   final _name = TextEditingController();
   late AutopilotDevice _device = widget.initial;
   // Selected group tag of the draft; empty means "no group tag".
   String _groupTag = '';
-  // Group tags already used in the tenant; null while they are loading.
-  List<String>? _knownTags;
-  AppFailure? _tagsError;
-  // Tags added by the user in this session and confirmed but not saved yet.
-  final _newTags = <String>{};
-  int _tagFieldRevision = 0;
   DeviceContext? _context;
   bool _busy = false;
   // True after a write was accepted: inputs stay locked until reloaded,
@@ -84,7 +78,6 @@ class _DeviceScreenState extends State<DeviceScreen> {
     super.initState();
     _setFields();
     unawaited(_loadContext());
-    unawaited(_loadTags());
   }
 
   /// Copies the current device values into the form fields.
@@ -102,110 +95,6 @@ class _DeviceScreenState extends State<DeviceScreen> {
   /// Whether the form differs from the last known cloud state.
   bool get _dirty =>
       _name.text.trim() != _device.name || _groupTag != _device.groupTag;
-
-  /// Every group tag the dropdown offers: the tags used in the tenant, the
-  /// device's own tag, tags added in this session and the current selection.
-  List<String> get _tagOptions => GraphRepository.sortedGroupTags({
-    ...?_knownTags,
-    if (_device.groupTag.isNotEmpty) _device.groupTag,
-    ..._newTags,
-    if (_groupTag.isNotEmpty) _groupTag,
-  });
-
-  /// Display text of [tag]: "No group tag" for the empty tag and a "(new)"
-  /// suffix for a tag that was added here and does not exist in Intune yet.
-  String _tagLabel(AppLocalizations l10n, String tag) {
-    if (tag.isEmpty) return l10n.noGroupTag;
-    final isNew =
-        _newTags.contains(tag) && !(_knownTags ?? const []).contains(tag);
-    return isNew ? l10n.groupTagNewItem(tag) : tag;
-  }
-
-  /// Loads the group tags that Autopilot devices of the tenant already use.
-  Future<void> _loadTags() async {
-    try {
-      final tags = await widget.repository.groupTags();
-      if (mounted) {
-        setState(() {
-          _knownTags = tags;
-          _tagsError = null;
-        });
-      }
-    } on AppFailure catch (error) {
-      // The device's own tag and "No group tag" stay selectable; adding a tag
-      // still needs a confirmation.
-      if (mounted) {
-        setState(() {
-          _knownTags = const [];
-          _tagsError = error;
-        });
-      }
-    }
-  }
-
-  Future<void> _reloadTags() async {
-    setState(() {
-      _knownTags = null;
-      _tagsError = null;
-    });
-    await _loadTags();
-  }
-
-  void _onTagSelected(String? value) {
-    if (value == null) return;
-    if (value == _addNewValue) {
-      unawaited(_addGroupTag());
-    } else {
-      setState(() => _groupTag = value);
-    }
-  }
-
-  /// Asks for a new group tag name and, unless it already exists, for the
-  /// confirmation that a new tag is really wanted.
-  Future<void> _addGroupTag() async {
-    final input = await showDialog<String>(
-      context: context,
-      builder: (_) => const _NewGroupTagDialog(),
-    );
-    if (input != null && mounted) {
-      final existing = findGroupTag(_tagOptions, input);
-      if (existing != null) {
-        setState(() => _groupTag = existing);
-      } else if (await _confirmNewTag(input) && mounted) {
-        setState(() {
-          _newTags.add(input);
-          _groupTag = input;
-        });
-      }
-    }
-    if (mounted) setState(() => _tagFieldRevision++);
-  }
-
-  /// Warns that [tag] does not exist in Intune yet; `true` when confirmed.
-  Future<bool> _confirmNewTag(String tag) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) {
-          final l10n = AppLocalizations.of(context);
-          return AlertDialog(
-            title: Text(l10n.groupTagConfirmTitle),
-            content: SingleChildScrollView(
-              child: Text(l10n.groupTagConfirmBody(tag)),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: Text(l10n.cancel),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: Text(l10n.groupTagConfirmAction),
-              ),
-            ],
-          );
-        },
-      ) ??
-      false;
 
   /// Loads the read-only Intune/Entra context (may legitimately be empty
   /// during pre-provisioning).
@@ -272,7 +161,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
         _message = (l) => widget.demo ? l.reloadedDemo : l.reloadedCloud;
       });
       await _loadContext();
-      await _loadTags();
+      await _tagField.currentState?.reload();
     } on AppFailure catch (error) {
       if (mounted) setState(() => _error = error);
     } finally {
@@ -374,7 +263,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
   Future<void> _pickUser() async {
     final user = await showDialog<DirectoryUser>(
       context: context,
-      builder: (_) => _UserPicker(repository: widget.repository),
+      builder: (_) => UserPickerDialog(repository: widget.repository),
     );
     if (user != null && mounted) await _changeUser(user);
   }
@@ -525,77 +414,16 @@ class _DeviceScreenState extends State<DeviceScreen> {
                               ),
                             ),
                             const SizedBox(height: 20),
-                            DropdownButtonFormField<String>(
-                              // The key restarts the field after a dialog so
-                              // it never keeps showing "Add new group tag".
-                              key: ValueKey(
-                                'group-tag-$_tagFieldRevision-$_groupTag',
-                              ),
-                              initialValue: _groupTag,
-                              isExpanded: true,
-                              // Without the list from Intune nothing can be
-                              // checked, so the field waits for it.
-                              onChanged: locked || _knownTags == null
-                                  ? null
-                                  : _onTagSelected,
-                              decoration: InputDecoration(
-                                labelText: l10n.groupTagLabel,
-                                helperText: _knownTags == null
-                                    ? l10n.groupTagsLoading
-                                    : l10n.groupTagHelper,
-                                helperMaxLines: 5,
-                              ),
-                              // The field always shows the current tag, also
-                              // while the dialog for a new tag is open.
-                              selectedItemBuilder: (context) => [
-                                for (var i = 0; i < _tagOptions.length + 2; i++)
-                                  Text(
-                                    _tagLabel(l10n, _groupTag),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                              ],
-                              items: [
-                                DropdownMenuItem(
-                                  value: '',
-                                  child: Text(l10n.noGroupTag),
-                                ),
-                                for (final tag in _tagOptions)
-                                  DropdownMenuItem(
-                                    value: tag,
-                                    child: Text(
-                                      _tagLabel(l10n, tag),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                DropdownMenuItem(
-                                  value: _addNewValue,
-                                  child: Row(
-                                    children: [
-                                      const Icon(Icons.add_rounded, size: 18),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                        child: Text(
-                                          l10n.groupTagAddNew,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                            GroupTagField(
+                              key: _tagField,
+                              repository: widget.repository,
+                              value: _groupTag,
+                              ownTag: _device.groupTag,
+                              enabled: !locked,
+                              busy: _busy,
+                              onChanged: (tag) =>
+                                  setState(() => _groupTag = tag),
                             ),
-                            if (_tagsError != null) ...[
-                              const SizedBox(height: 8),
-                              Notice(l10n.failure(_tagsError!), error: true),
-                              Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: TextButton.icon(
-                                  onPressed: _busy ? null : _reloadTags,
-                                  icon: const Icon(Icons.refresh_rounded),
-                                  label: Text(l10n.groupTagsReload),
-                                ),
-                              ),
-                            ],
                             const SizedBox(height: 12),
                             FilledButton.icon(
                               onPressed: locked || !_dirty ? null : _save,
@@ -771,157 +599,4 @@ class _DeviceScreenState extends State<DeviceScreen> {
       ],
     ),
   );
-}
-
-/// Dialog that searches users in the tenant (prefix search, max 25 hits)
-/// and pops the selected [DirectoryUser].
-/// Dialog that asks for the name of a new group tag and returns it trimmed.
-class _NewGroupTagDialog extends StatefulWidget {
-  const _NewGroupTagDialog();
-
-  @override
-  State<_NewGroupTagDialog> createState() => _NewGroupTagDialogState();
-}
-
-class _NewGroupTagDialogState extends State<_NewGroupTagDialog> {
-  final _form = GlobalKey<FormState>();
-  final _name = TextEditingController();
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_form.currentState!.validate()) {
-      Navigator.pop(context, _name.text.trim());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.groupTagNewTitle),
-      content: Form(
-        key: _form,
-        child: TextFormField(
-          controller: _name,
-          autofocus: true,
-          maxLength: 128,
-          autocorrect: false,
-          enableSuggestions: false,
-          textInputAction: TextInputAction.done,
-          decoration: InputDecoration(labelText: l10n.groupTagNewLabel),
-          validator: (value) => l10n.issue(newGroupTagIssue(value)),
-          onFieldSubmitted: (_) => _submit(),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(onPressed: _submit, child: Text(l10n.groupTagNewContinue)),
-      ],
-    );
-  }
-}
-
-class _UserPicker extends StatefulWidget {
-  const _UserPicker({required this.repository});
-  final DeviceRepository repository;
-  @override
-  State<_UserPicker> createState() => _UserPickerState();
-}
-
-class _UserPickerState extends State<_UserPicker> {
-  final _query = TextEditingController();
-  var _users = <DirectoryUser>[];
-  bool _busy = false;
-  AppFailure? _error;
-  @override
-  void dispose() {
-    _query.dispose();
-    super.dispose();
-  }
-
-  Future<void> _search() async {
-    if (_query.text.trim().length < 2) {
-      setState(() => _error = AppFailure.of(MessageCode.pickerQueryTooShort));
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-      _users = [];
-    });
-    try {
-      final users = await widget.repository.users(_query.text);
-      if (mounted) {
-        setState(() {
-          _users = users;
-          if (users.isEmpty) _error = AppFailure.of(MessageCode.noUsersFound);
-        });
-      }
-    } on AppFailure catch (error) {
-      if (mounted) setState(() => _error = error);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.pickerTitle),
-      content: SizedBox(
-        width: 480,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _query,
-              enabled: !_busy,
-              autofocus: true,
-              onSubmitted: (_) => _search(),
-              decoration: InputDecoration(labelText: l10n.pickerLabel),
-            ),
-            const SizedBox(height: 12),
-            if (_busy) const LinearProgressIndicator(),
-            if (_error != null) Text(l10n.failure(_error!)),
-            const SizedBox(height: 12),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: _users
-                    .map(
-                      (user) => ListTile(
-                        title: Text(user.name),
-                        subtitle: Text(user.upn),
-                        trailing: const Icon(Icons.add_circle_outline),
-                        onTap: () => Navigator.pop(context, user),
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-            Text(l10n.pickerLimit),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: _busy ? null : _search,
-          child: Text(l10n.pickerSearch),
-        ),
-      ],
-    );
-  }
 }

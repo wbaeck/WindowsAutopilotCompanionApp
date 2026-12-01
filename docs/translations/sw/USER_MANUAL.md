@@ -14,6 +14,9 @@
 | Toleo | Tarehe | Mwandishi | Badiliko |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tafsiri ya mwongozo wa Kiingereza, toleo 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Imesasishwa kwa kichupo cha Sajili, toleo la Kiingereza la mwongozo 1.5.0. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Foleni ya usajili: changanua vifaa kadhaa, vianze pamoja, hali ya kila kifaa, kuruka kusubiri, kuondoa vifaa (sehemu ya 5.2, picha za skrini 33–38); kichupo kipya cha Za hivi karibuni chenye vifaa vilivyosajiliwa katika dakika 30 hadi saa 24 zilizopita au saa maalum (sehemu ya 5.3, picha za skrini 39–40); mtumiaji wa onyesho Peter Parker (peter@contoso.com) na group tag Bern_DE; toleo la Kiingereza la mwongozo 1.6.0. |
+| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kichupo cha Za hivi karibuni: gusa kifaa ili kuona group tag yake, mtumiaji aliyekabidhiwa na vikundi (sehemu ya 5.3, picha ya skrini 41); toleo la Kiingereza la mwongozo 1.7.0. |
 
 Picha za skrini zinaonyesha kiolesura cha Kiingereza kwenye simu isipokuwa pale inapotajwa vinginevyo. Zinatengenezwa
 kutoka kwenye programu yenyewe (`tool/generate_manual_screenshots.ps1`), kwa hiyo zinalingana na toleo la sasa.
@@ -82,6 +85,7 @@ ya Mike’s MDM Blog. “–” inamaanisha kazi hiyo haijaelezwa katika chanzo 
 | Kugawa, kubadilisha au kuondoa mtumiaji | ✔ | ✔ | ✔ |
 | Kuonyesha maelezo ya kifaa cha Intune / Entra | – | ✔ | ✔ |
 | Kutafuta programu ya Intune kwa kitambulisho (utatuzi wa ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), pia kwa jina |
+| Kusajili kifaa kipya (hash ya maunzi) pamoja na group tag, mtumiaji na vikundi | hati ya `Get-WindowsAutopilotInfo -Online` pekee | – | ✔ ([5.2](#sec-5-2)), kwa misimbo ya QR, husubiri hadi ikamilike |
 | Android, iOS na Windows kutoka msimbo-chanzo mmoja | Xamarin (haitumiki tena) | Power Apps | ✔ Flutter |
 | Kufuli ya programu, lugha 30, onyesho la nje ya mtandao | – | – | ✔ |
 
@@ -182,7 +186,8 @@ Fungua mipangilio kwa ikoni ya gia kwenye ukurasa wa kuingia (au **Badilisha** k
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Njia ya uthibitishaji** – chagua mojawapo ya njia nne. Chaguo huhifadhiwa mara moja na hutumiwa na ukurasa wa
-kuingia. Baadhi ya njia huonyesha kidokezo, kwa mfano kwamba Microsoft haishauri nenosiri.
+kuingia. Baadhi ya njia huonyesha kidokezo, kwa mfano kwamba Microsoft haishauri nenosiri. Kwa kuingia kwa kivinjari swichi **Ongeza vifaa vipya kwenye vikundi** pia huomba ruhusa
+`Group.Read.All` na `GroupMember.ReadWrite.All` (inahitaji idhini ya msimamizi; imezimwa kwa chaguo-msingi ili kuingia kwa sasa kuendelee kufanya kazi).
 
 **Kitambulisho cha kuingia**
 
@@ -240,7 +245,8 @@ Baada ya kuingia, eneo la kazi linaonyesha vifaa vya Autopilot vya tenant yako.
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Eneo la kazi lina vichupo vitatu: **Eneo la kazi** (vifaa), **Programu** (utafutaji wa programu, angalia hapa chini) na **Muunganisho**.
+Eneo la kazi lina vichupo vitano: **Eneo la kazi** (vifaa), **Sajili** (vifaa vipya, angalia [5.2](#sec-5-2)),
+**Za hivi karibuni** (vifaa vilivyosajiliwa hivi karibuni, angalia [5.3](#sec-5-3)), **Programu** (utafutaji wa programu, angalia hapa chini) na **Muunganisho**.
 
 <a id="sec-5-1"></a>
 ### 5.1 Programu: tafuta programu ya Intune
@@ -268,6 +274,124 @@ Kichupo cha **Muunganisho** kinaonyesha tenant, akaunti na kile ambacho programu
 Kwenye skrini pana vichupo huhamia kwenye reli ya pembeni:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Sajili vifaa vipya
+
+Kichupo cha **Sajili** husajili kifaa kipya kabisa katika Windows Autopilot, kama `Get-WindowsAutopilotInfo -Online`, lakini
+bila kuingia kwenye kifaa kipya: kifaa kinaonyesha hash yake ya maunzi kama misimbo ya QR, na programu huisoma kwa
+kamera, huleta kifaa kwenye Intune na husubiri hadi kila kitu kikamilike.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Kichupo kina maelekezo ya hatua kwa hatua, pamoja na amri zinazoweza kunakiliwa:
+
+1. **Fungua dirisha la amri kwenye kifaa kipya.** Wakati wa usanidi wa Windows (OOBE) bonyeza Shift+F10, kisha andika
+   `powershell`. Kwenye kifaa kinachoendeshwa fungua Windows PowerShell kama msimamizi.
+2. **Sakinisha hati.** Endesha `Set-ExecutionPolicy Bypass -Scope Process -Force` na
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Tengeneza hash ya maunzi.** Endesha
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Hati husoma hash na kuionyesha kama mfululizo wa misimbo ya QR katika dirisha. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` na `-AddToGroup` ni za hiari na huwekwa kwenye misimbo ya QR; unaweza pia kuzichagua
+   kwenye programu. Kigezo cha `-QRCode` ni kipya katika hati ya community
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Hadi itakapochapishwa kwenye PowerShell Gallery, pakua
+   hati `Community Version/get-windowsautopilotinfocommunity.ps1` kutoka tawi `feature/qrcode-for-companion-app`
+   la `wbaeck/WindowsAutopilotInfo` na uiendeshe kutoka kwenye faili.
+4. **Changanua hash ya maunzi.** Gusa **Changanua hash ya maunzi** na elekeza kamera kwenye misimbo. Hash ya maunzi
+   haitoshei kwenye msimbo mmoja wa QR, kwa hiyo dirisha linaonyesha sehemu moja baada ya nyingine. Mpangilio haujalishi
+   na misimbo inayorudiwa hupuuzwa; upau wa maendeleo unaonyesha sehemu ngapi zipo.
+5. **Gawa group tag, mtumiaji mkuu na vikundi** (angalia hapa chini) kisha gusa **Ongeza kwenye foleni**. Rudia hatua 3 hadi 5 kwa kila
+   kifaa kingine: **foleni** hukusanya vifaa vyote vilivyochanganuliwa.
+6. **Anza foleni na usubiri hadi ikamilike.** Vifaa vyote vya foleni huletwa na kusajiliwa kwa wakati mmoja.
+   Foleni inaonyesha hali ya kila kifaa (angalia hapa chini). Unaweza kuruka kusubiri au kuondoka kwenye ukurasa.
+7. **Anzisha upya na uendelee na Autopilot.** Foleni inaposema **Tayari** kwa kifaa, anzisha upya kifaa hicho
+   (`Restart-Computer` / `shutdown /r /t 0`) na uendelee na usambazaji wa Autopilot.
+
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Kichanganuzi kina ingizo zilezile kama katika [Kuchanganua msimbo](#sec-6): kamera ya moja kwa moja kwenye Android na iOS,
+kunasa picha kwenye Windows, **Leta picha**, na maandishi ya kibodi au yaliyobandikwa. Zaidi ya hayo **Leta faili ya CSV** husoma faili
+ambayo `Get-WindowsAutopilotInfo -OutputFile` huandika (yenye kichwa au bila, pia safu wima za **Group Tag** na
+**Assigned User**), na unaweza kubandika maandishi ya CSV.
+
+**Mipangilio ya kifaa kipya**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Group Tag**: orodha kunjuzi ya tag zinazotumika katika Intune, hasa kama katika [7.1](#sec-7-1). Group tag iliyokuja
+  na misimbo ya QR na ambayo ni mpya kwa tenant **haichaguliwi** kiotomatiki: gusa **Kagua group tag mpya** na
+  ithibitishe.
+- **Mtumiaji mkuu**: **Chagua mtumiaji** hutafuta tenant. Mtumiaji kutoka kwenye misimbo ya QR hutafutwa kwa UPN yake.
+- **Vikundi**: **Ongeza kikundi** hutafuta vikundi vya usalama kwa jina. Kifaa huongezwa kwao kikishasajiliwa.
+  Vikundi vyenye uanachama unaobadilika na vikundi vya Microsoft 365 havitolewi kwa sababu haviwezi kupokea vifaa moja kwa moja.
+- Jina lililopangwa la kifaa kutoka `-AssignedComputerName` linaonyeshwa na kuwekwa baada ya usajili.
+- Majina kutoka kwenye misimbo ya QR ambayo hayapo kwenye tenant yanaorodheshwa, na unaweza kuchagua tena.
+
+Gusa **Ongeza kwenye foleni**. Bado hakuna kinachotumwa kwa Microsoft: kifaa kinasubiri tu kwenye foleni. Ujumbe unathibitisha kwamba
+kifaa kimeongezwa, na kichupo cha **Sajili** kinaonyesha foleni pamoja na idadi ya vifaa kwa kila hali. Nambari ya ufuatiliaji inaweza kuwa
+kwenye foleni mara moja tu.
+
+**Foleni ya usajili**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Changanua vifaa vingi upendavyo na uviongeze kwenye foleni. **Fungua foleni** inaonyesha vifaa vyote; **Anza vyote (n)** huanza
+vifaa vinavyosubiri.
+
+- **Anza**: kisanduku cha mazungumzo kinaomba uthibitisho (picha ya skrini 35). Hapo tu ndipo hash za maunzi huletwa kwenye Windows
+  Autopilot ya tenant. Vifaa huchakatwa **kwa wakati mmoja**, visivyozidi kumi kwa pamoja; vingine husubiri
+  nafasi iliyo wazi.
+- **Hali ya kila kifaa**: kila kifaa kinaonyesha hali yake – *Kwenye foleni*, *Inaendelea* pamoja na hatua ya sasa
+  (“Hatua 2 kati ya 7: Leta hash ya maunzi” na upau wa maendeleo), *Tayari*, *Kimesajiliwa*, *Kinahitaji umakini*, *Imeshindwa* au
+  *Imesimamishwa*. Gusa kifaa ili kuona group tag yake, mtumiaji, vikundi na hatua zote saba pamoja na hali na matatizo yake.
+  Muhtasari wa juu unahesabu vifaa kwa kila hali.
+- **Kuruka kusubiri**: **Subiri wasifu wa usambazaji** (swichi) huamua kama kifaa kinasubiri hadi wasifu wa usambazaji
+  ugawiwe. Ikizimwa, kifaa huwa **Kimesajiliwa** mara tu kinapoletwa na chaguo zako zimetumika. **Usisubiri tena** (kwa kila kifaa) na
+  **Usisubiri tena (vifaa vyote)** humaliza kusubiri kitu cha Entra au wasifu wa vifaa vinavyosubiri sasa hivi. Unaweza pia kuondoka
+  kwenye ukurasa wa foleni na kuendelea na kazi: usajili unaendelea chinichini programu ikiwa wazi.
+- **Kuondoa**: ikoni ya pipa huondoa kifaa kimoja, **Ondoa vyote** hufuta foleni. Zote mbili huomba uthibitisho
+  (picha ya skrini 38). Usajili unaoendelea husimamishwa baada ya ombi lake la sasa; kifaa ambacho tayari kimeletwa kinabaki
+  kimesajiliwa katika Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Hatua za kifaa ni: kagua kama nambari ya ufuatiliaji haijasajiliwa bado, leta hash ya maunzi, subiri
+usajili wa Autopilot, weka group tag na jina la kifaa, gawa mtumiaji, ongeza kifaa kwenye vikundi na subiri wasifu wa
+usambazaji. Hatua tatu za kwanza lazima zifanikiwe; kifaa kikishindwa hapo, huwekwa alama **Imeshindwa** na vifaa vingine
+vinaendelea. Hatua ya baadaye ikishindwa (kwa mfano kikundi), tatizo huonyeshwa kwenye hatua hiyo na kifaa humalizika kama
+**Kinahitaji umakini**.
+
+Vifaa vyote vikishakamilika na kila kimoja ni **Tayari** au **Kimesajiliwa**, foleni inasema **Vifaa vyote viko tayari**: anzisha upya
+vifaa vipya na uendelee na Autopilot. Vinginevyo inasema **Usajili umeisha na matatizo**; fungua vifaa
+vinavyohitaji umakini, tumia **Fungua ukurasa wa kifaa** kusahihisha yaliyobaki na **Subiri wasifu tena** kusubiri
+tena (wasifu unaweza kuchukua muda mrefu zaidi kwa vikundi vinavyobadilika). Uletaji na ugawaji ni michakato
+polepole huko Microsoft; muda wa dakika kadhaa ni wa kawaida. Foleni inahifadhiwa kwenye kumbukumbu tu: inakuwa tupu tena baada ya kumaliza
+kipindi cha programu, na hash za maunzi haziandikwi kamwe kwenye diski.
+
+Ruhusa: kuleta kunahitaji `DeviceManagementServiceConfig.ReadWrite.All`. Ili kutafuta vikundi na kuongeza vifaa kwenye vikundi,
+kuingia kwa kivinjari kunahitaji pia `Group.Read.All` na `GroupMember.ReadWrite.All`; huombwa tu unapowasha
+**Mipangilio → Ongeza vifaa vipya kwenye vikundi**, kwa sababu zinahitaji idhini ya msimamizi (angalia [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Hali ya onyesho ina kitufe cha **Tumia hash ya maunzi ya mfano (demo)** kinachoongeza kifaa cha kubuni (mtumiaji Peter Parker,
+peter@contoso.com, group tag Bern_DE) kwenye foleni; kibonye mara kadhaa ili kuweka vifaa kadhaa kwenye foleni.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Vifaa vilivyosajiliwa hivi karibuni
+
+Kichupo cha **Za hivi karibuni** huorodhesha vifaa vilivyosajiliwa katika Intune ndani ya kipindi, vipya zaidi vikiwa juu. Husaidia kuthibitisha kwamba
+vifaa vya kundi vimefika kweli, kwa mfano baada ya kuvianzisha upya kwa Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Chagua **dak 30**, **saa 1**, **saa 4**, **saa 12** au **saa 24**, au **Maalum**, andika nambari kamili ya saa (1 hadi 720) kisha
+  gusa **Onyesha**. **Onyesha upya** (mshale wa duara) hupakia orodha tena.
+- Kila kifaa kinaonyesha jina, nambari ya ufuatiliaji, mtumiaji, mtengenezaji, modeli, toleo la mfumo wa uendeshaji,
+  muda wa usajili (kwa mfano “dak 5 zilizopita”) na hali ya utiifu.
+- Gusa kifaa ili kufungua **Maelezo ya kifaa** (picha ya skrini 41): nambari ya ufuatiliaji, maunzi, mfumo wa uendeshaji na muda wa usajili kutoka Intune, na kutoka Autopilot **Group Tag** na mtumiaji aliyekabidhiwa (mtumiaji mkuu wa Intune ikiwa Autopilot haina), pamoja na **Vikundi** ambavyo kifaa ni mwanachama wake. Kifaa ambacho hakijasajiliwa katika Autopilot kinaonyesha hilo. Kusoma vikundi kunahitaji ruhusa ya Graph `Group.Read.All` (angalia **Mipangilio → Ongeza vifaa vipya kwenye vikundi**); bila hiyo ukurasa unaonyesha kidokezo na maelezo mengine yote.
 
 <a id="sec-6"></a>
 ## 6. Kuchanganua msimbo
@@ -367,7 +491,8 @@ kuweka lugha kwa kila programu katika mipangilio ya mfumo.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Picha huchakatwa kwenye kifaa na hazipakiwi kamwe. Hakuna matangazo, hakuna uchanganuzi.
-- Data ya kifaa hubadilishwa tu na Microsoft Graph katika tenant uliyoingia nayo.
+- Data ya kifaa hubadilishwa tu na Microsoft Graph katika tenant uliyoingia nayo. Hash ya maunzi ya kifaa kipya
+  hutumwa kwa Microsoft Graph tu unapoanzisha foleni ya usajili.
 - Tokeni na data ya kifaa hubaki kwenye kumbukumbu na hutupwa kipindi cha programu kinapoisha.
 - Ni kitambulisho cha tenant, kitambulisho cha programu na lugha pekee vinavyohifadhiwa kama maandishi wazi. Nenosiri na siri za mteja huhifadhiwa
   tu ukiwasha **Hifadhi kitambulisho cha kuingia**, na hapo tu kwenye hifadhi ya funguo ya mfumo wa uendeshaji.
@@ -405,6 +530,15 @@ kuweka lugha kwa kila programu katika mipangilio ya mfumo.
 | HTTP 403 katika kichupo cha **Programu**. | Akaunti au usajili wa programu hauna `DeviceManagementApps.Read.All` au jukumu la Intune linaloruhusiwa kusoma programu. |
 | Group tag hazikuweza kupakiwa (hitilafu pamoja na **Pakia upya group tag**). | Kagua muunganisho na ruhusa ya Intune, kisha uguse **Pakia upya group tag**. Kufuta tag au kuongeza mpya bado kunafanya kazi. |
 | Siwezi tena kufungua programu. | Gusa **Huwezi kufungua? Weka upya programu** kwenye skrini ya kufuli (hufuta kitambulisho cha kuingia kilichohifadhiwa na vitambulisho). |
+| Hii si data ya hash ya maunzi kutoka Get-WindowsAutopilotInfo. / Hash ya maunzi haijakamilika… | Maandishi si sehemu ya QR wala CSV ya hati. Changanua misimbo ya QR inayoonyeshwa na `-QRCode` au leta CSV ya `-OutputFile`. |
+| Sehemu zilizochanganuliwa hazilingani. | Msimbo uliharibika au ni wa kifaa kingine. Changanua mfululizo upya tangu mwanzo. |
+| Kifaa chenye nambari ya ufuatiliaji … tayari kimesajiliwa katika Autopilot. | Kifaa tayari kipo. Kifungue kwenye orodha ya vifaa badala ya kukisajili tena. |
+| Kifaa … tayari kiko kwenye foleni. | Kila nambari ya ufuatiliaji inaweza kuwa kwenye foleni mara moja tu. Fungua foleni ili kuiona, au iondoe kwanza. |
+| Weka nambari kamili ya saa kuanzia 1 hadi 720. | Kipindi maalum cha kichupo cha **Za hivi karibuni** lazima kiwe kati ya saa 1 na 720. |
+| Microsoft imekataa hash ya maunzi… (msimbo …) | Microsoft imekataa uletaji, kwa mfano kwa sababu hash ni ya tenant nyingine. Kagua msimbo katika nyaraka za Microsoft. |
+| Hii imechukua muda mrefu sana. Uletaji unaweza bado kukamilika… | Microsoft ni polepole. Kagua orodha ya vifaa baada ya dakika chache. |
+| Kifaa hakikuweza kuongezwa kwenye kikundi… | Kikundi kinabadilika, au kuingia hakuna `GroupMember.ReadWrite.All` (washa **Ongeza vifaa vipya kwenye vikundi** katika mipangilio na uingie tena), au huenda huruhusiwi kubadilisha kikundi hiki. |
+| Kitu cha kifaa cha Entra bado hakipo… | Usajili haujakamilika. Ongeza vikundi baadaye kwenye ukurasa wa kifaa au katika Entra. |
 
 Tatizo likiendelea, andika **Kitambulisho cha ombi** kinachoonyeshwa pamoja na hitilafu za HTTP na ukipe msimamizi wako.
 Usanidi wa usajili wa programu umeelezwa katika [ENTRA_SETUP.md](ENTRA_SETUP.md).

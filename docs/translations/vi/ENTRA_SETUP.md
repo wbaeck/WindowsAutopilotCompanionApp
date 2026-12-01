@@ -10,6 +10,7 @@ Bản gốc tiếng Anh: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Phiên bản đầu tiên: các phương thức đăng nhập, quyền, thông tin xác thực đã lưu. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Khóa ứng dụng, quyền tra cứu ứng dụng Intune, ghi chú về quyền thẻ nhóm. Được dịch sang 30 ngôn ngữ (`translations/`). |
 | 1.1.0-vi | 2026-11-30 | Carecon Engineering (AI-assisted) | Bản dịch của hướng dẫn tiếng Anh, phiên bản 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cập nhật theo hướng dẫn tiếng Anh phiên bản 1.2.0 (đăng ký thiết bị mới, quyền nhóm). |
 
 Ứng dụng có thể kết nối với một người thuê theo bốn cách. Hãy chọn phương thức trong **Cài đặt → Phương thức xác thực**.
 Các phương thức trình duyệt và ứng dụng doanh nghiệp dùng đăng ký ứng dụng của riêng bạn; các phương thức mã và mật khẩu dùng
@@ -40,7 +41,14 @@ Các phương thức trình duyệt và ứng dụng doanh nghiệp dùng đăng
   `DeviceManagementApps.Read.All` (chỉ cho việc tra cứu **Ứng dụng**), `Device.Read.All`. Cấp sự đồng ý của quản trị viên.
 - Người dùng đăng nhập cần có vai trò Intune được phép quản lý thiết bị Windows Autopilot. Cùng vai trò đó và cùng
   quyền đó (`DeviceManagementServiceConfig.ReadWrite.All`) được dùng để đọc các thẻ nhóm mà
-  trang thiết bị đưa ra trong danh sách thả xuống **Thẻ nhóm** (các thẻ của tất cả thiết bị Autopilot trong người thuê).
+  trang thiết bị đưa ra trong danh sách thả xuống **Thẻ nhóm** (các thẻ của tất cả thiết bị Autopilot trong người thuê) và để
+  **đăng ký thiết bị mới** (nhập mã băm phần cứng bằng thao tác nhập thiết bị Autopilot).
+- Để thêm thiết bị mới vào các nhóm trong tab **Đăng ký** (tìm kiếm nhóm, thêm thành viên), quá trình đăng nhập còn cần các
+  quyền được ủy quyền `Group.Read.All` và `GroupMember.ReadWrite.All`. Hãy thêm chúng vào đăng ký ứng dụng, cấp sự đồng ý của
+  quản trị viên và bật **Cài đặt → Thêm thiết bị mới vào nhóm**. Công tắc này tắt theo mặc định vì thiếu sự đồng ý sẽ
+  chặn đăng nhập bằng trình duyệt. Người dùng đăng nhập phải được phép thay đổi tư cách thành viên của các nhóm
+  (ví dụ chủ sở hữu nhóm hoặc một vai trò như *Groups Administrator*). Các nhóm có tư cách thành viên động không thể nhận thiết bị
+  trực tiếp và không được đề xuất.
 
 <a id="code-signin"></a>
 ## Đăng nhập người dùng bằng mã (MFA)
@@ -82,7 +90,8 @@ Companion gốc:
 - Ứng dụng đăng nhập bằng ứng dụng khách công khai *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) và yêu cầu các quyền đã được đồng ý cho ứng dụng đó
   (`https://graph.microsoft.com/.default`). Để dùng ứng dụng khách công khai khác, hãy xây dựng với
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Việc đăng ký thiết bị mới vào các nhóm chỉ hoạt động khi các quyền nhóm
+  ở trên đã được đồng ý cho ứng dụng khách đó.
 - Người thuê phải cho phép ứng dụng đó (sự đồng ý của người dùng hoặc quản trị viên cho ứng dụng doanh nghiệp Intune PowerShell) và
   người dùng cần có vai trò Intune được phép quản lý thiết bị Windows Autopilot.
 - Tài khoản không được yêu cầu MFA, khóa truy nhập (passkey) hoặc chính sách Truy nhập có điều kiện chặn luồng này.
@@ -99,7 +108,8 @@ Companion gốc:
   Đặt thời hạn ngắn và thường xuyên xoay vòng bí mật.
 - **Quyền API (API permissions) → Microsoft Graph → Ứng dụng (Application)**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (chỉ cho việc tra cứu **Ứng dụng**),
-  `Device.Read.All`, `User.Read.All`. Cấp sự đồng ý của quản trị viên.
+  `Device.Read.All`, `User.Read.All`, và để thêm thiết bị mới vào các nhóm là `Group.Read.All` và
+  `GroupMember.ReadWrite.All`. Cấp sự đồng ý của quản trị viên.
 - Dùng một đăng ký riêng với đặc quyền tối thiểu. Bí mật cấp quyền truy nhập trên toàn người thuê cho
   bất kỳ ai nắm giữ nó.
 - Ứng dụng yêu cầu phạm vi `https://graph.microsoft.com/.default`, nên chính xác các quyền ứng dụng
@@ -149,3 +159,4 @@ Thông tin xác thực đã lưu được mã hóa, nhưng bất kỳ ai có th�
 | Bí mật ứng dụng khách không hợp lệ / đã hết hạn | AADSTS7000215 / 7000222: nhập giá trị bí mật hoặc tạo bí mật mới |
 | Không tìm thấy ID ứng dụng trong người thuê này | AADSTS700016: kiểm tra ID ứng dụng khách và người thuê |
 | Bật "Cho phép các luồng ứng dụng khách công khai" | AADSTS7000218: ứng dụng khách công khai của người thuê không cho phép tên người dùng và mật khẩu |
+| Không thể thêm thiết bị vào nhóm | Nhóm là nhóm động, hoặc `GroupMember.ReadWrite.All` chưa được cấp / chưa được yêu cầu (công tắc trong cài đặt), hoặc người dùng không được phép thay đổi nhóm |

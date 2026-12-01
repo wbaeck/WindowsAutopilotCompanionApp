@@ -196,3 +196,23 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
   );
   await tester.pumpAndSettle();
 }
+
+/// Decodes the logo for real (the test clock does not run image decoding), so
+/// that screens with the [BrandMark] show it in screenshots.
+Future<void> precacheLogo(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    final context = tester.element(find.byType(MaterialApp).first);
+    await precacheImage(const AssetImage(BrandMark.asset), context);
+  });
+  await tester.pump();
+}
+
+/// Compares [finder] with the golden image [file] after the logo is decoded.
+Future<void> expectGolden(
+  WidgetTester tester,
+  Finder finder,
+  String file,
+) async {
+  await precacheLogo(tester);
+  await expectLater(finder, matchesGoldenFile(file));
+}

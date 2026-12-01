@@ -1110,4 +1110,467 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => '创建标记';
+
+  @override
+  String get navEnroll => '注册';
+
+  @override
+  String get enrollTitle => '注册新设备';
+
+  @override
+  String get enrollIntro =>
+      '使用硬件哈希将全新设备注册到 Windows Autopilot（类似 Get-WindowsAutopilotInfo -Online），并等待一切就绪。';
+
+  @override
+  String get enrollGuideTitle => '分步指南';
+
+  @override
+  String get enrollStep1Title => '在新设备上打开命令窗口';
+
+  @override
+  String get enrollStep1Body =>
+      '在 Windows 安装过程（OOBE）中按 Shift+F10，然后输入 powershell 并按 Enter。如果设备已在运行，请以管理员身份打开 Windows PowerShell。';
+
+  @override
+  String get enrollStep2Title => '安装脚本';
+
+  @override
+  String get enrollStep2Body =>
+      '运行此命令。它会安装 Get-WindowsAutopilotInfo 的社区版本，该版本可以将硬件哈希显示为 QR 码。';
+
+  @override
+  String get enrollStep3Title => '生成硬件哈希';
+
+  @override
+  String get enrollStep3Body =>
+      '使用 -QRCode 运行脚本。它会读取硬件哈希，并在新设备的屏幕上以一系列 QR 码显示。组标记、主要用户、设备名称和组均为可选参数；您也可以在应用中选择。';
+
+  @override
+  String get enrollStep4Title => '扫描硬件哈希';
+
+  @override
+  String get enrollStep4Body =>
+      '点击“扫描硬件哈希”，将相机对准 QR 码。顺序无关紧要。您也可以导入 Get-WindowsAutopilotInfo 的 CSV 文件或粘贴其文本。';
+
+  @override
+  String get enrollStep5Title => '分配组标记、主要用户和组';
+
+  @override
+  String get enrollStep5Body =>
+      '检查 QR 码带来的信息，并为新设备选择组标记、主要用户和组。然后将设备添加到队列。对其他每台设备重复步骤 3 至 5。';
+
+  @override
+  String get enrollStep6Title => '启动队列并等待完成';
+
+  @override
+  String get enrollStep6Body =>
+      '启动队列。应用会同时导入所有设备，等待它们注册完成，并应用您的选择。队列会显示每台设备的状态。您可以跳过等待或离开此页面；只要应用保持打开，注册就会继续。这通常需要几分钟。';
+
+  @override
+  String get enrollStep7Title => '重启并继续 Autopilot';
+
+  @override
+  String get enrollStep7Body => '当队列提示某台设备已就绪时，请重启该设备并继续 Autopilot 部署。';
+
+  @override
+  String get enrollCopy => '复制';
+
+  @override
+  String get enrollCopied => '已复制到剪贴板。';
+
+  @override
+  String get enrollScanButton => '扫描硬件哈希';
+
+  @override
+  String get enrollDemoSample => '使用示例硬件哈希（演示）';
+
+  @override
+  String get hashScanTitle => '扫描硬件哈希';
+
+  @override
+  String get hashScanNotice => '将相机对准新设备上的 QR 码。每个码是硬件哈希的一部分。顺序无关紧要，重复的码会被忽略。';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return '第 $received 部分，共 $total 部分';
+  }
+
+  @override
+  String get hashWaitingFirst => '正在等待第一个码 …';
+
+  @override
+  String get hashImportCsv => '导入 CSV 文件';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV 或文本文件';
+
+  @override
+  String get hashManualHint => '或粘贴 Get-WindowsAutopilotInfo 的 CSV 文本，或某个码的文本。';
+
+  @override
+  String get hashManualLabel => '硬件哈希数据';
+
+  @override
+  String get enrollNewDeviceTitle => '新设备';
+
+  @override
+  String get enrollSerialLabel => '序列号';
+
+  @override
+  String enrollHashLength(Object length) {
+    return '硬件哈希：$length 个字符';
+  }
+
+  @override
+  String get enrollSettingsIntro => '选择设备要获得的内容。以下全部为可选。QR 码中的值已填入。';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return '计划的设备名称：$name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR 码中的组标记“$tag”尚未在此租户中使用。';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => '查看新组标记';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return '在此租户中未找到，请重新选择：$items';
+  }
+
+  @override
+  String get enrollUserTitle => '主要用户';
+
+  @override
+  String get enrollUserNone => '无主要用户';
+
+  @override
+  String get enrollGroupsTitle => '组';
+
+  @override
+  String get enrollGroupsHelp => '设备注册后会被添加到这些安全组。不提供具有动态成员资格的组。';
+
+  @override
+  String get enrollNoGroups => '未选择组';
+
+  @override
+  String get enrollAddGroup => '添加组';
+
+  @override
+  String get enrollRemoveGroup => '移除组';
+
+  @override
+  String get groupPickerTitle => '在租户中搜索组';
+
+  @override
+  String get groupPickerLabel => '组名称（前缀）';
+
+  @override
+  String get groupPickerLimit => '最多显示 25 个结果。如有需要，请缩小搜索范围。';
+
+  @override
+  String get enrollStart => '添加到队列';
+
+  @override
+  String get enrollConfirmTitle => '开始注册？';
+
+  @override
+  String get enrollConfirmAction => '开始';
+
+  @override
+  String get enrollStepCheck => '检查设备是否尚未注册';
+
+  @override
+  String get enrollStepImport => '导入硬件哈希';
+
+  @override
+  String get enrollStepRegister => '等待 Autopilot 注册';
+
+  @override
+  String get enrollStepGroupTag => '设置组标记和计划的设备名称';
+
+  @override
+  String get enrollStepUser => '分配主要用户';
+
+  @override
+  String get enrollStepGroups => '将设备添加到组';
+
+  @override
+  String get enrollStepProfile => '等待部署配置文件';
+
+  @override
+  String get enrollStatusWaiting => '等待中';
+
+  @override
+  String get enrollStatusRunning => '进行中';
+
+  @override
+  String get enrollStatusDone => '已完成';
+
+  @override
+  String get enrollStatusFailed => '失败';
+
+  @override
+  String get enrollStatusSkipped => '已跳过';
+
+  @override
+  String get enrollSkipWait => '不再等待';
+
+  @override
+  String get enrollIncompleteTitle => '注册已结束，但有问题';
+
+  @override
+  String get enrollIncompleteBody =>
+      '请打开需要关注的设备，并检查标记为失败的步骤。设备可能仍已注册；您可以在其设备页面上完成其余部分。';
+
+  @override
+  String get enrollOpenDevice => '打开设备页面';
+
+  @override
+  String get enrollWaitAgain => '再次等待配置文件';
+
+  @override
+  String get msgHashFormatInvalid => '这不是 Get-WindowsAutopilotInfo 的硬件哈希数据。';
+
+  @override
+  String get msgHashSerialInvalid => '硬件哈希数据中的序列号缺失或无效。';
+
+  @override
+  String get msgHashDataInvalid => '硬件哈希不完整，或不是有效的 Base64 数据。';
+
+  @override
+  String get msgHashPartInvalid => '此 QR 码不是有效的硬件哈希部分。';
+
+  @override
+  String get msgHashPartsMismatch => '扫描的各部分不匹配。请从头重新扫描整个系列。';
+
+  @override
+  String get msgNoGroupsFound => '未找到组。';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return '序列号为 $serial 的设备已在 Autopilot 中注册。';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft 拒绝了硬件哈希：$error（代码 $code）。';
+  }
+
+  @override
+  String get msgEnrollTimeout => '耗时过长。导入可能仍会在后台完成；请稍后查看设备列表。';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return '无法将设备添加到组“$group”。动态组不能直接添加成员。';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing => 'Entra 设备对象尚不存在，因此无法分配任何组。请稍后再添加组。';
+
+  @override
+  String get groupAccessTitle => '将新设备添加到组';
+
+  @override
+  String get groupAccessBody =>
+      '浏览器登录还会请求权限 Group.Read.All 和 GroupMember.ReadWrite.All。这些权限需要管理员同意；否则登录会被阻止。其他登录方式使用应用注册的权限。';
+
+  @override
+  String get navRecent => '最近';
+
+  @override
+  String get enrollQueueTitle => '注册队列';
+
+  @override
+  String get enrollQueueIntro =>
+      '扫描多台设备并将其添加到队列，然后一次性全部启动。设备将并行注册，您可以在此处看到每台设备的状态。';
+
+  @override
+  String get enrollQueueEmpty => '队列为空。请扫描设备并将其添加到队列。';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial 已添加到队列。';
+  }
+
+  @override
+  String get enrollQueueOpen => '打开队列';
+
+  @override
+  String get enrollQueueStartAll => '全部开始';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return '要启动的设备：$count 台。\n\n硬件哈希将导入此租户的 Windows Autopilot，设备将并行注册（最多同时 $parallel 台）。在注册完成之前，应用必须保持打开。';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => '等待部署配置文件';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      '关闭后，设备在注册完成并应用您的选择后即视为完成，无需等待部署配置文件。适用于之后开始的注册。';
+
+  @override
+  String get enrollSkipWaitAll => '不再等待（所有设备）';
+
+  @override
+  String get enrollQueueRemove => '从队列中移除';
+
+  @override
+  String get enrollQueueRemoveTitle => '从队列中移除此设备？';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial 将从队列中移除。正在进行的注册将停止。已导入的设备仍在 Autopilot 中保持注册。';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => '移除';
+
+  @override
+  String get enrollQueueClear => '全部移除';
+
+  @override
+  String get enrollQueueClearTitle => '从队列中移除所有设备？';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return '队列中的设备：$count 台。正在进行的注册将停止。已导入的设备仍在 Autopilot 中保持注册。';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => '所有设备均已就绪';
+
+  @override
+  String get enrollQueueReadyBody =>
+      '现在请重启新设备（在 PowerShell 中：Restart-Computer，在命令窗口中：shutdown /r /t 0），并继续 Autopilot 部署。';
+
+  @override
+  String get enrollBackgroundNote => '您可以离开此页面。只要应用保持打开，注册就会继续。';
+
+  @override
+  String get enrollStateQueued => '队列中';
+
+  @override
+  String get enrollStateRunning => '进行中';
+
+  @override
+  String get enrollStateReady => '已就绪';
+
+  @override
+  String get enrollStateRegistered => '已注册';
+
+  @override
+  String get enrollStateAttention => '需要关注';
+
+  @override
+  String get enrollStateFailed => '失败';
+
+  @override
+  String get enrollStateStopped => '已停止';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return '第 $step 步，共 $total 步：$name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      '请重启设备（PowerShell：Restart-Computer）并继续 Autopilot。';
+
+  @override
+  String get enrollHintRegistered => '已注册并配置。未等待部署配置文件。';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return '设备 $serial 已在队列中。';
+  }
+
+  @override
+  String get msgRecentHoursInvalid => '请输入 1 到 720 之间的整数小时数。';
+
+  @override
+  String get recentTitle => '最近注册的设备';
+
+  @override
+  String get recentIntro => '在所选时间段内注册到 Intune 的设备，最新的在前。';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get recentCustom => '自定义';
+
+  @override
+  String get recentCustomLabel => '小时数（1–720）';
+
+  @override
+  String get recentCustomApply => '显示';
+
+  @override
+  String get recentRefresh => '刷新';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return '过去 $period内已注册：$count';
+  }
+
+  @override
+  String get recentEmpty => '此时间段内没有设备注册。';
+
+  @override
+  String recentTruncated(Object count) {
+    return '仅读取了 $count 台设备。请选择更短的时间段以查看所有设备。';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes 分钟前';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours 小时前';
+  }
+
+  @override
+  String get recentComplianceOk => '合规';
+
+  @override
+  String get recentComplianceNot => '不合规';
+
+  @override
+  String get recentComplianceUnknown => '合规性未知';
+
+  @override
+  String get recentDetailsTitle => '设备详情';
+
+  @override
+  String get recentHardwareLabel => '硬件';
+
+  @override
+  String get recentSystemLabel => '操作系统';
+
+  @override
+  String get recentEnrolledLabel => '注册时间';
+
+  @override
+  String get recentNoAutopilot =>
+      '此设备未在 Windows Autopilot 中注册，因此没有来自 Autopilot 的组标记和分配的用户。';
+
+  @override
+  String get recentGroupsFailed =>
+      '无法读取组。可能缺少 Group.Read.All 权限（请参阅 设置 → 将新设备添加到组）。';
 }

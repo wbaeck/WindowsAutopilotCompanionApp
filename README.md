@@ -1,5 +1,9 @@
 # Autopilot Companion App
 
+<p align="center">
+  <img src="assets/brand/logo.png" width="128" alt="Autopilot Companion logo">
+</p>
+
 **Companion app for Microsoft Intune Autopilot.** Find Windows Autopilot devices with a QR code, a barcode or a serial
 number and prepare them for pre-provisioning (white glove): planned device name, group tag and assigned user. One
 Flutter code base for **Android, iOS and Windows**.
@@ -22,6 +26,10 @@ Flutter code base for **Android, iOS and Windows**.
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Added the MIT license. |
 | 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tour of the app: every screenshot with an explanation, plus the German screens. |
 | 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | App, manuals and Entra guide in 30 languages; German version of this README ([README.de.md](README.de.md)) with the German screenshots. |
+| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab: enroll new devices from the hardware hash that `get-windowsautopilotinfocommunity -QRCode` shows as QR codes (section 3.6, screenshots 30–34). |
+| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue (scan several devices, start them together, status per device, skip the waiting, remove devices; section 3.6, screenshots 33–38), Recent tab with the recently enrolled devices (section 3.7, screenshots 39–40), demo user Peter Parker and group tag Bern_DE. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 3.7, screenshot 41). |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | New app logo (QR code with a navigation arrow) in the app, the launcher icons of Android, iOS and Windows and this page; source in `assets/brand/logo.svg`. |
 
 <p align="center">
   <img src="docs/screenshots/manual/en/01_login_browser.png" width="220" alt="Sign-in page">
@@ -73,6 +81,7 @@ phones and PCs with the same look and behaviour.
 | Assign, change or remove the user | ✔ | ✔ | ✔ |
 | Show Intune / Entra device details | – | ✔ | ✔ |
 | Look up an Intune app by ID (ESP troubleshooting) | – | ✔ | ✔ (also by name) |
+| Enroll a new device (hardware hash) with group tag, user and groups | `Get-WindowsAutopilotInfo -Online` script only | – | ✔ (QR codes, waits until done) |
 | Android, iOS and Windows from one code base | Xamarin (unsupported) | Power Apps | ✔ Flutter |
 | App lock, 30 languages, offline demo | – | – | ✔ |
 
@@ -90,6 +99,15 @@ phones and PCs with the same look and behaviour.
   add a new one after an explicit confirmation.
 - **Intune app lookup**: paste an app ID (or a whole log line) or part of the name to see which app is behind an ID,
   for example when the Enrollment Status Page (ESP) fails.
+- **Enroll new devices**: register a brand-new device in Autopilot like `Get-WindowsAutopilotInfo -Online`. The new
+  device shows its hardware hash as QR codes (`get-windowsautopilotinfocommunity -QRCode`), the app scans them, you
+  choose group tag, primary user and groups, and the app imports the device and **waits until everything is done**.
+  Step-by-step instructions are in the app.
+- **Enrollment queue**: scan several devices, then start them all together. They are enrolled **in parallel** and an
+  overview shows the status of every device. You can skip the waiting, leave the page, and remove single devices or
+  the whole queue (with confirmation).
+- **Recently enrolled devices**: the **Recent** tab lists the devices that enrolled in Intune in the last 30 minutes,
+  1, 4, 12 or 24 hours, or in a custom number of hours.
 - **Four sign-in methods** including MFA, optional saving of credentials in the system key store.
 - **App lock**: optional fingerprint, face or device PIN before the app opens.
 - **QR code and barcode scanner**: live camera on Android and iOS, still capture on Windows, image import and
@@ -133,7 +151,7 @@ The gear icon on the sign-in page opens the settings. Changes apply immediately.
 
 | Screen | What it shows |
 |---|---|
-| <img src="docs/screenshots/manual/en/08_settings.png" width="240" alt="Settings"> | **Settings** (`08_settings`)<br>**Authentication method**: the four methods as selectable cards, each with a short description. The choice is saved at once and used by the sign-in page. Further down: **Credentials**, **App protection** and **Language**. |
+| <img src="docs/screenshots/manual/en/08_settings.png" width="240" alt="Settings"> | **Settings** (`08_settings`)<br>**Authentication method**: the four methods as selectable cards, each with a short description. The choice is saved at once and used by the sign-in page. With the browser method the switch **Add new devices to groups** (off by default) also requests the group permissions needed by the Enroll tab. Further down: **Credentials**, **App protection** and **Language**. |
 | <img src="docs/screenshots/manual/en/09_settings_password.png" width="240" alt="Settings with password method and saved credentials"> | **Save credentials** (`09_settings_password`)<br>Some methods show a hint, for example that Microsoft discourages passwords. **Save credentials on this device** is **off by default**. When it is on, user name, password or client secret are stored encrypted in the system key store (Keychain, Keystore, Credential Manager) after a successful sign-in. **Delete saved credentials** removes them; switching the option off does too. A tip recommends the app lock. |
 | <img src="docs/screenshots/manual/en/23_settings_app_lock.png" width="240" alt="App protection switched on"> | **App protection** (`23_settings_app_lock`)<br>The switch **Unlock with biometrics** requires a fingerprint, face or the device PIN to open the app; the system asks you once to confirm when you turn it on or off. **Lock the app** sets when it locks again: immediately, after 1, 5 or 15 minutes. A device without screen lock or biometrics gets an explanatory message instead. |
 | <img src="docs/screenshots/manual/en/24_lock_screen.png" width="240" alt="Lock screen"> | **Lock screen** (`24_lock_screen`)<br>With the lock on, the app starts here. The system prompt appears by itself; **Unlock** shows it again. Nothing of the app, including saved credentials, is loaded before you unlock. On Android and iOS the content is also hidden in the app switcher. |
@@ -142,8 +160,8 @@ The gear icon on the sign-in page opens the settings. Changes apply immediately.
 
 ### 3.3 Workspace
 
-After sign-in (or in the demo) the workspace lists the Autopilot devices of the tenant. It has three tabs:
-**Workspace**, **Apps** and **Connection**.
+After sign-in (or in the demo) the workspace lists the Autopilot devices of the tenant. It has five tabs:
+**Workspace**, **Enroll**, **Recent**, **Apps** and **Connection**.
 
 | Screen | What it shows |
 |---|---|
@@ -175,7 +193,43 @@ Status Page (ESP) troubleshooting name apps only by their ID, for example when a
 | <img src="docs/screenshots/manual/en/26_apps_lookup.png" width="240" alt="App lookup"> | **Search** (`26_apps_lookup`)<br>Type or paste an **app ID** (GUID) or part of an app name or publisher. The clipboard icon pastes the text and searches at once; if you paste a whole log line, the first GUID in it is used. |
 | <img src="docs/screenshots/manual/en/27_apps_results.png" width="240" alt="App results"> | **Results** (`27_apps_results`)<br>An ID shows that one app, a name shows up to 50 matching apps sorted by name. Each card shows name, publisher, type (for example `win32LobApp`), whether the app is assigned, its state, the app ID with a **Copy app ID** button, the dates and the start of the description. The lookup is read-only. |
 
-### 3.6 The same screens in German
+### 3.6 Enroll new devices
+
+The **Enroll** tab registers a brand-new device in Windows Autopilot, like `Get-WindowsAutopilotInfo -Online`, without a
+sign-in on the new device. The device shows its hardware hash as a series of QR codes
+(`get-windowsautopilotinfocommunity -QRCode`, see [QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md)),
+the app reads them with the camera, imports the device and waits until everything is done, so you only have to restart the
+device and continue with Autopilot.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/30_enroll_guide.png" width="240" alt="Enroll tab with the instructions"> | **Enroll tab** (`30_enroll_guide`)<br>The step-by-step instructions with copyable commands: 1. open a command window on the new device (Shift+F10 during OOBE, then `powershell`), 2. install the script, 3. generate the hardware hash with `-QRCode` (optionally with `-GroupTag`, `-AssignedUser`, `-AssignedComputerName`, `-AddToGroup`), 4. scan the hardware hash, 5. assign group tag, primary user and groups and add the device to the queue (repeat 3–5 for more devices), 6. start the queue and wait until it is done, 7. restart and continue with Autopilot. **Scan hardware hash** starts the scanner; the demo also offers **Use a sample hardware hash (demo)**. |
+| <img src="docs/screenshots/manual/en/31_hash_scanner.png" width="240" alt="Scanner for the hardware hash"> | **Scan hardware hash** (`31_hash_scanner`)<br>A hardware hash does not fit into one QR code, so the codes are parts of a series. They can be scanned in any order, repeated codes are ignored and a progress bar shows **Part 2 of 5**. Besides the camera (live on Android and iOS, still capture on Windows) there are **Import image**, **Import CSV file** (the file of `Get-WindowsAutopilotInfo -OutputFile`) and pasted text. |
+| <img src="docs/screenshots/manual/en/32_enroll_form.png" width="240" alt="Settings of the new device"> | **Settings of the new device** (`32_enroll_form`)<br>Shows the serial number and everything that came with the QR codes. The **Group Tag** is the drop-down of the tags used in Intune; a tag from the QR codes that is new to the tenant needs your confirmation (**Review new group tag**). **Primary user** and **Groups** are looked up by name; you can change them. Groups with dynamic membership are not offered. **Add to queue** puts the device into the queue; nothing is sent to Microsoft yet. |
+| <img src="docs/screenshots/manual/en/33_enroll_queue_card.png" width="240" alt="Enroll tab with the queue"> | **Queue on the Enroll tab** (`33_enroll_queue_card`)<br>Every scanned device is added to the queue. The card at the top of the Enroll tab counts the devices per state and offers **Open queue** and **Start all (n)**. A device can be in the queue once. |
+| <img src="docs/screenshots/manual/en/34_enroll_queue.png" width="240" alt="Enrollment queue"> | **Enrollment queue** (`34_enroll_queue`)<br>All devices at a glance, a summary per state and the switch **Wait for the deployment profile** (switched off, a device is done as soon as it is registered and configured). Tap a device to see its group tag, user, groups and the seven steps. The bin icon removes a device, **Remove all** empties the queue. |
+| <img src="docs/screenshots/manual/en/35_enroll_start_confirm.png" width="240" alt="Confirm the start"> | **Start the enrollment?** (`35_enroll_start_confirm`)<br>Only after this confirmation are the hardware hashes imported into Windows Autopilot of the tenant. The devices run in parallel, at most ten at a time. |
+| <img src="docs/screenshots/manual/en/36_enroll_queue_running.png" width="240" alt="Queue in progress"> | **Status per device** (`36_enroll_queue_running`)<br>Every device shows its current step (“Step 2 of 7: Import the hardware hash”) with a progress bar. Check that the serial number is not registered yet, import the hash, wait for the Autopilot registration, set group tag and device name, assign the user, add the device to groups and wait for the deployment profile. **Don’t wait any longer** (per device or for all) skips the waiting; you can leave the page, the enrollments go on while the app is open. |
+| <img src="docs/screenshots/manual/en/37_enroll_queue_done.png" width="240" alt="All devices are ready"> | **All devices are ready** (`37_enroll_queue_done`)<br>Everything is imported and applied and the deployment profiles are assigned: restart the new devices and continue with Autopilot. Devices are **Ready**, **Registered** (profile not awaited), **Needs attention** (a step failed), **Failed** or **Stopped**; **Open device page** and **Wait for the profile again** help to finish. |
+| <img src="docs/screenshots/manual/en/38_enroll_queue_remove.png" width="240" alt="Remove a device"> | **Remove from the queue** (`38_enroll_queue_remove`)<br>Removing a device or all devices asks for confirmation. A running enrollment is stopped; a device that was already imported stays registered in Autopilot. |
+
+Adding devices to groups needs the Graph permissions `Group.Read.All` and `GroupMember.ReadWrite.All` (admin consent). The
+browser sign-in requests them only when **Settings → Add new devices to groups** is on (see
+[ENTRA_SETUP.md](docs/ENTRA_SETUP.md)).
+
+### 3.7 Recently enrolled devices
+
+The **Recent** tab lists the devices that enrolled in Intune in a period, newest first, so you can check that the devices of a
+batch arrived. Choose 30 min, 1 h, 4 h, 12 h or 24 h, or type a custom number of hours (1 to 720). Each device shows its
+name, serial number, user, model, operating system version, enrollment time and compliance.
+
+| Screen | What it shows |
+|---|---|
+| <img src="docs/screenshots/manual/en/39_recent_devices.png" width="240" alt="Recently enrolled devices"> | **Recent tab** (`39_recent_devices`)<br>The devices that enrolled in the last 4 hours, newest first, with “12 min ago”, the date and time and the compliance state. **Refresh** loads the list again. The demo shows seven fictitious devices. |
+| <img src="docs/screenshots/manual/en/40_recent_custom.png" width="240" alt="Custom period"> | **Custom period** (`40_recent_custom`)<br>**Custom** takes a whole number of hours from 1 to 720 (here 36 h). A wrong value is rejected with a hint. |
+| <img src="docs/screenshots/manual/en/41_recent_detail.png" width="240" alt="Device details"> | **Device details** (`41_recent_detail`)<br>Tap a device in the list: serial number, hardware, operating system and enrollment time from Intune, the **Group Tag** and the assigned user from Autopilot (the Intune primary user if there is none) and the **Groups** the device is a member of. A device outside Autopilot says so. Reading the groups needs `Group.Read.All`; without it the page shows a hint. |
+
+### 3.8 The same screens in German
 
 <details>
 <summary>Show all screens with the German interface</summary>
@@ -191,7 +245,10 @@ The German screenshots are in [docs/screenshots/manual/de](docs/screenshots/manu
 | <img src="docs/screenshots/manual/de/14_workspace_devices.png" width="170"><br>14 Geräteliste | <img src="docs/screenshots/manual/de/15_workspace_search.png" width="170"><br>15 Suche | <img src="docs/screenshots/manual/de/16_workspace_connection.png" width="170"><br>16 Verbindung | <img src="docs/screenshots/manual/de/18_scanner.png" width="170"><br>18 Scanner |
 | <img src="docs/screenshots/manual/de/19_find_device_dialog.png" width="170"><br>19 Gerät finden | <img src="docs/screenshots/manual/de/20_device_detail.png" width="170"><br>20 Gerät konfigurieren | <img src="docs/screenshots/manual/de/21_device_confirm.png" width="170"><br>21 Änderung bestätigen | <img src="docs/screenshots/manual/de/22_user_picker.png" width="170"><br>22 Benutzer wählen |
 | <img src="docs/screenshots/manual/de/23_settings_app_lock.png" width="170"><br>23 App-Schutz | <img src="docs/screenshots/manual/de/24_lock_screen.png" width="170"><br>24 Sperrbildschirm | <img src="docs/screenshots/manual/de/25_lock_reset.png" width="170"><br>25 Zurücksetzen | <img src="docs/screenshots/manual/de/26_apps_lookup.png" width="170"><br>26 App-Suche |
-| <img src="docs/screenshots/manual/de/27_apps_results.png" width="170"><br>27 App-Ergebnisse | <img src="docs/screenshots/manual/de/28_group_tag_dropdown.png" width="170"><br>28 Gruppentag-Auswahl | <img src="docs/screenshots/manual/de/29_group_tag_confirm.png" width="170"><br>29 Neuer Gruppentag | |
+| <img src="docs/screenshots/manual/de/27_apps_results.png" width="170"><br>27 App-Ergebnisse | <img src="docs/screenshots/manual/de/28_group_tag_dropdown.png" width="170"><br>28 Gruppentag-Auswahl | <img src="docs/screenshots/manual/de/29_group_tag_confirm.png" width="170"><br>29 Neuer Gruppentag | <img src="docs/screenshots/manual/de/30_enroll_guide.png" width="170"><br>30 Registrieren |
+| <img src="docs/screenshots/manual/de/31_hash_scanner.png" width="170"><br>31 Hardware-Hash scannen | <img src="docs/screenshots/manual/de/32_enroll_form.png" width="170"><br>32 Einstellungen | <img src="docs/screenshots/manual/de/33_enroll_queue_card.png" width="170"><br>33 Warteschlange | <img src="docs/screenshots/manual/de/34_enroll_queue.png" width="170"><br>34 Warteschlange öffnen |
+| <img src="docs/screenshots/manual/de/35_enroll_start_confirm.png" width="170"><br>35 Start bestätigen | <img src="docs/screenshots/manual/de/36_enroll_queue_running.png" width="170"><br>36 Status je Gerät | <img src="docs/screenshots/manual/de/37_enroll_queue_done.png" width="170"><br>37 Alle bereit | <img src="docs/screenshots/manual/de/38_enroll_queue_remove.png" width="170"><br>38 Entfernen |
+| <img src="docs/screenshots/manual/de/39_recent_devices.png" width="170"><br>39 Zuletzt | <img src="docs/screenshots/manual/de/40_recent_custom.png" width="170"><br>40 Benutzerdefiniert | <img src="docs/screenshots/manual/de/41_recent_detail.png" width="170"><br>41 Gerätedetails | |
 
 Desktop layouts (German):
 
@@ -281,7 +338,7 @@ flowchart TD
 | Folder | Content |
 |---|---|
 | [`lib/domain`](lib/domain) | Pure Dart models, validators, QR payload parser and the `MessageCode` catalog of all user messages. No I/O, no Flutter. |
-| [`lib/data`](lib/data) | `AuthService` (all sign-in flows), `GraphRepository` and `DemoRepository` behind `DeviceRepository`, settings and secret storage, app lock controller, biometric wrapper, barcode decoder. |
+| [`lib/data`](lib/data) | `AuthService` (all sign-in flows), `GraphRepository` and `DemoRepository` behind `DeviceRepository`, `EnrollmentRun` and `EnrollmentQueue` (parallel enrollment), settings and secret storage, app lock controller, biometric wrapper, barcode decoder. |
 | [`lib/ui`](lib/ui) | Screens and widgets, theme, app lock gate. |
 | [`lib/l10n`](lib/l10n) | ARB files for 30 languages, generated localizations, language controller. |
 | [`test`](test) | Unit, widget, golden and layout tests. |
@@ -356,7 +413,7 @@ Windows, builds the Android debug APK and an iOS simulator build on every push.
 
 ## 9. Tests and quality
 
-The project is developed test first. Over 500 tests run in a few minutes:
+The project is developed test first. Over 1000 tests run in a few minutes:
 
 - unit tests for models, validators, the QR/barcode payload parser, authentication flows, the Graph and demo
   repositories, settings and the app lock controller,
@@ -449,6 +506,12 @@ localization for Hausa, and Traditional Chinese would be a separate locale).
   may not be allowed in some tenants, and Conditional Access can block the code flow. See the troubleshooting table in
   the [user manual](docs/USER_MANUAL.md#11-troubleshooting).
 - The app lock setting is a normal app preference and does not protect a rooted or jailbroken device.
+- **Enrolling new devices** was tested against mocked Graph responses and the demo, not against a production tenant. The
+  QR codes come from the new `-QRCode` parameter of the community script (pull request
+  andrew-s-taylor/WindowsAutopilotInfo#44; until it is published in the PowerShell Gallery, use the script from the
+  branch `feature/qrcode-for-companion-app` of `wbaeck/WindowsAutopilotInfo`), or from the CSV of
+  `Get-WindowsAutopilotInfo -OutputFile` which the app can import. Reading a series of dense QR codes with a phone
+  camera has not been tried on real devices.
 - **Fonts and screenshots**: the bundled Inter font covers Latin and Cyrillic. Chinese, Japanese, Korean, Arabic,
   Persian, Urdu and the Indic and Thai scripts use the system fonts of the device, which Android, iOS and Windows
   provide (the theme names Windows families such as Segoe UI, Nirmala UI, Microsoft YaHei and Malgun Gothic as an

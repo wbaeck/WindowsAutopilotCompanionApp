@@ -1199,4 +1199,490 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'ట్యాగ్‌ను సృష్టించండి';
+
+  @override
+  String get navEnroll => 'నమోదు';
+
+  @override
+  String get enrollTitle => 'కొత్త పరికరాలను నమోదు చేయండి';
+
+  @override
+  String get enrollIntro =>
+      'Get-WindowsAutopilotInfo -Online లాగానే, హార్డ్‌వేర్ హ్యాష్‌తో సరికొత్త పరికరాన్ని Windows Autopilot లో నమోదు చేసి, అన్నీ సిద్ధమయ్యే వరకు వేచి ఉండండి.';
+
+  @override
+  String get enrollGuideTitle => 'దశలవారీగా';
+
+  @override
+  String get enrollStep1Title => 'కొత్త పరికరంలో కమాండ్ విండోను తెరవండి';
+
+  @override
+  String get enrollStep1Body =>
+      'Windows సెటప్ (OOBE) సమయంలో Shift+F10 నొక్కి, powershell అని టైప్ చేసి Enter నొక్కండి. ఇప్పటికే నడుస్తున్న పరికరంలో Windows PowerShell ను అడ్మినిస్ట్రేటర్‌గా తెరవండి.';
+
+  @override
+  String get enrollStep2Title => 'స్క్రిప్ట్‌ను ఇన్‌స్టాల్ చేయండి';
+
+  @override
+  String get enrollStep2Body =>
+      'ఈ కమాండ్‌ను అమలు చేయండి. ఇది హార్డ్‌వేర్ హ్యాష్‌ను QR కోడ్‌లుగా చూపగల Get-WindowsAutopilotInfo కమ్యూనిటీ వెర్షన్‌ను ఇన్‌స్టాల్ చేస్తుంది.';
+
+  @override
+  String get enrollStep3Title => 'హార్డ్‌వేర్ హ్యాష్‌ను రూపొందించండి';
+
+  @override
+  String get enrollStep3Body =>
+      'స్క్రిప్ట్‌ను -QRCode తో అమలు చేయండి. ఇది హార్డ్‌వేర్ హ్యాష్‌ను చదివి, కొత్త పరికరం స్క్రీన్‌పై QR కోడ్‌ల శ్రేణిగా చూపుతుంది. గ్రూప్ ట్యాగ్, ప్రాథమిక వినియోగదారు, పరికరం పేరు మరియు గ్రూప్‌లు ఐచ్ఛిక పారామీటర్లు; వాటిని యాప్‌లో కూడా ఎంచుకోవచ్చు.';
+
+  @override
+  String get enrollStep4Title => 'హార్డ్‌వేర్ హ్యాష్‌ను స్కాన్ చేయండి';
+
+  @override
+  String get enrollStep4Body =>
+      '“హార్డ్‌వేర్ హ్యాష్‌ను స్కాన్ చేయండి” నొక్కి, కెమెరాను QR కోడ్‌ల వైపు ఉంచండి. క్రమం ముఖ్యం కాదు. Get-WindowsAutopilotInfo యొక్క CSV ఫైల్‌ను ఇంపోర్ట్ చేయవచ్చు లేదా దాని టెక్స్ట్‌ను పేస్ట్ చేయవచ్చు.';
+
+  @override
+  String get enrollStep5Title =>
+      'గ్రూప్ ట్యాగ్, ప్రాథమిక వినియోగదారు మరియు గ్రూప్‌లను అసైన్ చేయండి';
+
+  @override
+  String get enrollStep5Body =>
+      'QR కోడ్‌లు తీసుకువచ్చిన వాటిని తనిఖీ చేసి, కొత్త పరికరానికి గ్రూప్ ట్యాగ్, ప్రాథమిక వినియోగదారు మరియు గ్రూప్‌లను ఎంచుకోండి. ఆ తర్వాత పరికరాన్ని క్యూలో చేర్చండి. ప్రతి అదనపు పరికరానికి 3 నుండి 5 దశలను పునరావృతం చేయండి.';
+
+  @override
+  String get enrollStep6Title =>
+      'క్యూను ప్రారంభించి పూర్తయ్యే వరకు వేచి ఉండండి';
+
+  @override
+  String get enrollStep6Body =>
+      'క్యూను ప్రారంభించండి. యాప్ అన్ని పరికరాలను ఒకేసారి ఇంపోర్ట్ చేసి, అవి నమోదయ్యే వరకు వేచి ఉండి, మీ ఎంపికలను వర్తింపజేస్తుంది. క్యూ ప్రతి పరికరం స్థితిని చూపిస్తుంది. మీరు వేచి ఉండటాన్ని దాటవేయవచ్చు లేదా పేజీని వదిలి వెళ్లవచ్చు; యాప్ తెరిచి ఉన్నంత వరకు నమోదులు కొనసాగుతాయి. దీనికి సాధారణంగా కొన్ని నిమిషాలు పడుతుంది.';
+
+  @override
+  String get enrollStep7Title => 'రీస్టార్ట్ చేసి Autopilot తో కొనసాగండి';
+
+  @override
+  String get enrollStep7Body =>
+      'క్యూలో పరికరం సిద్ధంగా ఉందని కనిపించినప్పుడు, ఆ పరికరాన్ని రీస్టార్ట్ చేసి Autopilot డిప్లాయ్‌మెంట్‌తో కొనసాగండి.';
+
+  @override
+  String get enrollCopy => 'కాపీ చేయండి';
+
+  @override
+  String get enrollCopied => 'క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.';
+
+  @override
+  String get enrollScanButton => 'హ్యాష్ స్కాన్ చేయండి';
+
+  @override
+  String get enrollDemoSample =>
+      'నమూనా హార్డ్‌వేర్ హ్యాష్‌ను ఉపయోగించండి (డెమో)';
+
+  @override
+  String get hashScanTitle => 'హార్డ్‌వేర్ హ్యాష్‌ను స్కాన్ చేయండి';
+
+  @override
+  String get hashScanNotice =>
+      'కెమెరాను కొత్త పరికరంలోని QR కోడ్‌ల వైపు ఉంచండి. ప్రతి కోడ్ హార్డ్‌వేర్ హ్యాష్‌లో ఒక భాగం. క్రమం ముఖ్యం కాదు మరియు పునరావృతమైన కోడ్‌లు విస్మరించబడతాయి.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return '$total లో భాగం $received';
+  }
+
+  @override
+  String get hashWaitingFirst => 'మొదటి కోడ్ కోసం వేచి ఉంది …';
+
+  @override
+  String get hashImportCsv => 'CSV ఫైల్‌ను ఇంపోర్ట్ చేయండి';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV లేదా టెక్స్ట్ ఫైల్';
+
+  @override
+  String get hashManualHint =>
+      'లేదా Get-WindowsAutopilotInfo యొక్క CSV టెక్స్ట్‌ను, లేదా కోడ్ యొక్క టెక్స్ట్‌ను పేస్ట్ చేయండి.';
+
+  @override
+  String get hashManualLabel => 'హార్డ్‌వేర్ హ్యాష్ డేటా';
+
+  @override
+  String get enrollNewDeviceTitle => 'కొత్త పరికరం';
+
+  @override
+  String get enrollSerialLabel => 'క్రమ సంఖ్య';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'హార్డ్‌వేర్ హ్యాష్: $length అక్షరాలు';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'పరికరానికి ఏమి కావాలో ఎంచుకోండి. ఇవన్నీ ఐచ్ఛికం. QR కోడ్‌ల నుండి వచ్చిన విలువలు ఇప్పటికే నింపబడ్డాయి.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'ప్లాన్ చేసిన పరికరం పేరు: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR కోడ్‌లలోని గ్రూప్ ట్యాగ్ “$tag” ఈ టెనెంట్‌లో ఇంకా ఉపయోగించబడలేదు.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'కొత్త గ్రూప్ ట్యాగ్‌ను సమీక్షించండి';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'ఈ టెనెంట్‌లో కనుగొనబడలేదు, దయచేసి మళ్లీ ఎంచుకోండి: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'ప్రాథమిక వినియోగదారు';
+
+  @override
+  String get enrollUserNone => 'ప్రాథమిక వినియోగదారు లేరు';
+
+  @override
+  String get enrollGroupsTitle => 'గ్రూప్‌లు';
+
+  @override
+  String get enrollGroupsHelp =>
+      'పరికరం నమోదైన తర్వాత ఈ సెక్యూరిటీ గ్రూప్‌లకు జోడించబడుతుంది. డైనమిక్ సభ్యత్వం ఉన్న గ్రూప్‌లు చూపబడవు.';
+
+  @override
+  String get enrollNoGroups => 'గ్రూప్‌లు ఏవీ ఎంచుకోలేదు';
+
+  @override
+  String get enrollAddGroup => 'గ్రూప్‌ను జోడించండి';
+
+  @override
+  String get enrollRemoveGroup => 'గ్రూప్‌ను తీసివేయండి';
+
+  @override
+  String get groupPickerTitle => 'టెనెంట్‌లో గ్రూప్‌లను శోధించండి';
+
+  @override
+  String get groupPickerLabel => 'గ్రూప్ పేరు (ప్రారంభ అక్షరాలు)';
+
+  @override
+  String get groupPickerLimit =>
+      'గరిష్టంగా 25 ఫలితాలు. అవసరమైతే శోధనను మరింత కుదించండి.';
+
+  @override
+  String get enrollStart => 'క్యూలో చేర్చండి';
+
+  @override
+  String get enrollConfirmTitle => 'నమోదును ప్రారంభించాలా?';
+
+  @override
+  String get enrollConfirmAction => 'ప్రారంభించండి';
+
+  @override
+  String get enrollStepCheck => 'పరికరం ఇంకా నమోదు కాలేదని తనిఖీ చేయండి';
+
+  @override
+  String get enrollStepImport => 'హార్డ్‌వేర్ హ్యాష్‌ను ఇంపోర్ట్ చేయండి';
+
+  @override
+  String get enrollStepRegister => 'Autopilot నమోదు కోసం వేచి ఉండండి';
+
+  @override
+  String get enrollStepGroupTag =>
+      'గ్రూప్ ట్యాగ్ మరియు ప్లాన్ చేసిన పరికరం పేరును సెట్ చేయండి';
+
+  @override
+  String get enrollStepUser => 'ప్రాథమిక వినియోగదారును అసైన్ చేయండి';
+
+  @override
+  String get enrollStepGroups => 'పరికరాన్ని గ్రూప్‌లకు జోడించండి';
+
+  @override
+  String get enrollStepProfile => 'డిప్లాయ్‌మెంట్ ప్రొఫైల్ కోసం వేచి ఉండండి';
+
+  @override
+  String get enrollStatusWaiting => 'వేచి ఉంది';
+
+  @override
+  String get enrollStatusRunning => 'నడుస్తోంది';
+
+  @override
+  String get enrollStatusDone => 'పూర్తైంది';
+
+  @override
+  String get enrollStatusFailed => 'విఫలమైంది';
+
+  @override
+  String get enrollStatusSkipped => 'దాటవేయబడింది';
+
+  @override
+  String get enrollSkipWait => 'ఇక వేచి ఉండవద్దు';
+
+  @override
+  String get enrollIncompleteTitle => 'నమోదు సమస్యలతో ముగిసింది';
+
+  @override
+  String get enrollIncompleteBody =>
+      'శ్రద్ధ అవసరమైన పరికరాలను తెరిచి, విఫలమైనవిగా గుర్తించిన దశలను తనిఖీ చేయండి. అయినా పరికరం నమోదై ఉండవచ్చు; మిగిలినది పరికరం పేజీలో పూర్తి చేయవచ్చు.';
+
+  @override
+  String get enrollOpenDevice => 'పరికరం పేజీని తెరవండి';
+
+  @override
+  String get enrollWaitAgain => 'ప్రొఫైల్ కోసం మళ్లీ వేచి ఉండండి';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'ఇది Get-WindowsAutopilotInfo నుండి వచ్చిన హార్డ్‌వేర్ హ్యాష్ డేటా కాదు.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'హార్డ్‌వేర్ హ్యాష్ డేటాలో క్రమ సంఖ్య లేదు లేదా చెల్లదు.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'హార్డ్‌వేర్ హ్యాష్ అసంపూర్ణంగా ఉంది లేదా చెల్లుబాటు అయ్యే Base64 డేటా కాదు.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'ఈ QR కోడ్ హార్డ్‌వేర్ హ్యాష్‌లో చెల్లుబాటు అయ్యే భాగం కాదు.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'స్కాన్ చేసిన భాగాలు సరిపోలడం లేదు. శ్రేణిని మొదటి నుండి మళ్లీ స్కాన్ చేయండి.';
+
+  @override
+  String get msgNoGroupsFound => 'గ్రూప్‌లు ఏవీ కనుగొనబడలేదు.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'క్రమ సంఖ్య $serial ఉన్న పరికరం ఇప్పటికే Autopilot లో నమోదై ఉంది.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft హార్డ్‌వేర్ హ్యాష్‌ను తిరస్కరించింది: $error (కోడ్ $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'దీనికి చాలా సమయం పట్టింది. ఇంపోర్ట్ నేపథ్యంలో ఇంకా పూర్తికావచ్చు; తర్వాత పరికరాల జాబితాను తనిఖీ చేయండి.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'పరికరాన్ని “$group” గ్రూప్‌కు జోడించడం సాధ్యం కాలేదు. డైనమిక్ గ్రూప్‌లకు నేరుగా సభ్యులను జోడించలేరు.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Entra పరికరం ఆబ్జెక్ట్ ఇంకా లేదు, కాబట్టి ఏ గ్రూప్‌ను అసైన్ చేయలేకపోయాం.   గ్రూప్‌లను తర్వాత జోడించండి.';
+
+  @override
+  String get groupAccessTitle => 'కొత్త పరికరాలను గ్రూప్‌లకు జోడించండి';
+
+  @override
+  String get groupAccessBody =>
+      'బ్రౌజర్ సైన్-ఇన్ Group.Read.All మరియు GroupMember.ReadWrite.All అనుమతులను కూడా అడుగుతుంది. వీటికి అడ్మిన్ సమ్మతి అవసరం; అది లేకపోతే సైన్-ఇన్ నిరోధించబడుతుంది. ఇతర సైన్-ఇన్ పద్ధతులు యాప్ రిజిస్ట్రేషన్ అనుమతులను ఉపయోగిస్తాయి.';
+
+  @override
+  String get navRecent => 'ఇటీవలి';
+
+  @override
+  String get enrollQueueTitle => 'నమోదు క్యూ';
+
+  @override
+  String get enrollQueueIntro =>
+      'అనేక పరికరాలను స్కాన్ చేసి క్యూలో చేర్చండి, ఆపై అన్నింటినీ ఒకేసారి ప్రారంభించండి. పరికరాలు సమాంతరంగా నమోదవుతాయి మరియు ప్రతి పరికరం స్థితిని ఇక్కడ చూడవచ్చు.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'క్యూ ఖాళీగా ఉంది. పరికరాన్ని స్కాన్ చేసి క్యూలో చేర్చండి.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial క్యూలో చేర్చబడింది.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'క్యూను తెరవండి';
+
+  @override
+  String get enrollQueueStartAll => 'అన్నింటినీ ప్రారంభించండి';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'ప్రారంభించాల్సిన పరికరాలు: $count.\n\nహార్డ్‌వేర్ హ్యాష్‌లు ఈ టెనెంట్ యొక్క Windows Autopilot లోకి ఇంపోర్ట్ చేయబడతాయి మరియు పరికరాలు సమాంతరంగా నమోదవుతాయి (ఒకేసారి గరిష్టంగా $parallel). నమోదులు పూర్తయ్యే వరకు యాప్ తెరిచి ఉండాలి.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle =>
+      'డిప్లాయ్‌మెంట్ ప్రొఫైల్ కోసం వేచి ఉండండి';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'ఆఫ్ చేసినప్పుడు, పరికరం నమోదై మీ ఎంపికలు వర్తింపజేసిన వెంటనే, డిప్లాయ్‌మెంట్ ప్రొఫైల్ కోసం వేచి ఉండకుండా పూర్తవుతుంది. ఆ తర్వాత ప్రారంభమయ్యే నమోదులకు వర్తిస్తుంది.';
+
+  @override
+  String get enrollSkipWaitAll => 'ఇక వేచి ఉండవద్దు (అన్ని పరికరాలు)';
+
+  @override
+  String get enrollQueueRemove => 'క్యూ నుండి తొలగించండి';
+
+  @override
+  String get enrollQueueRemoveTitle => 'ఈ పరికరాన్ని క్యూ నుండి తొలగించాలా?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial క్యూ నుండి తొలగించబడుతుంది. కొనసాగుతున్న నమోదు ఆపివేయబడుతుంది. ఇప్పటికే ఇంపోర్ట్ చేసిన పరికరం Autopilot లో నమోదై ఉంటుంది.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'తొలగించండి';
+
+  @override
+  String get enrollQueueClear => 'అన్నింటినీ తొలగించండి';
+
+  @override
+  String get enrollQueueClearTitle => 'అన్ని పరికరాలను క్యూ నుండి తొలగించాలా?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'క్యూలోని పరికరాలు: $count. కొనసాగుతున్న నమోదులు ఆపివేయబడతాయి. ఇప్పటికే ఇంపోర్ట్ చేసిన పరికరాలు Autopilot లో నమోదై ఉంటాయి.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'అన్ని పరికరాలు సిద్ధంగా ఉన్నాయి';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'కొత్త పరికరాలను ఇప్పుడు రీస్టార్ట్ చేసి (PowerShell లో: Restart-Computer, కమాండ్ విండోలో: shutdown /r /t 0) Autopilot డిప్లాయ్‌మెంట్‌తో కొనసాగండి.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'మీరు ఈ పేజీని వదిలి వెళ్లవచ్చు. యాప్ తెరిచి ఉన్నంత వరకు నమోదులు కొనసాగుతాయి.';
+
+  @override
+  String get enrollStateQueued => 'క్యూలో ఉంది';
+
+  @override
+  String get enrollStateRunning => 'కొనసాగుతోంది';
+
+  @override
+  String get enrollStateReady => 'సిద్ధం';
+
+  @override
+  String get enrollStateRegistered => 'నమోదైంది';
+
+  @override
+  String get enrollStateAttention => 'శ్రద్ధ అవసరం';
+
+  @override
+  String get enrollStateFailed => 'విఫలమైంది';
+
+  @override
+  String get enrollStateStopped => 'ఆపివేయబడింది';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return '$totalలో $stepవ దశ: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'పరికరాన్ని రీస్టార్ట్ చేసి (PowerShell: Restart-Computer) Autopilot తో కొనసాగండి.';
+
+  @override
+  String get enrollHintRegistered =>
+      'నమోదై కాన్ఫిగర్ చేయబడింది. డిప్లాయ్‌మెంట్ ప్రొఫైల్ కోసం వేచి ఉండలేదు.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return '$serial పరికరం ఇప్పటికే క్యూలో ఉంది.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      '1 నుండి 720 వరకు గంటల పూర్ణ సంఖ్యను నమోదు చేయండి.';
+
+  @override
+  String get recentTitle => 'ఇటీవల నమోదైన పరికరాలు';
+
+  @override
+  String get recentIntro =>
+      'ఎంచుకున్న వ్యవధిలో Intune లో నమోదైన పరికరాలు, కొత్తవి మొదట.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes నిమి';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours గం';
+  }
+
+  @override
+  String get recentCustom => 'అనుకూలం';
+
+  @override
+  String get recentCustomLabel => 'గంటలు (1–720)';
+
+  @override
+  String get recentCustomApply => 'చూపించు';
+
+  @override
+  String get recentRefresh => 'రిఫ్రెష్';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'గత $periodలో నమోదైనవి: $count';
+  }
+
+  @override
+  String get recentEmpty => 'ఈ వ్యవధిలో ఏ పరికరమూ నమోదు కాలేదు.';
+
+  @override
+  String recentTruncated(Object count) {
+    return '$count పరికరాలు మాత్రమే చదవబడ్డాయి. అన్ని పరికరాలను చూడటానికి తక్కువ వ్యవధిని ఎంచుకోండి.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes నిమి క్రితం';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours గం క్రితం';
+  }
+
+  @override
+  String get recentComplianceOk => 'కంప్లైంట్';
+
+  @override
+  String get recentComplianceNot => 'నాన్-కంప్లైంట్';
+
+  @override
+  String get recentComplianceUnknown => 'కంప్లయన్స్ తెలియదు';
+
+  @override
+  String get recentDetailsTitle => 'పరికర వివరాలు';
+
+  @override
+  String get recentHardwareLabel => 'హార్డ్‌వేర్';
+
+  @override
+  String get recentSystemLabel => 'ఆపరేటింగ్ సిస్టమ్';
+
+  @override
+  String get recentEnrolledLabel => 'నమోదైంది';
+
+  @override
+  String get recentNoAutopilot =>
+      'ఈ పరికరం Windows Autopilot లో నమోదు కాలేదు, కాబట్టి Autopilot నుండి దీనికి గ్రూప్ ట్యాగ్ మరియు అసైన్ చేసిన వినియోగదారు లేరు.';
+
+  @override
+  String get recentGroupsFailed =>
+      'గ్రూప్‌లను చదవలేకపోయాము. Group.Read.All అనుమతి బహుశా లేకపోవచ్చు (సెట్టింగులు → కొత్త పరికరాలను గ్రూప్‌లకు జోడించండి చూడండి).';
 }

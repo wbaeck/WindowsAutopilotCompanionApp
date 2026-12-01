@@ -56,21 +56,43 @@ String decodeBarcodeImage(Uint8List bytes) {
     throw AppFailure.of(MessageCode.imageUnreadable);
   }
   final image = _normalize(decoded);
-  final source = RGBLuminanceSource.orig(
-    image.width,
-    image.height,
-    _luminance(image),
-  );
-  try {
-    return MultiFormatReader()
-        .decode(
-          BinaryBitmap(HybridBinarizer(source)),
-          const DecodeHint(tryHarder: true),
-        )
-        .text;
-  } on ReaderException {
-    throw AppFailure.of(MessageCode.noCodeFound);
+  // Dense codes (for example the parts of a hardware hash) are sometimes not
+  // found at the first try. Retry as a clean generated code, then smaller.
+  final attempts = <(img.Image, bool)>[
+    (image, false),
+    (image, true),
+    if (image.width > 800 || image.height > 800) (_fit(image, 800), false),
+    if (image.width > 800 || image.height > 800) (_fit(image, 800), true),
+  ];
+  for (final (candidate, pure) in attempts) {
+    final source = RGBLuminanceSource.orig(
+      candidate.width,
+      candidate.height,
+      _luminance(candidate),
+    );
+    try {
+      return MultiFormatReader()
+          .decode(
+            BinaryBitmap(HybridBinarizer(source)),
+            DecodeHint(tryHarder: true, pureBarcode: pure),
+          )
+          .text;
+    } on ReaderException {
+      continue;
+    }
   }
+  throw AppFailure.of(MessageCode.noCodeFound);
+}
+
+/// Scales [image] so that its longest edge is [edge].
+img.Image _fit(img.Image image, int edge) {
+  final landscape = image.width >= image.height;
+  return img.copyResize(
+    image,
+    width: landscape ? edge : null,
+    height: landscape ? null : edge,
+    interpolation: img.Interpolation.average,
+  );
 }
 
 /// Applies EXIF orientation and limits the longest edge to [maxDecodeEdge].

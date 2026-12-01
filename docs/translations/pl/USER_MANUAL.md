@@ -15,6 +15,9 @@
 | Wersja | Data | Autor | Zmiana |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tłumaczenie angielskiej instrukcji w wersji 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Zaktualizowano pod kątem karty Rejestracja, angielska instrukcja w wersji 1.5.0. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kolejka rejestracji: skanowanie kilku urządzeń, uruchamianie ich razem, stan każdego urządzenia, pomijanie oczekiwania, usuwanie urządzeń (sekcja 5.2, zrzuty ekranu 33–38); nowa karta Ostatnie z urządzeniami zarejestrowanymi w ciągu ostatnich 30 minut do 24 godzin lub własnej liczby godzin (sekcja 5.3, zrzuty ekranu 39–40); użytkownik demo Peter Parker (peter@contoso.com) i tag grupy Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Karta Ostatnie: dotknięcie urządzenia pokazuje jego tag grupy, przypisanego użytkownika i grupy (sekcja 5.3, zrzut ekranu 41); angielska instrukcja w wersji 1.7.0. |
 
 Zrzuty ekranu przedstawiają interfejs w języku angielskim na telefonie, o ile nie zaznaczono inaczej. Są generowane z samej aplikacji
 (`tool/generate_manual_screenshots.ps1`), więc odpowiadają bieżącej wersji.
@@ -84,6 +87,7 @@ z bloga Mike’s MDM Blog. Znak „–” oznacza, że funkcja nie jest opisana 
 | Przypisanie, zmiana lub usunięcie użytkownika | ✔ | ✔ | ✔ |
 | Wyświetlanie szczegółów urządzenia w Intune / Entra | – | ✔ | ✔ |
 | Wyszukiwanie aplikacji Intune według identyfikatora (rozwiązywanie problemów z ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), także według nazwy |
+| Rejestracja nowego urządzenia (skrót sprzętowy) z tagiem grupy, użytkownikiem i grupami | tylko skrypt `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), za pomocą kodów QR, czeka do zakończenia |
 | Android, iOS i Windows z jednej bazy kodu | Xamarin (już nieobsługiwany) | Power Apps | ✔ Flutter |
 | Blokada aplikacji, 30 języków, demo offline | – | – | ✔ |
 
@@ -192,7 +196,9 @@ Otwórz ustawienia za pomocą ikony koła zębatego na stronie logowania (lub pr
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Metoda uwierzytelniania** – wybierz jedną z czterech metod. Wybór jest zapisywany od razu i używany przez stronę
-logowania. Niektóre metody wyświetlają wskazówkę, na przykład że Microsoft odradza używanie haseł.
+logowania. Niektóre metody wyświetlają wskazówkę, na przykład że Microsoft odradza używanie haseł. Przy logowaniu w przeglądarce
+przełącznik **Dodaj nowe urządzenia do grup** żąda dodatkowo uprawnień `Group.Read.All` i
+`GroupMember.ReadWrite.All` (wymaga zgody administratora; domyślnie wyłączony, aby istniejące logowania nadal działały).
 
 **Poświadczenia**
 
@@ -252,7 +258,8 @@ Po zalogowaniu obszar roboczy pokazuje urządzenia Autopilot w Twojej dzierżawi
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Obszar roboczy ma trzy karty: **Obszar roboczy** (urządzenia), **Aplikacje** (wyszukiwanie aplikacji, zobacz poniżej) i **Połączenie**.
+Obszar roboczy ma pięć kart: **Obszar roboczy** (urządzenia), **Rejestracja** (nowe urządzenia, zobacz [5.2](#sec-5-2)),
+**Ostatnie** (ostatnio zarejestrowane urządzenia, zobacz [5.3](#sec-5-3)), **Aplikacje** (wyszukiwanie aplikacji, zobacz poniżej) i **Połączenie**.
 
 <a id="sec-5-1"></a>
 
@@ -281,6 +288,123 @@ Karta **Połączenie** pokazuje dzierżawę, konto oraz to, co aplikacja może, 
 Na szerokim ekranie karty przechodzą do paska bocznego:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Rejestracja nowych urządzeń
+
+Karta **Rejestracja** rejestruje zupełnie nowe urządzenie w Windows Autopilot, podobnie jak `Get-WindowsAutopilotInfo -Online`, ale
+bez logowania się na nowym urządzeniu: urządzenie pokazuje swój skrót sprzętowy w postaci kodów QR, a aplikacja odczytuje je
+aparatem, importuje urządzenie do Intune i czeka, aż wszystko zostanie zakończone.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Karta zawiera instrukcję krok po kroku z poleceniami, które można skopiować:
+
+1. **Otwórz okno poleceń na nowym urządzeniu.** Podczas konfiguracji systemu Windows (OOBE) naciśnij Shift+F10, a następnie wpisz
+   `powershell`. Na działającym urządzeniu otwórz Windows PowerShell jako administrator.
+2. **Zainstaluj skrypt.** Uruchom `Set-ExecutionPolicy Bypass -Scope Process -Force` oraz
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Wygeneruj skrót sprzętowy.** Uruchom
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Skrypt odczytuje skrót i pokazuje go w oknie jako serię kodów QR. Parametry `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` i `-AddToGroup` są opcjonalne i są umieszczane w kodach QR; możesz je również wybrać w
+   aplikacji. Parametr `-QRCode` jest nowy w skrypcie społecznościowym
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Do czasu opublikowania go w PowerShell Gallery pobierz
+   skrypt `Community Version/get-windowsautopilotinfocommunity.ps1` z gałęzi `feature/qrcode-for-companion-app`
+   repozytorium `wbaeck/WindowsAutopilotInfo` i uruchom go z pliku.
+4. **Zeskanuj skrót sprzętowy.** Dotknij **Skanuj skrót sprzętowy** i skieruj aparat na kody. Skrót sprzętowy
+   nie mieści się w jednym kodzie QR, więc okno pokazuje kolejne części jedna po drugiej. Kolejność nie ma znaczenia, a powtórzone
+   kody są ignorowane; pasek postępu pokazuje, ile części już jest.
+5. **Przypisz tag grupy, głównego użytkownika i grupy** (zobacz poniżej) i dotknij **Dodaj do kolejki**. Powtórz kroki od 3 do 5 dla każdego
+   kolejnego urządzenia: **kolejka** zbiera wszystkie zeskanowane urządzenia.
+6. **Uruchom kolejkę i poczekaj na zakończenie.** Wszystkie urządzenia z kolejki są importowane i rejestrowane jednocześnie.
+   Kolejka pokazuje stan każdego urządzenia (zobacz poniżej). Możesz pominąć oczekiwanie lub opuścić stronę.
+7. **Uruchom ponownie i kontynuuj z Autopilot.** Gdy kolejka pokaże **Gotowe** przy urządzeniu, uruchom to urządzenie ponownie
+   (`Restart-Computer` / `shutdown /r /t 0`) i kontynuuj wdrożenie Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Skaner ma te same dane wejściowe co w sekcji [Skanowanie kodu](#sec-6): aparat na żywo w systemach Android i iOS, zdjęcie w systemie
+Windows, **Importuj obraz** oraz tekst z klawiatury lub wklejony. Dodatkowo **Importuj plik CSV** odczytuje plik, który zapisuje
+`Get-WindowsAutopilotInfo -OutputFile` (z nagłówkiem lub bez, także kolumny **Group Tag** i **Assigned User**),
+można też wkleić tekst CSV.
+
+**Ustawienia nowego urządzenia**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Tag grupy**: lista rozwijana tagów używanych w Intune, dokładnie tak jak w [7.1](#sec-7-1). Tag grupy, który
+  pochodzi z kodów QR i jest nowy dla dzierżawy, **nie** jest wybierany automatycznie: dotknij **Sprawdź nowy tag grupy** i
+  potwierdź go.
+- **Główny użytkownik**: **Wybierz użytkownika** przeszukuje dzierżawę. Użytkownik z kodów QR jest wyszukiwany według jego UPN.
+- **Grupy**: **Dodaj grupę** wyszukuje grupy zabezpieczeń według nazwy. Urządzenie jest do nich dodawane po zarejestrowaniu.
+  Grupy z członkostwem dynamicznym i grupy Microsoft 365 nie są oferowane, ponieważ nie mogą bezpośrednio przyjmować urządzeń.
+- Planowana nazwa urządzenia z `-AssignedComputerName` jest wyświetlana i ustawiana po rejestracji.
+- Nazwy z kodów QR, które nie istnieją w dzierżawie, są wymieniane i możesz wybrać ponownie.
+
+Dotknij **Dodaj do kolejki**. Nic nie jest jeszcze wysyłane do Microsoft: urządzenie tylko czeka w kolejce. Komunikat potwierdza, że
+urządzenie zostało dodane, a karta **Rejestracja** pokazuje kolejkę z liczbą urządzeń w każdym stanie. Numer seryjny może znajdować się
+w kolejce tylko raz.
+
+**Kolejka rejestracji**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Zeskanuj dowolną liczbę urządzeń i dodaj je do kolejki. **Otwórz kolejkę** pokazuje wszystkie urządzenia; **Uruchom wszystkie (n)** uruchamia
+urządzenia, które czekają.
+
+- **Rozpocznij**: okno dialogowe prosi o potwierdzenie (zrzut ekranu 35). Dopiero wtedy skróty sprzętowe są importowane do Windows
+  Autopilot w dzierżawie. Urządzenia są przetwarzane **równolegle**, najwyżej dziesięć naraz; pozostałe czekają na wolne miejsce.
+- **Stan każdego urządzenia**: każde urządzenie pokazuje swój stan – *W kolejce*, *W toku* z bieżącym krokiem
+  („Krok 2 z 7: Importuj skrót sprzętowy” i pasek postępu), *Gotowe*, *Zarejestrowane*, *Wymaga uwagi*, *Niepowodzenie* lub
+  *Zatrzymane*. Dotknij urządzenia, aby zobaczyć jego tag grupy, użytkownika, grupy oraz wszystkie siedem kroków wraz z ich stanem i problemami.
+  Podsumowanie u góry zlicza urządzenia w poszczególnych stanach.
+- **Pomijanie oczekiwania**: **Czekaj na profil wdrażania** (przełącznik) decyduje, czy urządzenie czeka, aż zostanie przypisany profil
+  wdrażania. Po wyłączeniu urządzenie jest **Zarejestrowane**, gdy tylko zostanie zaimportowane, a Twoje wybory zostaną zastosowane.
+  **Nie czekaj dłużej** (dla jednego urządzenia) i **Nie czekaj dłużej (wszystkie urządzenia)** kończą oczekiwanie na obiekt
+  Entra lub na profil urządzeń, które właśnie czekają. Możesz też opuścić stronę kolejki i pracować dalej:
+  rejestracje trwają w tle, dopóki aplikacja pozostaje otwarta.
+- **Usuwanie**: ikona kosza (**Usuń z kolejki**) usuwa jedno urządzenie, **Usuń wszystkie** opróżnia kolejkę. Obie czynności wymagają potwierdzenia
+  (zrzut ekranu 38). Trwająca rejestracja jest zatrzymywana po bieżącym żądaniu; urządzenie, które zostało już zaimportowane, pozostaje
+  zarejestrowane w Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Kroki urządzenia to: sprawdzenie, czy numer seryjny nie jest jeszcze zarejestrowany, import skrótu sprzętowego, oczekiwanie na
+rejestrację w Autopilot, ustawienie tagu grupy i nazwy urządzenia, przypisanie użytkownika, dodanie urządzenia do grup i oczekiwanie na
+profil wdrażania. Pierwsze trzy kroki muszą się powieść; jeśli urządzenie zawiedzie na którymś z nich, jest oznaczane jako **Niepowodzenie**,
+a pozostałe urządzenia są przetwarzane dalej. Jeśli późniejszy krok zakończy się niepowodzeniem (na przykład grupa), problem jest pokazany
+przy tym kroku, a urządzenie otrzymuje stan **Wymaga uwagi**.
+
+Gdy wszystkie urządzenia są zakończone i każde jest **Gotowe** lub **Zarejestrowane**, kolejka pokazuje **Wszystkie urządzenia są gotowe**:
+uruchom ponownie nowe urządzenia i kontynuuj z Autopilot. W przeciwnym razie pokazuje **Rejestracja zakończona z problemami**; otwórz urządzenia,
+które wymagają uwagi, użyj **Otwórz stronę urządzenia**, aby poprawić resztę, a **Poczekaj ponownie na profil**, aby czekać ponownie
+(profil może potrwać dłużej w przypadku grup dynamicznych). Import i przypisania to powolne procesy w Microsoft; czas kilku minut jest
+normalny. Kolejka jest przechowywana tylko w pamięci: po zakończeniu sesji aplikacji jest znowu pusta, a skróty sprzętowe nigdy nie są
+zapisywane na dysku.
+
+Uprawnienia: import wymaga `DeviceManagementServiceConfig.ReadWrite.All`. Aby wyszukiwać grupy i dołączać do nich, logowanie w przeglądarce
+wymaga dodatkowo `Group.Read.All` i `GroupMember.ReadWrite.All`; są one żądane dopiero po włączeniu
+**Ustawienia → Dodaj nowe urządzenia do grup**, ponieważ wymagają zgody administratora (zobacz [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Tryb demo ma przycisk **Użyj przykładowego skrótu sprzętowego (demo)**, który dodaje do kolejki fikcyjne urządzenie (użytkownik Peter Parker,
+peter@contoso.com, tag grupy Bern_DE); naciśnij go kilka razy, aby dodać do kolejki kilka urządzeń.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Ostatnio zarejestrowane urządzenia
+
+Karta **Ostatnie** wyświetla urządzenia, które zarejestrowały się w Intune w danym okresie, od najnowszego. Pomaga sprawdzić, czy
+urządzenia z partii rzeczywiście dotarły, na przykład po ich ponownym uruchomieniu dla Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Wybierz **30 min**, **1 godz.**, **4 godz.**, **12 godz.** lub **24 godz.**, albo **Własny**, wpisz liczbę całkowitą godzin (od 1 do 720) i
+  dotknij **Pokaż**. **Odśwież** (okrągła strzałka) ładuje listę ponownie.
+- Każde urządzenie pokazuje nazwę, numer seryjny, użytkownika, producenta, model, wersję systemu operacyjnego, czas rejestracji
+  (na przykład „5 min temu”) oraz stan zgodności.
+- Dotknij urządzenia, aby otworzyć jego **Szczegóły urządzenia** (zrzut ekranu 41): numer seryjny, sprzęt, system operacyjny i czas rejestracji z Intune, a z Autopilota **Tag grupy** i przypisanego użytkownika (podstawowego użytkownika Intune, jeśli Autopilot go nie ma), a także **Grupy**, do których należy urządzenie. Urządzenie niezarejestrowane w Autopilocie jest tak oznaczone. Odczyt grup wymaga uprawnienia Graph `Group.Read.All` (zobacz **Ustawienia → Dodaj nowe urządzenia do grup**); bez niego strona pokazuje wskazówkę i pozostałe szczegóły.
 
 <a id="sec-6"></a>
 
@@ -386,7 +510,8 @@ ustawić język dla poszczególnych aplikacji w ustawieniach systemu.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Obrazy są przetwarzane na urządzeniu i nigdy nie są przesyłane. Bez reklam, bez analityki.
-- Dane urządzeń są wymieniane wyłącznie z Microsoft Graph w dzierżawie, do której się zalogowano.
+- Dane urządzeń są wymieniane wyłącznie z Microsoft Graph w dzierżawie, do której się zalogowano. Skrót sprzętowy nowego
+  urządzenia jest wysyłany do Microsoft Graph dopiero po uruchomieniu kolejki rejestracji.
 - Tokeny i dane urządzeń pozostają w pamięci i są usuwane po zakończeniu sesji aplikacji.
 - Tylko identyfikator dzierżawy, identyfikator aplikacji i język są przechowywane jawnym tekstem. Hasła i wpisy tajne klienta są zapisywane
   tylko po włączeniu opcji **Zapisz poświadczenia**, i to wyłącznie w systemowym magazynie kluczy.
@@ -425,6 +550,15 @@ ustawić język dla poszczególnych aplikacji w ustawieniach systemu.
 | HTTP 403 na karcie **Aplikacje**. | Konto lub rejestracja aplikacji nie ma uprawnienia `DeviceManagementApps.Read.All` albo roli Intune umożliwiającej odczyt aplikacji. |
 | Nie można załadować tagów grup (błąd z przyciskiem **Odśwież tagi grup**). | Sprawdź połączenie i uprawnienie Intune, a następnie dotknij **Odśwież tagi grup**. Wyczyszczenie tagu lub dodanie nowego nadal działa. |
 | Nie mogę już odblokować aplikacji. | Dotknij **Nie możesz odblokować? Zresetuj aplikację** na ekranie blokady (usuwa zapisane poświadczenia i identyfikatory). |
+| To nie są dane skrótu sprzętowego z Get-WindowsAutopilotInfo. / Skrót sprzętowy jest niekompletny… | Tekst nie jest częścią kodu QR ani plikiem CSV ze skryptu. Zeskanuj kody QR pokazywane przez `-QRCode` lub zaimportuj plik CSV z `-OutputFile`. |
+| Zeskanowane części do siebie nie pasują. | Kod został uszkodzony lub należy do innego urządzenia. Zeskanuj serię ponownie od początku. |
+| Urządzenie o numerze seryjnym … jest już zarejestrowane w Autopilot. | Urządzenie już istnieje. Otwórz je na liście urządzeń zamiast rejestrować ponownie. |
+| Urządzenie … już znajduje się w kolejce. | Każdy numer seryjny może znajdować się w kolejce tylko raz. Otwórz kolejkę, aby go zobaczyć, lub najpierw go usuń. |
+| Wpisz liczbę całkowitą godzin od 1 do 720. | Własny okres na karcie **Ostatnie** musi mieścić się w przedziale od 1 do 720 godzin. |
+| Microsoft odrzucił skrót sprzętowy… (kod …) | Microsoft odmówił importu, na przykład dlatego, że skrót należy do innej dzierżawy. Sprawdź kod w dokumentacji Microsoft. |
+| Trwało to zbyt długo. Import może jeszcze zakończyć się w tle… | Microsoft działa wolno. Sprawdź listę urządzeń po kilku minutach. |
+| Nie można dodać urządzenia do grupy… | Grupa jest dynamiczna, albo logowaniu brakuje `GroupMember.ReadWrite.All` (włącz **Dodaj nowe urządzenia do grup** w ustawieniach i zaloguj się ponownie), albo nie możesz zmieniać tej grupy. |
+| Obiekt urządzenia Entra jeszcze nie istnieje… | Rejestracja nie jest jeszcze zakończona. Dodaj grupy później na stronie urządzenia lub w Entra. |
 
 Jeśli problem nie ustąpi, zanotuj **Identyfikator żądania** wyświetlany przy błędach HTTP i przekaż go administratorowi.
 Konfiguracja rejestracji aplikacji jest opisana w [ENTRA_SETUP.md](ENTRA_SETUP.md).

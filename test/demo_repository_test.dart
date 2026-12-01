@@ -42,15 +42,19 @@ void main() {
     test('returns an empty page for unknown serials', () async {
       expect((await repo.devices(serial: 'nope')).devices, isEmpty);
     });
-    test('demo data only uses reserved .invalid domains', () async {
-      for (final d in (await repo.devices()).devices) {
-        expect(
-          d.userPrincipalName.isEmpty ||
-              d.userPrincipalName.endsWith('.invalid'),
-          isTrue,
-        );
-      }
-    });
+    test(
+      'demo data only uses reserved domains (.invalid, contoso.com)',
+      () async {
+        for (final d in (await repo.devices()).devices) {
+          expect(
+            d.userPrincipalName.isEmpty ||
+                d.userPrincipalName.endsWith('.invalid') ||
+                d.userPrincipalName.endsWith('@contoso.com'),
+            isTrue,
+          );
+        }
+      },
+    );
   });
 
   group('DemoRepository.device / contextFor', () {
@@ -76,10 +80,10 @@ void main() {
     });
     test('matches by name or UPN', () async {
       expect(
-        (await repo.users('alex')).single.upn,
+        (await repo.users('peter')).single.upn,
         DemoRepository.demoUser.upn,
       );
-      expect((await repo.users('EXAMPLE.inv')).single.name, 'Alex Demo');
+      expect((await repo.users('PETER@contoso')).single.name, 'Peter Parker');
     });
     test('returns an empty list when nothing matches', () async {
       expect(await repo.users('zz'), isEmpty);

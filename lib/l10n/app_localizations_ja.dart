@@ -1143,4 +1143,476 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'タグを作成';
+
+  @override
+  String get navEnroll => '登録';
+
+  @override
+  String get enrollTitle => '新しいデバイスを登録';
+
+  @override
+  String get enrollIntro =>
+      'Get-WindowsAutopilotInfo -Online と同様に、ハードウェア ハッシュを使って新品のデバイスを Windows Autopilot に登録し、すべての準備が整うまで待ちます。';
+
+  @override
+  String get enrollGuideTitle => '手順';
+
+  @override
+  String get enrollStep1Title => '新しいデバイスでコマンド ウィンドウを開く';
+
+  @override
+  String get enrollStep1Body =>
+      'Windows のセットアップ (OOBE) 中に Shift+F10 を押し、powershell と入力して Enter キーを押します。すでに動作しているデバイスでは、Windows PowerShell を管理者として開きます。';
+
+  @override
+  String get enrollStep2Title => 'スクリプトをインストールする';
+
+  @override
+  String get enrollStep2Body =>
+      '次のコマンドを実行します。ハードウェア ハッシュを QR コードとして表示できる、コミュニティ版の Get-WindowsAutopilotInfo がインストールされます。';
+
+  @override
+  String get enrollStep3Title => 'ハードウェア ハッシュを生成する';
+
+  @override
+  String get enrollStep3Body =>
+      '-QRCode を付けてスクリプトを実行します。ハードウェア ハッシュを読み取り、新しいデバイスの画面に一連の QR コードとして表示します。グループ タグ、プライマリ ユーザー、デバイス名、グループは省略可能なパラメーターで、アプリで選ぶこともできます。';
+
+  @override
+  String get enrollStep4Title => 'ハードウェア ハッシュをスキャンする';
+
+  @override
+  String get enrollStep4Body =>
+      '「ハードウェア ハッシュをスキャン」をタップし、カメラを QR コードに向けます。順序は問いません。Get-WindowsAutopilotInfo の CSV ファイルをインポートしたり、そのテキストを貼り付けたりすることもできます。';
+
+  @override
+  String get enrollStep5Title => 'グループ タグ、プライマリ ユーザー、グループを割り当てる';
+
+  @override
+  String get enrollStep5Body =>
+      'QR コードから読み取った内容を確認し、新しいデバイスのグループ タグ、プライマリ ユーザー、グループを選びます。その後、デバイスをキューに追加します。ほかのデバイスについても、手順 3 から 5 を繰り返します。';
+
+  @override
+  String get enrollStep6Title => 'キューを開始して完了まで待つ';
+
+  @override
+  String get enrollStep6Body =>
+      'キューを開始します。アプリがすべてのデバイスを同時にインポートし、登録されるまで待機して、選択内容を適用します。キューには各デバイスの状態が表示されます。待機をスキップしたり、このページを離れたりしても、アプリを開いたままにしておけば登録は続行されます。通常、数分かかります。';
+
+  @override
+  String get enrollStep7Title => '再起動して Autopilot を続行する';
+
+  @override
+  String get enrollStep7Body =>
+      'キューにデバイスの準備完了と表示されたら、そのデバイスを再起動して Autopilot のデプロイを続行します。';
+
+  @override
+  String get enrollCopy => 'コピー';
+
+  @override
+  String get enrollCopied => 'クリップボードにコピーしました。';
+
+  @override
+  String get enrollScanButton => 'ハッシュをスキャン';
+
+  @override
+  String get enrollDemoSample => 'サンプルのハードウェア ハッシュを使用 (デモ)';
+
+  @override
+  String get hashScanTitle => 'ハードウェア ハッシュをスキャン';
+
+  @override
+  String get hashScanNotice =>
+      'カメラを新しいデバイスの QR コードに向けてください。各コードはハードウェア ハッシュの一部です。順序は問わず、重複したコードは無視されます。';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return '$total 個中 $received 個目';
+  }
+
+  @override
+  String get hashWaitingFirst => '最初のコードを待っています …';
+
+  @override
+  String get hashImportCsv => 'CSV ファイルをインポート';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV またはテキスト ファイル';
+
+  @override
+  String get hashManualHint =>
+      'または、Get-WindowsAutopilotInfo の CSV テキスト、あるいはコードのテキストを貼り付けます。';
+
+  @override
+  String get hashManualLabel => 'ハードウェア ハッシュ データ';
+
+  @override
+  String get enrollNewDeviceTitle => '新しいデバイス';
+
+  @override
+  String get enrollSerialLabel => 'シリアル番号';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'ハードウェア ハッシュ: $length 文字';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'デバイスに設定する内容を選びます。すべて省略可能です。QR コードの値は入力済みです。';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return '計画されたデバイス名: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR コードのグループ タグ「$tag」は、このテナントではまだ使用されていません。';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => '新しいグループ タグを確認';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'このテナントに見つかりません。もう一度選んでください: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'プライマリ ユーザー';
+
+  @override
+  String get enrollUserNone => 'プライマリ ユーザーなし';
+
+  @override
+  String get enrollGroupsTitle => 'グループ';
+
+  @override
+  String get enrollGroupsHelp =>
+      'デバイスは、登録後にこれらのセキュリティ グループに追加されます。動的メンバーシップのグループは表示されません。';
+
+  @override
+  String get enrollNoGroups => 'グループが選択されていません';
+
+  @override
+  String get enrollAddGroup => 'グループを追加';
+
+  @override
+  String get enrollRemoveGroup => 'グループを削除';
+
+  @override
+  String get groupPickerTitle => 'テナント内のグループを検索';
+
+  @override
+  String get groupPickerLabel => 'グループ名 (先頭の文字)';
+
+  @override
+  String get groupPickerLimit => '最大 25 件まで表示します。必要に応じて検索を絞り込んでください。';
+
+  @override
+  String get enrollStart => 'キューに追加';
+
+  @override
+  String get enrollConfirmTitle => '登録を開始しますか?';
+
+  @override
+  String get enrollConfirmAction => '開始';
+
+  @override
+  String get enrollStepCheck => 'デバイスが未登録であることを確認';
+
+  @override
+  String get enrollStepImport => 'ハードウェア ハッシュをインポート';
+
+  @override
+  String get enrollStepRegister => 'Autopilot への登録を待機';
+
+  @override
+  String get enrollStepGroupTag => 'グループ タグと計画されたデバイス名を設定';
+
+  @override
+  String get enrollStepUser => 'プライマリ ユーザーを割り当て';
+
+  @override
+  String get enrollStepGroups => 'デバイスをグループに追加';
+
+  @override
+  String get enrollStepProfile => 'デプロイ プロファイルを待機';
+
+  @override
+  String get enrollStatusWaiting => '待機中';
+
+  @override
+  String get enrollStatusRunning => '実行中';
+
+  @override
+  String get enrollStatusDone => '完了';
+
+  @override
+  String get enrollStatusFailed => '失敗';
+
+  @override
+  String get enrollStatusSkipped => 'スキップ';
+
+  @override
+  String get enrollSkipWait => 'これ以上待たない';
+
+  @override
+  String get enrollIncompleteTitle => '登録は問題を残して終了しました';
+
+  @override
+  String get enrollIncompleteBody =>
+      '確認が必要なデバイスを開き、失敗と表示された手順を確認してください。デバイスはそれでも登録されている可能性があります。残りの作業はデバイス ページで完了できます。';
+
+  @override
+  String get enrollOpenDevice => 'デバイス ページを開く';
+
+  @override
+  String get enrollWaitAgain => 'プロファイルを再度待機';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'これは Get-WindowsAutopilotInfo のハードウェア ハッシュ データではありません。';
+
+  @override
+  String get msgHashSerialInvalid => 'ハードウェア ハッシュ データのシリアル番号がないか、無効です。';
+
+  @override
+  String get msgHashDataInvalid => 'ハードウェア ハッシュが不完全か、有効な Base64 データではありません。';
+
+  @override
+  String get msgHashPartInvalid => 'この QR コードは、ハードウェア ハッシュの有効な一部ではありません。';
+
+  @override
+  String get msgHashPartsMismatch => 'スキャンした部分が一致しません。最初からもう一度スキャンしてください。';
+
+  @override
+  String get msgNoGroupsFound => 'グループが見つかりません。';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'シリアル番号 $serial のデバイスは、すでに Autopilot に登録されています。';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft がハードウェア ハッシュを拒否しました: $error (コード $code)。';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      '時間がかかりすぎました。インポートはバックグラウンドで完了する可能性があります。後でデバイス一覧を確認してください。';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'デバイスをグループ「$group」に追加できませんでした。動的グループには直接メンバーを追加できません。';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Entra デバイス オブジェクトがまだ存在しないため、グループを割り当てられませんでした。  グループは後で追加してください。';
+
+  @override
+  String get groupAccessTitle => '新しいデバイスをグループに追加';
+
+  @override
+  String get groupAccessBody =>
+      'ブラウザー サインインでは、アクセス許可 Group.Read.All と GroupMember.ReadWrite.All も要求されます。これらには管理者の同意が必要で、同意がないとサインインはブロックされます。その他のサインイン方法は、アプリの登録のアクセス許可を使用します。';
+
+  @override
+  String get navRecent => '最近';
+
+  @override
+  String get enrollQueueTitle => '登録キュー';
+
+  @override
+  String get enrollQueueIntro =>
+      '複数のデバイスをスキャンしてキューに追加し、まとめて開始します。デバイスは並列で登録され、各デバイスの状態をここで確認できます。';
+
+  @override
+  String get enrollQueueEmpty => 'キューは空です。デバイスをスキャンして、キューに追加してください。';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial をキューに追加しました。';
+  }
+
+  @override
+  String get enrollQueueOpen => 'キューを開く';
+
+  @override
+  String get enrollQueueStartAll => 'すべて開始';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return '開始するデバイス: $count 台。\n\nハードウェア ハッシュがこのテナントの Windows Autopilot にインポートされ、デバイスは並列で登録されます (同時に最大 $parallel 台)。登録が完了するまで、アプリを開いたままにしてください。';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'デプロイ プロファイルを待機';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'オフにすると、デバイスは登録されて選択内容が適用された時点で完了し、デプロイ プロファイルを待機しません。この後に開始する登録に適用されます。';
+
+  @override
+  String get enrollSkipWaitAll => 'これ以上待たない (すべてのデバイス)';
+
+  @override
+  String get enrollQueueRemove => 'キューから削除';
+
+  @override
+  String get enrollQueueRemoveTitle => 'このデバイスをキューから削除しますか?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial をキューから削除します。実行中の登録は停止されます。すでにインポートされたデバイスは、Autopilot に登録されたままになります。';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => '削除';
+
+  @override
+  String get enrollQueueClear => 'すべて削除';
+
+  @override
+  String get enrollQueueClearTitle => 'すべてのデバイスをキューから削除しますか?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'キュー内のデバイス: $count 台。実行中の登録は停止されます。すでにインポートされたデバイスは、Autopilot に登録されたままになります。';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'すべてのデバイスの準備が完了しました';
+
+  @override
+  String get enrollQueueReadyBody =>
+      '新しいデバイスを今すぐ再起動し (PowerShell では: Restart-Computer、コマンド ウィンドウでは: shutdown /r /t 0)、Autopilot のデプロイを続行してください。';
+
+  @override
+  String get enrollBackgroundNote =>
+      'このページは離れても構いません。アプリを開いたままにしておけば、登録は続行されます。';
+
+  @override
+  String get enrollStateQueued => 'キュー内';
+
+  @override
+  String get enrollStateRunning => '実行中';
+
+  @override
+  String get enrollStateReady => '準備完了';
+
+  @override
+  String get enrollStateRegistered => '登録済み';
+
+  @override
+  String get enrollStateAttention => '要確認';
+
+  @override
+  String get enrollStateFailed => '失敗';
+
+  @override
+  String get enrollStateStopped => '停止';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return '手順 $step/$total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'デバイスを再起動して (PowerShell: Restart-Computer)、Autopilot を続行してください。';
+
+  @override
+  String get enrollHintRegistered => '登録と構成が完了しました。デプロイ プロファイルは待機していません。';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'デバイス $serial はすでにキューにあります。';
+  }
+
+  @override
+  String get msgRecentHoursInvalid => '1 から 720 までの整数で時間数を入力してください。';
+
+  @override
+  String get recentTitle => '最近登録されたデバイス';
+
+  @override
+  String get recentIntro => '選択した期間に Intune に登録されたデバイスを、新しい順に表示します。';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours 時間';
+  }
+
+  @override
+  String get recentCustom => 'カスタム';
+
+  @override
+  String get recentCustomLabel => '時間 (1～720)';
+
+  @override
+  String get recentCustomApply => '表示';
+
+  @override
+  String get recentRefresh => '更新';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return '過去 $period に登録: $count 台';
+  }
+
+  @override
+  String get recentEmpty => 'この期間に登録されたデバイスはありません。';
+
+  @override
+  String recentTruncated(Object count) {
+    return '読み取ったデバイスは $count 台のみです。すべてのデバイスを表示するには、期間を短くしてください。';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes 分前';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours 時間前';
+  }
+
+  @override
+  String get recentComplianceOk => '準拠';
+
+  @override
+  String get recentComplianceNot => '非準拠';
+
+  @override
+  String get recentComplianceUnknown => 'コンプライアンス不明';
+
+  @override
+  String get recentDetailsTitle => 'デバイスの詳細';
+
+  @override
+  String get recentHardwareLabel => 'ハードウェア';
+
+  @override
+  String get recentSystemLabel => 'オペレーティング システム';
+
+  @override
+  String get recentEnrolledLabel => '登録済み';
+
+  @override
+  String get recentNoAutopilot =>
+      'このデバイスは Windows Autopilot に登録されていないため、Autopilot からのグループ タグと割り当て済みユーザーはありません。';
+
+  @override
+  String get recentGroupsFailed =>
+      'グループを読み取れませんでした。アクセス許可 Group.Read.All が不足している可能性があります (「設定 → 新しいデバイスをグループに追加」を参照)。';
 }

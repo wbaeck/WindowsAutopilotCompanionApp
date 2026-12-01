@@ -270,6 +270,18 @@ class AuthService implements TokenProvider {
     'Device.Read.All',
   ];
 
+  /// Extra delegated scopes of the browser sign-in for adding new devices to
+  /// groups (search groups, add members). They need admin consent.
+  static const groupScopes = ['Group.Read.All', 'GroupMember.ReadWrite.All'];
+
+  /// Whether the browser sign-in also asks for [groupScopes]. Set from the
+  /// settings before every sign-in; the other sign-in methods use whatever
+  /// the app registration or the built-in client has been granted.
+  bool requestGroupAccess = false;
+
+  String get _scopeString =>
+      [...scopes, if (requestGroupAccess) ...groupScopes].join(' ');
+
   /// Scope of the app-only (client credentials) token: all application
   /// permissions that were granted to the enterprise app.
   static const applicationScope = 'https://graph.microsoft.com/.default';
@@ -327,7 +339,7 @@ class AuthService implements TokenProvider {
     clear();
     final generation = _generation;
     final scope = switch (method) {
-      AuthMethod.interactive => scopes.join(' '),
+      AuthMethod.interactive => _scopeString,
       AuthMethod.deviceCode || AuthMethod.password => delegatedDefaultScope,
       AuthMethod.enterpriseApp => applicationScope,
     };
@@ -476,7 +488,7 @@ class AuthService implements TokenProvider {
           'response_type': 'code',
           'redirect_uri': redirect,
           'response_mode': 'query',
-          'scope': scopes.join(' '),
+          'scope': _scopeString,
           'state': state,
           'code_challenge': pkceChallenge(verifier),
           'code_challenge_method': 'S256',
@@ -564,7 +576,7 @@ class AuthService implements TokenProvider {
           ),
           body: {
             'client_id': config.clientId,
-            'scope': scope ?? scopes.join(' '),
+            'scope': scope ?? _scopeString,
             ...values,
           },
         )

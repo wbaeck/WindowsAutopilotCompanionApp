@@ -10,6 +10,7 @@ Original en inglés: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versión inicial: métodos de inicio de sesión, permisos, credenciales guardadas. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bloqueo de la aplicación, permiso de búsqueda de aplicaciones de Intune, nota sobre el permiso de la etiqueta de grupo. Traducida a 30 idiomas (`translations/`). |
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducción de la guía en inglés, versión 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizada para la versión 1.2.0 de la guía en inglés (inscripción de dispositivos nuevos, permisos de grupo). |
 
 La aplicación puede conectarse a un inquilino de cuatro maneras. Elija el método en **Configuración → Método de autenticación**.
 Los métodos de navegador y de aplicación empresarial utilizan su propio registro de aplicación; los métodos de código y de contraseña utilizan el
@@ -40,7 +41,14 @@ cliente público integrado y no necesitan ningún ID.
   `DeviceManagementApps.Read.All` (solo para la búsqueda de **Aplicaciones**), `Device.Read.All`. Conceda el consentimiento del administrador.
 - El usuario que ha iniciado sesión necesita un rol de Intune que pueda administrar dispositivos Windows Autopilot. El mismo rol y el
   mismo permiso (`DeviceManagementServiceConfig.ReadWrite.All`) se utilizan para leer las etiquetas de grupo que la
-  página del dispositivo ofrece en su lista desplegable **Etiqueta de grupo** (las etiquetas de todos los dispositivos Autopilot del inquilino).
+  página del dispositivo ofrece en su lista desplegable **Etiqueta de grupo** (las etiquetas de todos los dispositivos Autopilot del inquilino) y para
+  **inscribir dispositivos nuevos** (importación del hash de hardware con la importación de dispositivos de Autopilot).
+- Para añadir dispositivos nuevos a grupos en la pestaña **Inscribir** (buscar grupos, añadir miembros), el inicio de sesión necesita además los
+  permisos delegados `Group.Read.All` y `GroupMember.ReadWrite.All`. Añádalos al registro de aplicación, conceda el consentimiento
+  del administrador y active **Configuración → Añadir dispositivos nuevos a grupos**. El interruptor está desactivado de forma predeterminada porque la falta de
+  consentimiento bloquea el inicio de sesión en el navegador. El usuario que ha iniciado sesión debe poder modificar la pertenencia a los grupos
+  (por ejemplo, propietario del grupo o un rol como *Administrador de grupos*). Los grupos con pertenencia dinámica no pueden recibir dispositivos
+  directamente y no se ofrecen.
 
 <a id="device-code"></a>
 ## Inicio de sesión de usuario con código (MFA)
@@ -82,7 +90,8 @@ Companion original:
 - La aplicación inicia sesión con el cliente público *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) y solicita los permisos que tienen consentimiento para él
   (`https://graph.microsoft.com/.default`). Para usar otro cliente público, compile con
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. La inscripción de dispositivos nuevos en grupos solo funciona si los permisos de grupo
+  anteriores tienen consentimiento para ese cliente.
 - El inquilino debe permitir esa aplicación (consentimiento del usuario o del administrador para la aplicación empresarial Intune PowerShell) y
   el usuario necesita un rol de Intune que pueda administrar dispositivos Windows Autopilot.
 - La cuenta no debe requerir MFA, una clave de acceso (passkey) ni una directiva de Conditional Access que bloquee este flujo.
@@ -99,7 +108,8 @@ La aplicación actúa como el propio registro de aplicación, sin un usuario que
   Establezca una caducidad corta y rótelo con regularidad.
 - **Permisos de API → Microsoft Graph → Aplicación**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (solo para la búsqueda de **Aplicaciones**),
-  `Device.Read.All`, `User.Read.All`. Conceda el consentimiento del administrador.
+  `Device.Read.All`, `User.Read.All` y, para añadir dispositivos nuevos a grupos, `Group.Read.All` y
+  `GroupMember.ReadWrite.All`. Conceda el consentimiento del administrador.
 - Utilice un registro dedicado con los privilegios mínimos. El secreto concede acceso a todo el inquilino a
   cualquiera que lo posea.
 - La aplicación solicita el ámbito `https://graph.microsoft.com/.default`, por lo que se aplican exactamente los permisos de
@@ -149,3 +159,4 @@ Para dispositivos compartidos o móviles, active **Configuración → Protecció
 | El secreto de cliente no es válido / ha caducado | AADSTS7000215 / 7000222: introduzca el valor del secreto o cree uno nuevo |
 | ID de aplicación no encontrado en este inquilino | AADSTS700016: compruebe el ID de cliente y el inquilino |
 | Habilite "Permitir flujos de cliente público" | AADSTS7000218: el cliente público del inquilino no permite nombre de usuario y contraseña |
+| No se pudo agregar el dispositivo al grupo | El grupo es dinámico, o `GroupMember.ReadWrite.All` no está concedido / no se solicita (interruptor de la configuración), o el usuario no puede modificar el grupo |

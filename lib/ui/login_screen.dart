@@ -219,6 +219,7 @@ class _LoginScreenState extends State<LoginScreen> {
     void Function()? closeDialog;
     Future<void> run(AuthMethod used, {bool mfaNote = false}) async {
       try {
+        widget.auth.requestGroupAccess = await _settings.loadGroupAccess();
         await widget.auth.signIn(
           config,
           method: used,

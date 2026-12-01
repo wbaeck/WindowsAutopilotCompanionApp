@@ -2188,6 +2188,822 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create tag'**
   String get groupTagConfirmAction;
+
+  /// No description provided for @navEnroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll'**
+  String get navEnroll;
+
+  /// No description provided for @enrollTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll new devices'**
+  String get enrollTitle;
+
+  /// No description provided for @enrollIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a brand-new device in Windows Autopilot with its hardware hash, like Get-WindowsAutopilotInfo -Online, and wait until everything is ready.'**
+  String get enrollIntro;
+
+  /// No description provided for @enrollGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get enrollGuideTitle;
+
+  /// No description provided for @enrollStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a command window on the new device'**
+  String get enrollStep1Title;
+
+  /// No description provided for @enrollStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'During the Windows setup (OOBE) press Shift+F10, then type powershell and press Enter. On a device that is already running, open Windows PowerShell as administrator.'**
+  String get enrollStep1Body;
+
+  /// No description provided for @enrollStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the script'**
+  String get enrollStep2Title;
+
+  /// No description provided for @enrollStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Run this command. It installs the community version of Get-WindowsAutopilotInfo, which can show the hardware hash as QR codes.'**
+  String get enrollStep2Body;
+
+  /// No description provided for @enrollStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate the hardware hash'**
+  String get enrollStep3Title;
+
+  /// No description provided for @enrollStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the script with -QRCode. It reads the hardware hash and shows it as a series of QR codes on the screen of the new device. Group tag, primary user, device name and groups are optional parameters; you can also choose them in the app.'**
+  String get enrollStep3Body;
+
+  /// No description provided for @enrollStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the hardware hash'**
+  String get enrollStep4Title;
+
+  /// No description provided for @enrollStep4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Scan hardware hash” and point the camera at the QR codes. The order does not matter. You can also import the CSV file of Get-WindowsAutopilotInfo or paste its text.'**
+  String get enrollStep4Body;
+
+  /// No description provided for @enrollStep5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign group tag, primary user and groups'**
+  String get enrollStep5Title;
+
+  /// No description provided for @enrollStep5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what the QR codes brought along and choose the group tag, the primary user and the groups of the new device. Then add the device to the queue. Repeat steps 3 to 5 for every further device.'**
+  String get enrollStep5Body;
+
+  /// No description provided for @enrollStep6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the queue and wait until it is done'**
+  String get enrollStep6Title;
+
+  /// No description provided for @enrollStep6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the queue. The app imports all devices at the same time, waits until they are registered and applies your choices. The queue shows the status of every device. You can skip the waiting or leave the page; the enrollments go on while the app stays open. This usually takes a few minutes.'**
+  String get enrollStep6Body;
+
+  /// No description provided for @enrollStep7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart and continue with Autopilot'**
+  String get enrollStep7Title;
+
+  /// No description provided for @enrollStep7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When the queue says a device is ready, restart that device and continue with the Autopilot deployment.'**
+  String get enrollStep7Body;
+
+  /// No description provided for @enrollCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get enrollCopy;
+
+  /// No description provided for @enrollCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to the clipboard.'**
+  String get enrollCopied;
+
+  /// No description provided for @enrollScanButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan hardware hash'**
+  String get enrollScanButton;
+
+  /// No description provided for @enrollDemoSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a sample hardware hash (demo)'**
+  String get enrollDemoSample;
+
+  /// No description provided for @hashScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan hardware hash'**
+  String get hashScanTitle;
+
+  /// No description provided for @hashScanNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the QR codes on the new device. Every code is one part of the hardware hash. The order does not matter and repeated codes are ignored.'**
+  String get hashScanNotice;
+
+  /// No description provided for @hashProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {received} of {total}'**
+  String hashProgress(Object received, Object total);
+
+  /// No description provided for @hashWaitingFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the first code …'**
+  String get hashWaitingFirst;
+
+  /// No description provided for @hashImportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV file'**
+  String get hashImportCsv;
+
+  /// No description provided for @hashCsvTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV or text file'**
+  String get hashCsvTypeLabel;
+
+  /// No description provided for @hashManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste the CSV text of Get-WindowsAutopilotInfo, or the text of a code.'**
+  String get hashManualHint;
+
+  /// No description provided for @hashManualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware hash data'**
+  String get hashManualLabel;
+
+  /// No description provided for @enrollNewDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New device'**
+  String get enrollNewDeviceTitle;
+
+  /// No description provided for @enrollSerialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get enrollSerialLabel;
+
+  /// No description provided for @enrollHashLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware hash: {length} characters'**
+  String enrollHashLength(Object length);
+
+  /// No description provided for @enrollSettingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the device gets. All of this is optional. Values from the QR codes are already filled in.'**
+  String get enrollSettingsIntro;
+
+  /// No description provided for @enrollPlannedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned device name: {name}'**
+  String enrollPlannedName(Object name);
+
+  /// No description provided for @enrollTagFromCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The group tag “{tag}” from the QR codes is not used in this tenant yet.'**
+  String enrollTagFromCode(Object tag);
+
+  /// No description provided for @enrollTagFromCodeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review new group tag'**
+  String get enrollTagFromCodeAction;
+
+  /// No description provided for @enrollPrefillMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found in this tenant, please choose again: {items}'**
+  String enrollPrefillMissing(Object items);
+
+  /// No description provided for @enrollUserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary user'**
+  String get enrollUserTitle;
+
+  /// No description provided for @enrollUserNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No primary user'**
+  String get enrollUserNone;
+
+  /// No description provided for @enrollGroupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get enrollGroupsTitle;
+
+  /// No description provided for @enrollGroupsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The device is added to these security groups once it is registered. Groups with dynamic membership are not offered.'**
+  String get enrollGroupsHelp;
+
+  /// No description provided for @enrollNoGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups selected'**
+  String get enrollNoGroups;
+
+  /// No description provided for @enrollAddGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group'**
+  String get enrollAddGroup;
+
+  /// No description provided for @enrollRemoveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove group'**
+  String get enrollRemoveGroup;
+
+  /// No description provided for @groupPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search groups in tenant'**
+  String get groupPickerTitle;
+
+  /// No description provided for @groupPickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name (prefix)'**
+  String get groupPickerLabel;
+
+  /// No description provided for @groupPickerLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 25 results. Refine the search if needed.'**
+  String get groupPickerLimit;
+
+  /// No description provided for @enrollStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to queue'**
+  String get enrollStart;
+
+  /// No description provided for @enrollConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the enrollment?'**
+  String get enrollConfirmTitle;
+
+  /// No description provided for @enrollConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get enrollConfirmAction;
+
+  /// No description provided for @enrollStepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the device is not registered yet'**
+  String get enrollStepCheck;
+
+  /// No description provided for @enrollStepImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the hardware hash'**
+  String get enrollStepImport;
+
+  /// No description provided for @enrollStepRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the Autopilot registration'**
+  String get enrollStepRegister;
+
+  /// No description provided for @enrollStepGroupTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Set group tag and planned device name'**
+  String get enrollStepGroupTag;
+
+  /// No description provided for @enrollStepUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign the primary user'**
+  String get enrollStepUser;
+
+  /// No description provided for @enrollStepGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the device to groups'**
+  String get enrollStepGroups;
+
+  /// No description provided for @enrollStepProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the deployment profile'**
+  String get enrollStepProfile;
+
+  /// No description provided for @enrollStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get enrollStatusWaiting;
+
+  /// No description provided for @enrollStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get enrollStatusRunning;
+
+  /// No description provided for @enrollStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get enrollStatusDone;
+
+  /// No description provided for @enrollStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get enrollStatusFailed;
+
+  /// No description provided for @enrollStatusSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get enrollStatusSkipped;
+
+  /// No description provided for @enrollSkipWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t wait any longer'**
+  String get enrollSkipWait;
+
+  /// No description provided for @enrollIncompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment finished with problems'**
+  String get enrollIncompleteTitle;
+
+  /// No description provided for @enrollIncompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the devices that need attention and check the steps marked as failed. A device may be registered anyway; you can finish the rest on its device page.'**
+  String get enrollIncompleteBody;
+
+  /// No description provided for @enrollOpenDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open device page'**
+  String get enrollOpenDevice;
+
+  /// No description provided for @enrollWaitAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the profile again'**
+  String get enrollWaitAgain;
+
+  /// No description provided for @msgHashFormatInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not hardware hash data from Get-WindowsAutopilotInfo.'**
+  String get msgHashFormatInvalid;
+
+  /// No description provided for @msgHashSerialInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The serial number in the hardware hash data is missing or invalid.'**
+  String get msgHashSerialInvalid;
+
+  /// No description provided for @msgHashDataInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The hardware hash is incomplete or not valid Base64 data.'**
+  String get msgHashDataInvalid;
+
+  /// No description provided for @msgHashPartInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code is not a valid part of a hardware hash.'**
+  String get msgHashPartInvalid;
+
+  /// No description provided for @msgHashPartsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanned parts do not fit together. Scan the series again from the start.'**
+  String get msgHashPartsMismatch;
+
+  /// No description provided for @msgNoGroupsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups found.'**
+  String get msgNoGroupsFound;
+
+  /// No description provided for @msgEnrollAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'A device with serial number {serial} is already registered in Autopilot.'**
+  String msgEnrollAlreadyRegistered(Object serial);
+
+  /// No description provided for @msgEnrollImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Microsoft rejected the hardware hash: {error} (code {code}).'**
+  String msgEnrollImportFailed(Object error, Object code);
+
+  /// No description provided for @msgEnrollTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This took too long. The import may still finish in the background; check the device list later.'**
+  String get msgEnrollTimeout;
+
+  /// No description provided for @msgEnrollGroupAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The device could not be added to the group “{group}”. Dynamic groups cannot take members directly.'**
+  String msgEnrollGroupAddFailed(Object group);
+
+  /// No description provided for @msgEnrollEntraObjectMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The Entra device object does not exist yet, so no group could be assigned. Add the groups later.'**
+  String get msgEnrollEntraObjectMissing;
+
+  /// No description provided for @groupAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new devices to groups'**
+  String get groupAccessTitle;
+
+  /// No description provided for @groupAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser sign-in also asks for the permissions Group.Read.All and GroupMember.ReadWrite.All. They need admin consent; without it the sign-in is blocked. The other sign-in methods use the permissions of the app registration.'**
+  String get groupAccessBody;
+
+  /// No description provided for @navRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get navRecent;
+
+  /// No description provided for @enrollQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment queue'**
+  String get enrollQueueTitle;
+
+  /// No description provided for @enrollQueueIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan several devices and add them to the queue, then start them all at once. The devices are enrolled in parallel and you see the status of every device here.'**
+  String get enrollQueueIntro;
+
+  /// No description provided for @enrollQueueEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The queue is empty. Scan a device and add it to the queue.'**
+  String get enrollQueueEmpty;
+
+  /// No description provided for @enrollQueueAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{serial} was added to the queue.'**
+  String enrollQueueAdded(Object serial);
+
+  /// No description provided for @enrollQueueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open queue'**
+  String get enrollQueueOpen;
+
+  /// No description provided for @enrollQueueStartAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Start all'**
+  String get enrollQueueStartAll;
+
+  /// No description provided for @enrollQueueStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices to start: {count}.\n\nThe hardware hashes are imported into Windows Autopilot of this tenant and the devices are enrolled in parallel (at most {parallel} at the same time). The app has to stay open until the enrollments are done.'**
+  String enrollQueueStartBody(Object count, Object parallel);
+
+  /// No description provided for @enrollWaitProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the deployment profile'**
+  String get enrollWaitProfileTitle;
+
+  /// No description provided for @enrollWaitProfileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When switched off, a device is finished as soon as it is registered and your choices are applied, without waiting for the deployment profile. Applies to enrollments that start afterwards.'**
+  String get enrollWaitProfileHelp;
+
+  /// No description provided for @enrollSkipWaitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t wait any longer (all devices)'**
+  String get enrollSkipWaitAll;
+
+  /// No description provided for @enrollQueueRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from queue'**
+  String get enrollQueueRemove;
+
+  /// No description provided for @enrollQueueRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this device from the queue?'**
+  String get enrollQueueRemoveTitle;
+
+  /// No description provided for @enrollQueueRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{serial} is removed from the queue. A running enrollment is stopped. A device that was already imported stays registered in Autopilot.'**
+  String enrollQueueRemoveBody(Object serial);
+
+  /// No description provided for @enrollQueueRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get enrollQueueRemoveAction;
+
+  /// No description provided for @enrollQueueClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get enrollQueueClear;
+
+  /// No description provided for @enrollQueueClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all devices from the queue?'**
+  String get enrollQueueClearTitle;
+
+  /// No description provided for @enrollQueueClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices in the queue: {count}. Running enrollments are stopped. Devices that were already imported stay registered in Autopilot.'**
+  String enrollQueueClearBody(Object count);
+
+  /// No description provided for @enrollQueueReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices are ready'**
+  String get enrollQueueReadyTitle;
+
+  /// No description provided for @enrollQueueReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the new devices now (in PowerShell: Restart-Computer, in the command window: shutdown /r /t 0) and continue with the Autopilot deployment.'**
+  String get enrollQueueReadyBody;
+
+  /// No description provided for @enrollBackgroundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this page. The enrollments go on while the app stays open.'**
+  String get enrollBackgroundNote;
+
+  /// No description provided for @enrollStateQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'In the queue'**
+  String get enrollStateQueued;
+
+  /// No description provided for @enrollStateRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get enrollStateRunning;
+
+  /// No description provided for @enrollStateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get enrollStateReady;
+
+  /// No description provided for @enrollStateRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get enrollStateRegistered;
+
+  /// No description provided for @enrollStateAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get enrollStateAttention;
+
+  /// No description provided for @enrollStateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get enrollStateFailed;
+
+  /// No description provided for @enrollStateStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get enrollStateStopped;
+
+  /// No description provided for @enrollStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}: {name}'**
+  String enrollStepOf(Object step, Object total, Object name);
+
+  /// No description provided for @enrollHintReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the device (PowerShell: Restart-Computer) and continue with Autopilot.'**
+  String get enrollHintReady;
+
+  /// No description provided for @enrollHintRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered and configured. The deployment profile was not awaited.'**
+  String get enrollHintRegistered;
+
+  /// No description provided for @msgEnrollQueueDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'The device {serial} is already in the queue.'**
+  String msgEnrollQueueDuplicate(Object serial);
+
+  /// No description provided for @msgRecentHoursInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of hours from 1 to 720.'**
+  String get msgRecentHoursInvalid;
+
+  /// No description provided for @recentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently enrolled devices'**
+  String get recentTitle;
+
+  /// No description provided for @recentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices that enrolled in Intune in the chosen period, newest first.'**
+  String get recentIntro;
+
+  /// No description provided for @recentPeriodMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String recentPeriodMinutes(Object minutes);
+
+  /// No description provided for @recentPeriodHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String recentPeriodHours(Object hours);
+
+  /// No description provided for @recentCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get recentCustom;
+
+  /// No description provided for @recentCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours (1–720)'**
+  String get recentCustomLabel;
+
+  /// No description provided for @recentCustomApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get recentCustomApply;
+
+  /// No description provided for @recentRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get recentRefresh;
+
+  /// No description provided for @recentSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled in the last {period}: {count}'**
+  String recentSummary(Object period, Object count);
+
+  /// No description provided for @recentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No device enrolled in this period.'**
+  String get recentEmpty;
+
+  /// No description provided for @recentTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count} devices were read. Choose a shorter period to see all devices.'**
+  String recentTruncated(Object count);
+
+  /// No description provided for @recentAgoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String recentAgoMinutes(Object minutes);
+
+  /// No description provided for @recentAgoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String recentAgoHours(Object hours);
+
+  /// No description provided for @recentComplianceOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliant'**
+  String get recentComplianceOk;
+
+  /// No description provided for @recentComplianceNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not compliant'**
+  String get recentComplianceNot;
+
+  /// No description provided for @recentComplianceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliance unknown'**
+  String get recentComplianceUnknown;
+
+  /// No description provided for @recentDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device details'**
+  String get recentDetailsTitle;
+
+  /// No description provided for @recentHardwareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get recentHardwareLabel;
+
+  /// No description provided for @recentSystemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating system'**
+  String get recentSystemLabel;
+
+  /// No description provided for @recentEnrolledLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get recentEnrolledLabel;
+
+  /// No description provided for @recentNoAutopilot.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is not registered in Windows Autopilot, so it has no group tag and no assigned user from Autopilot.'**
+  String get recentNoAutopilot;
+
+  /// No description provided for @recentGroupsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups could not be read. The permission Group.Read.All is probably missing (see Settings → Add new devices to groups).'**
+  String get recentGroupsFailed;
 }
 
 class _AppLocalizationsDelegate

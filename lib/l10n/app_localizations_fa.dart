@@ -1183,4 +1183,485 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'ایجاد تگ';
+
+  @override
+  String get navEnroll => 'ثبت';
+
+  @override
+  String get enrollTitle => 'ثبت دستگاه‌های جدید';
+
+  @override
+  String get enrollIntro =>
+      'یک دستگاه کاملاً جدید را با هش سخت‌افزار در Windows Autopilot ثبت کنید، مانند Get-WindowsAutopilotInfo -Online، و منتظر بمانید تا همه‌چیز آماده شود.';
+
+  @override
+  String get enrollGuideTitle => 'گام‌به‌گام';
+
+  @override
+  String get enrollStep1Title => 'باز کردن پنجره فرمان در دستگاه جدید';
+
+  @override
+  String get enrollStep1Body =>
+      'هنگام راه‌اندازی Windows (OOBE) کلیدهای Shift+F10 را بزنید، سپس powershell را تایپ کنید و Enter را بزنید. در دستگاهی که از قبل در حال اجراست، Windows PowerShell را با دسترسی مدیر باز کنید.';
+
+  @override
+  String get enrollStep2Title => 'نصب اسکریپت';
+
+  @override
+  String get enrollStep2Body =>
+      'این دستور را اجرا کنید. نسخه جامعه Get-WindowsAutopilotInfo را نصب می‌کند که می‌تواند هش سخت‌افزار را به‌صورت کد QR نمایش دهد.';
+
+  @override
+  String get enrollStep3Title => 'ساخت هش سخت‌افزار';
+
+  @override
+  String get enrollStep3Body =>
+      'اسکریپت را با -QRCode اجرا کنید. هش سخت‌افزار را می‌خواند و آن را به‌صورت یک سری کد QR روی صفحه دستگاه جدید نشان می‌دهد. Group Tag، کاربر اصلی، نام دستگاه و گروه‌ها پارامترهای اختیاری‌اند؛ می‌توانید آن‌ها را در برنامه هم انتخاب کنید.';
+
+  @override
+  String get enrollStep4Title => 'اسکن هش سخت‌افزار';
+
+  @override
+  String get enrollStep4Body =>
+      'روی «اسکن هش سخت‌افزار» بزنید و دوربین را به سمت کدهای QR بگیرید. ترتیب مهم نیست. می‌توانید فایل CSV مربوط به Get-WindowsAutopilotInfo را هم وارد کنید یا متن آن را جای‌گذاری کنید.';
+
+  @override
+  String get enrollStep5Title => 'تخصیص Group Tag، کاربر اصلی و گروه‌ها';
+
+  @override
+  String get enrollStep5Body =>
+      'آنچه کدهای QR همراه آورده‌اند را بررسی کنید و Group Tag، کاربر اصلی و گروه‌های دستگاه جدید را انتخاب کنید. سپس دستگاه را به صف اضافه کنید. مراحل ۳ تا ۵ را برای هر دستگاه دیگر تکرار کنید.';
+
+  @override
+  String get enrollStep6Title => 'شروع صف و صبر تا پایان آن';
+
+  @override
+  String get enrollStep6Body =>
+      'صف را شروع کنید. برنامه همه دستگاه‌ها را هم‌زمان وارد می‌کند، منتظر ثبت آن‌ها می‌ماند و انتخاب‌های شما را اعمال می‌کند. صف وضعیت هر دستگاه را نشان می‌دهد. می‌توانید انتظار را رد کنید یا صفحه را ترک کنید؛ تا زمانی که برنامه باز بماند، ثبت‌ها ادامه می‌یابند. معمولاً چند دقیقه طول می‌کشد.';
+
+  @override
+  String get enrollStep7Title => 'راه‌اندازی مجدد و ادامه با Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'وقتی صف نشان داد دستگاهی آماده است، آن دستگاه را راه‌اندازی مجدد کنید و با استقرار Autopilot ادامه دهید.';
+
+  @override
+  String get enrollCopy => 'کپی';
+
+  @override
+  String get enrollCopied => 'در کلیپ‌بورد کپی شد.';
+
+  @override
+  String get enrollScanButton => 'اسکن هش سخت‌افزار';
+
+  @override
+  String get enrollDemoSample => 'استفاده از هش سخت‌افزار نمونه (آزمایشی)';
+
+  @override
+  String get hashScanTitle => 'اسکن هش سخت‌افزار';
+
+  @override
+  String get hashScanNotice =>
+      'دوربین را به سمت کدهای QR روی دستگاه جدید بگیرید. هر کد یک بخش از هش سخت‌افزار است. ترتیب مهم نیست و کدهای تکراری نادیده گرفته می‌شوند.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'بخش $received از $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'در انتظار اولین کد …';
+
+  @override
+  String get hashImportCsv => 'وارد کردن فایل CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'فایل CSV یا متنی';
+
+  @override
+  String get hashManualHint =>
+      'یا متن CSV مربوط به Get-WindowsAutopilotInfo یا متن یک کد را جای‌گذاری کنید.';
+
+  @override
+  String get hashManualLabel => 'داده‌های هش سخت‌افزار';
+
+  @override
+  String get enrollNewDeviceTitle => 'دستگاه جدید';
+
+  @override
+  String get enrollSerialLabel => 'شماره سریال';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'هش سخت‌افزار: $length نویسه';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'انتخاب کنید دستگاه چه چیزی دریافت کند. همه این موارد اختیاری‌اند. مقادیر کدهای QR از قبل پر شده‌اند.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'نام برنامه‌ریزی‌شده دستگاه: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Group Tag «$tag» از کدهای QR هنوز در این tenant استفاده نشده است.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'بررسی Group Tag جدید';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'در این tenant یافت نشد، لطفاً دوباره انتخاب کنید: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'کاربر اصلی';
+
+  @override
+  String get enrollUserNone => 'بدون کاربر اصلی';
+
+  @override
+  String get enrollGroupsTitle => 'گروه‌ها';
+
+  @override
+  String get enrollGroupsHelp =>
+      'دستگاه پس از ثبت به این گروه‌های امنیتی افزوده می‌شود. گروه‌هایی با عضویت پویا ارائه نمی‌شوند.';
+
+  @override
+  String get enrollNoGroups => 'گروهی انتخاب نشده';
+
+  @override
+  String get enrollAddGroup => 'افزودن گروه';
+
+  @override
+  String get enrollRemoveGroup => 'حذف گروه';
+
+  @override
+  String get groupPickerTitle => 'جستجوی گروه‌ها در tenant';
+
+  @override
+  String get groupPickerLabel => 'نام گروه (پیشوند)';
+
+  @override
+  String get groupPickerLimit =>
+      'حداکثر ۲۵ نتیجه. در صورت نیاز جستجو را دقیق‌تر کنید.';
+
+  @override
+  String get enrollStart => 'افزودن به صف';
+
+  @override
+  String get enrollConfirmTitle => 'ثبت شروع شود؟';
+
+  @override
+  String get enrollConfirmAction => 'شروع';
+
+  @override
+  String get enrollStepCheck => 'بررسی اینکه دستگاه هنوز ثبت نشده است';
+
+  @override
+  String get enrollStepImport => 'وارد کردن هش سخت‌افزار';
+
+  @override
+  String get enrollStepRegister => 'انتظار برای ثبت در Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'تنظیم Group Tag و نام برنامه‌ریزی‌شده دستگاه';
+
+  @override
+  String get enrollStepUser => 'تخصیص کاربر اصلی';
+
+  @override
+  String get enrollStepGroups => 'افزودن دستگاه به گروه‌ها';
+
+  @override
+  String get enrollStepProfile => 'انتظار برای پروفایل استقرار';
+
+  @override
+  String get enrollStatusWaiting => 'در انتظار';
+
+  @override
+  String get enrollStatusRunning => 'در حال اجرا';
+
+  @override
+  String get enrollStatusDone => 'انجام شد';
+
+  @override
+  String get enrollStatusFailed => 'ناموفق';
+
+  @override
+  String get enrollStatusSkipped => 'رد شد';
+
+  @override
+  String get enrollSkipWait => 'دیگر منتظر نمان';
+
+  @override
+  String get enrollIncompleteTitle => 'ثبت با مشکل به پایان رسید';
+
+  @override
+  String get enrollIncompleteBody =>
+      'دستگاه‌هایی را که نیاز به توجه دارند باز کنید و مراحل علامت‌خورده به‌عنوان ناموفق را بررسی کنید. ممکن است دستگاه به هر حال ثبت شده باشد؛ بقیه کارها را می‌توانید در صفحه خود دستگاه انجام دهید.';
+
+  @override
+  String get enrollOpenDevice => 'باز کردن صفحه دستگاه';
+
+  @override
+  String get enrollWaitAgain => 'انتظار دوباره برای پروفایل';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'این داده‌های هش سخت‌افزار از Get-WindowsAutopilotInfo نیست.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'شماره سریال در داده‌های هش سخت‌افزار وجود ندارد یا نامعتبر است.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'هش سخت‌افزار ناقص است یا داده Base64 معتبری نیست.';
+
+  @override
+  String get msgHashPartInvalid => 'این کد QR بخش معتبری از هش سخت‌افزار نیست.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'بخش‌های اسکن‌شده با هم جور نیستند. سری را دوباره از ابتدا اسکن کنید.';
+
+  @override
+  String get msgNoGroupsFound => 'گروهی یافت نشد.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'دستگاهی با شماره سریال $serial از قبل در Autopilot ثبت شده است.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft هش سخت‌افزار را رد کرد: $error (کد $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'این کار بیش از حد طول کشید. ممکن است وارد کردن در پس‌زمینه هنوز تمام شود؛ بعداً فهرست دستگاه‌ها را بررسی کنید.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'افزودن دستگاه به گروه «$group» ممکن نشد. گروه‌های پویا نمی‌توانند مستقیماً عضو بپذیرند.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'شیء دستگاه Entra هنوز وجود ندارد، بنابراین هیچ گروهی تخصیص داده نشد.   گروه‌ها را بعداً اضافه کنید.';
+
+  @override
+  String get groupAccessTitle => 'افزودن دستگاه‌های جدید به گروه‌ها';
+
+  @override
+  String get groupAccessBody =>
+      'ورود از طریق مرورگر مجوزهای Group.Read.All و GroupMember.ReadWrite.All را نیز درخواست می‌کند. این مجوزها به رضایت مدیر نیاز دارند؛ بدون آن ورود مسدود می‌شود. روش‌های ورود دیگر از مجوزهای ثبت برنامه استفاده می‌کنند.';
+
+  @override
+  String get navRecent => 'اخیر';
+
+  @override
+  String get enrollQueueTitle => 'صف ثبت';
+
+  @override
+  String get enrollQueueIntro =>
+      'چند دستگاه را اسکن کنید و به صف اضافه کنید، سپس همه را یکجا شروع کنید. دستگاه‌ها به‌صورت موازی ثبت می‌شوند و وضعیت هر دستگاه را اینجا می‌بینید.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'صف خالی است. یک دستگاه را اسکن کنید و به صف اضافه کنید.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial به صف اضافه شد.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'باز کردن صف';
+
+  @override
+  String get enrollQueueStartAll => 'شروع همه';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'دستگاه‌های قابل شروع: $count.\n\nهش‌های سخت‌افزار در Windows Autopilot این tenant وارد می‌شوند و دستگاه‌ها به‌صورت موازی ثبت می‌شوند (حداکثر $parallel دستگاه هم‌زمان). برنامه باید تا پایان ثبت‌ها باز بماند.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'انتظار برای پروفایل استقرار';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'اگر خاموش باشد، دستگاه به‌محض ثبت شدن و اعمال انتخاب‌های شما تمام‌شده محسوب می‌شود، بدون انتظار برای پروفایل استقرار. برای ثبت‌هایی که بعد از این شروع می‌شوند اعمال می‌شود.';
+
+  @override
+  String get enrollSkipWaitAll => 'دیگر منتظر نمان (همه دستگاه‌ها)';
+
+  @override
+  String get enrollQueueRemove => 'حذف از صف';
+
+  @override
+  String get enrollQueueRemoveTitle => 'این دستگاه از صف حذف شود؟';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial از صف حذف می‌شود. ثبت در حال اجرا متوقف می‌شود. دستگاهی که قبلاً وارد شده باشد در Autopilot ثبت‌شده باقی می‌ماند.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'حذف';
+
+  @override
+  String get enrollQueueClear => 'حذف همه';
+
+  @override
+  String get enrollQueueClearTitle => 'همه دستگاه‌ها از صف حذف شوند؟';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'دستگاه‌های موجود در صف: $count. ثبت‌های در حال اجرا متوقف می‌شوند. دستگاه‌هایی که قبلاً وارد شده‌اند در Autopilot ثبت‌شده باقی می‌مانند.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'همه دستگاه‌ها آماده‌اند';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'اکنون دستگاه‌های جدید را راه‌اندازی مجدد کنید (در PowerShell: Restart-Computer، در پنجره فرمان: shutdown /r /t 0) و با استقرار Autopilot ادامه دهید.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'می‌توانید این صفحه را ترک کنید. تا زمانی که برنامه باز بماند، ثبت‌ها ادامه می‌یابند.';
+
+  @override
+  String get enrollStateQueued => 'در صف';
+
+  @override
+  String get enrollStateRunning => 'در حال انجام';
+
+  @override
+  String get enrollStateReady => 'آماده';
+
+  @override
+  String get enrollStateRegistered => 'ثبت‌شده';
+
+  @override
+  String get enrollStateAttention => 'نیازمند توجه';
+
+  @override
+  String get enrollStateFailed => 'ناموفق';
+
+  @override
+  String get enrollStateStopped => 'متوقف‌شده';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'مرحله $step از $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'دستگاه را راه‌اندازی مجدد کنید (PowerShell: Restart-Computer) و با Autopilot ادامه دهید.';
+
+  @override
+  String get enrollHintRegistered =>
+      'ثبت و پیکربندی شد. منتظر پروفایل استقرار نماندیم.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'دستگاه $serial از قبل در صف است.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'یک عدد صحیح برای ساعت از ۱ تا ۷۲۰ وارد کنید.';
+
+  @override
+  String get recentTitle => 'دستگاه‌های اخیراً ثبت‌شده';
+
+  @override
+  String get recentIntro =>
+      'دستگاه‌هایی که در بازه انتخاب‌شده در Intune ثبت شده‌اند، جدیدترین‌ها اول.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes دقیقه';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours ساعت';
+  }
+
+  @override
+  String get recentCustom => 'سفارشی';
+
+  @override
+  String get recentCustomLabel => 'ساعت (۱ تا ۷۲۰)';
+
+  @override
+  String get recentCustomApply => 'نمایش';
+
+  @override
+  String get recentRefresh => 'تازه‌سازی';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'ثبت‌شده در $period گذشته: $count';
+  }
+
+  @override
+  String get recentEmpty => 'در این بازه هیچ دستگاهی ثبت نشده است.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'فقط $count دستگاه خوانده شد. برای دیدن همه دستگاه‌ها بازه کوتاه‌تری انتخاب کنید.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes دقیقه پیش';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours ساعت پیش';
+  }
+
+  @override
+  String get recentComplianceOk => 'سازگار';
+
+  @override
+  String get recentComplianceNot => 'ناسازگار';
+
+  @override
+  String get recentComplianceUnknown => 'وضعیت انطباق نامشخص';
+
+  @override
+  String get recentDetailsTitle => 'جزئیات دستگاه';
+
+  @override
+  String get recentHardwareLabel => 'سخت‌افزار';
+
+  @override
+  String get recentSystemLabel => 'سیستم‌عامل';
+
+  @override
+  String get recentEnrolledLabel => 'ثبت‌نام‌شده';
+
+  @override
+  String get recentNoAutopilot =>
+      'این دستگاه در Windows Autopilot ثبت نشده است، بنابراین از Autopilot هیچ Group Tag یا کاربر اختصاص‌یافته‌ای ندارد.';
+
+  @override
+  String get recentGroupsFailed =>
+      'خواندن گروه‌ها ممکن نبود. احتمالاً مجوز Group.Read.All وجود ندارد (به تنظیمات ← افزودن دستگاه‌های جدید به گروه‌ها مراجعه کنید).';
 }
