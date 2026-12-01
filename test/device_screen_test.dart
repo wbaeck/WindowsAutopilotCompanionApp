@@ -124,7 +124,7 @@ void main() {
     ) async {
       final repo = await pumpDevice(tester);
       await tester.enterText(nameField, 'CC-ZRH-099');
-      await selectTag(tester, 'Bern');
+      await selectTag(tester, 'Bern_DE');
       await tapText(tester, 'Review & save changes');
       expect(find.text('Change Autopilot configuration?'), findsOneWidget);
       expect(find.textContaining('CC-ZRH-042 → CC-ZRH-099'), findsOneWidget);
@@ -135,7 +135,7 @@ void main() {
       );
       final stored = await repo.device(unassignedId);
       expect(stored.name, 'CC-ZRH-099');
-      expect(stored.groupTag, 'Bern');
+      expect(stored.groupTag, 'Bern_DE');
     });
 
     testWidgets('cancel keeps the cloud state unchanged', (tester) async {
@@ -201,7 +201,7 @@ void main() {
       expect(find.widgetWithText(TextFormField, 'Group Tag'), findsNothing);
       await tester.tap(tagField);
       await tester.pumpAndSettle();
-      expect(find.text('Bern'), findsOneWidget);
+      expect(find.text('Bern_DE'), findsOneWidget);
       // The current value shows in the field and in the menu.
       expect(find.text('Zurich • Engineering'), findsNWidgets(2));
       expect(find.text('No group tag'), findsOneWidget);
@@ -217,8 +217,8 @@ void main() {
     ) async {
       await pumpDevice(tester);
       expect(saveEnabled(tester), isFalse);
-      await selectTag(tester, 'Bern');
-      expect(selectedTag(tester), 'Bern');
+      await selectTag(tester, 'Bern_DE');
+      expect(selectedTag(tester), 'Bern_DE');
       expect(saveEnabled(tester), isTrue);
       await selectTag(tester, 'Zurich • Engineering');
       expect(saveEnabled(tester), isFalse);
@@ -226,7 +226,7 @@ void main() {
 
     testWidgets('the group tag can be cleared and saved', (tester) async {
       final repo = await pumpDevice(tester, id: assignedId);
-      expect(selectedTag(tester), 'Bern');
+      expect(selectedTag(tester), 'Bern_DE');
       await selectTag(tester, 'No group tag');
       expect(selectedTag(tester), '');
       await tapText(tester, 'Review & save changes');
@@ -272,10 +272,10 @@ void main() {
       tester,
     ) async {
       await pumpDevice(tester);
-      await addTag(tester, 'bern');
+      await addTag(tester, 'bern_de');
       expect(find.text('Create new group tag?'), findsNothing);
-      expect(selectedTag(tester), 'Bern');
-      expect(find.text('Bern (new)'), findsNothing);
+      expect(selectedTag(tester), 'Bern_DE');
+      expect(find.text('Bern_DE (new)'), findsNothing);
     });
 
     testWidgets('the dialog rejects a blank tag and control characters', (
@@ -332,7 +332,7 @@ void main() {
       await tester.tap(tagField);
       await tester.pumpAndSettle();
       expect(find.text('Zurich • Engineering'), findsNWidgets(2));
-      expect(find.text('Bern'), findsNothing);
+      expect(find.text('Bern_DE'), findsNothing);
     });
 
     testWidgets(
@@ -351,7 +351,7 @@ void main() {
         expect(find.text('HTTP 500: Graph error.'), findsNothing);
         await tester.tap(tagField);
         await tester.pumpAndSettle();
-        expect(find.text('Bern'), findsOneWidget);
+        expect(find.text('Bern_DE'), findsOneWidget);
       },
     );
 
@@ -382,10 +382,10 @@ void main() {
       );
       await tester.enterText(
         find.widgetWithText(TextField, 'Name or UPN (prefix)'),
-        'alex',
+        'peter',
       );
       await tapText(tester, 'Search');
-      await tapText(tester, 'Alex Demo');
+      await tapText(tester, 'Peter Parker');
       expect(find.text('Assign Autopilot user?'), findsOneWidget);
       await tapText(tester, 'Apply in demo');
       expect(
@@ -394,7 +394,7 @@ void main() {
       );
       expect(
         (await repo.device(unassignedId)).userPrincipalName,
-        'alex@example.invalid',
+        'peter@contoso.com',
       );
     });
 
@@ -411,7 +411,7 @@ void main() {
 
     testWidgets('assignment can be removed', (tester) async {
       final repo = await pumpDevice(tester, id: assignedId);
-      expect(find.text('alex@example.invalid'), findsWidgets);
+      expect(find.text('peter@contoso.com'), findsWidgets);
       await tapText(tester, 'Remove assignment');
       expect(find.text('Remove Autopilot assignment?'), findsOneWidget);
       await tapText(tester, 'Apply in demo');

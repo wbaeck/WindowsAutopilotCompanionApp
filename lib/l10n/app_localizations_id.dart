@@ -1197,4 +1197,486 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Buat tag';
+
+  @override
+  String get navEnroll => 'Pendaftaran';
+
+  @override
+  String get enrollTitle => 'Daftarkan perangkat baru';
+
+  @override
+  String get enrollIntro =>
+      'Daftarkan perangkat baru di Windows Autopilot dengan hash perangkat kerasnya, seperti dengan Get-WindowsAutopilotInfo -Online, lalu tunggu hingga semuanya siap.';
+
+  @override
+  String get enrollGuideTitle => 'Langkah demi langkah';
+
+  @override
+  String get enrollStep1Title => 'Buka jendela perintah di perangkat baru';
+
+  @override
+  String get enrollStep1Body =>
+      'Saat penyiapan Windows (OOBE), tekan Shift+F10, lalu ketik powershell dan tekan Enter. Pada perangkat yang sudah berjalan, buka Windows PowerShell sebagai administrator.';
+
+  @override
+  String get enrollStep2Title => 'Instal skrip';
+
+  @override
+  String get enrollStep2Body =>
+      'Jalankan perintah ini. Perintah ini menginstal versi komunitas Get-WindowsAutopilotInfo yang dapat menampilkan hash perangkat keras sebagai kode QR.';
+
+  @override
+  String get enrollStep3Title => 'Buat hash perangkat keras';
+
+  @override
+  String get enrollStep3Body =>
+      'Jalankan skrip dengan -QRCode. Skrip membaca hash perangkat keras dan menampilkannya sebagai rangkaian kode QR di layar perangkat baru. Tag grup, pengguna utama, nama perangkat, dan grup adalah parameter opsional; Anda juga dapat memilihnya di aplikasi.';
+
+  @override
+  String get enrollStep4Title => 'Pindai hash perangkat keras';
+
+  @override
+  String get enrollStep4Body =>
+      'Ketuk “Pindai hash perangkat keras” dan arahkan kamera ke kode QR. Urutannya tidak penting. Anda juga dapat mengimpor file CSV dari Get-WindowsAutopilotInfo atau menempelkan teksnya.';
+
+  @override
+  String get enrollStep5Title => 'Tetapkan tag grup, pengguna utama, dan grup';
+
+  @override
+  String get enrollStep5Body =>
+      'Periksa data yang dibawa kode QR, lalu pilih tag grup, pengguna utama, dan grup untuk perangkat baru. Setelah itu tambahkan perangkat ke antrean. Ulangi langkah 3 sampai 5 untuk setiap perangkat berikutnya.';
+
+  @override
+  String get enrollStep6Title => 'Mulai antrean dan tunggu hingga selesai';
+
+  @override
+  String get enrollStep6Body =>
+      'Mulai antrean. Aplikasi mengimpor semua perangkat sekaligus, menunggu hingga perangkat terdaftar, dan menerapkan pilihan Anda. Antrean menampilkan status setiap perangkat. Anda dapat melewati penantian atau meninggalkan halaman; pendaftaran terus berjalan selama aplikasi tetap terbuka. Biasanya ini memerlukan beberapa menit.';
+
+  @override
+  String get enrollStep7Title => 'Mulai ulang dan lanjutkan dengan Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Saat antrean menyatakan sebuah perangkat siap, mulai ulang perangkat tersebut dan lanjutkan dengan penyebaran Autopilot.';
+
+  @override
+  String get enrollCopy => 'Salin';
+
+  @override
+  String get enrollCopied => 'Disalin ke papan klip.';
+
+  @override
+  String get enrollScanButton => 'Pindai hash perangkat keras';
+
+  @override
+  String get enrollDemoSample => 'Gunakan contoh hash perangkat keras (demo)';
+
+  @override
+  String get hashScanTitle => 'Pindai hash perangkat keras';
+
+  @override
+  String get hashScanNotice =>
+      'Arahkan kamera ke kode QR di perangkat baru. Setiap kode adalah satu bagian dari hash perangkat keras. Urutannya tidak penting dan kode yang berulang diabaikan.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Bagian $received dari $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Menunggu kode pertama …';
+
+  @override
+  String get hashImportCsv => 'Impor file CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'File CSV atau teks';
+
+  @override
+  String get hashManualHint =>
+      'Atau tempel teks CSV dari Get-WindowsAutopilotInfo, atau teks dari sebuah kode.';
+
+  @override
+  String get hashManualLabel => 'Data hash perangkat keras';
+
+  @override
+  String get enrollNewDeviceTitle => 'Perangkat baru';
+
+  @override
+  String get enrollSerialLabel => 'Nomor seri';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hash perangkat keras: $length karakter';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Pilih apa yang akan diterima perangkat. Semuanya opsional. Nilai dari kode QR sudah terisi.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Nama perangkat yang direncanakan: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Tag grup “$tag” dari kode QR belum digunakan di tenant ini.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Tinjau tag grup baru';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Tidak ditemukan di tenant ini, silakan pilih lagi: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Pengguna utama';
+
+  @override
+  String get enrollUserNone => 'Tanpa pengguna utama';
+
+  @override
+  String get enrollGroupsTitle => 'Grup';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Perangkat ditambahkan ke grup keamanan ini setelah terdaftar. Grup dengan keanggotaan dinamis tidak ditawarkan.';
+
+  @override
+  String get enrollNoGroups => 'Tidak ada grup yang dipilih';
+
+  @override
+  String get enrollAddGroup => 'Tambah grup';
+
+  @override
+  String get enrollRemoveGroup => 'Hapus grup';
+
+  @override
+  String get groupPickerTitle => 'Cari grup di tenant';
+
+  @override
+  String get groupPickerLabel => 'Nama grup (awalan)';
+
+  @override
+  String get groupPickerLimit =>
+      'Maksimal 25 hasil. Persempit pencarian jika perlu.';
+
+  @override
+  String get enrollStart => 'Tambah ke antrean';
+
+  @override
+  String get enrollConfirmTitle => 'Mulai pendaftaran?';
+
+  @override
+  String get enrollConfirmAction => 'Mulai';
+
+  @override
+  String get enrollStepCheck => 'Periksa bahwa perangkat belum terdaftar';
+
+  @override
+  String get enrollStepImport => 'Impor hash perangkat keras';
+
+  @override
+  String get enrollStepRegister => 'Tunggu pendaftaran Autopilot';
+
+  @override
+  String get enrollStepGroupTag => 'Atur tag grup dan nama perangkat';
+
+  @override
+  String get enrollStepUser => 'Tetapkan pengguna utama';
+
+  @override
+  String get enrollStepGroups => 'Tambahkan perangkat ke grup';
+
+  @override
+  String get enrollStepProfile => 'Tunggu profil penyebaran';
+
+  @override
+  String get enrollStatusWaiting => 'Menunggu';
+
+  @override
+  String get enrollStatusRunning => 'Berjalan';
+
+  @override
+  String get enrollStatusDone => 'Selesai';
+
+  @override
+  String get enrollStatusFailed => 'Gagal';
+
+  @override
+  String get enrollStatusSkipped => 'Dilewati';
+
+  @override
+  String get enrollSkipWait => 'Jangan tunggu lagi';
+
+  @override
+  String get enrollIncompleteTitle => 'Pendaftaran selesai dengan masalah';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Buka perangkat yang memerlukan perhatian dan periksa langkah yang ditandai gagal. Perangkat mungkin tetap terdaftar; sisanya dapat Anda selesaikan di halaman perangkatnya.';
+
+  @override
+  String get enrollOpenDevice => 'Buka halaman perangkat';
+
+  @override
+  String get enrollWaitAgain => 'Tunggu profil lagi';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Ini bukan data hash perangkat keras dari Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Nomor seri dalam data hash perangkat keras tidak ada atau tidak valid.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Hash perangkat keras tidak lengkap atau bukan data Base64 yang valid.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Kode QR ini bukan bagian yang valid dari hash perangkat keras.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Bagian yang dipindai tidak cocok satu sama lain. Pindai rangkaian dari awal lagi.';
+
+  @override
+  String get msgNoGroupsFound => 'Tidak ada grup yang ditemukan.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Perangkat dengan nomor seri $serial sudah terdaftar di Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft menolak hash perangkat keras: $error (kode $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Proses ini terlalu lama. Impor mungkin masih selesai di latar belakang; periksa daftar perangkat nanti.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Perangkat tidak dapat ditambahkan ke grup “$group”. Grup dinamis tidak dapat menerima anggota secara langsung.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Objek perangkat Entra belum ada, sehingga tidak ada grup yang dapat ditetapkan.   Tambahkan grup nanti.';
+
+  @override
+  String get groupAccessTitle => 'Tambahkan perangkat baru ke grup';
+
+  @override
+  String get groupAccessBody =>
+      'Masuk melalui browser juga meminta izin Group.Read.All dan GroupMember.ReadWrite.All. Izin ini memerlukan persetujuan admin; tanpa persetujuan tersebut, proses masuk diblokir. Metode masuk lainnya menggunakan izin dari pendaftaran aplikasi.';
+
+  @override
+  String get navRecent => 'Terbaru';
+
+  @override
+  String get enrollQueueTitle => 'Antrean pendaftaran';
+
+  @override
+  String get enrollQueueIntro =>
+      'Pindai beberapa perangkat dan tambahkan ke antrean, lalu mulai semuanya sekaligus. Perangkat didaftarkan secara paralel dan Anda melihat status setiap perangkat di sini.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Antrean kosong. Pindai perangkat dan tambahkan ke antrean.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial telah ditambahkan ke antrean.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Buka antrean';
+
+  @override
+  String get enrollQueueStartAll => 'Mulai semua';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Perangkat yang akan dimulai: $count.\n\nHash perangkat keras diimpor ke Windows Autopilot tenant ini dan perangkat didaftarkan secara paralel (maksimal $parallel sekaligus). Aplikasi harus tetap terbuka hingga pendaftaran selesai.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Tunggu profil penyebaran';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Jika dimatikan, perangkat dianggap selesai segera setelah terdaftar dan pilihan Anda diterapkan, tanpa menunggu profil penyebaran. Berlaku untuk pendaftaran yang dimulai setelahnya.';
+
+  @override
+  String get enrollSkipWaitAll => 'Jangan menunggu lagi (semua perangkat)';
+
+  @override
+  String get enrollQueueRemove => 'Hapus dari antrean';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Hapus perangkat ini dari antrean?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial dihapus dari antrean. Pendaftaran yang sedang berjalan dihentikan. Perangkat yang sudah diimpor tetap terdaftar di Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Hapus';
+
+  @override
+  String get enrollQueueClear => 'Hapus semua';
+
+  @override
+  String get enrollQueueClearTitle => 'Hapus semua perangkat dari antrean?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Perangkat dalam antrean: $count. Pendaftaran yang sedang berjalan dihentikan. Perangkat yang sudah diimpor tetap terdaftar di Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Semua perangkat siap';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Mulai ulang perangkat baru sekarang (di PowerShell: Restart-Computer, di jendela perintah: shutdown /r /t 0) dan lanjutkan dengan penyebaran Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Anda dapat meninggalkan halaman ini. Pendaftaran terus berjalan selama aplikasi tetap terbuka.';
+
+  @override
+  String get enrollStateQueued => 'Dalam antrean';
+
+  @override
+  String get enrollStateRunning => 'Sedang berjalan';
+
+  @override
+  String get enrollStateReady => 'Siap';
+
+  @override
+  String get enrollStateRegistered => 'Terdaftar';
+
+  @override
+  String get enrollStateAttention => 'Perlu perhatian';
+
+  @override
+  String get enrollStateFailed => 'Gagal';
+
+  @override
+  String get enrollStateStopped => 'Dihentikan';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Langkah $step dari $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Mulai ulang perangkat (PowerShell: Restart-Computer) dan lanjutkan dengan Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Terdaftar dan dikonfigurasi. Profil penyebaran tidak ditunggu.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Perangkat $serial sudah ada dalam antrean.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Masukkan bilangan bulat jam dari 1 sampai 720.';
+
+  @override
+  String get recentTitle => 'Perangkat yang baru didaftarkan';
+
+  @override
+  String get recentIntro =>
+      'Perangkat yang terdaftar di Intune pada periode yang dipilih, dari yang terbaru.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours j';
+  }
+
+  @override
+  String get recentCustom => 'Kustom';
+
+  @override
+  String get recentCustomLabel => 'Jam (1–720)';
+
+  @override
+  String get recentCustomApply => 'Tampilkan';
+
+  @override
+  String get recentRefresh => 'Segarkan';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Terdaftar dalam $period terakhir: $count';
+  }
+
+  @override
+  String get recentEmpty =>
+      'Tidak ada perangkat yang terdaftar pada periode ini.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Hanya $count perangkat yang dibaca. Pilih periode yang lebih pendek untuk melihat semua perangkat.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes mnt lalu';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours j lalu';
+  }
+
+  @override
+  String get recentComplianceOk => 'Patuh';
+
+  @override
+  String get recentComplianceNot => 'Tidak patuh';
+
+  @override
+  String get recentComplianceUnknown => 'Kepatuhan tidak diketahui';
+
+  @override
+  String get recentDetailsTitle => 'Detail perangkat';
+
+  @override
+  String get recentHardwareLabel => 'Perangkat keras';
+
+  @override
+  String get recentSystemLabel => 'Sistem operasi';
+
+  @override
+  String get recentEnrolledLabel => 'Terdaftar';
+
+  @override
+  String get recentNoAutopilot =>
+      'Perangkat ini tidak terdaftar di Windows Autopilot, sehingga tidak memiliki tag grup maupun pengguna yang ditetapkan dari Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Grup tidak dapat dibaca. Izin Group.Read.All kemungkinan tidak ada (lihat Pengaturan → Tambahkan perangkat baru ke grup).';
 }

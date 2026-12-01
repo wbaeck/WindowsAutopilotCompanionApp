@@ -10,6 +10,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | 初版: サインイン方法、アクセス許可、保存された資格情報。 |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | アプリ ロック、Intune アプリ検索のアクセス許可、グループ タグのアクセス許可に関する注記。30 言語に翻訳 (`translations/`)。 |
 | 1.1.0-ja | 2026-11-30 | Carecon Engineering (AI-assisted) | 英語版ドキュメント (バージョン 1.1.0) の翻訳。 |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | 英語版ガイドのバージョン 1.2.0 に合わせて更新しました (新しいデバイスの登録、グループのアクセス許可)。 |
 
 アプリは、4 つの方法でテナントに接続できます。方法は **設定 → 認証方法** で選択します。
 ブラウザーとエンタープライズ アプリの方法では、ご自身のアプリの登録を使用します。コードとパスワードの方法では、
@@ -39,8 +40,14 @@
   `DeviceManagementServiceConfig.ReadWrite.All`、`DeviceManagementManagedDevices.Read.All`、
   `DeviceManagementApps.Read.All` (**アプリ** の検索にのみ必要)、`Device.Read.All`。管理者の同意を付与します。
 - サインインするユーザーには、Windows Autopilot デバイスを管理できる Intune のロールが必要です。デバイス ページの **グループ タグ** ドロップダウンに
-  表示されるグループ タグ (テナント内のすべての Autopilot デバイスのタグ) の読み取りにも、同じロールと
+  表示されるグループ タグ (テナント内のすべての Autopilot デバイスのタグ) の読み取りと、**新しいデバイスを登録**
+  (Autopilot デバイスのインポートによるハードウェア ハッシュのインポート) にも、同じロールと
   同じアクセス許可 (`DeviceManagementServiceConfig.ReadWrite.All`) が使用されます。
+- **登録** タブで新しいデバイスをグループに追加する (グループの検索、メンバーの追加) には、サインインに委任されたアクセス許可
+  `Group.Read.All` と `GroupMember.ReadWrite.All` も必要です。これらをアプリの登録に追加して管理者の同意を付与し、
+  **設定 → 新しいデバイスをグループに追加** をオンにします。同意がないとブラウザー サインインがブロックされるため、このスイッチは既定ではオフです。
+  サインインするユーザーには、グループのメンバーシップを変更する権限が必要です (たとえば、グループの所有者や、
+  *グループ管理者* などのロール)。動的メンバーシップのグループは、デバイスを直接追加できないため、表示されません。
 
 <a id="code"></a>
 ## コードによるユーザー サインイン (MFA)
@@ -82,7 +89,8 @@ Companion と同じ動作をします。
 - アプリは、パブリックな *Microsoft Intune PowerShell* クライアント
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) でサインインし、そのクライアントに対して同意済みのアクセス許可
   (`https://graph.microsoft.com/.default`) を要求します。別のパブリック クライアントを使用するには、
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>` を指定してビルドします。
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>` を指定してビルドします。新しいデバイスのグループへの登録は、上記のグループのアクセス許可が
+  そのクライアントに対して同意されている場合にのみ機能します。
 - テナントでそのアプリが許可されている (Intune PowerShell のエンタープライズ アプリに対するユーザーまたは管理者の同意) 必要があり、
   ユーザーには Windows Autopilot デバイスを管理できる Intune のロールが必要です。
 - アカウントで、MFA、パスキー、またはこのフローをブロックする条件付きアクセス ポリシーが要求されていてはなりません。
@@ -99,7 +107,8 @@ Companion と同じ動作をします。
   有効期限を短く設定し、定期的にローテーションしてください。
 - **API のアクセス許可 → Microsoft Graph → アプリケーション**: `DeviceManagementServiceConfig.ReadWrite.All`、
   `DeviceManagementManagedDevices.Read.All`、`DeviceManagementApps.Read.All` (**アプリ** の検索にのみ必要)、
-  `Device.Read.All`、`User.Read.All`。管理者の同意を付与します。
+  `Device.Read.All`、`User.Read.All`、および新しいデバイスをグループに追加する場合は `Group.Read.All` と
+  `GroupMember.ReadWrite.All`。管理者の同意を付与します。
 - 最小限の特権を持つ専用の登録を使用してください。シークレットは、それを保持するすべての人に、
   テナント全体へのアクセスを許可します。
 - アプリは `https://graph.microsoft.com/.default` スコープを要求するため、付与されたアプリケーションの
@@ -149,3 +158,4 @@ Companion と同じ動作をします。
 | クライアント シークレットが無効 / 期限切れです | AADSTS7000215 / 7000222: シークレットの値を入力するか、新しいシークレットを作成してください |
 | アプリケーション ID がこのテナントに見つかりません | AADSTS700016: クライアント ID とテナントを確認してください |
 | 「パブリック クライアント フローを許可する」を有効にしてください | AADSTS7000218: テナントのパブリック クライアントでは、ユーザー名とパスワードが許可されていません |
+| デバイスをグループに追加できませんでした | グループが動的であるか、`GroupMember.ReadWrite.All` が付与されていない / 要求されていない (設定のスイッチ) か、ユーザーにそのグループを変更する権限がありません |

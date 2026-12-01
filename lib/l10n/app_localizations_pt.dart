@@ -1208,4 +1208,490 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Criar marca';
+
+  @override
+  String get navEnroll => 'Registrar';
+
+  @override
+  String get enrollTitle => 'Registrar novos dispositivos';
+
+  @override
+  String get enrollIntro =>
+      'Registre um dispositivo novo no Windows Autopilot com o hash de hardware, como Get-WindowsAutopilotInfo -Online, e aguarde até que tudo esteja pronto.';
+
+  @override
+  String get enrollGuideTitle => 'Passo a passo';
+
+  @override
+  String get enrollStep1Title =>
+      'Abra uma janela de comando no novo dispositivo';
+
+  @override
+  String get enrollStep1Body =>
+      'Durante a configuração do Windows (OOBE), pressione Shift+F10, digite powershell e pressione Enter. Em um dispositivo que já está em uso, abra o Windows PowerShell como administrador.';
+
+  @override
+  String get enrollStep2Title => 'Instale o script';
+
+  @override
+  String get enrollStep2Body =>
+      'Execute este comando. Ele instala a versão da comunidade do Get-WindowsAutopilotInfo, que pode exibir o hash de hardware como códigos QR.';
+
+  @override
+  String get enrollStep3Title => 'Gere o hash de hardware';
+
+  @override
+  String get enrollStep3Body =>
+      'Execute o script com -QRCode. Ele lê o hash de hardware e o exibe como uma série de códigos QR na tela do novo dispositivo. Marca de grupo, usuário principal, nome do dispositivo e grupos são parâmetros opcionais; você também pode escolhê-los no aplicativo.';
+
+  @override
+  String get enrollStep4Title => 'Escaneie o hash de hardware';
+
+  @override
+  String get enrollStep4Body =>
+      'Toque em “Escanear hash de hardware” e aponte a câmera para os códigos QR. A ordem não importa. Você também pode importar o arquivo CSV do Get-WindowsAutopilotInfo ou colar o texto dele.';
+
+  @override
+  String get enrollStep5Title =>
+      'Atribua marca de grupo, usuário principal e grupos';
+
+  @override
+  String get enrollStep5Body =>
+      'Confira o que os códigos QR trouxeram e escolha a marca de grupo, o usuário principal e os grupos do novo dispositivo. Depois, adicione o dispositivo à fila. Repita as etapas 3 a 5 para cada novo dispositivo.';
+
+  @override
+  String get enrollStep6Title => 'Inicie a fila e aguarde a conclusão';
+
+  @override
+  String get enrollStep6Body =>
+      'Inicie a fila. O aplicativo importa todos os dispositivos ao mesmo tempo, aguarda o registro deles e aplica suas escolhas. A fila mostra o status de cada dispositivo. Você pode pular a espera ou sair da página; os registros continuam enquanto o aplicativo permanecer aberto. Isso normalmente leva alguns minutos.';
+
+  @override
+  String get enrollStep7Title => 'Reinicie e continue com o Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Quando a fila indicar que um dispositivo está pronto, reinicie esse dispositivo e continue com a implantação do Autopilot.';
+
+  @override
+  String get enrollCopy => 'Copiar';
+
+  @override
+  String get enrollCopied => 'Copiado para a área de transferência.';
+
+  @override
+  String get enrollScanButton => 'Escanear hash de hardware';
+
+  @override
+  String get enrollDemoSample =>
+      'Usar um hash de hardware de exemplo (demonstração)';
+
+  @override
+  String get hashScanTitle => 'Escanear hash de hardware';
+
+  @override
+  String get hashScanNotice =>
+      'Aponte a câmera para os códigos QR no novo dispositivo. Cada código é uma parte do hash de hardware. A ordem não importa e códigos repetidos são ignorados.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Parte $received de $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Aguardando o primeiro código …';
+
+  @override
+  String get hashImportCsv => 'Importar arquivo CSV';
+
+  @override
+  String get hashCsvTypeLabel => 'Arquivo CSV ou de texto';
+
+  @override
+  String get hashManualHint =>
+      'Ou cole o texto CSV do Get-WindowsAutopilotInfo ou o texto de um código.';
+
+  @override
+  String get hashManualLabel => 'Dados do hash de hardware';
+
+  @override
+  String get enrollNewDeviceTitle => 'Novo dispositivo';
+
+  @override
+  String get enrollSerialLabel => 'Número de série';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hash de hardware: $length caracteres';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Escolha o que o dispositivo recebe. Tudo isso é opcional. Os valores dos códigos QR já estão preenchidos.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Nome de dispositivo planejado: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'A marca de grupo “$tag” dos códigos QR ainda não é usada neste locatário.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Revisar nova marca de grupo';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Não encontrado neste locatário, escolha novamente: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Usuário principal';
+
+  @override
+  String get enrollUserNone => 'Sem usuário principal';
+
+  @override
+  String get enrollGroupsTitle => 'Grupos';
+
+  @override
+  String get enrollGroupsHelp =>
+      'O dispositivo é adicionado a estes grupos de segurança depois de registrado. Grupos com associação dinâmica não são oferecidos.';
+
+  @override
+  String get enrollNoGroups => 'Nenhum grupo selecionado';
+
+  @override
+  String get enrollAddGroup => 'Adicionar grupo';
+
+  @override
+  String get enrollRemoveGroup => 'Remover grupo';
+
+  @override
+  String get groupPickerTitle => 'Pesquisar grupos no locatário';
+
+  @override
+  String get groupPickerLabel => 'Nome do grupo (prefixo)';
+
+  @override
+  String get groupPickerLimit =>
+      'No máximo 25 resultados. Refine a pesquisa, se necessário.';
+
+  @override
+  String get enrollStart => 'Adicionar à fila';
+
+  @override
+  String get enrollConfirmTitle => 'Iniciar o registro?';
+
+  @override
+  String get enrollConfirmAction => 'Iniciar';
+
+  @override
+  String get enrollStepCheck =>
+      'Verificar se o dispositivo ainda não está registrado';
+
+  @override
+  String get enrollStepImport => 'Importar o hash de hardware';
+
+  @override
+  String get enrollStepRegister => 'Aguardar o registro no Autopilot';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Definir marca de grupo e nome de dispositivo planejado';
+
+  @override
+  String get enrollStepUser => 'Atribuir o usuário principal';
+
+  @override
+  String get enrollStepGroups => 'Adicionar o dispositivo a grupos';
+
+  @override
+  String get enrollStepProfile => 'Aguardar o perfil de implantação';
+
+  @override
+  String get enrollStatusWaiting => 'Aguardando';
+
+  @override
+  String get enrollStatusRunning => 'Em execução';
+
+  @override
+  String get enrollStatusDone => 'Concluído';
+
+  @override
+  String get enrollStatusFailed => 'Falhou';
+
+  @override
+  String get enrollStatusSkipped => 'Ignorado';
+
+  @override
+  String get enrollSkipWait => 'Não aguardar mais';
+
+  @override
+  String get enrollIncompleteTitle => 'Registro concluído com problemas';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Abra os dispositivos que precisam de atenção e verifique as etapas marcadas como com falha. Um dispositivo pode ter sido registrado mesmo assim; você pode concluir o restante na página do dispositivo.';
+
+  @override
+  String get enrollOpenDevice => 'Abrir página do dispositivo';
+
+  @override
+  String get enrollWaitAgain => 'Aguardar o perfil novamente';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Estes não são dados de hash de hardware do Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'O número de série nos dados do hash de hardware está ausente ou é inválido.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'O hash de hardware está incompleto ou não são dados Base64 válidos.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Este código QR não é uma parte válida de um hash de hardware.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'As partes escaneadas não se encaixam. Escaneie a série novamente desde o início.';
+
+  @override
+  String get msgNoGroupsFound => 'Nenhum grupo encontrado.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'Um dispositivo com o número de série $serial já está registrado no Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'A Microsoft rejeitou o hash de hardware: $error (código $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Isso demorou demais. A importação ainda pode terminar em segundo plano; verifique a lista de dispositivos mais tarde.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Não foi possível adicionar o dispositivo ao grupo “$group”. Grupos dinâmicos não aceitam membros diretamente.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'O objeto de dispositivo do Entra ainda não existe, então nenhum grupo pôde ser atribuído.   Adicione os grupos depois.';
+
+  @override
+  String get groupAccessTitle => 'Adicionar novos dispositivos a grupos';
+
+  @override
+  String get groupAccessBody =>
+      'A entrada pelo navegador também solicita as permissões Group.Read.All e GroupMember.ReadWrite.All. Elas exigem o consentimento do administrador; sem ele, a entrada é bloqueada. Os outros métodos de entrada usam as permissões do registro de aplicativo.';
+
+  @override
+  String get navRecent => 'Recentes';
+
+  @override
+  String get enrollQueueTitle => 'Fila de registro';
+
+  @override
+  String get enrollQueueIntro =>
+      'Escaneie vários dispositivos e adicione-os à fila; depois, inicie todos de uma vez. Os dispositivos são registrados em paralelo e você vê aqui o status de cada um.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'A fila está vazia. Escaneie um dispositivo e adicione-o à fila.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial foi adicionado à fila.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Abrir fila';
+
+  @override
+  String get enrollQueueStartAll => 'Iniciar todos';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Dispositivos a iniciar: $count.\n\nOs hashes de hardware são importados para o Windows Autopilot deste locatário e os dispositivos são registrados em paralelo (no máximo $parallel ao mesmo tempo). O aplicativo precisa permanecer aberto até que os registros terminem.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Aguardar o perfil de implantação';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Quando desativado, um dispositivo é concluído assim que é registrado e suas escolhas são aplicadas, sem aguardar o perfil de implantação. Vale para os registros iniciados depois.';
+
+  @override
+  String get enrollSkipWaitAll => 'Não aguardar mais (todos os dispositivos)';
+
+  @override
+  String get enrollQueueRemove => 'Remover da fila';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Remover este dispositivo da fila?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial será removido da fila. Um registro em andamento é interrompido. Um dispositivo que já foi importado continua registrado no Autopilot.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Remover';
+
+  @override
+  String get enrollQueueClear => 'Remover todos';
+
+  @override
+  String get enrollQueueClearTitle => 'Remover todos os dispositivos da fila?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Dispositivos na fila: $count. Os registros em andamento são interrompidos. Os dispositivos que já foram importados continuam registrados no Autopilot.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Todos os dispositivos estão prontos';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'Reinicie agora os novos dispositivos (no PowerShell: Restart-Computer, na janela de comando: shutdown /r /t 0) e continue com a implantação do Autopilot.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Você pode sair desta página. Os registros continuam enquanto o aplicativo permanecer aberto.';
+
+  @override
+  String get enrollStateQueued => 'Na fila';
+
+  @override
+  String get enrollStateRunning => 'Em andamento';
+
+  @override
+  String get enrollStateReady => 'Pronto';
+
+  @override
+  String get enrollStateRegistered => 'Registrado';
+
+  @override
+  String get enrollStateAttention => 'Requer atenção';
+
+  @override
+  String get enrollStateFailed => 'Falhou';
+
+  @override
+  String get enrollStateStopped => 'Interrompido';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Etapa $step de $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'Reinicie o dispositivo (PowerShell: Restart-Computer) e continue com o Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Registrado e configurado. O perfil de implantação não foi aguardado.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'O dispositivo $serial já está na fila.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Digite um número inteiro de horas de 1 a 720.';
+
+  @override
+  String get recentTitle => 'Dispositivos registrados recentemente';
+
+  @override
+  String get recentIntro =>
+      'Dispositivos registrados no Intune no período escolhido, do mais recente para o mais antigo.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get recentCustom => 'Personalizado';
+
+  @override
+  String get recentCustomLabel => 'Horas (1–720)';
+
+  @override
+  String get recentCustomApply => 'Mostrar';
+
+  @override
+  String get recentRefresh => 'Atualizar';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Registrados nos últimos $period: $count';
+  }
+
+  @override
+  String get recentEmpty => 'Nenhum dispositivo foi registrado neste período.';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'Apenas $count dispositivos foram lidos. Escolha um período menor para ver todos os dispositivos.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return 'há $minutes min';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return 'há $hours h';
+  }
+
+  @override
+  String get recentComplianceOk => 'Em conformidade';
+
+  @override
+  String get recentComplianceNot => 'Fora de conformidade';
+
+  @override
+  String get recentComplianceUnknown => 'Conformidade desconhecida';
+
+  @override
+  String get recentDetailsTitle => 'Detalhes do dispositivo';
+
+  @override
+  String get recentHardwareLabel => 'Hardware';
+
+  @override
+  String get recentSystemLabel => 'Sistema operacional';
+
+  @override
+  String get recentEnrolledLabel => 'Registrado';
+
+  @override
+  String get recentNoAutopilot =>
+      'Este dispositivo não está registrado no Windows Autopilot, portanto não tem marca de grupo nem usuário atribuído do Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Não foi possível ler os grupos. Provavelmente falta a permissão Group.Read.All (consulte Configurações → Adicionar novos dispositivos a grupos).';
 }

@@ -1207,4 +1207,488 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'Gumawa ng tag';
+
+  @override
+  String get navEnroll => 'I-enroll';
+
+  @override
+  String get enrollTitle => 'Mag-enroll ng mga bagong device';
+
+  @override
+  String get enrollIntro =>
+      'Irehistro ang isang bagong-bagong device sa Windows Autopilot gamit ang hardware hash nito, tulad ng Get-WindowsAutopilotInfo -Online, at hintaying handa na ang lahat.';
+
+  @override
+  String get enrollGuideTitle => 'Hakbang-hakbang';
+
+  @override
+  String get enrollStep1Title => 'Magbukas ng command window sa bagong device';
+
+  @override
+  String get enrollStep1Body =>
+      'Habang nagse-setup ang Windows (OOBE), pindutin ang Shift+F10, pagkatapos ay i-type ang powershell at pindutin ang Enter. Sa device na gumagana na, buksan ang Windows PowerShell bilang administrator.';
+
+  @override
+  String get enrollStep2Title => 'I-install ang script';
+
+  @override
+  String get enrollStep2Body =>
+      'Patakbuhin ang command na ito. Ini-install nito ang community version ng Get-WindowsAutopilotInfo, na kayang ipakita ang hardware hash bilang mga QR code.';
+
+  @override
+  String get enrollStep3Title => 'Buuin ang hardware hash';
+
+  @override
+  String get enrollStep3Body =>
+      'Patakbuhin ang script gamit ang -QRCode. Binabasa nito ang hardware hash at ipinapakita ito bilang serye ng mga QR code sa screen ng bagong device. Opsyonal na parameter ang group tag, pangunahing user, pangalan ng device at mga grupo; maaari rin ninyong piliin ang mga ito sa app.';
+
+  @override
+  String get enrollStep4Title => 'I-scan ang hardware hash';
+
+  @override
+  String get enrollStep4Body =>
+      'I-tap ang “I-scan ang hardware hash” at itutok ang camera sa mga QR code. Hindi mahalaga ang pagkakasunod-sunod. Maaari rin ninyong i-import ang CSV file ng Get-WindowsAutopilotInfo o i-paste ang text nito.';
+
+  @override
+  String get enrollStep5Title =>
+      'Magtalaga ng group tag, pangunahing user at mga grupo';
+
+  @override
+  String get enrollStep5Body =>
+      'Suriin kung ano ang dala ng mga QR code at piliin ang group tag, ang pangunahing user at ang mga grupo ng bagong device. Pagkatapos ay idagdag ang device sa queue. Ulitin ang mga hakbang 3 hanggang 5 para sa bawat karagdagang device.';
+
+  @override
+  String get enrollStep6Title => 'Simulan ang queue at hintaying matapos ito';
+
+  @override
+  String get enrollStep6Body =>
+      'Simulan ang queue. Sabay-sabay na ini-import ng app ang lahat ng device, hinihintay na mairehistro ang mga ito at inilalapat ang inyong mga pinili. Ipinapakita ng queue ang status ng bawat device. Maaari ninyong laktawan ang paghihintay o umalis sa page; magpapatuloy ang mga enrollment hangga’t bukas ang app. Karaniwang tumatagal ito ng ilang minuto.';
+
+  @override
+  String get enrollStep7Title => 'I-restart at magpatuloy sa Autopilot';
+
+  @override
+  String get enrollStep7Body =>
+      'Kapag sinabi ng queue na handa na ang isang device, i-restart ang device na iyon at magpatuloy sa Autopilot deployment.';
+
+  @override
+  String get enrollCopy => 'Kopyahin';
+
+  @override
+  String get enrollCopied => 'Nakopya sa clipboard.';
+
+  @override
+  String get enrollScanButton => 'I-scan ang hardware hash';
+
+  @override
+  String get enrollDemoSample => 'Gumamit ng sample na hardware hash (demo)';
+
+  @override
+  String get hashScanTitle => 'I-scan ang hardware hash';
+
+  @override
+  String get hashScanNotice =>
+      'Itutok ang camera sa mga QR code sa bagong device. Bawat code ay isang bahagi ng hardware hash. Hindi mahalaga ang pagkakasunod-sunod at binabalewala ang mga paulit-ulit na code.';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'Bahagi $received ng $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'Hinihintay ang unang code …';
+
+  @override
+  String get hashImportCsv => 'Mag-import ng CSV file';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV o text file';
+
+  @override
+  String get hashManualHint =>
+      'O i-paste ang CSV text ng Get-WindowsAutopilotInfo, o ang text ng isang code.';
+
+  @override
+  String get hashManualLabel => 'Data ng hardware hash';
+
+  @override
+  String get enrollNewDeviceTitle => 'Bagong device';
+
+  @override
+  String get enrollSerialLabel => 'Serial number';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'Hardware hash: $length na character';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'Piliin kung ano ang matatanggap ng device. Opsyonal ang lahat ng ito. Napunan na ang mga value mula sa mga QR code.';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'Planadong pangalan ng device: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'Ang group tag na “$tag” mula sa mga QR code ay hindi pa ginagamit sa tenant na ito.';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'Suriin ang bagong group tag';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'Hindi nahanap sa tenant na ito, pumili muli: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'Pangunahing user';
+
+  @override
+  String get enrollUserNone => 'Walang pangunahing user';
+
+  @override
+  String get enrollGroupsTitle => 'Mga grupo';
+
+  @override
+  String get enrollGroupsHelp =>
+      'Idinadagdag ang device sa mga security group na ito kapag nairehistro na ito. Hindi iniaalok ang mga grupong may dynamic na membership.';
+
+  @override
+  String get enrollNoGroups => 'Walang napiling grupo';
+
+  @override
+  String get enrollAddGroup => 'Magdagdag ng grupo';
+
+  @override
+  String get enrollRemoveGroup => 'Alisin ang grupo';
+
+  @override
+  String get groupPickerTitle => 'Maghanap ng mga grupo sa tenant';
+
+  @override
+  String get groupPickerLabel => 'Pangalan ng grupo (simula)';
+
+  @override
+  String get groupPickerLimit =>
+      'Hanggang 25 resulta lamang. Pinuhin ang paghahanap kung kinakailangan.';
+
+  @override
+  String get enrollStart => 'Idagdag sa queue';
+
+  @override
+  String get enrollConfirmTitle => 'Simulan ang enrollment?';
+
+  @override
+  String get enrollConfirmAction => 'Simulan';
+
+  @override
+  String get enrollStepCheck => 'Tiyaking hindi pa nakarehistro ang device';
+
+  @override
+  String get enrollStepImport => 'I-import ang hardware hash';
+
+  @override
+  String get enrollStepRegister => 'Hintayin ang Autopilot registration';
+
+  @override
+  String get enrollStepGroupTag =>
+      'Itakda ang group tag at planadong pangalan ng device';
+
+  @override
+  String get enrollStepUser => 'Italaga ang pangunahing user';
+
+  @override
+  String get enrollStepGroups => 'Idagdag ang device sa mga grupo';
+
+  @override
+  String get enrollStepProfile => 'Hintayin ang deployment profile';
+
+  @override
+  String get enrollStatusWaiting => 'Naghihintay';
+
+  @override
+  String get enrollStatusRunning => 'Tumatakbo';
+
+  @override
+  String get enrollStatusDone => 'Tapos na';
+
+  @override
+  String get enrollStatusFailed => 'Nabigo';
+
+  @override
+  String get enrollStatusSkipped => 'Nilaktawan';
+
+  @override
+  String get enrollSkipWait => 'Huwag nang maghintay';
+
+  @override
+  String get enrollIncompleteTitle =>
+      'Natapos ang enrollment na may mga problema';
+
+  @override
+  String get enrollIncompleteBody =>
+      'Buksan ang mga device na nangangailangan ng atensyon at suriin ang mga hakbang na minarkahang nabigo. Maaaring nairehistro pa rin ang isang device; maaari ninyong tapusin ang natitira sa page ng device nito.';
+
+  @override
+  String get enrollOpenDevice => 'Buksan ang pahina ng device';
+
+  @override
+  String get enrollWaitAgain => 'Hintayin muli ang profile';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'Hindi ito hardware hash data mula sa Get-WindowsAutopilotInfo.';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'Nawawala o hindi valid ang serial number sa hardware hash data.';
+
+  @override
+  String get msgHashDataInvalid =>
+      'Hindi kumpleto ang hardware hash o hindi ito valid na Base64 data.';
+
+  @override
+  String get msgHashPartInvalid =>
+      'Hindi valid na bahagi ng hardware hash ang QR code na ito.';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'Hindi magkatugma ang mga na-scan na bahagi. I-scan muli ang serye mula sa simula.';
+
+  @override
+  String get msgNoGroupsFound => 'Walang nahanap na grupo.';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'May device na may serial number na $serial na nakarehistro na sa Autopilot.';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Tinanggihan ng Microsoft ang hardware hash: $error (code $code).';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'Masyadong natagalan ito. Maaaring matapos pa rin ang import sa background; tingnan ang listahan ng device mamaya.';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'Hindi maidagdag ang device sa grupong “$group”. Hindi direktang makatanggap ng mga miyembro ang mga dynamic na grupo.';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Wala pang Entra device object, kaya walang naitalagang grupo. Idagdag ang mga grupo mamaya.';
+
+  @override
+  String get groupAccessTitle => 'Magdagdag ng mga bagong device sa mga grupo';
+
+  @override
+  String get groupAccessBody =>
+      'Humihingi rin ang pag-sign in sa browser ng mga pahintulot na Group.Read.All at GroupMember.ReadWrite.All. Kailangan nila ng admin consent; kung wala nito, haharangin ang pag-sign in. Ginagamit ng iba pang paraan ng pag-sign in ang mga pahintulot ng app registration.';
+
+  @override
+  String get navRecent => 'Kamakailan';
+
+  @override
+  String get enrollQueueTitle => 'Enrollment queue';
+
+  @override
+  String get enrollQueueIntro =>
+      'Mag-scan ng ilang device at idagdag ang mga ito sa queue, pagkatapos ay simulan silang lahat nang sabay. Sabay-sabay na ie-enroll ang mga device at makikita ninyo rito ang status ng bawat isa.';
+
+  @override
+  String get enrollQueueEmpty =>
+      'Walang laman ang queue. Mag-scan ng device at idagdag ito sa queue.';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return 'Naidagdag ang $serial sa queue.';
+  }
+
+  @override
+  String get enrollQueueOpen => 'Buksan ang queue';
+
+  @override
+  String get enrollQueueStartAll => 'Simulan lahat';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'Mga device na sisimulan: $count.\n\nIi-import ang mga hardware hash sa Windows Autopilot ng tenant na ito at sabay-sabay na ie-enroll ang mga device (hanggang $parallel nang sabay). Dapat manatiling bukas ang app hanggang matapos ang mga enrollment.';
+  }
+
+  @override
+  String get enrollWaitProfileTitle => 'Hintayin ang deployment profile';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'Kapag naka-off, tapos na ang isang device sa sandaling nairehistro ito at nailapat ang inyong mga pinili, nang hindi hinihintay ang deployment profile. Nalalapat sa mga enrollment na magsisimula pagkatapos nito.';
+
+  @override
+  String get enrollSkipWaitAll => 'Huwag nang maghintay (lahat ng device)';
+
+  @override
+  String get enrollQueueRemove => 'Alisin sa queue';
+
+  @override
+  String get enrollQueueRemoveTitle => 'Alisin ang device na ito sa queue?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return 'Aalisin ang $serial sa queue. Hihinto ang enrollment na tumatakbo. Mananatiling nakarehistro sa Autopilot ang device na na-import na.';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'Alisin';
+
+  @override
+  String get enrollQueueClear => 'Alisin lahat';
+
+  @override
+  String get enrollQueueClearTitle => 'Alisin ang lahat ng device sa queue?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'Mga device sa queue: $count. Hihinto ang mga enrollment na tumatakbo. Mananatiling nakarehistro sa Autopilot ang mga device na na-import na.';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'Handa na ang lahat ng device';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'I-restart na ngayon ang mga bagong device (sa PowerShell: Restart-Computer, sa command window: shutdown /r /t 0) at magpatuloy sa Autopilot deployment.';
+
+  @override
+  String get enrollBackgroundNote =>
+      'Maaari kayong umalis sa page na ito. Magpapatuloy ang mga enrollment hangga’t bukas ang app.';
+
+  @override
+  String get enrollStateQueued => 'Nasa queue';
+
+  @override
+  String get enrollStateRunning => 'Isinasagawa';
+
+  @override
+  String get enrollStateReady => 'Handa na';
+
+  @override
+  String get enrollStateRegistered => 'Nakarehistro';
+
+  @override
+  String get enrollStateAttention => 'Kailangan ng atensyon';
+
+  @override
+  String get enrollStateFailed => 'Nabigo';
+
+  @override
+  String get enrollStateStopped => 'Huminto';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'Hakbang $step ng $total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'I-restart ang device (PowerShell: Restart-Computer) at magpatuloy sa Autopilot.';
+
+  @override
+  String get enrollHintRegistered =>
+      'Nairehistro at na-configure. Hindi hinintay ang deployment profile.';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'Nasa queue na ang device na $serial.';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      'Maglagay ng buong bilang ng oras mula 1 hanggang 720.';
+
+  @override
+  String get recentTitle => 'Mga device na kamakailang na-enroll';
+
+  @override
+  String get recentIntro =>
+      'Mga device na na-enroll sa Intune sa napiling panahon, pinakabago muna.';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours oras';
+  }
+
+  @override
+  String get recentCustom => 'Custom';
+
+  @override
+  String get recentCustomLabel => 'Oras (1–720)';
+
+  @override
+  String get recentCustomApply => 'Ipakita';
+
+  @override
+  String get recentRefresh => 'I-refresh';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'Na-enroll sa nakalipas na $period: $count';
+  }
+
+  @override
+  String get recentEmpty => 'Walang device na na-enroll sa panahong ito.';
+
+  @override
+  String recentTruncated(Object count) {
+    return '$count device lamang ang nabasa. Pumili ng mas maikling panahon para makita ang lahat ng device.';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes min ang nakalipas';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours oras ang nakalipas';
+  }
+
+  @override
+  String get recentComplianceOk => 'Compliant';
+
+  @override
+  String get recentComplianceNot => 'Hindi compliant';
+
+  @override
+  String get recentComplianceUnknown => 'Hindi alam ang compliance';
+
+  @override
+  String get recentDetailsTitle => 'Mga detalye ng device';
+
+  @override
+  String get recentHardwareLabel => 'Hardware';
+
+  @override
+  String get recentSystemLabel => 'Operating system';
+
+  @override
+  String get recentEnrolledLabel => 'Naka-enroll';
+
+  @override
+  String get recentNoAutopilot =>
+      'Hindi nakarehistro ang device na ito sa Windows Autopilot, kaya wala itong group tag at walang itinalagang user mula sa Autopilot.';
+
+  @override
+  String get recentGroupsFailed =>
+      'Hindi nabasa ang mga grupo. Malamang na kulang ang pahintulot na Group.Read.All (tingnan ang Mga Setting → Magdagdag ng mga bagong device sa mga grupo).';
 }

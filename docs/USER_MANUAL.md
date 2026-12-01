@@ -16,6 +16,10 @@
 | 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Product title and reference links on the sign-in page, comparison with the Microsoft sample and the Power Apps companion, section 5.1 Apps (Intune app lookup), screenshots 26–27. |
 | 1.3.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tag is a drop-down of the tags used in Intune with a clear entry and confirmed new tags (section 7.1, screenshots 28–29); the Settings group tag list was removed. |
 | 1.4.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | The app and its documentation are available in 30 languages (section 9); translations of this manual in `translations/`. |
+| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab: enroll new devices with the hardware hash from `Get-WindowsAutopilotInfo -QRCode` (section 5.2, screenshots 30–34), settings switch for group permissions, troubleshooting entries. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: scan several devices, start them together, status per device, skip the waiting, remove devices (section 5.2, screenshots 33–38); new Recent tab with the devices enrolled in the last 30 minutes to 24 hours or custom hours (section 5.3, screenshots 39–40); demo user Peter Parker (peter@contoso.com) and group tag Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 5.3, screenshot 41). |
+| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | The restart of a ready device is also possible with `Restart-Computer` in PowerShell (section 5.2, step 7). |
 
 The screenshots show the English interface on a phone unless noted. They are generated from the app itself
 (`tool/generate_manual_screenshots.ps1`), so they match the current version.
@@ -80,6 +84,7 @@ by Mike’s MDM Blog. “–” means the function is not described in that sour
 | Assign, change or remove the user | ✔ | ✔ | ✔ |
 | Show Intune / Entra device details | – | ✔ | ✔ |
 | Look up an Intune app by ID (ESP troubleshooting) | – | ✔ | ✔ ([5.1](#51-apps-look-up-an-intune-app)), also by name |
+| Enroll a new device (hardware hash) with group tag, user and groups | `Get-WindowsAutopilotInfo -Online` script only | – | ✔ ([5.2](#52-enroll-new-devices)), by QR codes, waits until done |
 | Android, iOS and Windows from one code base | Xamarin (no longer supported) | Power Apps | ✔ Flutter |
 | App lock, 30 languages, offline demo | – | – | ✔ |
 
@@ -172,7 +177,9 @@ Open the settings with the gear icon on the sign-in page (or **Change** in the *
 <img src="screenshots/manual/en/08_settings.png" width="280"> <img src="screenshots/manual/en/09_settings_password.png" width="280">
 
 **Authentication method** – select one of the four methods. The choice is saved at once and used by the
-sign-in page. Some methods show a hint, for example that Microsoft discourages passwords.
+sign-in page. Some methods show a hint, for example that Microsoft discourages passwords. With the browser sign-in
+the switch **Add new devices to groups** also requests the permissions `Group.Read.All` and
+`GroupMember.ReadWrite.All` (needs admin consent; off by default so existing sign-ins keep working).
 
 **Credentials**
 
@@ -228,7 +235,9 @@ After sign-in the workspace shows the Autopilot devices of your tenant.
 
 <img src="screenshots/manual/en/15_workspace_search.png" width="280">
 
-The workspace has three tabs: **Workspace** (devices), **Apps** (app lookup, see below) and **Connection**.
+The workspace has five tabs: **Workspace** (devices), **Enroll** (new devices, see [5.2](#52-enroll-new-devices)),
+**Recent** (recently enrolled devices, see [5.3](#53-recently-enrolled-devices)), **Apps** (app lookup, see below) and
+**Connection**.
 
 ### 5.1 Apps: look up an Intune app
 
@@ -255,6 +264,126 @@ The **Connection** tab shows tenant, account and what the app can and cannot do:
 On a wide screen the tabs move to a side rail:
 
 <img src="screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+### 5.2 Enroll new devices
+
+The **Enroll** tab registers a brand-new device in Windows Autopilot, like `Get-WindowsAutopilotInfo -Online`, but
+without signing in on the new device: the device shows its hardware hash as QR codes, and the app reads them with the
+camera, imports the device into Intune and waits until everything is done.
+
+<img src="screenshots/manual/en/30_enroll_guide.png" width="280">
+
+The tab contains the step-by-step instructions, with copyable commands:
+
+1. **Open a command window on the new device.** During the Windows setup (OOBE) press Shift+F10, then type
+   `powershell`. On a running device open Windows PowerShell as administrator.
+2. **Install the script.** Run `Set-ExecutionPolicy Bypass -Scope Process -Force` and
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Generate the hardware hash.** Run
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   The script reads the hash and shows it as a series of QR codes in a window. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` and `-AddToGroup` are optional and are put into the QR codes; you can also choose them in
+   the app. The `-QRCode` parameter is new in the community script
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Until it is published in the PowerShell Gallery, download
+   the script `Community Version/get-windowsautopilotinfocommunity.ps1` from the branch `feature/qrcode-for-companion-app`
+   of `wbaeck/WindowsAutopilotInfo` and run it from the file.
+4. **Scan the hardware hash.** Tap **Scan hardware hash** and point the camera at the codes. A hardware hash does
+   not fit into one QR code, so the window shows the parts one after the other. The order does not matter and repeated
+   codes are ignored; a progress bar shows how many parts are there.
+5. **Assign group tag, primary user and groups** (see below) and tap **Add to queue**. Repeat steps 3 to 5 for every
+   further device: the **queue** collects all scanned devices.
+6. **Start the queue and wait until it is done.** All devices of the queue are imported and enrolled at the same time.
+   The queue shows the status of every device (see below). You can skip the waiting or leave the page.
+7. **Restart and continue with Autopilot.** When the queue says **Ready** for a device, restart that device
+   (`Restart-Computer` in PowerShell, `shutdown /r /t 0` in the command window) and continue with the Autopilot deployment.
+<img src="screenshots/manual/en/31_hash_scanner.png" width="280">
+
+The scanner has the same inputs as in [Scan a code](#6-scan-a-code): live camera on Android and iOS, still capture on
+Windows, **Import image**, and keyboard or pasted text. In addition **Import CSV file** reads the file that
+`Get-WindowsAutopilotInfo -OutputFile` writes (with or without header, also the **Group Tag** and **Assigned User**
+columns), and you can paste the CSV text.
+
+**Settings of the new device**
+
+<img src="screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Group tag**: the drop-down of the tags used in Intune, exactly as in [7.1](#71-group-tag). A group tag that came
+  with the QR codes and is new to the tenant is **not** selected automatically: tap **Review new group tag** and
+  confirm it.
+- **Primary user**: **Select user** searches the tenant. A user from the QR codes is looked up by his or her UPN.
+- **Groups**: **Add group** searches security groups by name. The device is added to them once it is registered.
+  Groups with dynamic membership and Microsoft 365 groups are not offered because they cannot take devices directly.
+- The planned device name from `-AssignedComputerName` is shown and set after the registration.
+- Names from the QR codes that do not exist in the tenant are listed, and you can choose again.
+
+Tap **Add to queue**. Nothing is sent to Microsoft yet: the device only waits in the queue. A message confirms that the
+device was added, and the **Enroll** tab shows the queue with the number of devices per state. A serial number can be in
+the queue only once.
+
+**The enrollment queue**
+
+<img src="screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Scan as many devices as you like and add them to the queue. **Open queue** shows all devices; **Start all (n)** starts
+the devices that are waiting.
+
+- **Start**: a dialog asks for confirmation (screenshot 35). Only then are the hardware hashes imported into Windows
+  Autopilot of the tenant. The devices are processed **in parallel**, at most ten at the same time; the others wait for
+  a free place.
+- **Status per device**: every device shows its state – *In the queue*, *In progress* with the current step
+  (“Step 2 of 7: Import the hardware hash” and a progress bar), *Ready*, *Registered*, *Needs attention*, *Failed* or
+  *Stopped*. Tap a device to see its group tag, user, groups and all seven steps with their status and problems.
+  A summary at the top counts the devices per state.
+- **Skip the waiting**: **Wait for the deployment profile** (switch) decides whether a device waits until the
+  deployment profile is assigned. Switched off, a device is **Registered** as soon as it is imported and your choices
+  are applied. **Don’t wait any longer** (per device) and **Don’t wait any longer (all devices)** end the waiting for the
+  Entra object or the profile of devices that are waiting right now. You can also leave the queue page and work on:
+  the enrollments go on in the background while the app stays open.
+- **Remove**: the bin icon removes one device, **Remove all** empties the queue. Both ask for confirmation
+  (screenshot 38). A running enrollment is stopped after its current request; a device that was already imported stays
+  registered in Autopilot.
+
+<img src="screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+The steps of a device are: check that the serial number is not registered yet, import the hardware hash, wait for the
+Autopilot registration, set group tag and device name, assign the user, add the device to the groups and wait for the
+deployment profile. The first three steps must succeed; if a device fails there, it is marked **Failed** and the other
+devices go on. If a later step fails (for example a group), the problem is shown at that step and the device ends as
+**Needs attention**.
+
+When all devices are done and each is **Ready** or **Registered**, the queue says **All devices are ready**: restart
+the new devices and continue with Autopilot. Otherwise it says **Enrollment finished with problems**; open the devices
+that need attention, use **Open device page** to correct the rest and **Wait for the profile again** to wait again
+(the profile can take longer for dynamic groups). The import and the assignments are slow processes at Microsoft;
+times of several minutes are normal. The queue is only kept in memory: it is empty again after you end the app
+session, and hardware hashes are never written to disk.
+
+Permissions: importing needs `DeviceManagementServiceConfig.ReadWrite.All`. To search and join groups the browser
+sign-in additionally needs `Group.Read.All` and `GroupMember.ReadWrite.All`; they are only requested when you switch
+on **Settings → Add new devices to groups**, because they need admin consent (see [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+The demo mode has a **Use a sample hardware hash (demo)** button that adds a fictitious device (user Peter Parker,
+`peter@contoso.com`, group tag `Bern_DE`) to the queue; press it several times to queue several devices.
+
+### 5.3 Recently enrolled devices
+
+The **Recent** tab lists the devices that enrolled in Intune in a period, newest first. It helps to check that the
+devices of a batch really arrived, for example after you restarted them for Autopilot.
+
+<img src="screenshots/manual/en/39_recent_devices.png" width="200"> <img src="screenshots/manual/en/40_recent_custom.png" width="200"> <img src="screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Choose **30 min**, **1 h**, **4 h**, **12 h** or **24 h**, or **Custom** and type a whole number of hours (1 to 720) and
+  tap **Show**. **Refresh** (circular arrow) loads the list again.
+- Every device shows its name, serial number, user, manufacturer, model, operating system version, the enrollment
+  time (“12 min ago” and the date and time) and whether it is compliant.
+- The list reads Intune managed devices (`DeviceManagementManagedDevices.Read.All`, already requested). At most 1000
+  devices are read; for a longer period with more devices the app says so, and a shorter period shows all of them.
+- Tap a device to open its **details** (screenshot 41): serial number, hardware, operating system and enrollment time from
+  Intune, and from Autopilot the **Group Tag** and the assigned user (the Intune primary user if Autopilot has none),
+  plus the **Groups** the device is a member of. A device that is not registered in Autopilot says so. Reading the groups
+  needs the Graph permission `Group.Read.All` (see **Settings → Add new devices to groups**); without it the page shows
+  a hint and the rest of the details.
+- In the demo mode the tab shows seven fictitious devices, so every period shows something different.
 
 ## 6. Scan a code
 
@@ -348,7 +477,8 @@ set the language per app in the system settings.
 <img src="screenshots/manual/en/10_privacy.png" width="280">
 
 - Images are processed on the device and never uploaded. No ads, no analytics.
-- Device data is exchanged only with Microsoft Graph in the tenant you signed in to.
+- Device data is exchanged only with Microsoft Graph in the tenant you signed in to. The hardware hash of a new
+  device is only sent to Microsoft Graph when you start the enrollment queue.
 - Tokens and device data stay in memory and are discarded when the app session ends.
 - Only the tenant ID, the app ID and the language are stored in clear text. Passwords and client secrets are stored
   only if you switch on **Save credentials**, and then only in the operating system key store.
@@ -385,6 +515,15 @@ set the language per app in the system settings.
 | HTTP 403 in the **Apps** tab. | The account or the app registration lacks `DeviceManagementApps.Read.All` or an Intune role that may read apps. |
 | Group tags could not be loaded (error with **Reload group tags**). | Check the connection and the Intune permission, then tap **Reload group tags**. Clearing the tag or adding a new one still works. |
 | I can no longer unlock the app. | Tap **Can’t unlock? Reset the app** on the lock screen (deletes saved credentials and IDs). |
+| This is not hardware hash data from Get-WindowsAutopilotInfo. / The hardware hash is incomplete… | The text is not a QR part or CSV of the script. Scan the QR codes shown by `-QRCode` or import the CSV of `-OutputFile`. |
+| The scanned parts do not fit together. | A code was damaged or belongs to another device. Scan the series again from the start. |
+| A device with serial number … is already registered in Autopilot. | The device exists already. Open it in the device list instead of enrolling it again. |
+| The device … is already in the queue. | Each serial number can be in the queue once. Open the queue to see it, or remove it first. |
+| Enter a whole number of hours from 1 to 720. | The custom period of the **Recent** tab must be between 1 and 720 hours. |
+| Microsoft rejected the hardware hash… (code …) | Microsoft refused the import, for example because the hash belongs to another tenant. Check the code in the Microsoft documentation. |
+| This took too long. The import may still finish… | Microsoft is slow. Check the device list after a few minutes. |
+| The device could not be added to the group… | The group is dynamic, or the sign-in lacks `GroupMember.ReadWrite.All` (switch on **Add new devices to groups** in the settings and sign in again), or you may not change this group. |
+| The Entra device object does not exist yet… | The registration is not finished. Add the groups later on the device page or in Entra. |
 
 If a problem remains, note the **Request ID** shown with HTTP errors and give it to your administrator.
 The setup of the app registration is described in [ENTRA_SETUP.md](ENTRA_SETUP.md).

@@ -10,6 +10,7 @@ Originale inglese: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versione iniziale: metodi di accesso, autorizzazioni, credenziali salvate. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Blocco dell’app, autorizzazione per la ricerca delle app Intune, nota sull’autorizzazione per il tag di gruppo. Tradotto in 30 lingue (`translations/`). |
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traduzione della guida inglese, versione 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.2.0 della guida inglese (registrazione di nuovi dispositivi, autorizzazioni per i gruppi). |
 
 L’app può connettersi a un tenant in quattro modi. Scelga il metodo in **Impostazioni → Metodo di autenticazione**.
 I metodi tramite browser e tramite app aziendale utilizzano la Sua registrazione dell’app; i metodi con codice e con password utilizzano il
@@ -40,7 +41,14 @@ client pubblico integrato e non richiedono ID.
   `DeviceManagementApps.Read.All` (solo per la ricerca in **App**), `Device.Read.All`. Conceda il consenso dell’amministratore.
 - L’utente connesso deve disporre di un ruolo Intune autorizzato a gestire i dispositivi Windows Autopilot. Lo stesso ruolo e la
   stessa autorizzazione (`DeviceManagementServiceConfig.ReadWrite.All`) vengono utilizzati per leggere i tag di gruppo che la
-  pagina del dispositivo offre nel proprio elenco a discesa **Tag di gruppo** (i tag di tutti i dispositivi Autopilot del tenant).
+  pagina del dispositivo offre nel proprio elenco a discesa **Tag di gruppo** (i tag di tutti i dispositivi Autopilot del tenant) e per
+  **registrare nuovi dispositivi** (importazione dell’hash hardware con l’importazione di dispositivi Autopilot).
+- Per aggiungere nuovi dispositivi ai gruppi nella scheda **Registra** (ricerca dei gruppi, aggiunta di membri), l’accesso richiede
+  inoltre le autorizzazioni delegate `Group.Read.All` e `GroupMember.ReadWrite.All`. Le aggiunga alla registrazione dell’app, conceda il
+  consenso dell’amministratore e attivi **Impostazioni → Aggiungi nuovi dispositivi ai gruppi**. L’interruttore è disattivato per impostazione
+  predefinita, perché un consenso mancante blocca l’accesso tramite browser. L’utente connesso deve poter modificare l’appartenenza ai gruppi
+  (ad esempio come proprietario del gruppo o con un ruolo come *Amministratore dei gruppi*). I gruppi con appartenenza dinamica non possono accettare dispositivi
+  direttamente e non vengono proposti.
 
 <a id="device-code"></a>
 ## Accesso utente con codice (MFA)
@@ -82,7 +90,8 @@ Companion originale:
 - L’app accede con il client pubblico *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) e richiede le autorizzazioni per le quali è stato concesso il consenso
   (`https://graph.microsoft.com/.default`). Per utilizzare un altro client pubblico, compili con
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. La registrazione di nuovi dispositivi nei gruppi funziona solo se le autorizzazioni per i gruppi
+  indicate sopra sono state concesse per tale client.
 - Il tenant deve consentire tale app (consenso dell’utente o dell’amministratore per l’applicazione aziendale Intune PowerShell) e
   l’utente deve disporre di un ruolo Intune autorizzato a gestire i dispositivi Windows Autopilot.
 - L’account non deve richiedere la MFA, una passkey o un criterio di Conditional Access che blocchi questo flusso.
@@ -99,7 +108,8 @@ L’app agisce come la registrazione dell’app stessa, senza un utente connesso
   Imposti una scadenza breve e lo ruoti regolarmente.
 - **Autorizzazioni API → Microsoft Graph → Applicazione**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (solo per la ricerca in **App**),
-  `Device.Read.All`, `User.Read.All`. Conceda il consenso dell’amministratore.
+  `Device.Read.All`, `User.Read.All` e, per aggiungere nuovi dispositivi ai gruppi, `Group.Read.All` e
+  `GroupMember.ReadWrite.All`. Conceda il consenso dell’amministratore.
 - Utilizzi una registrazione dedicata con i privilegi minimi. Il segreto concede l’accesso a livello di tenant a
   chiunque lo possieda.
 - L’app richiede l’ambito `https://graph.microsoft.com/.default`, quindi si applicano esattamente le autorizzazioni
@@ -149,3 +159,4 @@ Per i dispositivi condivisi o mobili attivi **Impostazioni → Protezione dell�
 | Il segreto client non è valido / è scaduto | AADSTS7000215 / 7000222: inserisca il valore del segreto oppure ne crei uno nuovo |
 | ID applicazione non trovato in questo tenant | AADSTS700016: controlli l’ID client e il tenant |
 | Attivi "Consenti flussi client pubblici" | AADSTS7000218: il client pubblico del tenant non consente nome utente e password |
+| Impossibile aggiungere il dispositivo al gruppo | Il gruppo è dinamico, oppure `GroupMember.ReadWrite.All` non è concesso / non è richiesto (interruttore nelle impostazioni), oppure l’utente non può modificare il gruppo |

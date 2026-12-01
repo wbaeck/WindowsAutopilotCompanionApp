@@ -15,6 +15,9 @@
 | Versi | Tarikh | Pengarang | Perubahan |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan manual bahasa Inggeris, versi 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dikemas kini untuk tab Daftar, manual bahasa Inggeris versi 1.5.0. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Baris gilir pendaftaran: imbas beberapa peranti, mulakan bersama-sama, status bagi setiap peranti, langkau penantian, keluarkan peranti (bahagian 5.2, tangkapan skrin 33–38); tab Terkini baharu dengan peranti yang didaftarkan dalam 30 minit hingga 24 jam yang lalu atau jam tersuai (bahagian 5.3, tangkapan skrin 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag kumpulan Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tab Terkini: ketik peranti untuk melihat tag kumpulan, pengguna yang ditetapkan dan kumpulannya (bahagian 5.3, tangkapan skrin 41); manual bahasa Inggeris versi 1.7.0. |
 
 Tangkapan skrin menunjukkan antara muka bahasa Inggeris pada telefon melainkan dinyatakan sebaliknya. Tangkapan skrin ini dijana daripada aplikasi itu sendiri
 (`tool/generate_manual_screenshots.ps1`), jadi ia sepadan dengan versi semasa.
@@ -85,6 +88,7 @@ oleh Mike’s MDM Blog. “–” bermaksud fungsi itu tidak diterangkan dalam s
 | Menugaskan, menukar atau mengalih keluar pengguna | ✔ | ✔ | ✔ |
 | Menunjukkan butiran peranti Intune / Entra | – | ✔ | ✔ |
 | Mencari aplikasi Intune mengikut ID (penyelesaian masalah ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), juga mengikut nama |
+| Mendaftarkan peranti baharu (cincang perkakasan) dengan tag kumpulan, pengguna dan kumpulan | Skrip `Get-WindowsAutopilotInfo -Online` sahaja | – | ✔ ([5.2](#sec-5-2)), melalui kod QR, menunggu sehingga selesai |
 | Android, iOS dan Windows daripada satu pangkalan kod | Xamarin (tidak lagi disokong) | Power Apps | ✔ Flutter |
 | Kunci aplikasi, 30 bahasa, demo luar talian | – | – | ✔ |
 
@@ -193,7 +197,9 @@ Buka tetapan dengan ikon gear pada halaman log masuk (atau **Tukar** dalam baris
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Kaedah pengesahan** – pilih salah satu daripada empat kaedah. Pilihan disimpan serta-merta dan digunakan oleh halaman
-log masuk. Sesetengah kaedah menunjukkan petunjuk, contohnya bahawa Microsoft tidak menggalakkan kata laluan.
+log masuk. Sesetengah kaedah menunjukkan petunjuk, contohnya bahawa Microsoft tidak menggalakkan kata laluan. Dengan log masuk pelayar, suis
+**Tambah peranti baharu ke kumpulan** juga meminta kebenaran `Group.Read.All` dan `GroupMember.ReadWrite.All`
+(memerlukan persetujuan pentadbir; dimatikan secara lalai supaya log masuk sedia ada terus berfungsi).
 
 **Bukti kelayakan**
 
@@ -253,7 +259,9 @@ Selepas log masuk, ruang kerja menunjukkan peranti Autopilot penyewa anda.
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Ruang kerja mempunyai tiga tab: **Ruang kerja** (peranti), **Aplikasi** (carian aplikasi, lihat di bawah) dan **Sambungan**.
+Ruang kerja mempunyai lima tab: **Ruang kerja** (peranti), **Daftar** (peranti baharu, lihat [5.2](#sec-5-2)),
+**Terkini** (peranti yang baru didaftarkan, lihat [5.3](#sec-5-3)), **Aplikasi** (carian aplikasi, lihat di bawah) dan
+**Sambungan**.
 
 <a id="sec-5-1"></a>
 
@@ -282,6 +290,131 @@ Tab **Sambungan** menunjukkan penyewa, akaun serta perkara yang boleh dan tidak 
 Pada skrin lebar, tab beralih ke rel sisi:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Mendaftarkan peranti baharu
+
+Tab **Daftar** mendaftarkan peranti yang benar-benar baharu dalam Windows Autopilot, seperti `Get-WindowsAutopilotInfo -Online`,
+tetapi tanpa log masuk pada peranti baharu: peranti itu menunjukkan cincang perkakasannya sebagai kod QR, dan aplikasi
+membacanya dengan kamera, mengimport peranti ke dalam Intune dan menunggu sehingga semuanya selesai.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Tab ini mengandungi arahan langkah demi langkah, dengan arahan yang boleh disalin:
+
+1. **Buka tetingkap arahan pada peranti baharu.** Semasa persediaan Windows (OOBE) tekan Shift+F10, kemudian taip
+   `powershell`. Pada peranti yang sedang berjalan, buka Windows PowerShell sebagai pentadbir.
+2. **Pasang skrip.** Jalankan `Set-ExecutionPolicy Bypass -Scope Process -Force` dan
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Jana cincang perkakasan.** Jalankan
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Skrip membaca cincang itu dan menunjukkannya sebagai siri kod QR dalam sebuah tetingkap. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` dan `-AddToGroup` adalah pilihan dan dimasukkan ke dalam kod QR; anda juga boleh memilihnya
+   dalam aplikasi. Parameter `-QRCode` baharu dalam skrip community
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Sehingga ia diterbitkan dalam PowerShell Gallery, muat turun
+   skrip `Community Version/get-windowsautopilotinfocommunity.ps1` daripada cabang `feature/qrcode-for-companion-app`
+   bagi `wbaeck/WindowsAutopilotInfo` dan jalankannya daripada fail.
+4. **Imbas cincang perkakasan.** Ketik **Imbas cincang perkakasan** dan halakan kamera ke arah kod. Cincang perkakasan
+   tidak muat dalam satu kod QR, jadi tetingkap menunjukkan bahagian satu demi satu. Urutan tidak penting dan kod yang
+   berulang diabaikan; bar kemajuan menunjukkan berapa banyak bahagian yang sudah ada.
+5. **Tetapkan tag kumpulan, pengguna utama dan kumpulan** (lihat di bawah) dan ketik **Tambah ke baris gilir**. Ulangi
+   langkah 3 hingga 5 untuk setiap peranti lain: **baris gilir** mengumpulkan semua peranti yang diimbas.
+6. **Mulakan baris gilir dan tunggu sehingga selesai.** Semua peranti dalam baris gilir diimport dan didaftarkan pada
+   masa yang sama. Baris gilir menunjukkan status setiap peranti (lihat di bawah). Anda boleh melangkau penantian atau
+   meninggalkan halaman.
+7. **Mulakan semula dan teruskan dengan Autopilot.** Apabila baris gilir menyatakan **Siap** untuk sesuatu peranti,
+   mulakan semula peranti itu (`Restart-Computer` / `shutdown /r /t 0`) dan teruskan dengan penggunaan Autopilot.
+
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Pengimbas mempunyai input yang sama seperti dalam [Mengimbas kod](#sec-6): kamera langsung pada Android dan iOS, tangkapan
+pegun pada Windows, **Import imej**, dan teks papan kekunci atau yang ditampal. Selain itu **Import fail CSV** membaca fail yang
+ditulis oleh `Get-WindowsAutopilotInfo -OutputFile` (dengan atau tanpa pengepala, juga lajur **Group Tag** dan
+**Assigned User**), dan anda boleh menampal teks CSV.
+
+**Tetapan peranti baharu**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Tag Kumpulan**: senarai juntai bawah tag yang digunakan dalam Intune, sama seperti dalam [7.1](#sec-7-1). Tag kumpulan yang
+  datang bersama kod QR dan baharu kepada penyewa **tidak** dipilih secara automatik: ketik **Semak tag kumpulan baharu**
+  dan sahkannya.
+- **Pengguna utama**: **Pilih pengguna** mencari dalam penyewa. Pengguna daripada kod QR dicari mengikut UPN-nya.
+- **Kumpulan**: **Tambah kumpulan** mencari kumpulan keselamatan mengikut nama. Peranti ditambah kepada kumpulan itu
+  setelah didaftarkan. Kumpulan dengan keahlian dinamik dan kumpulan Microsoft 365 tidak ditawarkan kerana ia tidak boleh
+  menerima peranti secara terus.
+- Nama peranti yang dirancang daripada `-AssignedComputerName` ditunjukkan dan ditetapkan selepas pendaftaran.
+- Nama daripada kod QR yang tidak wujud dalam penyewa disenaraikan, dan anda boleh memilih semula.
+
+Ketik **Tambah ke baris gilir**. Belum ada apa-apa yang dihantar ke Microsoft: peranti hanya menunggu dalam baris gilir.
+Satu mesej mengesahkan bahawa peranti telah ditambah, dan tab **Daftar** menunjukkan baris gilir dengan bilangan peranti
+bagi setiap keadaan. Nombor siri hanya boleh ada sekali dalam baris gilir.
+
+**Baris gilir pendaftaran**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Imbas seberapa banyak peranti yang anda mahu dan tambahkannya ke baris gilir. **Buka baris gilir** menunjukkan semua
+peranti; **Mulakan semua (n)** memulakan peranti yang sedang menunggu.
+
+- **Mulakan**: satu dialog meminta pengesahan (tangkapan skrin 35). Hanya selepas itu cincang perkakasan diimport ke dalam
+  Windows Autopilot penyewa. Peranti diproses **selari**, paling banyak sepuluh pada masa yang sama; yang lain menunggu
+  tempat kosong.
+- **Status bagi setiap peranti**: setiap peranti menunjukkan keadaannya – *Dalam baris gilir*, *Sedang berjalan* dengan
+  langkah semasa (“Langkah 2 daripada 7: Import cincang perkakasan” dan bar kemajuan), *Siap*, *Didaftarkan*,
+  *Perlu perhatian*, *Gagal* atau *Dihentikan*. Ketik peranti untuk melihat tag kumpulan, pengguna, kumpulan dan ketujuh-tujuh
+  langkahnya dengan status dan masalahnya. Ringkasan di bahagian atas mengira peranti bagi setiap keadaan.
+- **Langkau penantian**: **Tunggu profil penggunaan** (suis) menentukan sama ada peranti menunggu sehingga profil
+  penggunaan ditetapkan. Apabila dimatikan, peranti **Didaftarkan** sebaik sahaja ia diimport dan pilihan anda
+  digunakan. **Jangan tunggu lagi** (bagi setiap peranti) dan **Jangan tunggu lagi (semua peranti)** menamatkan penantian
+  untuk objek Entra atau profil peranti yang sedang menunggu pada masa itu. Anda juga boleh meninggalkan halaman baris
+  gilir dan meneruskan kerja: pendaftaran berjalan di latar belakang selagi aplikasi kekal terbuka.
+- **Keluarkan**: ikon tong sampah mengeluarkan satu peranti, **Keluarkan semua** mengosongkan baris gilir. Kedua-duanya
+  meminta pengesahan (tangkapan skrin 38). Pendaftaran yang sedang berjalan dihentikan selepas permintaan semasanya;
+  peranti yang sudah diimport kekal didaftarkan dalam Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Langkah bagi sesuatu peranti ialah: semak bahawa nombor siri belum didaftarkan, import cincang perkakasan, tunggu
+pendaftaran Autopilot, tetapkan tag kumpulan dan nama peranti, tetapkan pengguna, tambah peranti ke kumpulan dan tunggu
+profil penggunaan. Tiga langkah pertama mesti berjaya; jika sesuatu peranti gagal di situ, ia ditandakan **Gagal** dan
+peranti lain diteruskan. Jika langkah kemudian gagal (contohnya satu kumpulan), masalah ditunjukkan pada langkah itu dan
+peranti itu berakhir sebagai **Perlu perhatian**.
+
+Apabila semua peranti selesai dan setiap satu **Siap** atau **Didaftarkan**, baris gilir menyatakan **Semua peranti sudah
+siap**: mulakan semula peranti baharu dan teruskan dengan Autopilot. Jika tidak, ia menyatakan **Pendaftaran selesai
+dengan masalah**; buka peranti yang perlu diberi perhatian, gunakan **Buka halaman peranti** untuk membetulkan selebihnya
+dan **Tunggu profil sekali lagi** untuk menunggu semula (profil boleh mengambil masa lebih lama untuk kumpulan dinamik).
+Import dan penetapan ialah proses yang perlahan di Microsoft; masa beberapa minit adalah normal. Baris gilir hanya
+disimpan dalam memori: ia kosong semula selepas anda menamatkan sesi aplikasi, dan cincang perkakasan tidak pernah ditulis
+ke cakera.
+
+Kebenaran: import memerlukan `DeviceManagementServiceConfig.ReadWrite.All`. Untuk mencari kumpulan dan menambah peranti ke
+kumpulan, log masuk pelayar juga memerlukan `Group.Read.All` dan `GroupMember.ReadWrite.All`; kebenaran ini hanya diminta apabila
+anda menghidupkan **Tetapan → Tambah peranti baharu ke kumpulan**, kerana ia memerlukan persetujuan pentadbir (lihat [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Mod demo mempunyai butang **Gunakan cincang perkakasan contoh (demo)** yang menambah peranti rekaan (pengguna Peter Parker,
+peter@contoso.com, tag kumpulan Bern_DE) ke dalam baris gilir; tekannya beberapa kali untuk menambah beberapa peranti.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Peranti yang baru didaftarkan
+
+Tab **Terkini** menyenaraikan peranti yang didaftarkan dalam Intune dalam sesuatu tempoh, yang terbaharu dahulu. Ia
+membantu menyemak bahawa peranti dalam satu kelompok benar-benar telah tiba, contohnya selepas anda memulakannya semula
+untuk Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Pilih **30 min**, **1 j**, **4 j**, **12 j** atau **24 j**, atau **Tersuai**, taip nombor bulat jam (1 hingga 720) dan
+  ketik **Tunjuk**. **Muat semula** (anak panah bulat) memuatkan senarai sekali lagi.
+- Setiap peranti menunjukkan nama, nombor siri, pengguna, pengeluar, model, versi sistem pengendalian, masa pendaftaran
+  (contohnya “5 min lalu”) dan sama ada peranti itu **Mematuhi** atau **Tidak mematuhi**. Ringkasan di bahagian atas
+  mengira peranti dalam tempoh itu. Jika terlalu banyak peranti, hanya sebahagian dibaca dan aplikasi mencadangkan tempoh
+  yang lebih pendek.
+- Ketik peranti untuk membuka **Butiran peranti**nya (tangkapan skrin 41): nombor siri, perkakasan, sistem pengendalian dan masa pendaftaran daripada Intune, dan daripada Autopilot **Tag Kumpulan** serta pengguna yang ditetapkan (pengguna utama Intune jika Autopilot tiada), ditambah **Kumpulan** yang menjadi keahlian peranti itu. Peranti yang tidak didaftarkan dalam Autopilot dinyatakan sedemikian. Membaca kumpulan memerlukan kebenaran Graph `Group.Read.All` (lihat **Tetapan → Tambah peranti baharu ke kumpulan**); tanpanya halaman menunjukkan petunjuk dan butiran selebihnya.
 
 <a id="sec-6"></a>
 
@@ -387,7 +520,8 @@ menetapkan bahasa bagi setiap aplikasi dalam tetapan sistem.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Imej diproses pada peranti dan tidak pernah dimuat naik. Tiada iklan, tiada analitik.
-- Data peranti hanya dipertukarkan dengan Microsoft Graph dalam penyewa yang anda log masuk.
+- Data peranti hanya dipertukarkan dengan Microsoft Graph dalam penyewa yang anda log masuk. Cincang perkakasan peranti
+  baharu hanya dihantar kepada Microsoft Graph apabila anda memulakan baris gilir pendaftaran.
 - Token dan data peranti kekal dalam memori dan dibuang apabila sesi aplikasi tamat.
 - Hanya ID penyewa, ID aplikasi dan bahasa disimpan dalam teks biasa. Kata laluan dan rahsia klien disimpan
   hanya jika anda menghidupkan **Simpan bukti kelayakan**, dan kemudian hanya dalam stor kunci sistem pengendalian.
@@ -426,6 +560,15 @@ menetapkan bahasa bagi setiap aplikasi dalam tetapan sistem.
 | HTTP 403 dalam tab **Aplikasi**. | Akaun atau pendaftaran aplikasi tidak mempunyai `DeviceManagementApps.Read.All` atau peranan Intune yang boleh membaca aplikasi. |
 | Tag kumpulan tidak dapat dimuatkan (ralat dengan **Muat semula tag kumpulan**). | Semak sambungan dan kebenaran Intune, kemudian ketik **Muat semula tag kumpulan**. Mengosongkan tag atau menambah tag baharu masih berfungsi. |
 | Saya tidak lagi dapat membuka kunci aplikasi. | Ketik **Tidak dapat membuka kunci? Tetapkan semula aplikasi** pada skrin kunci (memadamkan bukti kelayakan dan ID yang disimpan). |
+| Ini bukan data cincang perkakasan daripada Get-WindowsAutopilotInfo. / Cincang perkakasan tidak lengkap… | Teks itu bukan bahagian QR atau CSV skrip. Imbas kod QR yang ditunjukkan oleh `-QRCode` atau import CSV `-OutputFile`. |
+| Bahagian yang diimbas tidak sepadan. | Satu kod rosak atau milik peranti lain. Imbas semula siri itu dari awal. |
+| Peranti dengan nombor siri … sudah didaftarkan dalam Autopilot. | Peranti itu sudah wujud. Buka dalam senarai peranti dan bukannya mendaftarkannya lagi. |
+| Peranti … sudah ada dalam baris gilir. | Setiap nombor siri hanya boleh ada sekali dalam baris gilir. Buka baris gilir untuk melihatnya, atau keluarkan dahulu. |
+| Masukkan nombor bulat jam dari 1 hingga 720. | Tempoh tersuai pada tab **Terkini** mestilah antara 1 dan 720 jam. |
+| Microsoft menolak cincang perkakasan… (kod …) | Microsoft menolak import, contohnya kerana cincang itu milik penyewa lain. Semak kod dalam dokumentasi Microsoft. |
+| Ini mengambil masa terlalu lama. Import mungkin masih selesai… | Microsoft perlahan. Semak senarai peranti selepas beberapa minit. |
+| Peranti tidak dapat ditambah ke kumpulan… | Kumpulan itu dinamik, atau log masuk tidak mempunyai `GroupMember.ReadWrite.All` (hidupkan **Tambah peranti baharu ke kumpulan** dalam tetapan dan log masuk semula), atau anda mungkin tidak dibenarkan mengubah kumpulan ini. |
+| Objek peranti Entra belum wujud… | Pendaftaran belum selesai. Tambah kumpulan kemudian pada halaman peranti atau dalam Entra. |
 
 Jika masalah berterusan, catat **ID Permintaan** yang ditunjukkan bersama ralat HTTP dan berikan kepada pentadbir anda.
 Penyediaan pendaftaran aplikasi diterangkan dalam [ENTRA_SETUP.md](ENTRA_SETUP.md).

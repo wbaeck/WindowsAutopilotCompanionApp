@@ -17,13 +17,27 @@
 // |         |            |                                   | app lookup.
 // | 1.4.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Group tags used by
 // |         |            |                                   | the demo devices.
+// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Demo enrollment:
+// |         |            |                                   | import, groups.
+// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Demo user Peter
+// |         |            |                                   | Parker, tag
+// |         |            |                                   | Bern_DE, recently
+// |         |            |                                   | enrolled devices.
+// | 1.7.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Details of the
+// |         |            |                                   | recently enrolled
+// |         |            |                                   | demo devices.
 // -----------------------------------------------------------------------------
 
+import '../domain/hardware_hash.dart';
 import '../domain/models.dart';
 import 'graph_repository.dart';
 
 /// Offline repository with two fictitious devices and one demo user.
 class DemoRepository implements DeviceRepository {
+  DemoRepository({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+
+  final DateTime Function() _clock;
+
   final _devices = <AutopilotDevice>[
     const AutopilotDevice(
       id: '11111111-1111-4111-8111-111111111111',
@@ -38,20 +52,20 @@ class DemoRepository implements DeviceRepository {
       id: '22222222-2222-4222-8222-222222222222',
       serial: 'DEMO-8CG527',
       name: 'CC-BRN-018',
-      groupTag: 'Bern',
+      groupTag: 'Bern_DE',
       manufacturer: 'HP',
       model: 'EliteBook 840',
       enrollmentState: 'enrolled',
-      userPrincipalName: 'alex@example.invalid',
-      userDisplayName: 'Alex Demo',
+      userPrincipalName: 'peter@contoso.com',
+      userDisplayName: 'Peter Parker',
     ),
   ];
 
   /// The only user returned by the demo user search.
   static const demoUser = DirectoryUser(
     id: '33333333-3333-4333-8333-333333333333',
-    name: 'Alex Demo',
-    upn: 'alex@example.invalid',
+    name: 'Peter Parker',
+    upn: 'peter@contoso.com',
   );
 
   @override
@@ -71,9 +85,15 @@ class DemoRepository implements DeviceRepository {
 
   @override
   Future<AutopilotDevice> device(String id) async {
-    final matches = _devices.where((d) => d.id == id);
-    if (matches.isEmpty) throw AppFailure.of(MessageCode.demoDeviceNotFound);
-    return matches.first;
+    final index = _devices.indexWhere((d) => d.id == id);
+    if (index < 0) throw AppFailure.of(MessageCode.demoDeviceNotFound);
+    final found = _devices[index];
+    // A newly enrolled demo device gets its profile on the second read.
+    if (found.profileStatus == 'pending' &&
+        (_profileReads[id] = (_profileReads[id] ?? 0) + 1) > 1) {
+      _devices[index] = found.copyWith(profileStatus: 'assignedInSync');
+    }
+    return _devices[index];
   }
 
   @override
@@ -162,6 +182,106 @@ class DemoRepository implements DeviceRepository {
       if (device.groupTag.trim().isNotEmpty) device.groupTag.trim(),
   });
 
+  /// Fictitious security groups of the demo workspace.
+  static const demoGroups = <DirectoryGroup>[
+    DirectoryGroup(
+      id: 'dddddddd-1111-4111-8111-dddddddddddd',
+      name: 'Autopilot – Zurich Engineering',
+      description: 'Demo group. Devices of the engineering team in Zurich.',
+    ),
+    DirectoryGroup(
+      id: 'dddddddd-2222-4222-8222-dddddddddddd',
+      name: 'Autopilot – Bern_DE',
+      description: 'Demo group. Devices in Bern.',
+    ),
+    DirectoryGroup(
+      id: 'dddddddd-3333-4333-8333-dddddddddddd',
+      name: 'Autopilot – Kiosk devices',
+      description: 'Demo group. Shared kiosk devices.',
+    ),
+  ];
+
+  /// Group IDs per device ID that were added through [addToGroup].
+  final memberships = <String, Set<String>>{};
+
+  final _imports = <String, _DemoImport>{};
+  final _profileReads = <String, int>{};
+  int _nextId = 0;
+
+  String _newId(String prefix) =>
+      '$prefix-0000-4000-8000-${(++_nextId).toString().padLeft(12, '0')}';
+
+  @override
+  Future<String> importHardwareHash(
+    HardwareHashRecord record, {
+    String groupTag = '',
+  }) async {
+    final tagError = groupTagIssue(groupTag);
+    if (tagError != null) throw AppFailure.of(tagError);
+    final id = _newId('eeeeeeee');
+    _imports[id] = _DemoImport(record, groupTag.trim());
+    return id;
+  }
+
+  /// The demo import needs two reads: pending first, then complete.
+  @override
+  Future<ImportState> importState(String importId) async {
+    final entry = _imports[importId];
+    if (entry == null) throw AppFailure.of(MessageCode.demoDeviceNotFound);
+    if (entry.reads++ < 1) {
+      return const ImportState(status: ImportStatus.pending);
+    }
+    final registered = entry.registrationId ??= _register(entry);
+    return ImportState(
+      status: ImportStatus.complete,
+      registrationId: registered,
+    );
+  }
+
+  String _register(_DemoImport entry) {
+    final id = _newId('ffffffff');
+    _devices.add(
+      AutopilotDevice(
+        id: id,
+        serial: entry.record.serial,
+        groupTag: entry.groupTag,
+        manufacturer: 'Demo',
+        model: 'New device',
+        enrollmentState: 'notContacted',
+        entraDeviceId: _newId('abababab'),
+        profileStatus: 'pending',
+      ),
+    );
+    return id;
+  }
+
+  @override
+  Future<void> removeImport(String importId) async {
+    _imports.remove(importId);
+  }
+
+  @override
+  Future<void> syncAutopilot() async {}
+
+  @override
+  Future<List<DirectoryGroup>> groups(String query) async {
+    if (query.trim().length < 2) {
+      throw AppFailure.of(MessageCode.searchTooShort);
+    }
+    final needle = query.trim().toLowerCase();
+    return demoGroups
+        .where((g) => g.name.toLowerCase().contains(needle))
+        .toList();
+  }
+
+  @override
+  Future<void> addToGroup(AutopilotDevice device, DirectoryGroup group) async {
+    if (!device.hasEntraDevice) {
+      throw AppFailure.of(MessageCode.enrollEntraObjectMissing);
+    }
+    memberships.putIfAbsent(device.id, () => {}).add(group.id);
+  }
+
   @override
   Future<IntuneApp?> app(String id) async {
     if (!guidPattern.hasMatch(id)) {
@@ -182,9 +302,74 @@ class DemoRepository implements DeviceRepository {
         .toList();
   }
 
+  /// Fictitious Intune devices: name, user, minutes since the enrollment.
+  static const _enrolledSamples = <(String, DirectoryUser?, int, String)>[
+    ('CC-BRN-021', demoUser, 12, 'compliant'),
+    ('CC-ZRH-077', null, 26, 'inGracePeriod'),
+    ('CC-BRN-022', demoUser, 48, 'compliant'),
+    ('CC-ZRH-078', null, 140, 'noncompliant'),
+    ('CC-BRN-023', demoUser, 390, 'compliant'),
+    ('CC-ZRH-079', null, 800, 'compliant'),
+    ('CC-BRN-024', demoUser, 1300, 'compliant'),
+  ];
+
+  @override
+  Future<EnrolledList> enrolledSince(DateTime since) async {
+    final now = _clock().toUtc();
+    final devices = <EnrolledDevice>[
+      for (final (index, sample) in _enrolledSamples.indexed)
+        EnrolledDevice(
+          id: 'cdcdcdcd-0000-4000-8000-${index.toString().padLeft(12, '0')}',
+          name: sample.$1,
+          enrolledAt: now.subtract(Duration(minutes: sample.$3)),
+          serial: 'DEMO-ENR-${(index + 1).toString().padLeft(4, '0')}',
+          userPrincipalName: sample.$2?.upn ?? '',
+          userDisplayName: sample.$2?.name ?? '',
+          operatingSystem: 'Windows',
+          osVersion: '10.0.26100.${2000 + index}',
+          manufacturer: index.isEven ? 'Lenovo' : 'HP',
+          model: index.isEven ? 'ThinkPad T14' : 'EliteBook 840',
+          complianceState: sample.$4,
+          entraDeviceId:
+              'cdcdcdcd-1111-4111-8111-${index.toString().padLeft(12, '0')}',
+        ),
+    ];
+    return EnrolledList(
+      devices.where((d) => !d.enrolledAt.isBefore(since.toUtc())).toList(),
+    );
+  }
+
+  /// Bern devices have the tag Bern_DE and its group; Zurich devices the tag of
+  /// the engineering team. The last demo device is not in Autopilot.
+  @override
+  Future<EnrolledDetails> enrolledDetails(EnrolledDevice device) async {
+    if (device.name == 'CC-ZRH-079') return const EnrolledDetails();
+    final bern = device.name.contains('BRN');
+    return EnrolledDetails(
+      hasAutopilot: true,
+      groupTag: bern ? 'Bern_DE' : 'Zurich • Engineering',
+      userName: device.userDisplayName,
+      userUpn: device.userPrincipalName,
+      groups: [
+        bern ? 'Autopilot – Bern_DE' : 'Autopilot – Zurich Engineering',
+        'All Windows devices',
+      ],
+    );
+  }
+
   void _replace(String id, AutopilotDevice Function(AutopilotDevice) change) {
     final index = _devices.indexWhere((item) => item.id == id);
     if (index < 0) throw AppFailure.of(MessageCode.demoDeviceNotFound);
     _devices[index] = change(_devices[index]);
   }
+}
+
+/// A hardware hash that was "imported" into the demo workspace.
+class _DemoImport {
+  _DemoImport(this.record, this.groupTag);
+
+  final HardwareHashRecord record;
+  final String groupTag;
+  int reads = 0;
+  String? registrationId;
 }

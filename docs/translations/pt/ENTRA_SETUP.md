@@ -10,6 +10,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versão inicial: métodos de entrada, permissões, credenciais salvas. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bloqueio do aplicativo, permissão para a pesquisa de aplicativos do Intune, observação sobre a permissão da marca de grupo. Traduzido para 30 idiomas (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Tradução do documento em inglês, versão 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Atualizado para a versão 1.2.0 do guia em inglês (registro de novos dispositivos, permissões de grupo). |
 
 O aplicativo pode se conectar a um locatário de quatro maneiras. Escolha o método em **Configurações → Método de autenticação**.
 Os métodos de navegador e de aplicativo corporativo usam o seu próprio registro de aplicativo; os métodos de código e de senha usam o
@@ -40,7 +41,14 @@ cliente público integrado e não precisam de IDs.
   `DeviceManagementApps.Read.All` (somente para a pesquisa em **Aplicativos**), `Device.Read.All`. Conceda o consentimento do administrador.
 - O usuário conectado precisa de uma função do Intune que possa gerenciar dispositivos Windows Autopilot. A mesma função e a
   mesma permissão (`DeviceManagementServiceConfig.ReadWrite.All`) são usadas para ler as marcas de grupo que a
-  página do dispositivo oferece na lista suspensa **Marca de grupo** (as marcas de todos os dispositivos Autopilot do locatário).
+  página do dispositivo oferece na lista suspensa **Marca de grupo** (as marcas de todos os dispositivos Autopilot do locatário) e para
+  **registrar novos dispositivos** (importação do hash de hardware com a importação de dispositivos do Autopilot).
+- Para adicionar novos dispositivos a grupos na guia **Registrar** (pesquisar grupos, adicionar membros), a entrada também precisa das permissões
+  delegadas `Group.Read.All` e `GroupMember.ReadWrite.All`. Adicione-as ao registro de aplicativo, conceda o consentimento
+  do administrador e ative **Configurações → Adicionar novos dispositivos a grupos**. A opção vem desativada por padrão, porque a falta
+  de consentimento bloqueia a entrada pelo navegador. O usuário conectado precisa ter permissão para alterar a associação dos grupos
+  (por exemplo, proprietário do grupo ou uma função como *Administrador de grupos*). Grupos com associação dinâmica não podem receber dispositivos
+  diretamente e não são oferecidos.
 
 <a id="code"></a>
 ## Entrada do usuário com código (MFA)
@@ -82,7 +90,8 @@ Companion original fazia:
 - O aplicativo entra com o cliente público *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) e solicita as permissões que foram consentidas para ele
   (`https://graph.microsoft.com/.default`). Para usar outro cliente público, compile com
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. O registro de novos dispositivos em grupos só funciona quando as permissões de grupo
+  acima têm consentimento para esse cliente.
 - O locatário deve permitir esse aplicativo (consentimento do usuário ou do administrador para o aplicativo empresarial Intune PowerShell) e
   o usuário precisa de uma função do Intune que possa gerenciar dispositivos Windows Autopilot.
 - A conta não deve exigir MFA, uma chave de acesso (passkey) nem uma política de Acesso Condicional que bloqueie este fluxo.
@@ -99,7 +108,8 @@ O aplicativo atua como o próprio registro de aplicativo, sem um usuário conect
   Defina uma validade curta e troque o segredo regularmente.
 - **Permissões de API → Microsoft Graph → Aplicativo**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (somente para a pesquisa em **Aplicativos**),
-  `Device.Read.All`, `User.Read.All`. Conceda o consentimento do administrador.
+  `Device.Read.All`, `User.Read.All` e, para adicionar novos dispositivos a grupos, `Group.Read.All` e
+  `GroupMember.ReadWrite.All`. Conceda o consentimento do administrador.
 - Use um registro dedicado com o mínimo de privilégios. O segredo concede acesso a todo o locatário a
   quem o possuir.
 - O aplicativo solicita o escopo `https://graph.microsoft.com/.default`, portanto se aplicam exatamente as permissões de
@@ -149,3 +159,4 @@ Em dispositivos compartilhados ou móveis, ative **Configurações → Proteçã
 | O segredo do cliente é inválido / expirou | AADSTS7000215 / 7000222: informe o valor do segredo ou crie um novo |
 | ID do aplicativo não encontrada neste locatário | AADSTS700016: verifique a ID do cliente e o locatário |
 | Habilite "Permitir fluxos de cliente público" | AADSTS7000218: o cliente público do locatário não permite nome de usuário e senha |
+| Não foi possível adicionar o dispositivo ao grupo | O grupo é dinâmico, ou `GroupMember.ReadWrite.All` não foi concedida / não foi solicitada (opção nas configurações), ou o usuário não pode alterar o grupo |

@@ -128,9 +128,10 @@ void main() {
       setSurface(tester, const Size(1440, 1000));
       await tester.pumpWidget(const CompanionApp());
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(CompanionApp),
-        matchesGoldenFile('goldens/login_desktop.png'),
+        'goldens/login_desktop.png',
       );
     });
 
@@ -138,9 +139,10 @@ void main() {
       setSurface(tester, const Size(390, 844));
       await tester.pumpWidget(const CompanionApp());
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(CompanionApp),
-        matchesGoldenFile('goldens/login_phone.png'),
+        'goldens/login_phone.png',
       );
     });
 
@@ -152,9 +154,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(CompanionApp),
-        matchesGoldenFile('goldens/login_phone_de.png'),
+        'goldens/login_phone_de.png',
       );
     });
 
@@ -168,9 +171,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/settings_phone.png'),
+        'goldens/settings_phone.png',
       );
     });
 
@@ -207,9 +211,10 @@ void main() {
       // One frame to build the route, then let the transition finish.
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/device_code_dialog_phone.png'),
+        'goldens/device_code_dialog_phone.png',
       );
     });
 
@@ -217,9 +222,10 @@ void main() {
       setSurface(tester, const Size(390, 844));
       await tester.pumpWidget(workspace(locale: const Locale('fr')));
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/workspace_phone_fr.png'),
+        'goldens/workspace_phone_fr.png',
       );
     });
 
@@ -227,9 +233,10 @@ void main() {
       setSurface(tester, const Size(1440, 1000));
       await tester.pumpWidget(workspace());
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/workspace_desktop.png'),
+        'goldens/workspace_desktop.png',
       );
     });
 
@@ -237,9 +244,10 @@ void main() {
       setSurface(tester, const Size(390, 844));
       await tester.pumpWidget(workspace(brightness: Brightness.dark));
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/workspace_phone_dark.png'),
+        'goldens/workspace_phone_dark.png',
       );
     });
 
@@ -251,9 +259,10 @@ void main() {
         hostFor(DeviceScreen(repository: repo, initial: device, demo: true)),
       );
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/device_desktop.png'),
+        'goldens/device_desktop.png',
       );
     });
   });

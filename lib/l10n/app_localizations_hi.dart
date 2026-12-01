@@ -1188,4 +1188,488 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get groupTagConfirmAction => 'टैग बनाएँ';
+
+  @override
+  String get navEnroll => 'एनरोल';
+
+  @override
+  String get enrollTitle => 'नए डिवाइस एनरोल करें';
+
+  @override
+  String get enrollIntro =>
+      'बिल्कुल नए डिवाइस को उसके हार्डवेयर हैश के साथ Windows Autopilot में रजिस्टर करें, जैसे Get-WindowsAutopilotInfo -Online से, और सब कुछ तैयार होने तक प्रतीक्षा करें।';
+
+  @override
+  String get enrollGuideTitle => 'चरण दर चरण';
+
+  @override
+  String get enrollStep1Title => 'नए डिवाइस पर कमांड विंडो खोलें';
+
+  @override
+  String get enrollStep1Body =>
+      'Windows सेटअप (OOBE) के दौरान Shift+F10 दबाएँ, फिर powershell टाइप करें और Enter दबाएँ। पहले से चल रहे डिवाइस पर Windows PowerShell को प्रशासक के रूप में खोलें।';
+
+  @override
+  String get enrollStep2Title => 'स्क्रिप्ट इंस्टॉल करें';
+
+  @override
+  String get enrollStep2Body =>
+      'यह कमांड चलाएँ। यह Get-WindowsAutopilotInfo का कम्युनिटी संस्करण इंस्टॉल करता है, जो हार्डवेयर हैश को QR कोड के रूप में दिखा सकता है।';
+
+  @override
+  String get enrollStep3Title => 'हार्डवेयर हैश बनाएँ';
+
+  @override
+  String get enrollStep3Body =>
+      'स्क्रिप्ट को -QRCode के साथ चलाएँ। यह हार्डवेयर हैश पढ़ती है और नए डिवाइस की स्क्रीन पर QR कोड की एक श्रृंखला के रूप में दिखाती है। ग्रुप टैग, प्राथमिक उपयोगकर्ता, डिवाइस का नाम और ग्रुप वैकल्पिक पैरामीटर हैं; आप इन्हें ऐप में भी चुन सकते हैं।';
+
+  @override
+  String get enrollStep4Title => 'हार्डवेयर हैश स्कैन करें';
+
+  @override
+  String get enrollStep4Body =>
+      '“हार्डवेयर हैश स्कैन करें” पर टैप करें और कैमरे को QR कोड की ओर रखें। क्रम मायने नहीं रखता। आप Get-WindowsAutopilotInfo की CSV फ़ाइल इंपोर्ट कर सकते हैं या उसका टेक्स्ट पेस्ट कर सकते हैं।';
+
+  @override
+  String get enrollStep5Title =>
+      'ग्रुप टैग, प्राथमिक उपयोगकर्ता और ग्रुप असाइन करें';
+
+  @override
+  String get enrollStep5Body =>
+      'जाँचें कि QR कोड से क्या मिला है, और नए डिवाइस के लिए ग्रुप टैग, प्राथमिक उपयोगकर्ता और ग्रुप चुनें। फिर डिवाइस को कतार में जोड़ें। हर अगले डिवाइस के लिए चरण 3 से 5 दोहराएँ।';
+
+  @override
+  String get enrollStep6Title =>
+      'कतार शुरू करें और पूरी होने तक प्रतीक्षा करें';
+
+  @override
+  String get enrollStep6Body =>
+      'कतार शुरू करें। ऐप सभी डिवाइस एक साथ इंपोर्ट करता है, उनके रजिस्टर होने तक प्रतीक्षा करता है और आपके चुने हुए विकल्प लागू करता है। कतार हर डिवाइस की स्थिति दिखाती है। आप प्रतीक्षा छोड़ सकते हैं या पेज से बाहर जा सकते हैं; ऐप खुला रहने तक एनरोलमेंट जारी रहते हैं। इसमें आमतौर पर कुछ मिनट लगते हैं।';
+
+  @override
+  String get enrollStep7Title => 'रीस्टार्ट करें और Autopilot जारी रखें';
+
+  @override
+  String get enrollStep7Body =>
+      'जब कतार बताए कि कोई डिवाइस तैयार है, तो उस डिवाइस को रीस्टार्ट करें और Autopilot डिप्लॉयमेंट जारी रखें।';
+
+  @override
+  String get enrollCopy => 'कॉपी करें';
+
+  @override
+  String get enrollCopied => 'क्लिपबोर्ड पर कॉपी किया गया।';
+
+  @override
+  String get enrollScanButton => 'हार्डवेयर हैश स्कैन करें';
+
+  @override
+  String get enrollDemoSample => 'नमूना हार्डवेयर हैश उपयोग करें (डेमो)';
+
+  @override
+  String get hashScanTitle => 'हार्डवेयर हैश स्कैन करें';
+
+  @override
+  String get hashScanNotice =>
+      'कैमरे को नए डिवाइस के QR कोड की ओर रखें। हर कोड हार्डवेयर हैश का एक हिस्सा है। क्रम मायने नहीं रखता और दोहराए गए कोड अनदेखे किए जाते हैं।';
+
+  @override
+  String hashProgress(Object received, Object total) {
+    return 'भाग $received / $total';
+  }
+
+  @override
+  String get hashWaitingFirst => 'पहले कोड की प्रतीक्षा है …';
+
+  @override
+  String get hashImportCsv => 'CSV फ़ाइल इंपोर्ट करें';
+
+  @override
+  String get hashCsvTypeLabel => 'CSV या टेक्स्ट फ़ाइल';
+
+  @override
+  String get hashManualHint =>
+      'या Get-WindowsAutopilotInfo का CSV टेक्स्ट, या किसी कोड का टेक्स्ट पेस्ट करें।';
+
+  @override
+  String get hashManualLabel => 'हार्डवेयर हैश डेटा';
+
+  @override
+  String get enrollNewDeviceTitle => 'नया डिवाइस';
+
+  @override
+  String get enrollSerialLabel => 'सीरियल नंबर';
+
+  @override
+  String enrollHashLength(Object length) {
+    return 'हार्डवेयर हैश: $length वर्ण';
+  }
+
+  @override
+  String get enrollSettingsIntro =>
+      'चुनें कि डिवाइस को क्या मिलेगा। यह सब वैकल्पिक है। QR कोड के मान पहले से भरे हुए हैं।';
+
+  @override
+  String enrollPlannedName(Object name) {
+    return 'नियोजित डिवाइस नाम: $name';
+  }
+
+  @override
+  String enrollTagFromCode(Object tag) {
+    return 'QR कोड का ग्रुप टैग “$tag” इस टेनेंट में अभी उपयोग में नहीं है।';
+  }
+
+  @override
+  String get enrollTagFromCodeAction => 'नया ग्रुप टैग देखें';
+
+  @override
+  String enrollPrefillMissing(Object items) {
+    return 'इस टेनेंट में नहीं मिला, कृपया फिर से चुनें: $items';
+  }
+
+  @override
+  String get enrollUserTitle => 'प्राथमिक उपयोगकर्ता';
+
+  @override
+  String get enrollUserNone => 'कोई प्राथमिक उपयोगकर्ता नहीं';
+
+  @override
+  String get enrollGroupsTitle => 'ग्रुप';
+
+  @override
+  String get enrollGroupsHelp =>
+      'डिवाइस के रजिस्टर होने के बाद उसे इन सुरक्षा ग्रुप में जोड़ा जाता है। डायनामिक सदस्यता वाले ग्रुप नहीं दिखाए जाते।';
+
+  @override
+  String get enrollNoGroups => 'कोई ग्रुप नहीं चुना गया';
+
+  @override
+  String get enrollAddGroup => 'ग्रुप जोड़ें';
+
+  @override
+  String get enrollRemoveGroup => 'ग्रुप हटाएँ';
+
+  @override
+  String get groupPickerTitle => 'टेनेंट में ग्रुप खोजें';
+
+  @override
+  String get groupPickerLabel => 'ग्रुप का नाम (शुरुआती अक्षर)';
+
+  @override
+  String get groupPickerLimit =>
+      'अधिकतम 25 परिणाम। ज़रूरत हो तो खोज को सीमित करें।';
+
+  @override
+  String get enrollStart => 'कतार में जोड़ें';
+
+  @override
+  String get enrollConfirmTitle => 'एनरोलमेंट शुरू करें?';
+
+  @override
+  String get enrollConfirmAction => 'शुरू करें';
+
+  @override
+  String get enrollStepCheck => 'जाँचें कि डिवाइस पहले से रजिस्टर नहीं है';
+
+  @override
+  String get enrollStepImport => 'हार्डवेयर हैश इंपोर्ट करें';
+
+  @override
+  String get enrollStepRegister => 'Autopilot रजिस्ट्रेशन की प्रतीक्षा';
+
+  @override
+  String get enrollStepGroupTag => 'ग्रुप टैग और नियोजित नाम सेट करें';
+
+  @override
+  String get enrollStepUser => 'प्राथमिक उपयोगकर्ता असाइन करें';
+
+  @override
+  String get enrollStepGroups => 'डिवाइस को ग्रुप में जोड़ें';
+
+  @override
+  String get enrollStepProfile => 'डिप्लॉयमेंट प्रोफ़ाइल की प्रतीक्षा';
+
+  @override
+  String get enrollStatusWaiting => 'प्रतीक्षारत';
+
+  @override
+  String get enrollStatusRunning => 'जारी';
+
+  @override
+  String get enrollStatusDone => 'पूर्ण';
+
+  @override
+  String get enrollStatusFailed => 'विफल';
+
+  @override
+  String get enrollStatusSkipped => 'छोड़ा गया';
+
+  @override
+  String get enrollSkipWait => 'और प्रतीक्षा न करें';
+
+  @override
+  String get enrollIncompleteTitle => 'एनरोलमेंट समस्याओं के साथ समाप्त हुआ';
+
+  @override
+  String get enrollIncompleteBody =>
+      'जिन डिवाइस पर ध्यान देना है उन्हें खोलें और विफल चिह्नित चरणों की जाँच करें। डिवाइस फिर भी रजिस्टर हो सकता है; बाकी काम आप उसके डिवाइस पेज पर पूरा कर सकते हैं।';
+
+  @override
+  String get enrollOpenDevice => 'डिवाइस पेज खोलें';
+
+  @override
+  String get enrollWaitAgain => 'प्रोफ़ाइल की फिर प्रतीक्षा करें';
+
+  @override
+  String get msgHashFormatInvalid =>
+      'यह Get-WindowsAutopilotInfo का हार्डवेयर हैश डेटा नहीं है।';
+
+  @override
+  String get msgHashSerialInvalid =>
+      'हार्डवेयर हैश डेटा में सीरियल नंबर गायब या अमान्य है।';
+
+  @override
+  String get msgHashDataInvalid =>
+      'हार्डवेयर हैश अधूरा है या मान्य Base64 डेटा नहीं है।';
+
+  @override
+  String get msgHashPartInvalid =>
+      'यह QR कोड हार्डवेयर हैश का मान्य हिस्सा नहीं है।';
+
+  @override
+  String get msgHashPartsMismatch =>
+      'स्कैन किए गए हिस्से आपस में मेल नहीं खाते। श्रृंखला को शुरू से फिर स्कैन करें।';
+
+  @override
+  String get msgNoGroupsFound => 'कोई ग्रुप नहीं मिला।';
+
+  @override
+  String msgEnrollAlreadyRegistered(Object serial) {
+    return 'सीरियल नंबर $serial वाला डिवाइस Autopilot में पहले से रजिस्टर है।';
+  }
+
+  @override
+  String msgEnrollImportFailed(Object error, Object code) {
+    return 'Microsoft ने हार्डवेयर हैश अस्वीकार कर दिया: $error (कोड $code)।';
+  }
+
+  @override
+  String get msgEnrollTimeout =>
+      'इसमें बहुत समय लग गया। इंपोर्ट बैकग्राउंड में अब भी पूरा हो सकता है; डिवाइस सूची बाद में देखें।';
+
+  @override
+  String msgEnrollGroupAddFailed(Object group) {
+    return 'डिवाइस को ग्रुप “$group” में नहीं जोड़ा जा सका। डायनामिक ग्रुप में सीधे सदस्य नहीं जोड़े जा सकते।';
+  }
+
+  @override
+  String get msgEnrollEntraObjectMissing =>
+      'Entra डिवाइस ऑब्जेक्ट अभी मौजूद नहीं है, इसलिए कोई ग्रुप असाइन नहीं किया जा सका। ग्रुप बाद में जोड़ें।';
+
+  @override
+  String get groupAccessTitle => 'नए डिवाइस को ग्रुप में जोड़ें';
+
+  @override
+  String get groupAccessBody =>
+      'ब्राउज़र साइन-इन में Group.Read.All और GroupMember.ReadWrite.All अनुमतियाँ भी माँगी जाती हैं। इनके लिए एडमिन सहमति ज़रूरी है; इसके बिना साइन-इन अवरुद्ध हो जाता है। अन्य साइन-इन विधियाँ ऐप पंजीकरण की अनुमतियों का उपयोग करती हैं।';
+
+  @override
+  String get navRecent => 'हाल के';
+
+  @override
+  String get enrollQueueTitle => 'एनरोलमेंट कतार';
+
+  @override
+  String get enrollQueueIntro =>
+      'कई डिवाइस स्कैन करके उन्हें कतार में जोड़ें, फिर सबको एक साथ शुरू करें। डिवाइस समानांतर रूप से एनरोल होते हैं और आप यहाँ हर डिवाइस की स्थिति देखते हैं।';
+
+  @override
+  String get enrollQueueEmpty =>
+      'कतार खाली है। कोई डिवाइस स्कैन करें और उसे कतार में जोड़ें।';
+
+  @override
+  String enrollQueueAdded(Object serial) {
+    return '$serial को कतार में जोड़ा गया।';
+  }
+
+  @override
+  String get enrollQueueOpen => 'कतार खोलें';
+
+  @override
+  String get enrollQueueStartAll => 'सब शुरू करें';
+
+  @override
+  String enrollQueueStartBody(Object count, Object parallel) {
+    return 'शुरू किए जाने वाले डिवाइस: $count।\n\nहार्डवेयर हैश इस टेनेंट के Windows Autopilot में इंपोर्ट किए जाते हैं और डिवाइस समानांतर रूप से एनरोल होते हैं (एक समय में अधिकतम $parallel)। एनरोलमेंट पूरे होने तक ऐप खुला रहना चाहिए।';
+  }
+
+  @override
+  String get enrollWaitProfileTitle =>
+      'डिप्लॉयमेंट प्रोफ़ाइल की प्रतीक्षा करें';
+
+  @override
+  String get enrollWaitProfileHelp =>
+      'बंद होने पर, डिवाइस के रजिस्टर होते ही और आपके विकल्प लागू होते ही वह पूरा मान लिया जाता है, डिप्लॉयमेंट प्रोफ़ाइल की प्रतीक्षा किए बिना। यह बाद में शुरू होने वाले एनरोलमेंट पर लागू होता है।';
+
+  @override
+  String get enrollSkipWaitAll => 'और प्रतीक्षा न करें (सभी डिवाइस)';
+
+  @override
+  String get enrollQueueRemove => 'कतार से हटाएँ';
+
+  @override
+  String get enrollQueueRemoveTitle => 'इस डिवाइस को कतार से हटाएँ?';
+
+  @override
+  String enrollQueueRemoveBody(Object serial) {
+    return '$serial को कतार से हटा दिया जाएगा। चल रहा एनरोलमेंट रोक दिया जाएगा। जो डिवाइस पहले ही इंपोर्ट हो चुका है, वह Autopilot में रजिस्टर रहता है।';
+  }
+
+  @override
+  String get enrollQueueRemoveAction => 'हटाएँ';
+
+  @override
+  String get enrollQueueClear => 'सब हटाएँ';
+
+  @override
+  String get enrollQueueClearTitle => 'सभी डिवाइस कतार से हटाएँ?';
+
+  @override
+  String enrollQueueClearBody(Object count) {
+    return 'कतार में डिवाइस: $count। चल रहे एनरोलमेंट रोक दिए जाएँगे। जो डिवाइस पहले ही इंपोर्ट हो चुके हैं, वे Autopilot में रजिस्टर रहते हैं।';
+  }
+
+  @override
+  String get enrollQueueReadyTitle => 'सभी डिवाइस तैयार हैं';
+
+  @override
+  String get enrollQueueReadyBody =>
+      'अब नए डिवाइस रीस्टार्ट करें (PowerShell में: Restart-Computer, कमांड विंडो में: shutdown /r /t 0) और Autopilot डिप्लॉयमेंट जारी रखें।';
+
+  @override
+  String get enrollBackgroundNote =>
+      'आप इस पेज से बाहर जा सकते हैं। ऐप खुला रहने तक एनरोलमेंट जारी रहते हैं।';
+
+  @override
+  String get enrollStateQueued => 'कतार में';
+
+  @override
+  String get enrollStateRunning => 'जारी है';
+
+  @override
+  String get enrollStateReady => 'तैयार';
+
+  @override
+  String get enrollStateRegistered => 'रजिस्टर हो गया';
+
+  @override
+  String get enrollStateAttention => 'ध्यान चाहिए';
+
+  @override
+  String get enrollStateFailed => 'विफल';
+
+  @override
+  String get enrollStateStopped => 'रोका गया';
+
+  @override
+  String enrollStepOf(Object step, Object total, Object name) {
+    return 'चरण $step/$total: $name';
+  }
+
+  @override
+  String get enrollHintReady =>
+      'डिवाइस रीस्टार्ट करें (PowerShell: Restart-Computer) और Autopilot जारी रखें।';
+
+  @override
+  String get enrollHintRegistered =>
+      'रजिस्टर और कॉन्फ़िगर हो गया। डिप्लॉयमेंट प्रोफ़ाइल की प्रतीक्षा नहीं की गई।';
+
+  @override
+  String msgEnrollQueueDuplicate(Object serial) {
+    return 'डिवाइस $serial पहले से कतार में है।';
+  }
+
+  @override
+  String get msgRecentHoursInvalid =>
+      '1 से 720 के बीच घंटों की पूर्ण संख्या दर्ज करें।';
+
+  @override
+  String get recentTitle => 'हाल ही में एनरोल हुए डिवाइस';
+
+  @override
+  String get recentIntro =>
+      'चुनी गई अवधि में Intune में एनरोल हुए डिवाइस, सबसे नए पहले।';
+
+  @override
+  String recentPeriodMinutes(Object minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String recentPeriodHours(Object hours) {
+    return '$hours घंटे';
+  }
+
+  @override
+  String get recentCustom => 'कस्टम';
+
+  @override
+  String get recentCustomLabel => 'घंटे (1–720)';
+
+  @override
+  String get recentCustomApply => 'दिखाएँ';
+
+  @override
+  String get recentRefresh => 'रीफ़्रेश करें';
+
+  @override
+  String recentSummary(Object period, Object count) {
+    return 'पिछले $period में एनरोल हुए: $count';
+  }
+
+  @override
+  String get recentEmpty => 'इस अवधि में कोई डिवाइस एनरोल नहीं हुआ।';
+
+  @override
+  String recentTruncated(Object count) {
+    return 'केवल $count डिवाइस पढ़े गए। सभी डिवाइस देखने के लिए छोटी अवधि चुनें।';
+  }
+
+  @override
+  String recentAgoMinutes(Object minutes) {
+    return '$minutes मिनट पहले';
+  }
+
+  @override
+  String recentAgoHours(Object hours) {
+    return '$hours घंटे पहले';
+  }
+
+  @override
+  String get recentComplianceOk => 'अनुपालक';
+
+  @override
+  String get recentComplianceNot => 'अनुपालक नहीं';
+
+  @override
+  String get recentComplianceUnknown => 'अनुपालन अज्ञात';
+
+  @override
+  String get recentDetailsTitle => 'डिवाइस का विवरण';
+
+  @override
+  String get recentHardwareLabel => 'हार्डवेयर';
+
+  @override
+  String get recentSystemLabel => 'ऑपरेटिंग सिस्टम';
+
+  @override
+  String get recentEnrolledLabel => 'नामांकित';
+
+  @override
+  String get recentNoAutopilot =>
+      'यह डिवाइस Windows Autopilot में पंजीकृत नहीं है, इसलिए Autopilot से इसका कोई ग्रुप टैग और कोई असाइन किया गया उपयोगकर्ता नहीं है।';
+
+  @override
+  String get recentGroupsFailed =>
+      'ग्रुप पढ़े नहीं जा सके। संभवतः Group.Read.All अनुमति गायब है (देखें सेटिंग → नए डिवाइस को ग्रुप में जोड़ें)।';
 }

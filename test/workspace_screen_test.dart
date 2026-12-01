@@ -35,7 +35,7 @@ Future<ScriptedRepository> pumpWorkspace(
       WorkspaceScreen(
         repository: repo,
         tenant: tenantA,
-        user: 'alex@example.invalid',
+        user: 'peter@contoso.com',
         demo: demo,
       ),
     ),
@@ -110,10 +110,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Connection & transparency'), findsOneWidget);
     expect(find.textContaining(tenantA), findsOneWidget);
-    expect(
-      find.textContaining('Account: alex@example.invalid'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Account: peter@contoso.com'), findsOneWidget);
   });
 
   testWidgets('tapping a device opens the device page', (tester) async {

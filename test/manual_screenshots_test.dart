@@ -27,6 +27,13 @@
 // |         |            |                                   | script fonts for
 // |         |            |                                   | the 30-language
 // |         |            |                                   | menu (07).
+// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue
+// |         |            |                                   | (33-38) and the
+// |         |            |                                   | recent devices
+// |         |            |                                   | (39-40).
+// | 1.6.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Device details of
+// |         |            |                                   | the recent list
+// |         |            |                                   | (41).
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -37,10 +44,12 @@ import 'package:autopilot_companion/data/app_lock_controller.dart';
 import 'package:autopilot_companion/data/auth_service.dart';
 import 'package:autopilot_companion/data/biometric_service.dart';
 import 'package:autopilot_companion/data/settings_repository.dart';
+import 'package:autopilot_companion/domain/hardware_hash.dart';
 import 'package:autopilot_companion/domain/models.dart';
 import 'package:autopilot_companion/l10n/app_localizations.dart';
 import 'package:autopilot_companion/l10n/locale_controller.dart';
 import 'package:autopilot_companion/main.dart';
+import 'package:autopilot_companion/ui/enroll_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -98,6 +107,7 @@ http.Client _microsoft() => MockClient((request) async {
 /// Windows fonts for the scripts Inter lacks, so the language menu screenshot
 /// shows real glyphs instead of boxes. Missing files are skipped.
 const _scriptFontFiles = {
+  'Consolas': r'C:\Windows\Fonts\consola.ttf',
   'Segoe UI': r'C:\Windows\Fonts\segoeui.ttf',
   'Nirmala UI': r'C:\Windows\Fonts\Nirmala.ttc',
   'Microsoft YaHei': r'C:\Windows\Fonts\msyh.ttc',
@@ -139,9 +149,10 @@ void main() {
     final locale = Locale(language);
     final l10n = lookupAppLocalizations(locale);
 
-    Future<void> shot(WidgetTester tester, String name) => expectLater(
+    Future<void> shot(WidgetTester tester, String name) => expectGolden(
+      tester,
       find.byType(MaterialApp),
-      matchesGoldenFile('$_out/$language/$name.png'),
+      '$_out/$language/$name.png',
     );
 
     /// The full app in [locale] with [method] selected in the settings.
@@ -404,6 +415,107 @@ void main() {
         await tester.pumpAndSettle();
         await shot(tester, '29_group_tag_confirm');
       });
+
+      testWidgets('enroll new devices', (tester) async {
+        await pumpApp(tester);
+        await openDemo(tester);
+        _surface(tester, const Size(390, 2300));
+        await tester.pumpAndSettle();
+        await _tap(tester, find.text(l10n.navEnroll));
+        await shot(tester, '30_enroll_guide');
+
+        await _tap(tester, find.text(l10n.enrollScanButton));
+        _surface(tester, const Size(390, 1250));
+        await tester.pumpAndSettle();
+        final parts = hardwareHashParts(demoHardwareHash(), partSize: 60);
+        Future<void> paste(String text) async {
+          await tester.enterText(
+            find.widgetWithText(TextField, l10n.hashManualLabel),
+            text,
+          );
+          await _tap(tester, find.text(l10n.useText));
+        }
+
+        await paste(parts[1]);
+        await paste(parts[3]);
+        await shot(tester, '31_hash_scanner');
+        for (final i in [
+          0,
+          2,
+          ...List.generate(parts.length - 4, (i) => i + 4),
+        ]) {
+          await paste(parts[i]);
+        }
+        await tester.pumpAndSettle();
+        await shot(tester, '32_enroll_form');
+
+        // Adding to the queue sends nothing yet.
+        _surface(tester, const Size(390, 2300));
+        await _tap(tester, find.text(l10n.enrollStart));
+        await shot(tester, '33_enroll_queue_card');
+
+        // Two more devices, then the queue page.
+        for (var n = 0; n < 2; n++) {
+          await _tap(tester, find.text(l10n.enrollDemoSample));
+          await _tap(tester, find.text(l10n.enrollStart));
+        }
+        // The list was scrolled to the sample button; the queue card is at the top.
+        await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await _tap(tester, find.text(l10n.enrollQueueOpen));
+        _surface(tester, const Size(390, 1500));
+        await tester.pumpAndSettle();
+        await _tap(tester, find.textContaining('DEMO-NEW-0001 ·'));
+        await shot(tester, '34_enroll_queue');
+
+        // Starting asks first; plain taps follow because the running
+        // progress indicators never settle.
+        await _tap(
+          tester,
+          find.textContaining('${l10n.enrollQueueStartAll} ('),
+        );
+        await shot(tester, '35_enroll_start_confirm');
+        await tester.tap(find.text(l10n.confirmDemo).first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 270));
+        _surface(tester, const Size(390, 1900));
+        await tester.pump();
+        await shot(tester, '36_enroll_queue_running');
+        for (var i = 0; i < 80; i++) {
+          if (find.text(l10n.enrollQueueReadyTitle).evaluate().isNotEmpty) {
+            break;
+          }
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        await tester.pump();
+        await shot(tester, '37_enroll_queue_done');
+
+        await tester.tap(find.byTooltip(l10n.enrollQueueRemove).first);
+        await tester.pumpAndSettle();
+        await shot(tester, '38_enroll_queue_remove');
+        await _tap(tester, find.text(l10n.cancel));
+      });
+
+      testWidgets('recently enrolled devices', (tester) async {
+        await pumpApp(tester);
+        await openDemo(tester);
+        _surface(tester, const Size(390, 2000));
+        await tester.pumpAndSettle();
+        await _tap(tester, find.text(l10n.navRecent));
+        await shot(tester, '39_recent_devices');
+
+        await _tap(tester, find.text(l10n.recentCustom));
+        await tester.enterText(find.byType(TextField).last, '36');
+        await _tap(tester, find.text(l10n.recentCustomApply));
+        await shot(tester, '40_recent_custom');
+
+        // Details of one device: Autopilot group tag, user and the Entra groups.
+        await _tap(tester, find.text(l10n.recentPeriodHours(24)));
+        await _tap(tester, find.text('CC-BRN-021'));
+        _surface(tester, const Size(390, 900));
+        await tester.pumpAndSettle();
+        await shot(tester, '41_recent_detail');
+      });
     }, skip: !enabled);
   }
 
@@ -418,9 +530,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await expectLater(
+      await expectGolden(
+        tester,
         find.byType(MaterialApp),
-        matchesGoldenFile('$_out/languages/login_$language.png'),
+        '$_out/languages/login_$language.png',
       );
     }, skip: !enabled);
   }

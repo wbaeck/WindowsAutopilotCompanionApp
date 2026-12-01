@@ -1,5 +1,9 @@
 # Autopilot Companion App
 
+<p align="center">
+  <img src="assets/brand/logo.png" width="128" alt="Autopilot Companion logo">
+</p>
+
 **Companion-App für Microsoft Intune Autopilot.** Finden Sie Windows-Autopilot-Geräte per QR-Code, Barcode oder
 Seriennummer und bereiten Sie sie für das Pre-Provisioning (White Glove) vor: geplanter Gerätename, Gruppentag und
 zugewiesener Benutzer. Eine Flutter-Codebasis für **Android, iOS und Windows**.
@@ -19,6 +23,10 @@ zugewiesener Benutzer. Eine Flutter-Codebasis für **Android, iOS und Windows**.
 | Version | Datum | Autor | Änderung |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Erste deutsche Version, entspricht der englischen README 1.3.0: Rundgang durch die App mit allen deutschen Screenshots und Erklärungen, 30 Sprachen. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Registrieren: neue Geräte mit dem Hardware-Hash von `get-windowsautopilotinfocommunity -QRCode` registrieren (Abschnitt 3.6, Screenshots 30–34), entspricht der englischen README 1.4.0. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Registrierungswarteschlange (mehrere Geräte scannen, gemeinsam starten, Status je Gerät, Warten überspringen, Geräte entfernen; Abschnitt 3.6, Screenshots 33–38), Reiter Zuletzt mit den zuletzt registrierten Geräten (Abschnitt 3.7, Screenshots 39–40), Demo-Benutzer Peter Parker und Gruppentag Bern_DE, entspricht der englischen README 1.5.0. |
+| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Zuletzt: Tippen auf ein Gerät zeigt Gruppentag, zugewiesenen Benutzer und Gruppen (Abschnitt 3.7, Screenshot 41), entspricht der englischen README 1.6.0. |
+| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Neues App-Logo (QR-Code mit Navigationspfeil) in der App, den Startsymbolen von Android, iOS und Windows und auf dieser Seite; Quelle in `assets/brand/logo.svg`, entspricht der englischen README 1.7.0. |
 
 <p align="center">
   <img src="docs/screenshots/manual/de/01_login_browser.png" width="220" alt="Anmeldeseite">
@@ -70,6 +78,7 @@ läuft nativ auf Smartphones und PCs mit gleichem Aussehen und Verhalten.
 | Benutzer zuweisen, ändern oder entfernen | ✔ | ✔ | ✔ |
 | Intune-/Entra-Gerätedetails anzeigen | – | ✔ | ✔ |
 | Intune-App per ID nachschlagen (ESP-Fehlersuche) | – | ✔ | ✔ (auch per Name) |
+| Neues Gerät (Hardware-Hash) mit Gruppentag, Benutzer und Gruppen registrieren | nur per Skript `Get-WindowsAutopilotInfo -Online` | – | ✔ (QR-Codes, wartet bis zum Ende) |
 | Android, iOS und Windows aus einer Codebasis | Xamarin (nicht mehr unterstützt) | Power Apps | ✔ Flutter |
 | App-Sperre, 30 Sprachen, Offline-Demo | – | – | ✔ |
 
@@ -88,6 +97,15 @@ läuft nativ auf Smartphones und PCs mit gleichem Aussehen und Verhalten.
   entfernen Sie ihn oder fügen Sie nach ausdrücklicher Bestätigung einen neuen hinzu.
 - **Intune-App-Suche**: Fügen Sie eine App-ID (oder eine ganze Logzeile) oder einen Teil des Namens ein und sehen Sie,
   welche App hinter einer ID steckt, zum Beispiel wenn die Enrollment Status Page (ESP) fehlschlägt.
+- **Neue Geräte registrieren**: Melden Sie ein brandneues Gerät wie mit `Get-WindowsAutopilotInfo -Online` in Autopilot an.
+  Das neue Gerät zeigt seinen Hardware-Hash als QR-Codes (`get-windowsautopilotinfocommunity -QRCode`), die App scannt sie,
+  Sie wählen Gruppentag, primären Benutzer und Gruppen, und die App importiert das Gerät und **wartet, bis alles fertig
+  ist**. Eine Schritt-für-Schritt-Anleitung steht in der App.
+- **Registrierungswarteschlange**: Scannen Sie mehrere Geräte und starten Sie sie dann gemeinsam. Sie werden **parallel**
+  registriert, und eine Übersicht zeigt den Status jedes Geräts. Sie können das Warten überspringen, die Seite verlassen und
+  einzelne Geräte oder die ganze Warteschlange entfernen (mit Bestätigung).
+- **Zuletzt registrierte Geräte**: Der Reiter **Zuletzt** listet die Geräte, die sich in den letzten 30 Minuten, 1, 4, 12 oder
+  24 Stunden oder in einer benutzerdefinierten Zahl von Stunden in Intune registriert haben.
 - **Vier Anmeldemethoden** einschließlich MFA, optionales Speichern der Anmeldedaten im Schlüsselspeicher des Systems.
 - **App-Sperre**: optional Fingerabdruck, Gesicht oder Geräte-PIN, bevor sich die App öffnet.
 - **QR-Code- und Barcode-Scanner**: Live-Kamera auf Android und iOS, Einzelaufnahme auf Windows, Bildimport und
@@ -132,7 +150,7 @@ Das Zahnrad auf der Anmeldeseite öffnet die Einstellungen. Änderungen gelten s
 
 | Bildschirm | Was er zeigt |
 |---|---|
-| <img src="docs/screenshots/manual/de/08_settings.png" width="240" alt="Einstellungen"> | **Einstellungen** (`08_settings`)<br>**Authentifizierungsmethode**: die vier Methoden als wählbare Karten, jeweils mit kurzer Beschreibung. Die Auswahl wird sofort gespeichert und von der Anmeldeseite verwendet. Weiter unten: **Anmeldedaten**, **App-Schutz** und **Sprache**. |
+| <img src="docs/screenshots/manual/de/08_settings.png" width="240" alt="Einstellungen"> | **Einstellungen** (`08_settings`)<br>**Authentifizierungsmethode**: die vier Methoden als wählbare Karten, jeweils mit kurzer Beschreibung. Die Auswahl wird sofort gespeichert und von der Anmeldeseite verwendet. Bei der Browser-Methode fordert der Schalter **Neue Geräte zu Gruppen hinzufügen** (standardmäßig aus) zusätzlich die Gruppenberechtigungen an, die der Reiter Registrieren braucht. Weiter unten: **Anmeldedaten**, **App-Schutz** und **Sprache**. |
 | <img src="docs/screenshots/manual/de/09_settings_password.png" width="240" alt="Einstellungen mit Kennwort-Methode und gespeicherten Anmeldedaten"> | **Anmeldedaten speichern** (`09_settings_password`)<br>Manche Methoden zeigen einen Hinweis, etwa dass Microsoft von Kennwörtern abrät. **Anmeldedaten auf diesem Gerät speichern** ist **standardmäßig aus**. Ist es an, werden Benutzername, Kennwort oder Clientgeheimnis nach einer erfolgreichen Anmeldung verschlüsselt im Schlüsselspeicher des Systems abgelegt (Keychain, Keystore, Anmeldeinformationsverwaltung). **Gespeicherte Anmeldedaten löschen** entfernt sie; auch das Ausschalten der Option löscht sie. Ein Tipp empfiehlt die App-Sperre. |
 | <img src="docs/screenshots/manual/de/23_settings_app_lock.png" width="240" alt="App-Schutz eingeschaltet"> | **App-Schutz** (`23_settings_app_lock`)<br>Der Schalter **Mit Biometrie entsperren** verlangt Fingerabdruck, Gesicht oder die Geräte-PIN zum Öffnen der App; das System bittet beim Ein- und Ausschalten einmal um Bestätigung. **App sperren** legt fest, wann sich die App erneut sperrt: sofort, nach 1, 5 oder 15 Minuten. Ein Gerät ohne Bildschirmsperre oder Biometrie zeigt stattdessen eine erklärende Meldung. |
 | <img src="docs/screenshots/manual/de/24_lock_screen.png" width="240" alt="Sperrbildschirm"> | **Sperrbildschirm** (`24_lock_screen`)<br>Ist die Sperre an, startet die App hier. Die Systemabfrage erscheint von selbst; **Entsperren** zeigt sie erneut. Vor dem Entsperren wird nichts von der App geladen, auch keine gespeicherten Anmeldedaten. Unter Android und iOS ist der Inhalt auch in der App-Übersicht verdeckt. |
@@ -141,8 +159,8 @@ Das Zahnrad auf der Anmeldeseite öffnet die Einstellungen. Änderungen gelten s
 
 ### 3.3 Arbeitsbereich
 
-Nach der Anmeldung (oder in der Demo) listet der Arbeitsbereich die Autopilot-Geräte des Mandanten. Er hat drei Reiter:
-**Arbeitsbereich**, **Apps** und **Verbindung**.
+Nach der Anmeldung (oder in der Demo) listet der Arbeitsbereich die Autopilot-Geräte des Mandanten. Er hat fünf Reiter:
+**Arbeitsbereich**, **Registrieren**, **Zuletzt**, **Apps** und **Verbindung**.
 
 | Bildschirm | Was er zeigt |
 |---|---|
@@ -174,6 +192,43 @@ Autopilot nicht installiert werden kann.
 |---|---|
 | <img src="docs/screenshots/manual/de/26_apps_lookup.png" width="240" alt="App-Suche"> | **Suche** (`26_apps_lookup`)<br>Geben Sie eine **App-ID** (GUID) oder einen Teil eines App-Namens oder Herausgebers ein oder fügen Sie ihn ein. Das Zwischenablage-Symbol fügt den Text ein und sucht sofort; fügen Sie eine ganze Logzeile ein, wird die erste GUID darin verwendet. |
 | <img src="docs/screenshots/manual/de/27_apps_results.png" width="240" alt="App-Ergebnisse"> | **Ergebnisse** (`27_apps_results`)<br>Eine ID zeigt genau diese App, ein Name zeigt bis zu 50 passende Apps, nach Name sortiert. Jede Karte zeigt Name, Herausgeber, Typ (zum Beispiel `win32LobApp`), ob die App zugewiesen ist, ihren Status, die App-ID mit der Schaltfläche **App-ID kopieren**, die Daten und den Anfang der Beschreibung. Die Suche ist schreibgeschützt. |
+
+### 3.6 Neue Geräte registrieren
+
+Der Reiter **Registrieren** meldet ein brandneues Gerät in Windows Autopilot an, wie `Get-WindowsAutopilotInfo -Online`, ohne
+Anmeldung auf dem neuen Gerät. Das Gerät zeigt seinen Hardware-Hash als Serie von QR-Codes
+(`get-windowsautopilotinfocommunity -QRCode`, siehe [QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md)),
+die App liest sie mit der Kamera, importiert das Gerät und wartet, bis alles fertig ist. Sie müssen das Gerät dann nur noch
+neu starten und mit Autopilot fortfahren.
+
+| Bildschirm | Was er zeigt |
+|---|---|
+| <img src="docs/screenshots/manual/de/30_enroll_guide.png" width="240" alt="Reiter Registrieren mit der Anleitung"> | **Reiter Registrieren** (`30_enroll_guide`)<br>Die Schritt-für-Schritt-Anleitung mit kopierbaren Befehlen: 1. Eingabeaufforderung auf dem neuen Gerät öffnen (Umschalt+F10 bei OOBE, dann `powershell`), 2. Skript installieren, 3. Hardware-Hash mit `-QRCode` erzeugen (optional mit `-GroupTag`, `-AssignedUser`, `-AssignedComputerName`, `-AddToGroup`), 4. Hardware-Hash scannen, 5. Gruppentag, primären Benutzer und Gruppen zuweisen und das Gerät zur Warteschlange hinzufügen (3–5 für weitere Geräte wiederholen), 6. die Warteschlange starten und warten, bis sie fertig ist, 7. neu starten und mit Autopilot fortfahren. **Hardware-Hash scannen** startet den Scanner; die Demo bietet außerdem **Beispiel-Hardware-Hash verwenden (Demo)**. |
+| <img src="docs/screenshots/manual/de/31_hash_scanner.png" width="240" alt="Scanner für den Hardware-Hash"> | **Hardware-Hash scannen** (`31_hash_scanner`)<br>Ein Hardware-Hash passt nicht in einen QR-Code, die Codes sind deshalb Teile einer Serie. Sie lassen sich in beliebiger Reihenfolge scannen, wiederholte Codes werden ignoriert und ein Fortschrittsbalken zeigt **Teil 2 von 5**. Neben der Kamera (live auf Android und iOS, Einzelaufnahme auf Windows) gibt es **Bild importieren**, **CSV-Datei importieren** (die Datei von `Get-WindowsAutopilotInfo -OutputFile`) und eingefügten Text. |
+| <img src="docs/screenshots/manual/de/32_enroll_form.png" width="240" alt="Einstellungen des neuen Geräts"> | **Einstellungen des neuen Geräts** (`32_enroll_form`)<br>Zeigt die Seriennummer und alles, was die QR-Codes mitgebracht haben. Das **Gruppentag** ist die Auswahlliste der in Intune verwendeten Tags; ein Tag aus den QR-Codes, den der Mandant noch nicht kennt, braucht Ihre Bestätigung (**Neues Gruppentag prüfen**). **Primärer Benutzer** und **Gruppen** werden über den Namen nachgeschlagen; Sie können sie ändern. Gruppen mit dynamischer Mitgliedschaft werden nicht angeboten. **Zur Warteschlange hinzufügen** legt das Gerät in die Warteschlange; noch wird nichts an Microsoft gesendet. |
+| <img src="docs/screenshots/manual/de/33_enroll_queue_card.png" width="240" alt="Reiter Registrieren mit der Warteschlange"> | **Warteschlange im Reiter Registrieren** (`33_enroll_queue_card`)<br>Jedes gescannte Gerät kommt in die Warteschlange. Die Karte oben im Reiter Registrieren zählt die Geräte je Zustand und bietet **Warteschlange öffnen** und **Alle starten (n)**. Ein Gerät kann nur einmal in der Warteschlange sein. |
+| <img src="docs/screenshots/manual/de/34_enroll_queue.png" width="240" alt="Registrierungswarteschlange"> | **Registrierungswarteschlange** (`34_enroll_queue`)<br>Alle Geräte auf einen Blick, eine Zusammenfassung je Zustand und der Schalter **Auf das Bereitstellungsprofil warten** (ausgeschaltet, ist ein Gerät fertig, sobald es registriert und konfiguriert ist). Tippen Sie auf ein Gerät, um Gruppentag, Benutzer, Gruppen und die sieben Schritte zu sehen. Das Papierkorbsymbol entfernt ein Gerät, **Alle entfernen** leert die Warteschlange. |
+| <img src="docs/screenshots/manual/de/35_enroll_start_confirm.png" width="240" alt="Start bestätigen"> | **Registrierung starten?** (`35_enroll_start_confirm`)<br>Erst nach dieser Bestätigung werden die Hardware-Hashes in Windows Autopilot des Mandanten importiert. Die Geräte laufen parallel, höchstens zehn gleichzeitig. |
+| <img src="docs/screenshots/manual/de/36_enroll_queue_running.png" width="240" alt="Warteschlange läuft"> | **Status je Gerät** (`36_enroll_queue_running`)<br>Jedes Gerät zeigt seinen aktuellen Schritt („Schritt 2 von 7: Hardware-Hash importieren“) mit Fortschrittsbalken. Prüfen, dass die Seriennummer noch nicht registriert ist, Hash importieren, auf die Autopilot-Registrierung warten, Gruppentag und Gerätenamen festlegen, Benutzer zuweisen, Gerät zu Gruppen hinzufügen und auf das Bereitstellungsprofil warten. **Nicht länger warten** (je Gerät oder für alle) überspringt das Warten; Sie können die Seite verlassen, die Registrierungen laufen weiter, solange die App geöffnet ist. |
+| <img src="docs/screenshots/manual/de/37_enroll_queue_done.png" width="240" alt="Alle Geräte sind bereit"> | **Alle Geräte sind bereit** (`37_enroll_queue_done`)<br>Alles ist importiert und angewendet und die Bereitstellungsprofile sind zugewiesen: Starten Sie die neuen Geräte neu und fahren Sie mit Autopilot fort. Geräte sind **Bereit**, **Registriert** (Profil nicht abgewartet), **Erfordert Aufmerksamkeit** (ein Schritt scheiterte), **Fehlgeschlagen** oder **Gestoppt**; **Geräteseite öffnen** und **Erneut auf das Profil warten** helfen beim Abschließen. |
+| <img src="docs/screenshots/manual/de/38_enroll_queue_remove.png" width="240" alt="Gerät entfernen"> | **Aus der Warteschlange entfernen** (`38_enroll_queue_remove`)<br>Das Entfernen eines Geräts oder aller Geräte fragt nach der Bestätigung. Eine laufende Registrierung wird gestoppt; ein Gerät, das schon importiert wurde, bleibt in Autopilot registriert. |
+
+Das Hinzufügen zu Gruppen braucht die Graph-Berechtigungen `Group.Read.All` und `GroupMember.ReadWrite.All`
+(Administratorzustimmung). Die Browser-Anmeldung fordert sie nur an, wenn **Einstellungen → Neue Geräte zu Gruppen hinzufügen**
+eingeschaltet ist (siehe [ENTRA_SETUP.md](docs/translations/de/ENTRA_SETUP.md)).
+
+### 3.7 Zuletzt registrierte Geräte
+
+Der Reiter **Zuletzt** listet die Geräte, die sich in einem Zeitraum in Intune registriert haben, das neueste zuerst, damit Sie
+prüfen können, ob die Geräte eines Stapels angekommen sind. Wählen Sie 30 Min., 1 Std., 4 Std., 12 Std. oder 24 Std., oder geben
+Sie eine benutzerdefinierte Zahl von Stunden (1 bis 720) ein. Jedes Gerät zeigt Namen, Seriennummer, Benutzer, Modell,
+Betriebssystemversion, Registrierungszeit und Konformität.
+
+| Bildschirm | Was er zeigt |
+|---|---|
+| <img src="docs/screenshots/manual/de/39_recent_devices.png" width="240" alt="Zuletzt registrierte Geräte"> | **Reiter Zuletzt** (`39_recent_devices`)<br>Die Geräte, die sich in den letzten 4 Stunden registriert haben, das neueste zuerst, mit „vor 12 Min.“, Datum, Uhrzeit und Konformitätsstatus. **Aktualisieren** lädt die Liste neu. Die Demo zeigt sieben fiktive Geräte. |
+| <img src="docs/screenshots/manual/de/40_recent_custom.png" width="240" alt="Benutzerdefinierter Zeitraum"> | **Benutzerdefinierter Zeitraum** (`40_recent_custom`)<br>**Benutzerdefiniert** nimmt eine ganze Zahl Stunden von 1 bis 720 (hier 36 Std.). Ein falscher Wert wird mit einem Hinweis abgelehnt. |
+| <img src="docs/screenshots/manual/de/41_recent_detail.png" width="240" alt="Gerätedetails"> | **Gerätedetails** (`41_recent_detail`)<br>Tippen Sie in der Liste auf ein Gerät: Seriennummer, Hardware, Betriebssystem und Registrierungszeit aus Intune, das **Gruppentag** und der zugewiesene Benutzer aus Autopilot (der primäre Intune-Benutzer, wenn es keinen gibt) und die **Gruppen**, in denen das Gerät Mitglied ist. Ein Gerät außerhalb von Autopilot sagt das. Zum Lesen der Gruppen braucht es `Group.Read.All`; ohne sie zeigt die Seite einen Hinweis. |
 
 ---
 
@@ -260,7 +315,7 @@ flowchart TD
 | Ordner | Inhalt |
 |---|---|
 | [`lib/domain`](lib/domain) | Reine Dart-Modelle, Validatoren, QR-Payload-Parser und der `MessageCode`-Katalog aller Benutzermeldungen. Kein I/O, kein Flutter. |
-| [`lib/data`](lib/data) | `AuthService` (alle Anmeldeabläufe), `GraphRepository` und `DemoRepository` hinter `DeviceRepository`, Einstellungen und Geheimnisspeicher, App-Sperr-Controller, Biometrie-Wrapper, Barcode-Decoder. |
+| [`lib/data`](lib/data) | `AuthService` (alle Anmeldeabläufe), `GraphRepository` und `DemoRepository` hinter `DeviceRepository`, `EnrollmentRun` und `EnrollmentQueue` (parallele Registrierung), Einstellungen und Geheimnisspeicher, App-Sperr-Controller, Biometrie-Wrapper, Barcode-Decoder. |
 | [`lib/ui`](lib/ui) | Bildschirme und Widgets, Theme, App-Sperre. |
 | [`lib/l10n`](lib/l10n) | ARB-Dateien für 30 Sprachen, generierte Lokalisierungen, Sprach-Controller. |
 | [`test`](test) | Unit-, Widget-, Golden- und Layout-Tests. |
@@ -336,7 +391,7 @@ bei jedem Push Windows, die Android-Debug-APK und einen iOS-Simulator-Build.
 
 ## 9. Tests und Qualität
 
-Das Projekt wird testgetrieben entwickelt. Über 500 Tests laufen in wenigen Minuten:
+Das Projekt wird testgetrieben entwickelt. Über 1000 Tests laufen in wenigen Minuten:
 
 - Unit-Tests für Modelle, Validatoren, den QR-/Barcode-Payload-Parser, Anmeldeabläufe, die Graph- und Demo-Repositories,
   Einstellungen und den App-Sperr-Controller,
@@ -433,6 +488,12 @@ keine Material-Lokalisierung für Haussa, und Traditionelles Chinesisch wäre ei
   öffentliche Client ist in manchen Mandanten womöglich nicht erlaubt, und Conditional Access kann den Code-Flow blockieren.
   Siehe die Fehlerbehebungs-Tabelle im [Benutzerhandbuch](docs/BENUTZERHANDBUCH.md#11-fehlerbehebung).
 - Die Einstellung der App-Sperre ist eine normale App-Einstellung und schützt kein Gerät mit Root- oder Jailbreak-Zugriff.
+- Das **Registrieren neuer Geräte** wurde gegen simulierte Graph-Antworten und die Demo getestet, nicht gegen einen
+  produktiven Mandanten. Die QR-Codes stammen vom neuen Parameter `-QRCode` des Community-Skripts (Pull Request
+  andrew-s-taylor/WindowsAutopilotInfo#44; bis er im PowerShell-Katalog veröffentlicht ist, nutzen Sie das Skript aus dem
+  Branch `feature/qrcode-for-companion-app` von `wbaeck/WindowsAutopilotInfo`) oder aus der CSV von
+  `Get-WindowsAutopilotInfo -OutputFile`, die die App importieren kann. Das Lesen einer Serie dichter QR-Codes mit der
+  Smartphone-Kamera wurde nicht auf echten Geräten ausprobiert.
 - **Schriften und Screenshots**: Die mitgelieferte Schrift Inter deckt Lateinisch und Kyrillisch ab. Chinesisch, Japanisch,
   Koreanisch, Arabisch, Persisch, Urdu sowie die indischen Schriften und Thai verwenden die Systemschriften des Geräts, die
   Android, iOS und Windows mitbringen (das Theme nennt Windows-Familien wie Segoe UI, Nirmala UI, Microsoft YaHei und

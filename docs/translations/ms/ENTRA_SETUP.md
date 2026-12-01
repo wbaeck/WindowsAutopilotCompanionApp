@@ -11,6 +11,7 @@ Asal bahasa Inggeris: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | Versi awal: kaedah log masuk, kebenaran, bukti kelayakan yang disimpan. |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Kunci aplikasi, kebenaran carian aplikasi Intune, nota kebenaran tag kumpulan. Diterjemahkan ke dalam 30 bahasa (`translations/`). |
 | 1.1.1 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan bahasa Inggeris, versi 1.1.0. |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dikemas kini untuk panduan bahasa Inggeris versi 1.2.0 (mendaftarkan peranti baharu, kebenaran kumpulan). |
 
 Aplikasi boleh disambungkan ke penyewa dengan empat cara. Pilih kaedah dalam **Tetapan → Kaedah pengesahan**.
 Kaedah pelayar dan aplikasi perusahaan menggunakan pendaftaran aplikasi anda sendiri; kaedah kod dan kata laluan menggunakan
@@ -43,7 +44,14 @@ klien awam terbina dalam dan tidak memerlukan ID.
   `DeviceManagementApps.Read.All` (hanya untuk carian **Aplikasi**), `Device.Read.All`. Berikan persetujuan pentadbir.
 - Pengguna yang log masuk memerlukan peranan Intune yang boleh mengurus peranti Windows Autopilot. Peranan yang sama dan
   kebenaran yang sama (`DeviceManagementServiceConfig.ReadWrite.All`) digunakan untuk membaca tag kumpulan yang
-  ditawarkan oleh halaman peranti dalam senarai juntai bawah **Tag Kumpulan** (tag semua peranti Autopilot dalam penyewa).
+  ditawarkan oleh halaman peranti dalam senarai juntai bawah **Tag Kumpulan** (tag semua peranti Autopilot dalam penyewa) dan untuk
+  **mendaftarkan peranti baharu** (mengimport cincang perkakasan dengan import peranti Autopilot).
+- Untuk menambah peranti baharu ke kumpulan dalam tab **Daftar** (mencari kumpulan, menambah ahli), log masuk juga memerlukan
+  kebenaran diwakilkan `Group.Read.All` dan `GroupMember.ReadWrite.All`. Tambahkannya pada pendaftaran aplikasi, berikan
+  persetujuan pentadbir, dan hidupkan **Tetapan → Tambah peranti baharu ke kumpulan**. Suis ini dimatikan secara lalai kerana
+  persetujuan yang tiada menyekat log masuk pelayar. Pengguna yang log masuk mesti dibenarkan mengubah keahlian kumpulan
+  (contohnya pemilik kumpulan atau peranan seperti *Groups Administrator*). Kumpulan dengan keahlian dinamik tidak boleh
+  menerima peranti secara terus dan tidak ditawarkan.
 
 <a id="device-code"></a>
 
@@ -87,7 +95,8 @@ Companion yang asal:
 - Aplikasi log masuk dengan klien awam *Microsoft Intune PowerShell*
   (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) dan meminta kebenaran yang telah dipersetujui untuknya
   (`https://graph.microsoft.com/.default`). Untuk menggunakan klien awam lain, bina dengan
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Mendaftarkan peranti baharu ke dalam kumpulan hanya berfungsi jika kebenaran
+  kumpulan di atas telah dipersetujui untuk klien itu.
 - Penyewa mesti membenarkan aplikasi itu (persetujuan pengguna atau pentadbir untuk aplikasi perusahaan Intune PowerShell) dan
   pengguna memerlukan peranan Intune yang boleh mengurus peranti Windows Autopilot.
 - Akaun tidak boleh memerlukan MFA, passkey atau dasar Akses Bersyarat yang menyekat aliran ini.
@@ -105,7 +114,8 @@ Aplikasi bertindak sebagai pendaftaran aplikasi itu sendiri, tanpa pengguna yang
   Tetapkan tempoh tamat yang singkat dan tukar secara berkala.
 - **Kebenaran API → Microsoft Graph → Aplikasi**: `DeviceManagementServiceConfig.ReadWrite.All`,
   `DeviceManagementManagedDevices.Read.All`, `DeviceManagementApps.Read.All` (hanya untuk carian **Aplikasi**),
-  `Device.Read.All`, `User.Read.All`. Berikan persetujuan pentadbir.
+  `Device.Read.All`, `User.Read.All`, dan untuk menambah peranti baharu ke kumpulan `Group.Read.All` dan
+  `GroupMember.ReadWrite.All`. Berikan persetujuan pentadbir.
 - Gunakan pendaftaran khusus dengan keistimewaan minimum. Rahsia memberikan akses seluruh penyewa kepada
   sesiapa yang memegangnya.
 - Aplikasi meminta skop `https://graph.microsoft.com/.default`, jadi tepat kebenaran aplikasi yang diberikan
@@ -158,3 +168,4 @@ Untuk peranti kongsi atau mudah alih, hidupkan **Tetapan → Perlindungan aplika
 | Rahsia klien tidak sah / tamat tempoh | AADSTS7000215 / 7000222: masukkan nilai rahsia atau cipta yang baharu |
 | ID Aplikasi tidak ditemui dalam penyewa ini | AADSTS700016: semak ID klien dan penyewa |
 | Dayakan "Allow public client flows" | AADSTS7000218: klien awam penyewa tidak membenarkan nama pengguna dan kata laluan |
+| Peranti tidak dapat ditambah ke kumpulan | Kumpulan itu dinamik, atau `GroupMember.ReadWrite.All` tidak diberikan / tidak diminta (suis tetapan), atau pengguna tidak dibenarkan mengubah kumpulan |

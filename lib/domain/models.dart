@@ -26,6 +26,19 @@
 // |         |            |                                   | [newGroupTagIssue]
 // |         |            |                                   | for the group tag
 // |         |            |                                   | dropdown.
+// | 1.7.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment:
+// |         |            |                                   | [DirectoryGroup],
+// |         |            |                                   | [ImportState],
+// |         |            |                                   | hardware hash
+// |         |            |                                   | message codes.
+// | 1.8.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | [EnrolledDevice],
+// |         |            |                                   | [EnrolledList],
+// |         |            |                                   | queue message
+// |         |            |                                   | codes.
+// | 1.9.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | [EnrolledDetails]
+// |         |            |                                   | and the Entra
+// |         |            |                                   | device ID of an
+// |         |            |                                   | [EnrolledDevice].
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -259,7 +272,36 @@ enum MessageCode {
   captureProcessFailed('The temporary capture could not be processed.'),
   captureDeleteFailed(
     'Temporary capture could not be deleted. Check the app cache.',
-  );
+  ),
+
+  // Enrolling new devices (hardware hash import).
+  hashFormatInvalid(
+    'This is not hardware hash data from Get-WindowsAutopilotInfo.',
+  ),
+  hashSerialInvalid(
+    'The serial number in the hardware hash data is missing or invalid.',
+  ),
+  hashDataInvalid('The hardware hash is incomplete or not valid Base64 data.'),
+  hashPartInvalid('This QR code is not a valid part of a hardware hash.'),
+  hashPartsMismatch(
+    'The scanned parts do not fit together. Scan the series again from the start.',
+  ),
+  noGroupsFound('No groups found.'),
+  enrollAlreadyRegistered(
+    'A device with serial number {0} is already registered in Autopilot.',
+  ),
+  enrollImportFailed('Microsoft rejected the hardware hash: {0} (code {1}).'),
+  enrollTimeout(
+    'This took too long. The import may still finish in the background; check the device list later.',
+  ),
+  enrollGroupAddFailed(
+    'The device could not be added to the group “{0}”. Dynamic groups cannot take members directly.',
+  ),
+  enrollEntraObjectMissing(
+    'The Entra device object does not exist yet, so no group could be assigned. Add the groups later.',
+  ),
+  enrollQueueDuplicate('The device {0} is already in the queue.'),
+  recentHoursInvalid('Enter a whole number of hours from 1 to 720.');
 
   const MessageCode(this.english);
 
@@ -372,6 +414,7 @@ class AutopilotDevice {
     this.enrollmentState = '',
     this.managedDeviceId = '',
     this.entraDeviceId = '',
+    this.profileStatus = '',
   });
 
   /// Maps a `windowsAutopilotDeviceIdentity` JSON object. Missing optional
@@ -389,6 +432,8 @@ class AutopilotDevice {
         enrollmentState: json['enrollmentState'] as String? ?? '',
         managedDeviceId: json['managedDeviceId'] as String? ?? '',
         entraDeviceId: json['azureActiveDirectoryDeviceId'] as String? ?? '',
+        profileStatus:
+            json['deploymentProfileAssignmentStatus'] as String? ?? '',
       );
 
   /// Autopilot identity ID (also called ZtdId in pre-provisioning QR codes).
@@ -412,12 +457,24 @@ class AutopilotDevice {
   /// Entra `deviceId` (not the directory object ID).
   final String entraDeviceId;
 
+  /// Graph `deploymentProfileAssignmentStatus`, e.g. `assignedInSync`.
+  final String profileStatus;
+
+  /// True once an Autopilot deployment profile is assigned to the device.
+  bool get profileAssigned => profileStatus.startsWith('assigned');
+
+  /// True when [entraDeviceId] is a real ID (not empty, not all zeros).
+  bool get hasEntraDevice =>
+      entraDeviceId.isNotEmpty &&
+      entraDeviceId != '00000000-0000-0000-0000-000000000000';
+
   /// Returns a copy with the given configurable values replaced.
   AutopilotDevice copyWith({
     String? name,
     String? groupTag,
     String? userPrincipalName,
     String? userDisplayName,
+    String? profileStatus,
   }) => AutopilotDevice(
     id: id,
     serial: serial,
@@ -430,6 +487,7 @@ class AutopilotDevice {
     enrollmentState: enrollmentState,
     managedDeviceId: managedDeviceId,
     entraDeviceId: entraDeviceId,
+    profileStatus: profileStatus ?? this.profileStatus,
   );
 }
 
@@ -450,6 +508,181 @@ class DirectoryUser {
   final String id;
   final String name;
   final String upn;
+}
+
+/// A security group of the tenant that a device can be added to.
+class DirectoryGroup {
+  const DirectoryGroup({
+    required this.id,
+    required this.name,
+    this.description = '',
+    this.assignable = true,
+  });
+
+  /// Maps a Graph `group` JSON object. [assignable] is false for dynamic
+  /// groups and Microsoft 365 groups, which cannot take devices directly.
+  factory DirectoryGroup.fromJson(Map<String, dynamic> json) {
+    final types = (json['groupTypes'] as List? ?? const []).cast<String>();
+    return DirectoryGroup(
+      id: json['id'] as String,
+      name: json['displayName'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      assignable:
+          (json['securityEnabled'] as bool? ?? true) &&
+          !types.contains('DynamicMembership') &&
+          !types.contains('Unified'),
+    );
+  }
+
+  final String id;
+  final String name;
+  final String description;
+  final bool assignable;
+}
+
+/// Status of an imported hardware hash reported by the Device Directory
+/// Service (`importedWindowsAutopilotDeviceIdentityImportStatus`).
+enum ImportStatus {
+  unknown,
+  pending,
+  partial,
+  complete,
+  error;
+
+  static ImportStatus fromName(String? name) => ImportStatus.values.firstWhere(
+    (status) => status.name == name,
+    orElse: () => ImportStatus.unknown,
+  );
+
+  /// True while Microsoft still processes the hash.
+  bool get inProgress => this == pending || this == partial || this == unknown;
+}
+
+/// State of one hardware hash import.
+class ImportState {
+  const ImportState({
+    required this.status,
+    this.registrationId = '',
+    this.errorCode = 0,
+    this.errorName = '',
+  });
+
+  /// Maps an `importedWindowsAutopilotDeviceIdentity` JSON object.
+  factory ImportState.fromJson(Map<String, dynamic> json) {
+    final state = json['state'] as Map<String, dynamic>? ?? const {};
+    return ImportState(
+      status: ImportStatus.fromName(state['deviceImportStatus'] as String?),
+      registrationId: state['deviceRegistrationId'] as String? ?? '',
+      errorCode: (state['deviceErrorCode'] as num?)?.toInt() ?? 0,
+      errorName: state['deviceErrorName'] as String? ?? '',
+    );
+  }
+
+  final ImportStatus status;
+
+  /// Autopilot identity ID of the registered device once [status] is complete.
+  final String registrationId;
+  final int errorCode;
+  final String errorName;
+}
+
+/// A device that enrolled in Intune (a `managedDevice`), shown in the list of
+/// recently enrolled devices.
+class EnrolledDevice {
+  const EnrolledDevice({
+    required this.id,
+    required this.name,
+    required this.enrolledAt,
+    this.serial = '',
+    this.userPrincipalName = '',
+    this.userDisplayName = '',
+    this.operatingSystem = '',
+    this.osVersion = '',
+    this.manufacturer = '',
+    this.model = '',
+    this.complianceState = '',
+    this.entraDeviceId = '',
+  });
+
+  /// Maps a Graph `managedDevice` JSON object; `null` without a valid
+  /// `enrolledDateTime`. Missing optional properties become empty strings.
+  static EnrolledDevice? tryFromJson(Map<String, dynamic> json) {
+    final enrolled = DateTime.tryParse(
+      json['enrolledDateTime'] as String? ?? '',
+    );
+    final id = json['id'];
+    if (enrolled == null || id is! String) return null;
+    return EnrolledDevice(
+      id: id,
+      name: json['deviceName'] as String? ?? '',
+      enrolledAt: enrolled.toUtc(),
+      serial: json['serialNumber'] as String? ?? '',
+      userPrincipalName: json['userPrincipalName'] as String? ?? '',
+      userDisplayName: json['userDisplayName'] as String? ?? '',
+      operatingSystem: json['operatingSystem'] as String? ?? '',
+      osVersion: json['osVersion'] as String? ?? '',
+      manufacturer: json['manufacturer'] as String? ?? '',
+      model: json['model'] as String? ?? '',
+      complianceState: json['complianceState'] as String? ?? '',
+      entraDeviceId: json['azureADDeviceId'] as String? ?? '',
+    );
+  }
+
+  final String id;
+  final String name;
+
+  /// Enrollment time in UTC.
+  final DateTime enrolledAt;
+  final String serial;
+  final String userPrincipalName;
+  final String userDisplayName;
+  final String operatingSystem;
+  final String osVersion;
+  final String manufacturer;
+  final String model;
+
+  /// Graph `complianceState`, e.g. `compliant`.
+  final String complianceState;
+
+  /// Entra `deviceId` (`azureADDeviceId`); empty when unknown.
+  final String entraDeviceId;
+}
+
+/// What the list of recently enrolled devices shows when a device is opened:
+/// the Autopilot group tag and assigned user and the Entra groups of the device.
+class EnrolledDetails {
+  const EnrolledDetails({
+    this.hasAutopilot = false,
+    this.groupTag = '',
+    this.userName = '',
+    this.userUpn = '',
+    this.groups = const [],
+    this.groupsFailure,
+  });
+
+  /// True when the device is registered in Windows Autopilot (the group tag
+  /// and the assigned user come from there).
+  final bool hasAutopilot;
+  final String groupTag;
+
+  /// Autopilot assigned user, or the Intune primary user when there is none.
+  final String userName;
+  final String userUpn;
+
+  /// Display names of the Entra groups the device is a member of, sorted.
+  final List<String> groups;
+
+  /// Why [groups] could not be read (usually a missing permission), or `null`.
+  final AppFailure? groupsFailure;
+}
+
+/// Devices enrolled in a period, newest first. [truncated] is true when the
+/// tenant has more devices than were read.
+class EnrolledList {
+  const EnrolledList(this.devices, {this.truncated = false});
+
+  final List<EnrolledDevice> devices;
+  final bool truncated;
 }
 
 /// Related Intune and Entra records. Either may be null during
@@ -539,6 +772,19 @@ String? findGroupTag(Iterable<String> known, String input) {
 /// characters, no control characters. Returns `null` when valid.
 MessageCode? newGroupTagIssue(String? value) =>
     requiredIssue(value) ?? groupTagIssue(value);
+
+/// Longest period (in hours) of the list of recently enrolled devices.
+const maxRecentHours = 720;
+
+/// Whole hours from [text] (1 to [maxRecentHours]), or `null` when invalid.
+int? parseRecentHours(String? text) {
+  final hours = int.tryParse((text ?? '').trim());
+  return hours == null || hours < 1 || hours > maxRecentHours ? null : hours;
+}
+
+/// Returns [MessageCode.recentHoursInvalid] for a bad custom period.
+MessageCode? recentHoursIssue(String? value) =>
+    parseRecentHours(value) == null ? MessageCode.recentHoursInvalid : null;
 
 /// One page of Autopilot devices plus the Graph continuation link.
 class DevicePage {

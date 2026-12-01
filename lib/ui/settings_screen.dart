@@ -53,6 +53,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   AuthMethod _method = AuthMethod.interactive;
   bool _remember = false;
+  bool _groupAccess = false;
   bool _hasSaved = false;
   bool _loading = true;
   AppFailure? _error;
@@ -68,14 +69,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _load() async {
     final method = await widget.settings.loadMethod();
     final remember = await widget.settings.loadRemember();
+    final groupAccess = await widget.settings.loadGroupAccess();
     final hasSaved = await widget.settings.hasSavedCredentials();
     if (!mounted) return;
     setState(() {
       _method = method;
       _remember = remember;
+      _groupAccess = groupAccess;
       _hasSaved = hasSaved;
       _loading = false;
     });
+  }
+
+  Future<void> _setGroupAccess(bool enabled) async {
+    setState(() => _groupAccess = enabled);
+    await widget.settings.saveGroupAccess(enabled);
   }
 
   Future<void> _selectMethod(AuthMethod method) async {
@@ -187,6 +195,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
                     selected: method == _method,
                     onTap: _loading ? null : () => _selectMethod(method),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (_method == AuthMethod.interactive) ...[
+                  Card(
+                    child: SwitchListTile(
+                      secondary: const Icon(Icons.group_add_outlined),
+                      title: Text(l10n.groupAccessTitle),
+                      subtitle: Text(l10n.groupAccessBody),
+                      value: _groupAccess,
+                      onChanged: _loading ? null : _setGroupAccess,
+                    ),
                   ),
                   const SizedBox(height: 10),
                 ],

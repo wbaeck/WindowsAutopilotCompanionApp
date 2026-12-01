@@ -14,6 +14,9 @@
 | Versi | Tanggal | Penulis | Perubahan |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Terjemahan panduan bahasa Inggris, versi 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk tab Pendaftaran, panduan bahasa Inggris versi 1.5.0. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Antrean pendaftaran: pindai beberapa perangkat, mulai bersamaan, status per perangkat, lewati penantian, hapus perangkat (bagian 5.2, tangkapan layar 33–38); tab Terbaru yang baru dengan perangkat yang terdaftar dalam 30 menit hingga 24 jam terakhir atau jumlah jam kustom (bagian 5.3, tangkapan layar 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag grup Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.7.0. Tab Terbaru: ketuk perangkat untuk melihat tag grup, pengguna yang ditetapkan, dan grupnya (bagian 5.3, tangkapan layar 41). |
 
 Tangkapan layar menampilkan antarmuka bahasa Inggris di ponsel, kecuali dinyatakan lain. Tangkapan layar dibuat dari
 aplikasi itu sendiri (`tool/generate_manual_screenshots.ps1`), sehingga sesuai dengan versi saat ini.
@@ -82,6 +85,7 @@ dari Mike’s MDM Blog. “–” berarti fungsi tersebut tidak dijelaskan di su
 | Menetapkan, mengubah, atau menghapus pengguna | ✔ | ✔ | ✔ |
 | Menampilkan detail perangkat Intune / Entra | – | ✔ | ✔ |
 | Mencari aplikasi Intune berdasarkan ID (pemecahan masalah ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), juga berdasarkan nama |
+| Mendaftarkan perangkat baru (hash perangkat keras) dengan tag grup, pengguna, dan grup | hanya skrip `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), melalui kode QR, menunggu hingga selesai |
 | Android, iOS, dan Windows dari satu basis kode | Xamarin (tidak lagi didukung) | Power Apps | ✔ Flutter |
 | Kunci aplikasi, 30 bahasa, demo offline | – | – | ✔ |
 
@@ -182,7 +186,9 @@ Buka pengaturan dengan ikon roda gigi di halaman masuk (atau **Ubah** di baris *
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Metode autentikasi** – pilih salah satu dari empat metode. Pilihan disimpan seketika dan digunakan oleh
-halaman masuk. Beberapa metode menampilkan petunjuk, misalnya bahwa Microsoft tidak menyarankan penggunaan kata sandi.
+halaman masuk. Beberapa metode menampilkan petunjuk, misalnya bahwa Microsoft tidak menyarankan penggunaan kata sandi. Pada masuk melalui browser,
+sakelar **Tambahkan perangkat baru ke grup** juga meminta izin `Group.Read.All` dan
+`GroupMember.ReadWrite.All` (memerlukan persetujuan admin; nonaktif secara default agar proses masuk yang ada tetap berfungsi).
 
 **Kredensial**
 
@@ -240,7 +246,8 @@ Setelah masuk, ruang kerja menampilkan perangkat Autopilot di tenant Anda.
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Ruang kerja memiliki tiga tab: **Ruang kerja** (perangkat), **Aplikasi** (pencarian aplikasi, lihat di bawah), dan **Koneksi**.
+Ruang kerja memiliki lima tab: **Ruang kerja** (perangkat), **Pendaftaran** (perangkat baru, lihat [5.2](#sec-5-2)),
+**Terbaru** (perangkat yang baru didaftarkan, lihat [5.3](#sec-5-3)), **Aplikasi** (pencarian aplikasi, lihat di bawah), dan **Koneksi**.
 
 <a id="sec-5-1"></a>
 ### 5.1 Aplikasi: mencari aplikasi Intune
@@ -268,6 +275,125 @@ Tab **Koneksi** menampilkan tenant, akun, dan apa yang dapat dan tidak dapat dil
 Pada layar lebar, tab berpindah ke rail samping:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Mendaftarkan perangkat baru
+
+Tab **Pendaftaran** mendaftarkan perangkat yang benar-benar baru di Windows Autopilot, seperti `Get-WindowsAutopilotInfo -Online`, tetapi
+tanpa masuk di perangkat baru: perangkat menampilkan hash perangkat kerasnya sebagai kode QR, lalu aplikasi membacanya dengan
+kamera, mengimpor perangkat ke Intune, dan menunggu hingga semuanya selesai.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Tab ini berisi petunjuk langkah demi langkah, dengan perintah yang dapat disalin:
+
+1. **Buka jendela perintah di perangkat baru.** Selama penyiapan Windows (OOBE) tekan Shift+F10, lalu ketik
+   `powershell`. Pada perangkat yang sudah berjalan, buka Windows PowerShell sebagai administrator.
+2. **Instal skrip.** Jalankan `Set-ExecutionPolicy Bypass -Scope Process -Force` dan
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Buat hash perangkat keras.** Jalankan
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Skrip membaca hash dan menampilkannya sebagai serangkaian kode QR di sebuah jendela. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName`, dan `-AddToGroup` bersifat opsional dan dimasukkan ke dalam kode QR; Anda juga dapat memilihnya di
+   aplikasi. Parameter `-QRCode` baru di skrip versi komunitas
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Sampai dipublikasikan di PowerShell Gallery, unduh
+   skrip `Community Version/get-windowsautopilotinfocommunity.ps1` dari cabang `feature/qrcode-for-companion-app`
+   di `wbaeck/WindowsAutopilotInfo` dan jalankan dari file tersebut.
+4. **Pindai hash perangkat keras.** Ketuk **Pindai hash perangkat keras** dan arahkan kamera ke kode-kode tersebut. Hash perangkat keras
+   tidak muat dalam satu kode QR, sehingga jendela menampilkan bagiannya satu per satu. Urutannya tidak penting dan kode
+   yang berulang diabaikan; bilah kemajuan menunjukkan berapa banyak bagian yang sudah diterima.
+5. **Tetapkan tag grup, pengguna utama, dan grup** (lihat di bawah) lalu ketuk **Tambah ke antrean**. Ulangi langkah 3 sampai 5 untuk setiap
+   perangkat berikutnya: **antrean** mengumpulkan semua perangkat yang dipindai.
+6. **Mulai antrean dan tunggu hingga selesai.** Semua perangkat dalam antrean diimpor dan didaftarkan pada waktu yang sama.
+   Antrean menampilkan status setiap perangkat (lihat di bawah). Anda dapat melewati penantian atau meninggalkan halaman.
+7. **Mulai ulang dan lanjutkan dengan Autopilot.** Ketika antrean menampilkan **Siap** untuk sebuah perangkat, mulai ulang perangkat tersebut
+   (`Restart-Computer` / `shutdown /r /t 0`) dan lanjutkan penyebaran Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Pemindai memiliki input yang sama seperti di [Memindai kode](#sec-6): kamera langsung di Android dan iOS, pengambilan gambar diam di
+Windows, **Impor gambar**, serta teks dari keyboard atau yang ditempelkan. Selain itu, **Impor file CSV** membaca file yang
+ditulis oleh `Get-WindowsAutopilotInfo -OutputFile` (dengan atau tanpa header, juga kolom **Group Tag** dan **Assigned User**),
+dan Anda dapat menempelkan teks CSV.
+
+**Pengaturan perangkat baru**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Tag grup**: daftar tarik-turun tag yang digunakan di Intune, persis seperti di [7.1](#sec-7-1). Tag grup yang datang
+  bersama kode QR dan baru bagi tenant **tidak** dipilih secara otomatis: ketuk **Tinjau tag grup baru** dan
+  konfirmasikan.
+- **Pengguna utama**: **Pilih pengguna** mencari di tenant. Pengguna dari kode QR dicari berdasarkan UPN-nya.
+- **Grup**: **Tambah grup** mencari grup keamanan berdasarkan nama. Perangkat ditambahkan ke grup tersebut setelah terdaftar.
+  Grup dengan keanggotaan dinamis dan grup Microsoft 365 tidak ditawarkan karena tidak dapat menerima perangkat secara langsung.
+- Nama perangkat yang direncanakan dari `-AssignedComputerName` ditampilkan dan diatur setelah pendaftaran.
+- Nama dari kode QR yang tidak ada di tenant dicantumkan, dan Anda dapat memilih lagi.
+
+Ketuk **Tambah ke antrean**. Belum ada yang dikirim ke Microsoft: perangkat hanya menunggu dalam antrean. Sebuah pesan mengonfirmasi bahwa
+perangkat telah ditambahkan, dan tab **Pendaftaran** menampilkan antrean beserta jumlah perangkat per status. Satu nomor seri hanya dapat
+ada sekali dalam antrean.
+
+**Antrean pendaftaran**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Pindai sebanyak mungkin perangkat dan tambahkan ke antrean. **Buka antrean** menampilkan semua perangkat; **Mulai semua (n)** memulai
+perangkat yang sedang menunggu.
+
+- **Mulai**: sebuah dialog meminta konfirmasi (tangkapan layar 35). Baru setelah itu hash perangkat keras diimpor ke Windows
+  Autopilot milik tenant. Perangkat diproses **secara paralel**, paling banyak sepuluh sekaligus; yang lain menunggu
+  tempat yang kosong.
+- **Status per perangkat**: setiap perangkat menampilkan statusnya – *Dalam antrean*, *Sedang berjalan* dengan langkah saat ini
+  (“Langkah 2 dari 7: Impor hash perangkat keras” dan bilah kemajuan), *Siap*, *Terdaftar*, *Perlu perhatian*, *Gagal* atau
+  *Dihentikan*. Ketuk sebuah perangkat untuk melihat tag grup, pengguna, grup, dan ketujuh langkahnya beserta status dan masalahnya.
+  Ringkasan di bagian atas menghitung perangkat per status.
+- **Lewati penantian**: **Tunggu profil penyebaran** (sakelar) menentukan apakah perangkat menunggu sampai profil
+  penyebaran ditetapkan. Jika dimatikan, perangkat berstatus **Terdaftar** segera setelah diimpor dan pilihan Anda
+  diterapkan. **Jangan tunggu lagi** (per perangkat) dan **Jangan menunggu lagi (semua perangkat)** mengakhiri penantian
+  objek Entra atau profil untuk perangkat yang sedang menunggu saat ini. Anda juga dapat meninggalkan halaman antrean dan terus bekerja:
+  pendaftaran berlanjut di latar belakang selama aplikasi tetap terbuka.
+- **Hapus**: ikon tempat sampah menghapus satu perangkat, **Hapus semua** mengosongkan antrean. Keduanya meminta konfirmasi
+  (tangkapan layar 38). Pendaftaran yang sedang berjalan dihentikan setelah permintaan saat ini; perangkat yang sudah diimpor tetap
+  terdaftar di Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Langkah-langkah sebuah perangkat adalah: memeriksa bahwa nomor seri belum terdaftar, mengimpor hash perangkat keras, menunggu
+pendaftaran Autopilot, mengatur tag grup dan nama perangkat, menetapkan pengguna, menambahkan perangkat ke grup, dan menunggu
+profil penyebaran. Tiga langkah pertama harus berhasil; jika sebuah perangkat gagal di sana, perangkat tersebut ditandai **Gagal** dan perangkat
+lain tetap berjalan. Jika langkah berikutnya gagal (misalnya sebuah grup), masalahnya ditampilkan pada langkah tersebut dan perangkat berakhir dengan status
+**Perlu perhatian**.
+
+Ketika semua perangkat selesai dan masing-masing **Siap** atau **Terdaftar**, antrean menampilkan **Semua perangkat siap**: mulai ulang
+perangkat baru dan lanjutkan dengan Autopilot. Jika tidak, antrean menampilkan **Pendaftaran selesai dengan masalah**; buka perangkat
+yang perlu perhatian, gunakan **Buka halaman perangkat** untuk memperbaiki sisanya dan **Tunggu profil lagi** untuk menunggu lagi
+(profil bisa memakan waktu lebih lama untuk grup dinamis). Impor dan penetapan adalah proses yang lambat di
+Microsoft; waktu beberapa menit adalah hal yang normal. Antrean hanya disimpan di memori: antrean kosong lagi setelah Anda mengakhiri sesi
+aplikasi, dan hash perangkat keras tidak pernah ditulis ke disk.
+
+Izin: pengimporan memerlukan `DeviceManagementServiceConfig.ReadWrite.All`. Untuk mencari dan bergabung ke grup, proses masuk
+melalui browser juga memerlukan `Group.Read.All` dan `GroupMember.ReadWrite.All`; izin ini hanya diminta ketika Anda mengaktifkan
+**Pengaturan → Tambahkan perangkat baru ke grup**, karena memerlukan persetujuan admin (lihat [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Mode demo memiliki tombol **Gunakan contoh hash perangkat keras (demo)** yang menambahkan perangkat fiktif (pengguna Peter Parker,
+peter@contoso.com, tag grup Bern_DE) ke antrean; tekan beberapa kali untuk memasukkan beberapa perangkat ke antrean.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Perangkat yang baru didaftarkan
+
+Tab **Terbaru** mencantumkan perangkat yang terdaftar di Intune dalam suatu periode, yang terbaru di atas. Tab ini membantu memeriksa apakah
+perangkat dalam satu kelompok benar-benar sudah masuk, misalnya setelah Anda memulai ulang perangkat tersebut untuk Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Pilih **30 mnt**, **1 j**, **4 j**, **12 j** atau **24 j**, atau **Kustom** lalu ketik bilangan bulat jam (1 sampai 720) dan
+  ketuk **Tampilkan**. **Segarkan** (panah melingkar) memuat ulang daftar.
+- Setiap perangkat menampilkan nama, nomor seri, pengguna, produsen, model, versi sistem operasi, waktu pendaftaran
+  (misalnya “12 mnt lalu”) dan status kepatuhan.
+- Jika periode berisi terlalu banyak perangkat, hanya sebagian yang dibaca dan sebuah pemberitahuan meminta Anda memilih periode yang lebih pendek.
+- Ketuk perangkat untuk membuka halaman **Detail perangkat** (tangkapan layar 41): nomor seri, perangkat keras, sistem operasi, dan waktu pendaftaran dari Intune, serta dari Autopilot **Tag grup** dan pengguna yang ditetapkan (pengguna utama Intune jika Autopilot tidak memilikinya), ditambah **Grup** yang diikuti perangkat. Perangkat yang tidak terdaftar di Autopilot akan dinyatakan demikian. Membaca grup memerlukan izin Graph `Group.Read.All` (lihat **Pengaturan → Tambahkan perangkat baru ke grup**); tanpa izin itu, halaman menampilkan petunjuk dan detail lainnya.
 
 <a id="sec-6"></a>
 ## 6. Memindai kode
@@ -367,7 +493,8 @@ mengatur bahasa per aplikasi di pengaturan sistem.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Gambar diproses di perangkat dan tidak pernah diunggah. Tanpa iklan, tanpa analitik.
-- Data perangkat hanya dipertukarkan dengan Microsoft Graph di tenant tempat Anda masuk.
+- Data perangkat hanya dipertukarkan dengan Microsoft Graph di tenant tempat Anda masuk. Hash perangkat keras perangkat baru
+  hanya dikirim ke Microsoft Graph ketika Anda memulai antrean pendaftaran.
 - Token dan data perangkat tetap di memori dan dibuang saat sesi aplikasi berakhir.
 - Hanya ID tenant, ID aplikasi, dan bahasa yang disimpan sebagai teks biasa. Kata sandi dan rahasia klien disimpan
   hanya jika Anda mengaktifkan **Simpan kredensial**, dan itu pun hanya di penyimpanan kunci sistem operasi.
@@ -405,6 +532,15 @@ mengatur bahasa per aplikasi di pengaturan sistem.
 | HTTP 403 di tab **Aplikasi**. | Akun atau pendaftaran aplikasi tidak memiliki `DeviceManagementApps.Read.All` atau peran Intune yang boleh membaca aplikasi. |
 | Tag grup tidak dapat dimuat (kesalahan dengan **Muat ulang tag grup**). | Periksa koneksi dan izin Intune, lalu ketuk **Muat ulang tag grup**. Menghapus tag atau menambahkan yang baru tetap berfungsi. |
 | Saya tidak bisa lagi membuka kunci aplikasi. | Ketuk **Tidak bisa membuka kunci? Reset aplikasi** di layar kunci (menghapus kredensial dan ID tersimpan). |
+| Ini bukan data hash perangkat keras dari Get-WindowsAutopilotInfo. / Hash perangkat keras tidak lengkap… | Teks tersebut bukan bagian kode QR atau CSV dari skrip. Pindai kode QR yang ditampilkan oleh `-QRCode` atau impor CSV dari `-OutputFile`. |
+| Bagian yang dipindai tidak cocok satu sama lain. | Sebuah kode rusak atau milik perangkat lain. Pindai rangkaian dari awal lagi. |
+| Perangkat dengan nomor seri … sudah terdaftar di Autopilot. | Perangkat sudah ada. Buka perangkat tersebut di daftar perangkat alih-alih mendaftarkannya lagi. |
+| Perangkat … sudah ada dalam antrean. | Setiap nomor seri hanya dapat ada sekali dalam antrean. Buka antrean untuk melihatnya, atau hapus dulu. |
+| Masukkan bilangan bulat jam dari 1 sampai 720. | Periode kustom pada tab **Terbaru** harus antara 1 dan 720 jam. |
+| Microsoft menolak hash perangkat keras… (kode …) | Microsoft menolak impor, misalnya karena hash milik tenant lain. Periksa kode tersebut di dokumentasi Microsoft. |
+| Proses ini terlalu lama. Impor mungkin masih selesai… | Microsoft lambat. Periksa daftar perangkat setelah beberapa menit. |
+| Perangkat tidak dapat ditambahkan ke grup… | Grup bersifat dinamis, atau proses masuk tidak memiliki `GroupMember.ReadWrite.All` (aktifkan **Tambahkan perangkat baru ke grup** di pengaturan lalu masuk lagi), atau Anda tidak boleh mengubah grup ini. |
+| Objek perangkat Entra belum ada… | Pendaftaran belum selesai. Tambahkan grup nanti di halaman perangkat atau di Entra. |
 
 Jika masalah tetap ada, catat **ID permintaan** yang ditampilkan pada kesalahan HTTP dan berikan kepada administrator Anda.
 Penyiapan pendaftaran aplikasi dijelaskan di [ENTRA_SETUP.md](ENTRA_SETUP.md).

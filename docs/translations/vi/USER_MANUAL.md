@@ -14,6 +14,9 @@
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Bản dịch của hướng dẫn sử dụng tiếng Anh, phiên bản 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cập nhật cho tab Đăng ký, hướng dẫn sử dụng tiếng Anh phiên bản 1.5.0. |
+| 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Hàng đợi đăng ký: quét nhiều thiết bị, bắt đầu chúng cùng lúc, trạng thái của từng thiết bị, bỏ qua việc chờ, xóa thiết bị (mục 5.2, ảnh chụp màn hình 33–38); tab Gần đây mới với các thiết bị đã đăng ký trong 30 phút đến 24 giờ qua hoặc số giờ tùy chỉnh (mục 5.3, ảnh chụp màn hình 39–40); người dùng demo Peter Parker (peter@contoso.com) và thẻ nhóm Bern_DE. |
+| 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tab Gần đây: nhấn vào một thiết bị để xem thẻ nhóm, người dùng được gán và các nhóm của thiết bị (mục 5.3, ảnh chụp màn hình 41); hướng dẫn sử dụng tiếng Anh phiên bản 1.7.0. |
 
 Ảnh chụp màn hình hiển thị giao diện tiếng Anh trên điện thoại, trừ khi có ghi chú khác. Chúng được tạo từ chính ứng dụng
 (`tool/generate_manual_screenshots.ps1`), nên khớp với phiên bản hiện tại.
@@ -82,6 +85,7 @@ của Mike’s MDM Blog. Dấu “–” nghĩa là chức năng không được
 | Gán, thay đổi hoặc xóa người dùng | ✔ | ✔ | ✔ |
 | Hiển thị chi tiết thiết bị Intune / Entra | – | ✔ | ✔ |
 | Tra cứu ứng dụng Intune theo ID (khắc phục sự cố ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), cả theo tên |
+| Đăng ký thiết bị mới (mã băm phần cứng) kèm thẻ nhóm, người dùng và các nhóm | chỉ có tập lệnh `Get-WindowsAutopilotInfo -Online` | – | ✔ ([5.2](#sec-5-2)), bằng mã QR, chờ đến khi hoàn tất |
 | Android, iOS và Windows từ một cơ sở mã | Xamarin (không còn được hỗ trợ) | Power Apps | ✔ Flutter |
 | Khóa ứng dụng, 30 ngôn ngữ, bản demo ngoại tuyến | – | – | ✔ |
 
@@ -182,7 +186,9 @@ Mở phần cài đặt bằng biểu tượng bánh răng trên trang đăng nh
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Phương thức xác thực** – chọn một trong bốn phương thức. Lựa chọn được lưu ngay và được trang
-đăng nhập sử dụng. Một số phương thức hiển thị gợi ý, ví dụ rằng Microsoft không khuyến khích dùng mật khẩu.
+đăng nhập sử dụng. Một số phương thức hiển thị gợi ý, ví dụ rằng Microsoft không khuyến khích dùng mật khẩu. Với đăng nhập bằng trình duyệt,
+công tắc **Thêm thiết bị mới vào nhóm** cũng yêu cầu các quyền `Group.Read.All` và
+`GroupMember.ReadWrite.All` (cần sự đồng ý của quản trị viên; tắt theo mặc định để các lần đăng nhập hiện có vẫn hoạt động).
 
 **Thông tin xác thực**
 
@@ -240,7 +246,8 @@ Sau khi đăng nhập, không gian làm việc hiển thị các thiết bị Au
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-Không gian làm việc có ba tab: **Không gian làm việc** (thiết bị), **Ứng dụng** (tra cứu ứng dụng, xem bên dưới) và **Kết nối**.
+Không gian làm việc có năm tab: **Không gian làm việc** (thiết bị), **Đăng ký** (thiết bị mới, xem [5.2](#sec-5-2)),
+**Gần đây** (thiết bị đăng ký gần đây, xem [5.3](#sec-5-3)), **Ứng dụng** (tra cứu ứng dụng, xem bên dưới) và **Kết nối**.
 
 <a id="sec-5-1"></a>
 ### 5.1 Ứng dụng: tra cứu một ứng dụng Intune
@@ -268,6 +275,124 @@ Tab **Kết nối** hiển thị người thuê, tài khoản và những gì �
 Trên màn hình rộng, các tab chuyển sang thanh bên:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Đăng ký thiết bị mới
+
+Tab **Đăng ký** đăng ký một thiết bị hoàn toàn mới vào Windows Autopilot, giống như `Get-WindowsAutopilotInfo -Online`, nhưng
+không cần đăng nhập trên thiết bị mới: thiết bị hiển thị mã băm phần cứng dưới dạng mã QR, ứng dụng đọc chúng bằng
+camera, nhập thiết bị vào Intune và chờ đến khi mọi thứ hoàn tất.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Tab này chứa hướng dẫn từng bước, kèm các lệnh có thể sao chép:
+
+1. **Mở cửa sổ dòng lệnh trên thiết bị mới**. Trong quá trình thiết lập Windows (OOBE), nhấn Shift+F10, rồi gõ
+   `powershell`. Trên thiết bị đang chạy, hãy mở Windows PowerShell với quyền quản trị viên.
+2. **Cài đặt tập lệnh**. Chạy `Set-ExecutionPolicy Bypass -Scope Process -Force` và
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Tạo mã băm phần cứng**. Chạy
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Tập lệnh đọc mã băm và hiển thị nó dưới dạng một chuỗi mã QR trong một cửa sổ. `-GroupTag`, `-AssignedUser`,
+   `-AssignedComputerName` và `-AddToGroup` là tùy chọn và được đưa vào các mã QR; bạn cũng có thể chọn chúng
+   trong ứng dụng. Tham số `-QRCode` là mới trong tập lệnh cộng đồng
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Cho đến khi nó được xuất bản trên PowerShell Gallery, hãy tải
+   tập lệnh `Community Version/get-windowsautopilotinfocommunity.ps1` từ nhánh `feature/qrcode-for-companion-app`
+   của `wbaeck/WindowsAutopilotInfo` và chạy nó từ tệp.
+4. **Quét mã băm phần cứng**. Nhấn **Quét mã băm phần cứng** và hướng camera vào các mã. Một mã băm phần cứng
+   không vừa trong một mã QR, vì vậy cửa sổ hiển thị lần lượt các phần. Thứ tự không quan trọng và các mã lặp lại
+   bị bỏ qua; một thanh tiến trình cho biết đã có bao nhiêu phần.
+5. **Gán thẻ nhóm, người dùng chính và các nhóm** (xem bên dưới) và nhấn **Thêm vào hàng đợi**. Lặp lại các bước từ 3 đến 5
+   cho từng thiết bị khác: **hàng đợi** tập hợp tất cả thiết bị đã quét.
+6. **Bắt đầu hàng đợi và chờ cho đến khi hoàn tất**. Tất cả thiết bị trong hàng đợi được nhập và đăng ký cùng một lúc.
+   Hàng đợi hiển thị trạng thái của từng thiết bị (xem bên dưới). Bạn có thể bỏ qua việc chờ hoặc rời khỏi trang.
+7. **Khởi động lại và tiếp tục với Autopilot**. Khi hàng đợi báo **Sẵn sàng** cho một thiết bị, hãy khởi động lại thiết bị đó
+   (`Restart-Computer` / `shutdown /r /t 0`) và tiếp tục với việc triển khai Autopilot.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Trình quét có các đầu vào giống như trong [Quét mã](#sec-6): camera trực tiếp trên Android và iOS, chụp ảnh tĩnh trên
+Windows, **Nhập hình ảnh**, và văn bản gõ bằng bàn phím hoặc dán vào. Ngoài ra, **Nhập tệp CSV** đọc tệp mà
+`Get-WindowsAutopilotInfo -OutputFile` ghi ra (có hoặc không có hàng tiêu đề, cả các cột **Group Tag** và
+**Assigned User**), và bạn có thể dán văn bản CSV.
+
+**Cài đặt của thiết bị mới**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Thẻ nhóm**: danh sách thả xuống các thẻ đã dùng trong Intune, giống hệt như trong [7.1](#sec-7-1). Một thẻ nhóm đến
+  cùng các mã QR và còn mới đối với người thuê sẽ **không** được chọn tự động: nhấn **Xem lại thẻ nhóm mới** và
+  xác nhận nó.
+- **Người dùng chính**: **Chọn người dùng** tìm kiếm trong người thuê. Người dùng từ các mã QR được tra cứu theo UPN.
+- **Nhóm**: **Thêm nhóm** tìm các nhóm bảo mật theo tên. Thiết bị được thêm vào chúng sau khi được đăng ký.
+  Các nhóm có tư cách thành viên động và nhóm Microsoft 365 không được đề xuất vì chúng không thể nhận thiết bị trực tiếp.
+- Tên thiết bị dự kiến từ `-AssignedComputerName` được hiển thị và được đặt sau khi đăng ký.
+- Các tên từ mã QR không tồn tại trong người thuê được liệt kê, và bạn có thể chọn lại.
+
+Nhấn **Thêm vào hàng đợi**. Chưa có gì được gửi đến Microsoft: thiết bị chỉ chờ trong hàng đợi. Một thông báo xác nhận
+thiết bị đã được thêm, và tab **Đăng ký** hiển thị hàng đợi cùng số thiết bị theo từng trạng thái. Một số sê-ri chỉ có thể
+có trong hàng đợi một lần.
+
+**Hàng đợi đăng ký**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Hãy quét bao nhiêu thiết bị tùy ý và thêm chúng vào hàng đợi. **Mở hàng đợi** hiển thị tất cả thiết bị; **Bắt đầu tất cả (n)**
+bắt đầu các thiết bị đang chờ.
+
+- **Bắt đầu**: một hộp thoại yêu cầu xác nhận (ảnh chụp màn hình 35). Chỉ sau đó mã băm phần cứng mới được nhập vào Windows
+  Autopilot của người thuê. Các thiết bị được xử lý **song song**, tối đa mười thiết bị cùng lúc; những thiết bị còn lại chờ
+  có chỗ trống.
+- **Trạng thái của từng thiết bị**: mỗi thiết bị hiển thị một trạng thái – *Trong hàng đợi*, *Đang thực hiện* kèm bước hiện tại
+  (“Bước 2/7: Nhập mã băm phần cứng” và một thanh tiến trình), *Sẵn sàng*, *Đã đăng ký*, *Cần chú ý*, *Không thành công* hoặc
+  *Đã dừng*. Nhấn vào một thiết bị để xem thẻ nhóm, người dùng, các nhóm và cả bảy bước cùng trạng thái và sự cố của chúng.
+  Một bản tóm tắt ở trên cùng đếm số thiết bị theo từng trạng thái.
+- **Bỏ qua việc chờ**: **Chờ hồ sơ triển khai** (công tắc) quyết định xem một thiết bị có chờ cho đến khi hồ sơ triển khai
+  được gán hay không. Khi tắt, thiết bị được coi là **Đã đăng ký** ngay khi được nhập và các lựa chọn của bạn được áp dụng.
+  **Không chờ nữa** (cho từng thiết bị) và **Không chờ nữa (tất cả thiết bị)** kết thúc việc chờ đối tượng Entra hoặc hồ sơ
+  của các thiết bị đang chờ vào lúc đó. Bạn cũng có thể rời khỏi trang hàng đợi và làm việc tiếp: việc đăng ký vẫn tiếp tục
+  ở chế độ nền khi ứng dụng còn mở.
+- **Xóa**: biểu tượng thùng rác xóa một thiết bị, **Xóa tất cả** làm trống hàng đợi. Cả hai đều yêu cầu xác nhận
+  (ảnh chụp màn hình 38). Quá trình đăng ký đang chạy sẽ dừng sau yêu cầu hiện tại; một thiết bị đã được nhập vẫn
+  được đăng ký trong Autopilot.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Các bước của một thiết bị là: kiểm tra số sê-ri chưa được đăng ký, nhập mã băm phần cứng, chờ việc đăng ký
+Autopilot, đặt thẻ nhóm và tên thiết bị, gán người dùng, thêm thiết bị vào các nhóm và chờ hồ sơ triển khai.
+Ba bước đầu phải thành công; nếu một thiết bị thất bại ở đó, nó được đánh dấu **Không thành công** và các thiết bị khác
+vẫn tiếp tục. Nếu một bước sau đó thất bại (ví dụ một nhóm), sự cố được hiển thị ở bước đó và thiết bị kết thúc với trạng thái
+**Cần chú ý**.
+
+Khi tất cả thiết bị đã xong và mỗi thiết bị là **Sẵn sàng** hoặc **Đã đăng ký**, hàng đợi báo **Tất cả thiết bị đã sẵn sàng**:
+hãy khởi động lại các thiết bị mới và tiếp tục với Autopilot. Nếu không, hàng đợi báo **Đăng ký hoàn tất nhưng có sự cố**;
+hãy mở các thiết bị cần chú ý, dùng **Mở trang thiết bị** để sửa phần còn lại và **Chờ hồ sơ lại** để chờ thêm lần nữa
+(hồ sơ có thể mất nhiều thời gian hơn với các nhóm động). Việc nhập và các phép gán là những quy trình chậm
+tại Microsoft; thời gian vài phút là bình thường. Hàng đợi chỉ được giữ trong bộ nhớ: nó trống trở lại sau khi bạn kết thúc
+phiên làm việc của ứng dụng, và mã băm phần cứng không bao giờ được ghi vào đĩa.
+
+Quyền: việc nhập cần `DeviceManagementServiceConfig.ReadWrite.All`. Để tìm kiếm và tham gia các nhóm, đăng nhập bằng
+trình duyệt còn cần `Group.Read.All` và `GroupMember.ReadWrite.All`; các quyền này chỉ được yêu cầu khi bạn bật
+**Cài đặt → Thêm thiết bị mới vào nhóm**, vì chúng cần sự đồng ý của quản trị viên (xem [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+Chế độ demo có nút **Dùng mã băm phần cứng mẫu (demo)** thêm một thiết bị giả định (người dùng Peter Parker,
+peter@contoso.com, thẻ nhóm Bern_DE) vào hàng đợi; hãy nhấn nhiều lần để đưa nhiều thiết bị vào hàng đợi.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Các thiết bị đã đăng ký gần đây
+
+Tab **Gần đây** liệt kê các thiết bị đã đăng ký vào Intune trong một khoảng thời gian, mới nhất trước. Tab này giúp kiểm tra
+xem các thiết bị của một lô có thực sự đã xuất hiện hay không, ví dụ sau khi bạn khởi động lại chúng cho Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Chọn **30 phút**, **1 giờ**, **4 giờ**, **12 giờ** hoặc **24 giờ**, hoặc **Tùy chỉnh**, nhập một số nguyên giờ (từ 1 đến 720)
+  rồi nhấn **Hiển thị**. **Làm mới** (mũi tên tròn) tải lại danh sách.
+- Mỗi thiết bị hiển thị tên, số sê-ri, người dùng, nhà sản xuất, kiểu máy, phiên bản hệ điều hành, thời gian đăng ký
+  (ví dụ “12 phút trước”) và trạng thái tuân thủ (**Tuân thủ** hoặc **Không tuân thủ**).
+- Nhấn vào một thiết bị để mở **Chi tiết thiết bị** (ảnh chụp màn hình 41): số sê-ri, phần cứng, hệ điều hành và thời gian đăng ký từ Intune, cùng **Thẻ nhóm** và người dùng được gán từ Autopilot (người dùng chính của Intune nếu Autopilot không có), cộng với các **Nhóm** mà thiết bị là thành viên. Thiết bị chưa đăng ký trong Autopilot sẽ cho biết điều đó. Việc đọc nhóm cần quyền Graph `Group.Read.All` (xem **Cài đặt → Thêm thiết bị mới vào nhóm**); nếu thiếu, trang hiển thị một gợi ý và phần chi tiết còn lại.
 
 <a id="sec-6"></a>
 ## 6. Quét mã
@@ -367,7 +492,8 @@ Các ngôn ngữ khác hiển thị tiếng Anh. Tiếng Ả Rập, tiếng Ba T
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Hình ảnh được xử lý trên thiết bị và không bao giờ được tải lên. Không có quảng cáo, không có phân tích.
-- Dữ liệu thiết bị chỉ được trao đổi với Microsoft Graph trong người thuê mà bạn đã đăng nhập.
+- Dữ liệu thiết bị chỉ được trao đổi với Microsoft Graph trong người thuê mà bạn đã đăng nhập. Mã băm phần cứng của
+  một thiết bị mới chỉ được gửi đến Microsoft Graph khi bạn bắt đầu hàng đợi đăng ký.
 - Mã thông báo và dữ liệu thiết bị chỉ nằm trong bộ nhớ và bị hủy khi phiên ứng dụng kết thúc.
 - Chỉ ID người thuê, ID ứng dụng và ngôn ngữ được lưu dưới dạng văn bản thường. Mật khẩu và bí mật ứng dụng khách chỉ được lưu
   nếu bạn bật **Lưu thông tin xác thực**, và khi đó chỉ trong kho khóa của hệ điều hành.
@@ -405,6 +531,15 @@ Các ngôn ngữ khác hiển thị tiếng Anh. Tiếng Ả Rập, tiếng Ba T
 | HTTP 403 trong tab **Ứng dụng**. | Tài khoản hoặc đăng ký ứng dụng thiếu `DeviceManagementApps.Read.All` hoặc vai trò Intune được phép đọc ứng dụng. |
 | Không thể tải thẻ nhóm (lỗi kèm **Tải lại thẻ nhóm**). | Kiểm tra kết nối và quyền Intune, rồi nhấn **Tải lại thẻ nhóm**. Việc xóa thẻ hoặc thêm thẻ mới vẫn hoạt động. |
 | Tôi không thể mở khóa ứng dụng nữa. | Nhấn **Không thể mở khóa? Đặt lại ứng dụng** trên màn hình khóa (xóa thông tin xác thực và ID đã lưu). |
+| Đây không phải dữ liệu mã băm phần cứng từ Get-WindowsAutopilotInfo. / Mã băm phần cứng không đầy đủ hoặc không phải dữ liệu Base64 hợp lệ… | Văn bản không phải một phần mã QR hay CSV của tập lệnh. Hãy quét các mã QR do `-QRCode` hiển thị hoặc nhập CSV của `-OutputFile`. |
+| Các phần đã quét không khớp với nhau. | Một mã bị hỏng hoặc thuộc về thiết bị khác. Hãy quét lại chuỗi mã từ đầu. |
+| Thiết bị có số sê-ri … đã được đăng ký trong Autopilot. | Thiết bị đã tồn tại. Hãy mở thiết bị trong danh sách thiết bị thay vì đăng ký lại. |
+| Thiết bị … đã có trong hàng đợi. | Mỗi số sê-ri chỉ có thể có trong hàng đợi một lần. Hãy mở hàng đợi để xem, hoặc xóa nó trước. |
+| Nhập một số nguyên giờ từ 1 đến 720. | Khoảng thời gian tùy chỉnh của tab **Gần đây** phải nằm trong khoảng từ 1 đến 720 giờ. |
+| Microsoft đã từ chối mã băm phần cứng… (mã …) | Microsoft đã từ chối việc nhập, ví dụ vì mã băm thuộc về một người thuê khác. Hãy kiểm tra mã trong tài liệu của Microsoft. |
+| Việc này mất quá nhiều thời gian. Quá trình nhập vẫn có thể hoàn tất trong nền… | Microsoft xử lý chậm. Hãy kiểm tra danh sách thiết bị sau vài phút. |
+| Không thể thêm thiết bị vào nhóm… | Nhóm là nhóm động, hoặc quá trình đăng nhập thiếu `GroupMember.ReadWrite.All` (hãy bật **Thêm thiết bị mới vào nhóm** trong cài đặt và đăng nhập lại), hoặc bạn không được phép thay đổi nhóm này. |
+| Đối tượng thiết bị Entra chưa tồn tại… | Việc đăng ký chưa hoàn tất. Hãy thêm nhóm sau, trên trang thiết bị hoặc trong Entra. |
 
 Nếu sự cố vẫn còn, hãy ghi lại **ID yêu cầu** được hiển thị cùng với các lỗi HTTP và gửi cho quản trị viên của bạn.
 Việc thiết lập đăng ký ứng dụng được mô tả trong [ENTRA_SETUP.md](ENTRA_SETUP.md).

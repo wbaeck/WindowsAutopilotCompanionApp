@@ -17,19 +17,27 @@
 // |         |            |                                   | language menu.
 // | 1.3.0   | 2026-11-30 | Carecon Engineering (AI-assisted) | Apps tab (Intune
 // |         |            |                                   | app lookup).
+// | 1.4.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Enroll tab (new
+// |         |            |                                   | devices).
+// | 1.5.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Owns the
+// |         |            |                                   | enrollment queue;
+// |         |            |                                   | Recent tab.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../data/enrollment_queue.dart';
 import '../data/graph_repository.dart';
 import '../domain/models.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/localized_messages.dart';
 import 'app_lookup_view.dart';
 import 'device_screen.dart';
+import 'enroll_view.dart';
 import 'language_menu.dart';
+import 'recent_view.dart';
 import 'scanner_screen.dart';
 import 'theme.dart';
 
@@ -45,11 +53,15 @@ class WorkspaceScreen extends StatefulWidget {
     required this.tenant,
     required this.user,
     required this.demo,
+    this.queue,
   });
   final DeviceRepository repository;
   final String tenant;
   final String user;
   final bool demo;
+
+  /// Enrollment queue to use instead of the default one (tests).
+  final EnrollmentQueue? queue;
   @override
   State<WorkspaceScreen> createState() => _WorkspaceScreenState();
 }
@@ -64,14 +76,26 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
   int _tab = 0;
   // Monotonic request counter; responses of outdated requests are ignored.
   int _request = 0;
+  // Devices to enroll. Owned here so the enrollments go on when the tab changes.
+  late final EnrollmentQueue _queue;
+
   @override
   void initState() {
     super.initState();
+    _queue =
+        widget.queue ??
+        EnrollmentQueue(
+          widget.repository,
+          pollInterval: widget.demo
+              ? const Duration(milliseconds: 800)
+              : const Duration(seconds: 5),
+        );
     unawaited(_load());
   }
 
   @override
   void dispose() {
+    _queue.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -242,6 +266,16 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
                       label: Text(l10n.navWorkspace),
                     ),
                     NavigationRailDestination(
+                      icon: const Icon(Icons.add_to_queue_outlined),
+                      selectedIcon: const Icon(Icons.add_to_queue_rounded),
+                      label: Text(l10n.navEnroll),
+                    ),
+                    NavigationRailDestination(
+                      icon: const Icon(Icons.history_toggle_off_outlined),
+                      selectedIcon: const Icon(Icons.history_rounded),
+                      label: Text(l10n.navRecent),
+                    ),
+                    NavigationRailDestination(
                       icon: const Icon(Icons.apps_outlined),
                       selectedIcon: const Icon(Icons.apps_rounded),
                       label: Text(l10n.navApps),
@@ -309,8 +343,14 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
                     if (_busy) const LinearProgressIndicator(minHeight: 2),
                     Expanded(
                       child: switch (_tab) {
-                        2 => _connection(),
-                        1 => AppLookupView(repository: widget.repository),
+                        4 => _connection(),
+                        3 => AppLookupView(repository: widget.repository),
+                        2 => RecentView(repository: widget.repository),
+                        1 => EnrollView(
+                          repository: widget.repository,
+                          queue: _queue,
+                          demo: widget.demo,
+                        ),
                         _ => RefreshIndicator(
                           onRefresh: _busy ? () async {} : _load,
                           child: ListView(
@@ -493,6 +533,15 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
                   NavigationDestination(
                     icon: const Icon(Icons.space_dashboard_outlined),
                     label: l10n.navWorkspace,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.add_to_queue_outlined),
+                    label: l10n.navEnroll,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.history_toggle_off_outlined),
+                    selectedIcon: const Icon(Icons.history_rounded),
+                    label: l10n.navRecent,
                   ),
                   NavigationDestination(
                     icon: const Icon(Icons.apps_outlined),

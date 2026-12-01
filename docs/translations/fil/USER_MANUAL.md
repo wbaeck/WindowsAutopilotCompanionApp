@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Product** | Autopilot Companion App (Android, iOS, Windows) |
-| **Bersyon** | 1.1.0 |
+| **Bersyon** | 1.2.0 |
 | **Mga wika** | 30 wika, tingnan ang [Wika](#sec-9) at ang [mga pagsasalin](../README.md) |
 | **Orihinal sa Ingles** | [USER_MANUAL.md](../../USER_MANUAL.md) |
 | **Lahat ng wika** | [README.md](../README.md) |
@@ -15,6 +15,9 @@
 | Bersyon | Petsa | May-akda | Pagbabago |
 |---|---|---|---|
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Pagsasalin ng gabay sa Ingles, bersyon 1.4.0. |
+| 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa tab na I-enroll, bersyon 1.5.0 ng gabay sa Ingles. |
+| 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue: mag-scan ng ilang device, simulan ang mga ito nang sabay, status bawat device, laktawan ang paghihintay, mag-alis ng mga device (seksyon 5.2, mga screenshot 33–38); bagong tab na Kamakailan na may mga device na na-enroll sa nakalipas na 30 minuto hanggang 24 na oras o custom na oras (seksyon 5.3, mga screenshot 39–40); demo user na si Peter Parker (peter@contoso.com) at group tag na Bern_DE. |
+| 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Na-update para sa bersyon 1.7.0 ng gabay sa Ingles. Tab na Kamakailan: i-tap ang isang device para makita ang group tag, nakatalagang user at mga grupo nito (seksyon 5.3, screenshot 41). |
 
 Ipinapakita ng mga screenshot ang interface sa Ingles sa isang telepono maliban kung nakasaad. Nabuo ang mga ito mula mismo sa app
 (`tool/generate_manual_screenshots.ps1`), kaya tugma ang mga ito sa kasalukuyang bersyon.
@@ -85,6 +88,7 @@ ng Mike’s MDM Blog. Ang “–” ay nangangahulugang hindi inilalarawan ang f
 | Magtalaga, magpalit o mag-alis ng user | ✔ | ✔ | ✔ |
 | Ipakita ang mga detalye ng Intune / Entra device | – | ✔ | ✔ |
 | Maghanap ng Intune app gamit ang ID (pag-troubleshoot ng ESP) | – | ✔ | ✔ ([5.1](#sec-5-1)), pati gamit ang pangalan |
+| Mag-enroll ng bagong device (hardware hash) na may group tag, user at mga grupo | Script na `Get-WindowsAutopilotInfo -Online` lamang | – | ✔ ([5.2](#sec-5-2)), sa pamamagitan ng mga QR code, naghihintay hanggang matapos |
 | Android, iOS at Windows mula sa iisang code base | Xamarin (hindi na sinusuportahan) | Power Apps | ✔ Flutter |
 | App lock, 30 wika, offline na demo | – | – | ✔ |
 
@@ -193,7 +197,9 @@ Buksan ang mga setting gamit ang icon ng gear sa pahina ng pag-sign in (o **Bagu
 <img src="../../screenshots/manual/en/08_settings.png" width="280"> <img src="../../screenshots/manual/en/09_settings_password.png" width="280">
 
 **Paraan ng authentication** – pumili ng isa sa apat na paraan. Agad na nase-save ang pinili at ginagamit ito ng
-pahina ng pag-sign in. May ipinapakitang paalala ang ilang paraan, halimbawa na hindi inirerekomenda ng Microsoft ang mga password.
+pahina ng pag-sign in. May ipinapakitang paalala ang ilang paraan, halimbawa na hindi inirerekomenda ng Microsoft ang mga password. Sa pag-sign in sa browser, humihiling din ang switch na
+**Magdagdag ng mga bagong device sa mga grupo** ng mga pahintulot na `Group.Read.All` at `GroupMember.ReadWrite.All`
+(nangangailangan ng admin consent; naka-off bilang default upang patuloy na gumana ang mga kasalukuyang pag-sign in).
 
 **Mga kredensyal**
 
@@ -253,7 +259,8 @@ Pagkatapos mag-sign in, ipinapakita ng workspace ang mga Autopilot device ng iny
 
 <img src="../../screenshots/manual/en/15_workspace_search.png" width="280">
 
-May tatlong tab ang workspace: **Workspace** (mga device), **Mga App** (paghahanap ng app, tingnan sa ibaba) at **Koneksyon**.
+May limang tab ang workspace: **Workspace** (mga device), **I-enroll** (mga bagong device, tingnan ang [5.2](#sec-5-2)),
+**Kamakailan** (mga device na kamakailang na-enroll, tingnan ang [5.3](#sec-5-3)), **Mga App** (paghahanap ng app, tingnan sa ibaba) at **Koneksyon**.
 
 <a id="sec-5-1"></a>
 
@@ -282,6 +289,126 @@ Ipinapakita ng tab na **Koneksyon** ang tenant, account at kung ano ang kaya at 
 Sa malawak na screen, lumilipat ang mga tab sa isang side rail:
 
 <img src="../../screenshots/manual/en/17_workspace_desktop.png" width="640">
+
+<a id="sec-5-2"></a>
+
+### 5.2 Mag-enroll ng mga bagong device
+
+Ang tab na **I-enroll** ay nagrerehistro ng bagong-bagong device sa Windows Autopilot, tulad ng `Get-WindowsAutopilotInfo -Online`,
+ngunit nang hindi nagsa-sign in sa bagong device: ipinapakita ng device ang hardware hash nito bilang mga QR code, binabasa
+ito ng app gamit ang camera, ini-import ang device sa Intune at naghihintay hanggang matapos ang lahat.
+
+<img src="../../screenshots/manual/en/30_enroll_guide.png" width="280">
+
+Naglalaman ang tab ng mga hakbang-hakbang na tagubilin, na may mga command na maaaring kopyahin:
+
+1. **Magbukas ng command window sa bagong device.** Sa panahon ng Windows setup (OOBE) pindutin ang Shift+F10, pagkatapos
+   i-type ang `powershell`. Sa device na tumatakbo na, buksan ang Windows PowerShell bilang administrator.
+2. **I-install ang script.** Patakbuhin ang `Set-ExecutionPolicy Bypass -Scope Process -Force` at
+   `Install-Script -Name get-windowsautopilotinfocommunity -Force`.
+3. **Buuin ang hardware hash.** Patakbuhin ang
+   `get-windowsautopilotinfocommunity -QRCode -GroupTag "Kiosk" -AssignedUser "john@contoso.com" -AddToGroup "Autopilot - Kiosk"`.
+   Binabasa ng script ang hash at ipinapakita ito bilang serye ng mga QR code sa isang window. Opsyonal ang `-GroupTag`,
+   `-AssignedUser`, `-AssignedComputerName` at `-AddToGroup` at inilalagay ang mga ito sa mga QR code; maaari rin ninyong
+   piliin ang mga ito sa app. Bago ang parameter na `-QRCode` sa community script
+   ([QRCODE.md](https://github.com/andrew-s-taylor/WindowsAutopilotInfo/blob/main/Community%20Version/QRCODE.md),
+   pull request andrew-s-taylor/WindowsAutopilotInfo#44). Hangga’t hindi pa ito nailalathala sa PowerShell Gallery, i-download ang
+   script `Community Version/get-windowsautopilotinfocommunity.ps1` mula sa branch `feature/qrcode-for-companion-app`
+   ng `wbaeck/WindowsAutopilotInfo` at patakbuhin ito mula sa file.
+4. **I-scan ang hardware hash.** I-tap ang **I-scan ang hardware hash** at itutok ang camera sa mga code. Hindi kasya sa
+   isang QR code ang hardware hash, kaya ipinapakita ng window ang mga bahagi nang isa-isa. Hindi mahalaga ang
+   pagkakasunod-sunod at binabalewala ang mga umuulit na code; ipinapakita ng progress bar kung ilang bahagi na ang nakuha.
+5. **Magtalaga ng group tag, pangunahing user at mga grupo** (tingnan sa ibaba) at i-tap ang **Idagdag sa queue**. Ulitin ang mga hakbang 3 hanggang 5 para sa bawat
+   karagdagang device: kinokolekta ng **queue** ang lahat ng na-scan na device.
+6. **Simulan ang queue at hintaying matapos ito.** Sabay-sabay na ini-import at ine-enroll ang lahat ng device sa queue.
+   Ipinapakita ng queue ang status ng bawat device (tingnan sa ibaba). Maaari ninyong laktawan ang paghihintay o umalis sa pahina.
+7. **I-restart at magpatuloy sa Autopilot.** Kapag sinabi ng queue na **Handa na** ang isang device, i-restart ang device na iyon
+   (`Restart-Computer` / `shutdown /r /t 0`) at ipagpatuloy ang Autopilot deployment.
+
+<img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+May parehong mga input ang scanner tulad ng sa [Mag-scan ng code](#sec-6): live camera sa Android at iOS, still capture sa
+Windows, **Mag-import ng larawan**, at keyboard o na-paste na text. Bukod dito, binabasa ng **Mag-import ng CSV file** ang file na
+isinusulat ng `Get-WindowsAutopilotInfo -OutputFile` (may header o wala, pati ang mga column na **Group Tag** at
+**Assigned User**), at maaari ninyong i-paste ang CSV text.
+
+**Mga setting ng bagong device**
+
+<img src="../../screenshots/manual/en/32_enroll_form.png" width="280">
+
+- **Group Tag**: ang drop-down ng mga tag na ginagamit sa Intune, eksaktong tulad ng sa [7.1](#sec-7-1). Ang group tag na
+  kasama ng mga QR code at bago sa tenant ay **hindi** awtomatikong pinipili: i-tap ang **Suriin ang bagong group tag**
+  at kumpirmahin ito.
+- **Pangunahing user**: Hinahanap ng **Pumili ng user** ang tenant. Ang user mula sa mga QR code ay hinahanap gamit ang kanyang UPN.
+- **Mga grupo**: Hinahanap ng **Magdagdag ng grupo** ang mga security group ayon sa pangalan. Idinadagdag ang device sa mga ito
+  kapag nairehistro na ito. Hindi iniaalok ang mga grupong may dynamic membership at ang mga Microsoft 365 group dahil hindi
+  sila direktang makatanggap ng mga device.
+- Ipinapakita ang planadong pangalan ng device mula sa `-AssignedComputerName` at itinatakda ito pagkatapos ng registration.
+- Inililista ang mga pangalan mula sa mga QR code na wala sa tenant, at maaari kayong pumili muli.
+
+I-tap ang **Idagdag sa queue**. Wala pang ipinapadala sa Microsoft: naghihintay lang ang device sa queue. Kinukumpirma ng isang mensahe na
+naidagdag ang device, at ipinapakita ng tab na **I-enroll** ang queue kasama ang bilang ng mga device sa bawat estado. Isang beses lang
+maaaring mapasama sa queue ang isang serial number.
+
+**Ang enrollment queue**
+
+<img src="../../screenshots/manual/en/33_enroll_queue_card.png" width="280"> <img src="../../screenshots/manual/en/34_enroll_queue.png" width="280">
+
+Mag-scan ng kasing dami ng device na gusto ninyo at idagdag ang mga ito sa queue. Ipinapakita ng **Buksan ang queue** ang lahat ng device; sinisimulan ng **Simulan lahat (n)**
+ang mga device na naghihintay.
+
+- **Simulan**: humihingi ng kumpirmasyon ang isang dialog (screenshot 35). Saka lamang ini-import ang mga hardware hash sa Windows
+  Autopilot ng tenant. Pinoproseso ang mga device nang **magkakasabay**, hanggang sampu sa isang pagkakataon; naghihintay ang iba
+  ng bakanteng puwesto.
+- **Status bawat device**: ipinapakita ng bawat device ang estado nito – *Nasa queue*, *Isinasagawa* kasama ang kasalukuyang hakbang
+  (“Hakbang 2 ng 7: I-import ang hardware hash” at isang progress bar), *Handa na*, *Nakarehistro*, *Kailangan ng atensyon*, *Nabigo* o
+  *Huminto*. I-tap ang isang device para makita ang group tag, user, mga grupo at lahat ng pitong hakbang kasama ang kanilang status at mga problema.
+  Binibilang ng buod sa itaas ang mga device ayon sa estado.
+- **Laktawan ang paghihintay**: nagpapasya ang **Hintayin ang deployment profile** (switch) kung maghihintay ang isang device hanggang
+  maitalaga ang deployment profile. Kapag naka-off, **Nakarehistro** na ang device sa sandaling ma-import ito at mailapat ang inyong mga
+  pinili. Tinatapos ng **Huwag nang maghintay** (bawat device) at ng **Huwag nang maghintay (lahat ng device)** ang paghihintay para sa
+  Entra object o sa profile ng mga device na naghihintay sa ngayon. Maaari rin kayong umalis sa pahina ng queue at magpatuloy sa ibang gawain:
+  nagpapatuloy ang mga enrollment sa background hangga’t bukas ang app.
+- **Alisin**: inaalis ng icon ng basurahan ang isang device, at ang **Alisin lahat** ay nagbabakante sa queue. Parehong humihingi ng kumpirmasyon
+  (screenshot 38). Humihinto ang isinasagawang enrollment pagkatapos ng kasalukuyang request; nananatiling nakarehistro sa Autopilot
+  ang device na na-import na.
+
+<img src="../../screenshots/manual/en/35_enroll_start_confirm.png" width="200"> <img src="../../screenshots/manual/en/36_enroll_queue_running.png" width="200"> <img src="../../screenshots/manual/en/37_enroll_queue_done.png" width="200"> <img src="../../screenshots/manual/en/38_enroll_queue_remove.png" width="200">
+
+Ito ang mga hakbang ng isang device: tiyaking hindi pa nakarehistro ang serial number, i-import ang hardware hash, hintayin
+ang Autopilot registration, itakda ang group tag at pangalan ng device, italaga ang user, idagdag ang device sa mga grupo at
+hintayin ang deployment profile. Dapat magtagumpay ang unang tatlong hakbang; kung mabigo ang isang device doon, mamarkahan itong **Nabigo** at
+nagpapatuloy ang iba pang device. Kung mabigo ang isang susunod na hakbang (halimbawa ang isang grupo), ipinapakita ang problema sa hakbang na iyon at
+nagtatapos ang device bilang **Kailangan ng atensyon**.
+
+Kapag tapos na ang lahat ng device at bawat isa ay **Handa na** o **Nakarehistro**, sasabihin ng queue na **Handa na ang lahat ng device**: i-restart
+ang mga bagong device at magpatuloy sa Autopilot. Kung hindi, sasabihin nito na **Natapos ang enrollment na may mga problema**; buksan ang mga device
+na nangangailangan ng atensyon, gamitin ang **Buksan ang pahina ng device** para ayusin ang natitira at ang **Hintayin muli ang profile** para maghintay muli
+(maaaring mas matagalan ang profile para sa mga dynamic na grupo). Mabagal na proseso sa Microsoft ang import at ang mga pagtatalaga;
+normal ang ilang minuto. Nasa memory lamang ang queue: wala na itong laman pagkatapos ninyong tapusin ang app
+session, at hindi kailanman isinusulat sa disk ang mga hardware hash.
+
+Mga pahintulot: nangangailangan ang pag-import ng `DeviceManagementServiceConfig.ReadWrite.All`. Upang maghanap ng mga grupo
+at magdagdag ng device sa mga ito, kailangan din ng pag-sign in sa browser ng `Group.Read.All` at `GroupMember.ReadWrite.All`;
+hinihiling lamang ang mga ito kapag in-on ninyo ang **Mga Setting → Magdagdag ng mga bagong device sa mga grupo**, dahil
+nangangailangan ang mga ito ng admin consent (tingnan ang [ENTRA_SETUP.md](ENTRA_SETUP.md)).
+May button na **Gumamit ng sample na hardware hash (demo)** ang demo mode na nagdaragdag ng kathang-isip na device (user na si Peter Parker,
+peter@contoso.com, group tag na Bern_DE) sa queue; pindutin ito nang ilang beses para maglagay ng maraming device sa queue.
+
+<a id="sec-5-3"></a>
+
+### 5.3 Mga device na kamakailang na-enroll
+
+Inililista ng tab na **Kamakailan** ang mga device na na-enroll sa Intune sa loob ng isang yugto ng panahon, pinakabago muna. Nakakatulong ito para tiyakin na
+talagang dumating ang mga device ng isang batch, halimbawa pagkatapos ninyong i-restart ang mga ito para sa Autopilot.
+
+<img src="../../screenshots/manual/en/39_recent_devices.png" width="200"> <img src="../../screenshots/manual/en/40_recent_custom.png" width="200"> <img src="../../screenshots/manual/en/41_recent_detail.png" width="200">
+
+- Piliin ang **30 min**, **1 oras**, **4 oras**, **12 oras** o **24 oras**, o ang **Custom**, mag-type ng buong bilang ng oras (1 hanggang 720) at
+  i-tap ang **Ipakita**. Nilo-load muli ng **I-refresh** (pabilog na arrow) ang listahan.
+- Ipinapakita ng bawat device ang pangalan, serial number, user, manufacturer, modelo, bersyon ng operating system, oras ng enrollment
+  (halimbawa “12 min ang nakalipas”) at ang compliance state (**Compliant** o **Hindi compliant**).
+- I-tap ang isang device para buksan ang **Mga detalye ng device** nito (screenshot 41): serial number, hardware, operating system at oras ng enrollment mula sa Intune, at mula sa Autopilot ang **Group Tag** at ang nakatalagang user (ang primary user sa Intune kung walang user sa Autopilot), pati ang **Mga grupo** na kinabibilangan ng device. Kung hindi nakarehistro ang device sa Autopilot, sasabihin ito ng pahina. Kailangan ng pagbabasa ng mga grupo ang Graph permission na `Group.Read.All` (tingnan ang **Mga Setting → Magdagdag ng mga bagong device sa mga grupo**); kung wala ito, nagpapakita ang pahina ng paalala at ng iba pang detalye.
 
 <a id="sec-6"></a>
 
@@ -387,7 +514,8 @@ itakda ang wika kada app sa mga setting ng system.
 <img src="../../screenshots/manual/en/10_privacy.png" width="280">
 
 - Pinoproseso sa device ang mga larawan at hindi kailanman ina-upload. Walang ad, walang analytics.
-- Ipinagpapalit lamang ang data ng device sa Microsoft Graph sa tenant na ginamit ninyo sa pag-sign in.
+- Ipinagpapalit lamang ang data ng device sa Microsoft Graph sa tenant na ginamit ninyo sa pag-sign in. Ipinapadala lamang
+  ang hardware hash ng bagong device sa Microsoft Graph kapag sinimulan ninyo ang enrollment queue.
 - Nananatili sa memorya ang mga token at data ng device at itinatapon kapag natapos ang session ng app.
 - Ang tenant ID, ang app ID at ang wika lamang ang iniimbak nang malinaw na text. Ang mga password at client secret ay iniimbak
   lamang kung i-on ninyo ang **I-save ang mga kredensyal**, at tanging sa key store ng operating system.
@@ -426,6 +554,15 @@ itakda ang wika kada app sa mga setting ng system.
 | HTTP 403 sa tab na **Mga App**. | Kulang sa account o sa app registration ang `DeviceManagementApps.Read.All` o isang Intune role na maaaring magbasa ng mga app. |
 | Hindi ma-load ang mga group tag (error kasama ang **I-reload ang mga group tag**). | Suriin ang koneksyon at ang pahintulot ng Intune, pagkatapos ay i-tap ang **I-reload ang mga group tag**. Gumagana pa rin ang pag-clear ng tag o pagdaragdag ng bago. |
 | Hindi ko na ma-unlock ang app. | I-tap ang **Hindi ma-unlock? I-reset ang app** sa lock screen (binubura ang mga naka-save na kredensyal at ID). |
+| Hindi ito hardware hash data mula sa Get-WindowsAutopilotInfo. / Hindi kumpleto ang hardware hash… | Hindi QR part o CSV ng script ang text. I-scan ang mga QR code na ipinapakita ng `-QRCode` o i-import ang CSV ng `-OutputFile`. |
+| Hindi magkatugma ang mga na-scan na bahagi. | Nasira ang isang code o kabilang ito sa ibang device. I-scan muli ang serye mula sa simula. |
+| May device na may serial number na … na nakarehistro na sa Autopilot. | Umiiral na ang device. Buksan ito sa listahan ng device sa halip na i-enroll muli. |
+| Nasa queue na ang device na …. | Isang beses lang maaaring mapasama sa queue ang bawat serial number. Buksan ang queue para makita ito, o alisin muna ito. |
+| Maglagay ng buong bilang ng oras mula 1 hanggang 720. | Dapat nasa pagitan ng 1 at 720 oras ang custom na yugto ng tab na **Kamakailan**. |
+| Tinanggihan ng Microsoft ang hardware hash… (code …) | Tinanggihan ng Microsoft ang import, halimbawa dahil kabilang ang hash sa ibang tenant. Tingnan ang code sa dokumentasyon ng Microsoft. |
+| Masyadong natagalan ito. Maaaring matapos pa rin ang import… | Mabagal ang Microsoft. Tingnan ang listahan ng device pagkalipas ng ilang minuto. |
+| Hindi maidagdag ang device sa grupo… | Dynamic ang grupo, o kulang ang `GroupMember.ReadWrite.All` sa pag-sign in (i-on ang **Magdagdag ng mga bagong device sa mga grupo** sa mga setting at mag-sign in muli), o maaaring hindi ninyo maaaring baguhin ang grupong ito. |
+| Wala pang Entra device object… | Hindi pa tapos ang registration. Idagdag ang mga grupo mamaya sa pahina ng device o sa Entra. |
 
 Kung may natitirang problema, itala ang **Request ID** na ipinapakita kasama ng mga HTTP error at ibigay ito sa inyong administrator.
 Inilalarawan ang setup ng app registration sa [ENTRA_SETUP.md](ENTRA_SETUP.md).

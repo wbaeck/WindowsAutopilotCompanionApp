@@ -11,6 +11,7 @@
 | 1.0.0 | 2026-10-24 | Carecon Engineering (AI-assisted) | 初始版本：登录方式、权限、已保存的凭据。 |
 | 1.1.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | 应用锁、Intune 应用查询权限、组标记权限说明。已翻译为 30 种语言（`translations/`）。 |
 | 1.2.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | 英文指南 1.1.0 版的翻译。 |
+| 1.2.1 | 2026-12-01 | Carecon Engineering (AI-assisted) | 已针对英文指南 1.2.0 版更新（注册新设备、组权限）。 |
 
 应用可以通过四种方式连接到租户。请在**设置 → 身份验证方法**中选择方式。
 浏览器和企业应用方式使用您自己的应用注册；代码和密码方式使用
@@ -43,7 +44,13 @@
   `DeviceManagementApps.Read.All`（仅用于**应用**查询）、`Device.Read.All`。授予管理员同意。
 - 已登录的用户需要具有可管理 Windows Autopilot 设备的 Intune 角色。读取组标记时使用相同的角色和
   相同的权限（`DeviceManagementServiceConfig.ReadWrite.All`），设备页面会在其**组标记**下拉列表中提供这些标记
-  （租户中所有 Autopilot 设备的标记）。
+  （租户中所有 Autopilot 设备的标记），并用于**注册新设备**（通过 Autopilot 设备导入来导入硬件哈希）。
+- 要在**注册**选项卡中将新设备添加到组（搜索组、添加成员），登录还需要委托的
+  权限 `Group.Read.All` 和 `GroupMember.ReadWrite.All`。请将它们添加到应用注册，授予管理员
+  同意，并开启**设置 → 将新设备添加到组**。该开关默认关闭，因为缺少
+  同意会阻止浏览器登录。已登录的用户必须有权更改这些组的成员资格
+  （例如组所有者，或 *Groups Administrator* 等角色）。具有动态成员资格的组无法直接添加设备，
+  因此不会提供。
 
 <a id="sec-code"></a>
 
@@ -87,7 +94,7 @@ Companion 相同：
 - 应用使用公共的 *Microsoft Intune PowerShell* 客户端
   （`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`）登录，并请求已为其同意的权限
   （`https://graph.microsoft.com/.default`）。若要使用其他公共客户端，请使用
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>` 进行构建。
+  `--dart-define=PUBLIC_CLIENT_ID=<app id>` 进行构建。只有当上述组权限已为该客户端获得同意时，才能将新设备注册并添加到组。
 - 租户必须允许该应用（对 Intune PowerShell 企业应用的用户同意或管理员同意），并且
   用户需要具有可管理 Windows Autopilot 设备的 Intune 角色。
 - 帐户不得要求 MFA、通行密钥，也不得受阻止此流程的条件访问策略约束。
@@ -105,7 +112,8 @@ Companion 相同：
   请设置较短的有效期并定期轮换。
 - **API 权限 → Microsoft Graph → 应用程序权限**：`DeviceManagementServiceConfig.ReadWrite.All`、
   `DeviceManagementManagedDevices.Read.All`、`DeviceManagementApps.Read.All`（仅用于**应用**查询）、
-  `Device.Read.All`、`User.Read.All`。授予管理员同意。
+  `Device.Read.All`、`User.Read.All`，以及用于将新设备添加到组的 `Group.Read.All` 和
+  `GroupMember.ReadWrite.All`。授予管理员同意。
 - 请使用具有最小权限的专用注册。持有该密码的任何人
   都将获得租户范围的访问权限。
 - 应用请求 `https://graph.microsoft.com/.default` 范围，因此仅适用已授予的应用程序
@@ -158,3 +166,4 @@ Companion 相同：
 | 客户端密码无效 / 已过期 | AADSTS7000215 / 7000222：输入密码值或创建新密码 |
 | 在此租户中未找到应用程序 ID | AADSTS700016：检查客户端 ID 和租户 |
 | 启用“允许公共客户端流” | AADSTS7000218：租户的公共客户端不允许使用用户名和密码 |
+| 无法将设备添加到组 | 该组是动态组，或 `GroupMember.ReadWrite.All` 未授予 / 未请求（设置中的开关），或用户无权更改该组 |
