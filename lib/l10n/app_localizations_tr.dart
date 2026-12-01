@@ -1676,4 +1676,21 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Gruplar okunamadı. Group.Read.All izni büyük olasılıkla eksik (bkz. Ayarlar → Yeni cihazları gruplara ekle).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Kodlar kendiliğinden değişir, varsayılan olarak her saniye. $total kodluk bir tur bu hızda yaklaşık $seconds saniye sürer. Tüm parçalar toplanana kadar kamerayı ekranda tutun.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Hâlâ eksik: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Baştan başla';
+
+  @override
+  String get hashAutoScan =>
+      'Otomatik taranıyor: kamerayı ekranın önünde sabit tutun. Yaklaşık her saniye bir görüntü kontrol edilir.';
 }

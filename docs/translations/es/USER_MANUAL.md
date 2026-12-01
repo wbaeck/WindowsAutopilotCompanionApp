@@ -16,6 +16,7 @@
 | 1.0.0 | 2026-11-30 | Carecon Engineering (AI-assisted) | Traducción del manual en inglés, versión 1.5.0. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Cola de inscripción: escanear varios dispositivos, iniciarlos juntos, estado por dispositivo, omitir la espera, quitar dispositivos (sección 5.2, capturas 33–38); nueva pestaña Recientes con los dispositivos inscritos en los últimos 30 minutos hasta 24 horas o en horas personalizadas (sección 5.3, capturas 39–40); usuario de demostración Peter Parker (peter@contoso.com) y etiqueta de grupo Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizado para la versión 1.7.0 del manual en inglés. Pestaña Recientes: al pulsar un dispositivo se muestran su etiqueta de grupo, el usuario asignado y los grupos (sección 5.3, captura 41). |
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Actualizado para la versión 1.9.0 del manual en inglés. Escáner de los códigos QR rotativos: vista general de las partes, partes que faltan, duración de una vuelta, empezar de nuevo y captura automática en Windows (sección 5.2). |
 
 Las capturas de pantalla muestran la interfaz en inglés en un teléfono, salvo que se indique lo contrario. Se generan a partir de la propia aplicación
 (`tool/generate_manual_screenshots.ps1`), por lo que coinciden con la versión actual.
@@ -310,6 +311,8 @@ La pestaña contiene las instrucciones paso a paso, con comandos que se pueden c
    (`Restart-Computer` / `shutdown /r /t 0`) y continúe con la implementación de Autopilot.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Un hash de hardware tiene unos 4000 caracteres o más, por lo que el script muestra hasta unos once códigos QR uno tras otro, cada uno durante 1 segundo de forma predeterminada (`-QRDelay`), en bucle. Mantenga la cámara apuntando a la pantalla hasta que se hayan recopilado todas las partes. El escáner muestra una vista general numerada de las partes (las partes recopiladas se ponen en verde), enumera los números que aún faltan e indica cuánto dura una vuelta (por ejemplo, 11 códigos tardan unos 11 segundos a la velocidad predeterminada). Puede empezar por cualquier código; el orden no importa. En Windows la cámara toma fotos por sí sola aproximadamente cada segundo; en los teléfonos, una vibración breve confirma cada parte nueva. **Empezar de nuevo** olvida las partes recopiladas (esto también ocurre automáticamente al escanear los códigos de otro dispositivo).
 
 El escáner tiene las mismas entradas que en [Escanear un código](#sec-6): cámara en directo en Android e iOS, captura de imagen en
 Windows, **Importar imagen**, y texto escrito con el teclado o pegado. Además, **Importar archivo CSV** lee el archivo que escribe

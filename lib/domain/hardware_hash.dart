@@ -23,6 +23,9 @@
 // History:
 // | Version | Date       | Author                            | Change
 // | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Collector: missing parts.
+// | 1.2.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Collector: lastIndex;
+// |         |            |                                   | series of 20+ parts.
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -276,6 +279,7 @@ class HardwareHashCollector {
   String? _set;
   int _total = 0;
   final _parts = <int, String>{};
+  int? _lastIndex;
   HardwareHashRecord? _record;
 
   /// Most parts of one series.
@@ -294,11 +298,28 @@ class HardwareHashCollector {
   /// Progress between 0 and 1, or `null` before the first part.
   double? get fraction => total == 0 ? null : received / total;
 
+  /// Numbers (1 to [total]) of the parts that are still missing, in order; empty
+  /// before the first part and once the series is complete.
+  List<int> get missing => _record != null || _total == 0
+      ? const []
+      : [
+          for (var i = 1; i <= _total; i++)
+            if (!_parts.containsKey(i)) i,
+        ];
+
+  /// Number (1-based) of the part that was scanned last; `null` before the
+  /// first part and after [reset].
+  int? get lastIndex => _lastIndex;
+
+  /// True when part [index] (1-based) of the current series was collected.
+  bool has(int index) => _record != null || _parts.containsKey(index);
+
   /// Forgets everything collected so far.
   void reset() {
     _set = null;
     _total = 0;
     _parts.clear();
+    _lastIndex = null;
     _record = null;
   }
 
@@ -338,6 +359,7 @@ class HardwareHashCollector {
       _set = set;
       _total = total;
     }
+    _lastIndex = index;
     final known = _parts[index];
     if (known != null) {
       if (known != data) throw AppFailure.of(MessageCode.hashPartInvalid);

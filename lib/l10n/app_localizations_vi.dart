@@ -1673,4 +1673,21 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Không thể đọc các nhóm. Có thể thiếu quyền Group.Read.All (xem Cài đặt → Thêm thiết bị mới vào nhóm).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Các mã tự động thay đổi, mặc định mỗi giây. Một vòng gồm $total mã mất khoảng $seconds giây ở tốc độ đó. Hãy giữ camera hướng vào màn hình cho đến khi thu thập đủ tất cả các phần.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Vẫn còn thiếu: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Bắt đầu lại';
+
+  @override
+  String get hashAutoScan =>
+      'Đang quét tự động: hãy giữ camera yên trước màn hình. Khoảng mỗi giây có một ảnh được kiểm tra.';
 }

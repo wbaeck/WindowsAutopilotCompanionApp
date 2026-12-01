@@ -17,6 +17,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk tab Pendaftaran, panduan bahasa Inggris versi 1.5.0. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Antrean pendaftaran: pindai beberapa perangkat, mulai bersamaan, status per perangkat, lewati penantian, hapus perangkat (bagian 5.2, tangkapan layar 33–38); tab Terbaru yang baru dengan perangkat yang terdaftar dalam 30 menit hingga 24 jam terakhir atau jumlah jam kustom (bagian 5.3, tangkapan layar 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag grup Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.7.0. Tab Terbaru: ketuk perangkat untuk melihat tag grup, pengguna yang ditetapkan, dan grupnya (bagian 5.3, tangkapan layar 41). |
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Diperbarui untuk panduan bahasa Inggris versi 1.9.0. Pemindai untuk kode QR yang berputar: ikhtisar bagian, bagian yang kurang, lama satu putaran, mulai ulang, pengambilan otomatis di Windows (bagian 5.2). |
 
 Tangkapan layar menampilkan antarmuka bahasa Inggris di ponsel, kecuali dinyatakan lain. Tangkapan layar dibuat dari
 aplikasi itu sendiri (`tool/generate_manual_screenshots.ps1`), sehingga sesuai dengan versi saat ini.
@@ -312,6 +313,8 @@ Tab ini berisi petunjuk langkah demi langkah, dengan perintah yang dapat disalin
    (`Restart-Computer` / `shutdown /r /t 0`) dan lanjutkan penyebaran Autopilot.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Hash perangkat keras (hardware hash) terdiri dari sekitar 4.000 karakter atau lebih, sehingga skrip menampilkan hingga sekitar sebelas kode QR satu per satu, masing-masing selama 1 detik secara default (`-QRDelay`), secara berulang. Arahkan kamera ke layar hingga semua bagian terkumpul. Pemindai menampilkan ikhtisar bagian bernomor (bagian yang sudah terkumpul berubah menjadi hijau), mencantumkan nomor yang masih kurang, dan menyebutkan lamanya satu putaran (misalnya 11 kode memerlukan sekitar 11 detik pada kecepatan default). Anda dapat mulai dari kode mana pun; urutannya tidak penting. Di Windows, kamera mengambil gambar sendiri sekitar setiap detik; di ponsel, getaran singkat mengonfirmasi setiap bagian baru. **Mulai ulang** menghapus bagian yang telah terkumpul (ini juga terjadi otomatis saat Anda memindai kode perangkat lain).
 
 Pemindai memiliki input yang sama seperti di [Memindai kode](#sec-6): kamera langsung di Android dan iOS, pengambilan gambar diam di
 Windows, **Impor gambar**, serta teks dari keyboard atau yang ditempelkan. Selain itu, **Impor file CSV** membaca file yang

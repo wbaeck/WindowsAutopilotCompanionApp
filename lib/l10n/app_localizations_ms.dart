@@ -1685,4 +1685,21 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Kumpulan tidak dapat dibaca. Kebenaran Group.Read.All mungkin tiada (lihat Tetapan → Tambah peranti baharu ke kumpulan).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Kod berubah dengan sendirinya, setiap saat secara lalai. Satu pusingan $total kod mengambil masa kira-kira $seconds saat pada kelajuan itu. Pastikan kamera sentiasa diarahkan ke skrin sehingga semua bahagian dikumpulkan.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Masih belum ada: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Mulakan semula';
+
+  @override
+  String get hashAutoScan =>
+      'Mengimbas secara automatik: pegang kamera dengan stabil di hadapan skrin. Satu gambar disemak kira-kira setiap saat.';
 }

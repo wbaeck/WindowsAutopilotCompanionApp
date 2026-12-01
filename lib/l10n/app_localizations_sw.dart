@@ -1686,4 +1686,21 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Vikundi havikuweza kusomwa. Huenda ruhusa ya Group.Read.All haipo (angalia Mipangilio → Ongeza vifaa vipya kwenye vikundi).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Misimbo hubadilika yenyewe, kila sekunde kwa chaguo-msingi. Mzunguko mmoja wa misimbo $total huchukua takriban sekunde $seconds kwa kasi hiyo. Weka kamera kwenye skrini hadi sehemu zote zikusanywe.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Bado hazipo: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Anza upya';
+
+  @override
+  String get hashAutoScan =>
+      'Inachanganua kiotomatiki: shikilia kamera bila kuitikisa mbele ya skrini. Picha hukaguliwa takriban kila sekunde.';
 }

@@ -1670,4 +1670,21 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'गट वाचता आले नाहीत. Group.Read.All ही परवानगी बहुधा उपलब्ध नाही (सेटिंग्ज → नवीन डिव्हाइस गटांमध्ये जोडा पहा).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'कोड आपोआप बदलतात, डीफॉल्टनुसार दर सेकंदाला. $total कोडची एक फेरी त्या गतीने पूर्ण होण्यास सुमारे $seconds सेकंद लागतात. सर्व भाग गोळा होईपर्यंत कॅमेरा स्क्रीनवर धरून ठेवा.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'अजून बाकी: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'पुन्हा सुरू करा';
+
+  @override
+  String get hashAutoScan =>
+      'आपोआप स्कॅन होत आहे: कॅमेरा स्क्रीनसमोर स्थिर धरा. सुमारे प्रत्येक सेकंदाला एक चित्र तपासले जाते.';
 }

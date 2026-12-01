@@ -1682,4 +1682,21 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Не удалось прочитать группы. Вероятно, отсутствует разрешение Group.Read.All (см. Настройки → Добавлять новые устройства в группы).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Коды меняются сами, по умолчанию каждую секунду. Один цикл из $total кодов при такой скорости занимает около $seconds с. Держите камеру направленной на экран, пока не будут собраны все части.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Ещё не хватает: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Начать заново';
+
+  @override
+  String get hashAutoScan =>
+      'Автоматическое сканирование: держите камеру неподвижно перед экраном. Изображение проверяется примерно раз в секунду.';
 }

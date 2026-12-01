@@ -1573,4 +1573,20 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       '无法读取组。可能缺少 Group.Read.All 权限（请参阅 设置 → 将新设备添加到组）。';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return '这些码会自动变化，默认每秒一次。按此速度，完整一轮 $total 个码大约需要 $seconds 秒。请一直将相机对准屏幕，直到收集完所有部分。';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return '仍缺少：$parts';
+  }
+
+  @override
+  String get hashStartOver => '重新开始';
+
+  @override
+  String get hashAutoScan => '正在自动扫描：请将相机稳定地对准屏幕。大约每秒检查一张图像。';
 }

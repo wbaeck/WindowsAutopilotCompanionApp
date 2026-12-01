@@ -487,5 +487,9 @@
   "recentSystemLabel": "System operacyjny",
   "recentEnrolledLabel": "Zarejestrowano",
   "recentNoAutopilot": "To urządzenie nie jest zarejestrowane w Windows Autopilot, więc nie ma tagu grupy ani przypisanego użytkownika z Autopilot.",
-  "recentGroupsFailed": "Nie można odczytać grup. Prawdopodobnie brakuje uprawnienia Group.Read.All (zobacz Ustawienia → Dodaj nowe urządzenia do grup)."
+  "recentGroupsFailed": "Nie można odczytać grup. Prawdopodobnie brakuje uprawnienia Group.Read.All (zobacz Ustawienia → Dodaj nowe urządzenia do grup).",
+  "hashCycleHint": "Kody zmieniają się same, domyślnie co sekundę. Jedna runda {total} kodów trwa przy tej szybkości około {seconds} s. Trzymaj aparat skierowany na ekran, aż wszystkie części zostaną zebrane.",
+  "hashMissingParts": "Nadal brakuje: {parts}",
+  "hashStartOver": "Zacznij od nowa",
+  "hashAutoScan": "Skanowanie automatyczne: trzymaj aparat nieruchomo przed ekranem. Obraz jest sprawdzany mniej więcej co sekundę."
 }

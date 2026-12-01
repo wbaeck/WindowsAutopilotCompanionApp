@@ -1614,4 +1614,21 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       '그룹을 읽을 수 없습니다. Group.Read.All 권한이 없을 가능성이 높습니다(설정 → 새 디바이스를 그룹에 추가 참조).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return '코드는 저절로 바뀌며 기본값은 1초마다입니다. 코드 $total개를 한 바퀴 도는 데 그 속도에서는 약 $seconds초가 걸립니다. 모든 부분을 수집할 때까지 카메라를 화면에 향한 상태로 유지하십시오.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return '아직 없는 부분: $parts';
+  }
+
+  @override
+  String get hashStartOver => '처음부터 다시';
+
+  @override
+  String get hashAutoScan =>
+      '자동 스캔 중: 카메라를 화면 앞에서 움직이지 말고 고정하십시오. 약 1초마다 이미지를 확인합니다.';
 }

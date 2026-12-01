@@ -1689,4 +1689,21 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'De groepen konden niet worden gelezen. Waarschijnlijk ontbreekt de machtiging Group.Read.All (zie Instellingen → Nieuwe apparaten aan groepen toevoegen).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'De codes wisselen vanzelf, standaard elke seconde. Eén ronde van $total codes duurt op die snelheid ongeveer $seconds seconden. Houd de camera op het scherm gericht totdat alle delen zijn verzameld.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Nog ontbrekend: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Opnieuw beginnen';
+
+  @override
+  String get hashAutoScan =>
+      'Automatisch scannen: houd de camera stil voor het scherm. Ongeveer elke seconde wordt een beeld gecontroleerd.';
 }

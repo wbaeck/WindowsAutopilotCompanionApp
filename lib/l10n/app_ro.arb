@@ -491,5 +491,9 @@
   "recentSystemLabel": "Sistem de operare",
   "recentEnrolledLabel": "Înrolat",
   "recentNoAutopilot": "Acest dispozitiv nu este înregistrat în Windows Autopilot, deci nu are etichetă de grup și nici utilizator atribuit din Autopilot.",
-  "recentGroupsFailed": "Grupurile nu au putut fi citite. Probabil lipsește permisiunea Group.Read.All (consultați Setări → Adăugare dispozitive noi în grupuri)."
+  "recentGroupsFailed": "Grupurile nu au putut fi citite. Probabil lipsește permisiunea Group.Read.All (consultați Setări → Adăugare dispozitive noi în grupuri).",
+  "hashCycleHint": "Codurile se schimbă singure, implicit în fiecare secundă. O rundă de {total} coduri durează aproximativ {seconds} secunde la această viteză. Țineți camera îndreptată spre ecran până când toate părțile sunt colectate.",
+  "hashMissingParts": "Încă lipsesc: {parts}",
+  "hashStartOver": "Începeți din nou",
+  "hashAutoScan": "Scanare automată: țineți camera nemișcată în fața ecranului. O imagine este verificată aproximativ în fiecare secundă."
 }

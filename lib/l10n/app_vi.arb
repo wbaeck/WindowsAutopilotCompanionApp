@@ -487,5 +487,9 @@
   "recentSystemLabel": "Hệ điều hành",
   "recentEnrolledLabel": "Đã đăng ký",
   "recentNoAutopilot": "Thiết bị này chưa được đăng ký trong Windows Autopilot, nên không có thẻ nhóm và người dùng được gán từ Autopilot.",
-  "recentGroupsFailed": "Không thể đọc các nhóm. Có thể thiếu quyền Group.Read.All (xem Cài đặt → Thêm thiết bị mới vào nhóm)."
+  "recentGroupsFailed": "Không thể đọc các nhóm. Có thể thiếu quyền Group.Read.All (xem Cài đặt → Thêm thiết bị mới vào nhóm).",
+  "hashCycleHint": "Các mã tự động thay đổi, mặc định mỗi giây. Một vòng gồm {total} mã mất khoảng {seconds} giây ở tốc độ đó. Hãy giữ camera hướng vào màn hình cho đến khi thu thập đủ tất cả các phần.",
+  "hashMissingParts": "Vẫn còn thiếu: {parts}",
+  "hashStartOver": "Bắt đầu lại",
+  "hashAutoScan": "Đang quét tự động: hãy giữ camera yên trước màn hình. Khoảng mỗi giây có một ảnh được kiểm tra."
 }

@@ -478,5 +478,9 @@
   "recentSystemLabel": "操作系统",
   "recentEnrolledLabel": "注册时间",
   "recentNoAutopilot": "此设备未在 Windows Autopilot 中注册，因此没有来自 Autopilot 的组标记和分配的用户。",
-  "recentGroupsFailed": "无法读取组。可能缺少 Group.Read.All 权限（请参阅 设置 → 将新设备添加到组）。"
+  "recentGroupsFailed": "无法读取组。可能缺少 Group.Read.All 权限（请参阅 设置 → 将新设备添加到组）。",
+  "hashCycleHint": "这些码会自动变化，默认每秒一次。按此速度，完整一轮 {total} 个码大约需要 {seconds} 秒。请一直将相机对准屏幕，直到收集完所有部分。",
+  "hashMissingParts": "仍缺少：{parts}",
+  "hashStartOver": "重新开始",
+  "hashAutoScan": "正在自动扫描：请将相机稳定地对准屏幕。大约每秒检查一张图像。"
 }

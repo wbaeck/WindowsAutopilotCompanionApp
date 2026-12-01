@@ -9,7 +9,12 @@
 // History:
 // | Version | Date       | Author                            | Change
 // | 1.0.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Initial version.
+// | 1.1.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Missing parts, long
+// |         |            |                                   | rotating series.
 // -----------------------------------------------------------------------------
+
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:autopilot_companion/domain/hardware_hash.dart';
 import 'package:autopilot_companion/domain/models.dart';
@@ -190,6 +195,112 @@ void main() {
       expect(collector.add(parts[1]), isFalse);
       expect(collector.received, 1);
       expect(collector.fraction, closeTo(1 / parts.length, 1e-9));
+    });
+
+    test('reports which parts are still missing', () {
+      final parts = hardwareHashParts(_record(), partSize: 90);
+      final collector = HardwareHashCollector();
+      expect(collector.missing, isEmpty);
+      collector
+        ..add(parts[1])
+        ..add(parts.last);
+      expect(collector.has(2), isTrue);
+      expect(collector.has(1), isFalse);
+      expect(collector.missing, [
+        for (var i = 1; i <= parts.length; i++)
+          if (i != 2 && i != parts.length) i,
+      ]);
+      collector.reset();
+      expect(collector.received, 0);
+      expect(collector.missing, isEmpty);
+    });
+
+    test('reads the 11 codes that the script of QRCODE.md produces', () {
+      // Made by Get-AutopilotQrParts of get-windowsautopilotinfocommunity.ps1:
+      // 4000 characters of hardware hash, parts of 400 characters, PowerShell
+      // JSON escapes (\u003c, \u0026 ...) and a non-ASCII group name.
+      final vector =
+          jsonDecode(File('test/data/long_qr_vector.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final parts = (vector['parts'] as List).cast<String>();
+      expect(parts, hasLength(11));
+      expect(parts.every((p) => p.startsWith('AHH1|')), isTrue);
+
+      // The camera joins at part 7, sees repeats and finishes in one round.
+      final collector = HardwareHashCollector();
+      for (var n = 6; !collector.isComplete; n++) {
+        collector.add(parts[n % parts.length]);
+        collector.add(parts[n % parts.length]);
+      }
+      final read = collector.record!;
+      expect(read.hardwareHash, vector['hardwareHash']);
+      expect(read.hardwareHash, hasLength(4000));
+      expect(read.serial, 'PF4X81');
+      expect(read.groupTag, 'Bern_DE');
+      expect(read.assignedUser, 'peter@contoso.com');
+      expect(read.computerName, 'CC-NEW-001');
+      expect(read.groupNames, vector['groups']);
+    });
+
+    test('the codes can also be pasted one per line', () {
+      final vector =
+          jsonDecode(File('test/data/long_qr_vector.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final parts = (vector['parts'] as List).cast<String>();
+      final collector = HardwareHashCollector();
+      for (final part in parts.reversed) {
+        collector.add('  $part\r\n');
+      }
+      expect(collector.isComplete, isTrue);
+      expect(collector.record!.groupNames, hasLength(3));
+    });
+    test('a long hash needs about eleven codes that rotate', () {
+      // 3000 bytes of hardware hash are 4000 Base64 characters, as seen on real
+      // devices; the script shows them in parts of 400 characters.
+      final hash = base64.encode(
+        List<int>.generate(3000, (i) => (i * 31) % 256),
+      );
+      final record = HardwareHashRecord.validated(
+        serial: 'PF4X81',
+        hardwareHash: hash,
+        groupTag: 'Kiosk',
+      );
+      final parts = hardwareHashParts(record, partSize: 400);
+      expect(parts.length, inInclusiveRange(10, 12));
+      // The camera joins in the middle of a round and sees the codes in a
+      // loop; every code is seen at least once within two rounds.
+      final collector = HardwareHashCollector();
+      var shown = 0;
+      for (var n = 5; !collector.isComplete && shown < parts.length * 2; n++) {
+        collector.add(parts[n % parts.length]);
+        shown++;
+      }
+      expect(collector.isComplete, isTrue);
+      expect(shown, lessThanOrEqualTo(parts.length));
+      expect(collector.record!.hardwareHash, hash);
+    });
+    test('a series of 20 and more codes is collected and tracked', () {
+      // 7500 bytes of hardware hash in parts of 400 characters give 25 codes.
+      final hash = base64.encode(
+        List<int>.generate(7500, (i) => (i * 37) % 256),
+      );
+      final record = HardwareHashRecord.validated(
+        serial: 'PF4X81',
+        hardwareHash: hash,
+        groupTag: 'Bern_DE',
+      );
+      final parts = hardwareHashParts(record, partSize: 400);
+      expect(parts.length, inInclusiveRange(20, 30));
+      final collector = HardwareHashCollector();
+      expect(collector.lastIndex, isNull);
+      for (var n = 12; !collector.isComplete; n++) {
+        final index = n % parts.length + 1;
+        collector.add(parts[index - 1]);
+        if (!collector.isComplete) expect(collector.lastIndex, index);
+        expect(collector.has(index), isTrue);
+      }
+      expect(collector.record!.hardwareHash, hash);
+      expect(collector.received, parts.length);
     });
 
     test('a part of another series starts over', () {

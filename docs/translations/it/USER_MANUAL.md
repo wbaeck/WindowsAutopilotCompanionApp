@@ -17,6 +17,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la scheda Registra, versione 1.5.0 del manuale inglese. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Coda di registrazione: scansione di più dispositivi, avvio simultaneo, stato per dispositivo, salto dell’attesa, rimozione dei dispositivi (sezione 5.2, schermate 33–38); nuova scheda Recenti con i dispositivi registrati negli ultimi 30 minuti fino a 24 ore o in un numero di ore personalizzato (sezione 5.3, schermate 39–40); utente demo Peter Parker (peter@contoso.com) e tag di gruppo Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.7.0 del manuale inglese. Scheda Recenti: toccando un dispositivo si vedono tag di gruppo, utente assegnato e gruppi (sezione 5.3, schermata 41). |
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Aggiornato per la versione 1.9.0 del manuale inglese. Scanner per i codici QR a rotazione: panoramica delle parti, parti mancanti, durata di un giro, ricomincia, acquisizione automatica su Windows (sezione 5.2). |
 
 Salvo diversa indicazione, le schermate mostrano l’interfaccia inglese su uno smartphone. Vengono generate dall’app
 stessa (`tool/generate_manual_screenshots.ps1`) e corrispondono quindi alla versione attuale.
@@ -320,6 +321,8 @@ La scheda contiene le istruzioni passo dopo passo, con comandi copiabili:
    (`Restart-Computer` / `shutdown /r /t 0`) e prosegua con la distribuzione Autopilot.
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Un hash hardware (hardware hash) è composto da circa 4.000 caratteri o più, quindi lo script mostra fino a circa undici codici QR uno dopo l’altro, ciascuno per 1 secondo per impostazione predefinita (`-QRDelay`), in un ciclo continuo. Tenga la fotocamera puntata sullo schermo finché tutte le parti non sono state raccolte. Lo scanner mostra una panoramica numerata delle parti (le parti raccolte diventano verdi), elenca i numeri ancora mancanti e indica quanto dura un giro (ad esempio 11 codici richiedono circa 11 secondi alla velocità predefinita). Può iniziare da qualsiasi codice, l’ordine non è importante. Su Windows la fotocamera scatta da sola circa ogni secondo; sui telefoni una breve vibrazione conferma ogni nuova parte. **Ricomincia** dimentica le parti raccolte (questo avviene automaticamente anche quando scansiona i codici di un altro dispositivo).
 
 Lo scanner offre gli stessi input della [scansione di un codice](#sec-6): fotocamera dal vivo su Android e iOS, acquisizione di
 un’immagine su Windows, **Importa immagine** e testo digitato con la tastiera o incollato. Inoltre **Importa file CSV** legge il file che

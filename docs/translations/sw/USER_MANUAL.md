@@ -17,6 +17,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Imesasishwa kwa kichupo cha Sajili, toleo la Kiingereza la mwongozo 1.5.0. |
 | 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Foleni ya usajili: changanua vifaa kadhaa, vianze pamoja, hali ya kila kifaa, kuruka kusubiri, kuondoa vifaa (sehemu ya 5.2, picha za skrini 33–38); kichupo kipya cha Za hivi karibuni chenye vifaa vilivyosajiliwa katika dakika 30 hadi saa 24 zilizopita au saa maalum (sehemu ya 5.3, picha za skrini 39–40); mtumiaji wa onyesho Peter Parker (peter@contoso.com) na group tag Bern_DE; toleo la Kiingereza la mwongozo 1.6.0. |
 | 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kichupo cha Za hivi karibuni: gusa kifaa ili kuona group tag yake, mtumiaji aliyekabidhiwa na vikundi (sehemu ya 5.3, picha ya skrini 41); toleo la Kiingereza la mwongozo 1.7.0. |
+| 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Kichanganuzi cha misimbo QR inayozunguka: muhtasari wa sehemu, sehemu zinazokosekana, muda wa raundi moja, kuanza upya, kunasa kiotomatiki kwenye Windows (sehemu ya 5.2); toleo la Kiingereza la mwongozo 1.9.0. |
 
 Picha za skrini zinaonyesha kiolesura cha Kiingereza kwenye simu isipokuwa pale inapotajwa vinginevyo. Zinatengenezwa
 kutoka kwenye programu yenyewe (`tool/generate_manual_screenshots.ps1`), kwa hiyo zinalingana na toleo la sasa.
@@ -312,6 +313,8 @@ Kichupo kina maelekezo ya hatua kwa hatua, pamoja na amri zinazoweza kunakiliwa:
 
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Hash ya vifaa ina takriban herufi 4,000 au zaidi, kwa hiyo hati huonyesha hadi misimbo QR kumi na moja moja baada ya nyingine, kila mmoja kwa sekunde 1 kwa chaguo-msingi (`-QRDelay`), kwa mzunguko. Shikilia kamera kwenye skrini hadi sehemu zote zikusanywe. Kichanganuzi huonyesha muhtasari wenye nambari wa sehemu (sehemu zilizokusanywa hubadilika kuwa kijani), huorodhesha nambari ambazo bado hazipo na husema raundi moja inachukua muda gani (kwa mfano misimbo 11 huchukua takriban sekunde 11 kwa kasi chaguo-msingi). Unaweza kuanza kwenye msimbo wowote, mpangilio haujalishi. Kwenye Windows kamera hupiga picha yenyewe takriban kila sekunde; kwenye simu mtetemo mfupi huthibitisha kila sehemu mpya. **Anza upya** hufuta sehemu zilizokusanywa (hii hutokea pia kiotomatiki unapochanganua misimbo ya kifaa kingine).
 
 Kichanganuzi kina ingizo zilezile kama katika [Kuchanganua msimbo](#sec-6): kamera ya moja kwa moja kwenye Android na iOS,
 kunasa picha kwenye Windows, **Leta picha**, na maandishi ya kibodi au yaliyobandikwa. Zaidi ya hayo **Leta faili ya CSV** husoma faili

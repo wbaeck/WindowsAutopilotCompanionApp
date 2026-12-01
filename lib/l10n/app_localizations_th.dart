@@ -1659,4 +1659,21 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'ไม่สามารถอ่านกลุ่มได้ อาจขาดสิทธิ์ Group.Read.All (ดูที่ การตั้งค่า → เพิ่มอุปกรณ์ใหม่ลงในกลุ่ม)';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'รหัสจะเปลี่ยนเอง โดยค่าเริ่มต้นทุกวินาที หนึ่งรอบของรหัส $total รหัสใช้เวลาประมาณ $seconds วินาทีที่ความเร็วนั้น โปรดเล็งกล้องไปที่หน้าจอจนกว่าจะรวบรวมครบทุกส่วน';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'ยังขาดอยู่: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'เริ่มใหม่';
+
+  @override
+  String get hashAutoScan =>
+      'กำลังสแกนอัตโนมัติ: ถือกล้องให้นิ่งหน้าหน้าจอ ระบบจะตรวจสอบภาพประมาณทุกวินาที';
 }

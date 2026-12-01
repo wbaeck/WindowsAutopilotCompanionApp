@@ -18,7 +18,7 @@
 | 1.1.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Dikemas kini untuk tab Daftar, manual bahasa Inggeris versi 1.5.0. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Baris gilir pendaftaran: imbas beberapa peranti, mulakan bersama-sama, status bagi setiap peranti, langkau penantian, keluarkan peranti (bahagian 5.2, tangkapan skrin 33–38); tab Terkini baharu dengan peranti yang didaftarkan dalam 30 minit hingga 24 jam yang lalu atau jam tersuai (bahagian 5.3, tangkapan skrin 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag kumpulan Bern_DE. |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Tab Terkini: ketik peranti untuk melihat tag kumpulan, pengguna yang ditetapkan dan kumpulannya (bahagian 5.3, tangkapan skrin 41); manual bahasa Inggeris versi 1.7.0. |
-
+| 1.9.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Pengimbas untuk kod QR berputar: gambaran keseluruhan bahagian, bahagian yang tiada, masa satu pusingan, mulakan semula, tangkapan automatik pada Windows (bahagian 5.2); manual bahasa Inggeris versi 1.9.0. |
 Tangkapan skrin menunjukkan antara muka bahasa Inggeris pada telefon melainkan dinyatakan sebaliknya. Tangkapan skrin ini dijana daripada aplikasi itu sendiri
 (`tool/generate_manual_screenshots.ps1`), jadi ia sepadan dengan versi semasa.
 
@@ -329,6 +329,8 @@ Tab ini mengandungi arahan langkah demi langkah, dengan arahan yang boleh disali
 
 
 <img src="../../screenshots/manual/en/31_hash_scanner.png" width="280">
+
+Hash perkakasan mempunyai kira-kira 4,000 aksara atau lebih, jadi skrip memaparkan sehingga kira-kira sebelas kod QR satu demi satu, setiap satu selama 1 saat secara lalai (`-QRDelay`), dalam gelung. Halakan kamera pada skrin sehingga semua bahagian dikumpulkan. Pengimbas menunjukkan gambaran keseluruhan bahagian yang bernombor (bahagian yang telah dikumpulkan bertukar hijau), menyenaraikan nombor yang masih tiada dan memberitahu berapa lama satu pusingan (contohnya 11 kod mengambil kira-kira 11 saat pada kelajuan lalai). Anda boleh bermula pada mana-mana kod, susunan tidak penting. Pada Windows, kamera mengambil gambar sendiri kira-kira setiap saat; pada telefon, getaran pendek mengesahkan setiap bahagian baharu. **Mulakan semula** melupakan bahagian yang telah dikumpulkan (ini juga berlaku secara automatik apabila anda mengimbas kod peranti lain).
 
 Pengimbas mempunyai input yang sama seperti dalam [Mengimbas kod](#sec-6): kamera langsung pada Android dan iOS, tangkapan
 pegun pada Windows, **Import imej**, dan teks papan kekunci atau yang ditampal. Selain itu **Import fail CSV** membaca fail yang

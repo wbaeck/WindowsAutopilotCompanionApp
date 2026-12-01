@@ -1664,4 +1664,21 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'تعذّرت قراءة المجموعات. من المحتمل أن الإذن Group.Read.All مفقود (راجع الإعدادات ← إضافة الأجهزة الجديدة إلى المجموعات).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'تتغير الرموز من تلقاء نفسها، كل ثانية افتراضيًا. تستغرق دورة واحدة من $total رموز حوالي $seconds ثانية بهذه السرعة. أبقِ الكاميرا موجهة إلى الشاشة حتى يتم جمع جميع الأجزاء.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'لا يزال ينقص: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'البدء من جديد';
+
+  @override
+  String get hashAutoScan =>
+      'المسح تلقائي: أبقِ الكاميرا ثابتة أمام الشاشة. يتم فحص صورة واحدة تقريبًا كل ثانية.';
 }

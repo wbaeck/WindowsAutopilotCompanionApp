@@ -1674,4 +1674,21 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get recentGroupsFailed =>
       'Не вдалося прочитати групи. Ймовірно, бракує дозволу Group.Read.All (див. Налаштування → Додавати нові пристрої до груп).';
+
+  @override
+  String hashCycleHint(Object total, Object seconds) {
+    return 'Коди змінюються самі, за замовчуванням щосекунди. Один цикл із $total кодів за такої швидкості триває приблизно $seconds с. Тримайте камеру спрямованою на екран, доки не буде зібрано всі частини.';
+  }
+
+  @override
+  String hashMissingParts(Object parts) {
+    return 'Ще не вистачає: $parts';
+  }
+
+  @override
+  String get hashStartOver => 'Почати спочатку';
+
+  @override
+  String get hashAutoScan =>
+      'Автоматичне сканування: тримайте камеру нерухомо перед екраном. Зображення перевіряється приблизно раз на секунду.';
 }
