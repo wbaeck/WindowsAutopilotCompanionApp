@@ -92,7 +92,7 @@ de Mike’s MDM Blog. « – » signifie que la fonction n’est pas décrite da
 | Plateforme | Procédure |
 |---|---|
 | **Windows 10/11 (x64)** | Exécutez `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, ou décompressez `AutopilotCompanion-1.1.0-Windows-x64.zip` et lancez `autopilot_companion.exe`. |
-| **Android 7.0+** | Copiez `AutopilotCompanion-1.1.0-Android-debug.apk` sur le téléphone, ouvrez-le et autorisez « Installer des applications inconnues » pour votre gestionnaire de fichiers. Autorisez l’appareil photo lorsque le scanner le demande. |
+| **Android 7.0+** | Copiez `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` sur le téléphone, ouvrez-le et autorisez « Installer des applications inconnues » pour votre gestionnaire de fichiers. Autorisez l’appareil photo lorsque le scanner le demande. |
 | **iOS** | Compilée avec Xcode sur un Mac et distribuée via TestFlight ou l’App Store. |
 
 Les fichiers se trouvent dans le dossier `dist`, avec `SHA256SUMS.txt` pour vérifier les téléchargements.

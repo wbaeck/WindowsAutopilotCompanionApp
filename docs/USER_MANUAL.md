@@ -93,7 +93,7 @@ by Mike’s MDM Blog. “–” means the function is not described in that sour
 | Platform | How |
 |---|---|
 | **Windows 10/11 (x64)** | Run `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, or unzip `AutopilotCompanion-1.1.0-Windows-x64.zip` and start `autopilot_companion.exe`. |
-| **Android 7.0+** | Copy `AutopilotCompanion-1.1.0-Android-debug.apk` to the phone, open it and allow “Install unknown apps” for your file manager. Allow the camera when the scanner asks. |
+| **Android 7.0+** | Copy `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` to the phone, open it and allow “Install unknown apps” for your file manager. Allow the camera when the scanner asks. |
 | **iOS** | Built with Xcode on a Mac and distributed through TestFlight or the App Store. |
 
 The files are in the `dist` folder together with `SHA256SUMS.txt` to verify the downloads.

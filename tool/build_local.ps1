@@ -4,8 +4,8 @@
 # Description: Reproducible local build with the portable toolchain in
 #              .tooling: links Windows plugins (NTFS junctions, no admin and
 #              no Developer Mode needed), runs pub get, analyze and tests,
-#              regenerates brand assets, builds the Windows release and the
-#              Android debug APK, packages the NSIS installer and a ZIP and
+#              builds the Windows release and the Android APKs (release when
+#              android\key.properties exists, else debug), packages the NSIS installer and a ZIP and
 #              writes SHA256SUMS.txt into dist/. The version is read from
 #              pubspec.yaml. The script never touches the user session.
 #
@@ -16,6 +16,8 @@
 # | 1.0.0   | 2026-10-20 | Carecon Engineering (AI-assisted) | Initial version.
 # | 1.1.0   | 2026-10-22 | Carecon Engineering (AI-assisted) | Header, version from pubspec, stale artifact cleanup.
 # | 1.2.0   | 2026-10-24 | Carecon Engineering (AI-assisted) | Trust plugins in third_party/ (local secure storage copy).
+# | 1.3.0   | 2026-12-01 | Carecon Engineering (AI-assisted) | Android release build (split APKs and app bundle) when
+# |         |            |                                   | key.properties exists; icons are no longer regenerated.
 # -----------------------------------------------------------------------------
 param([switch]$SkipTests)
 
@@ -73,13 +75,20 @@ if (-not $SkipTests) {
     & $flutter test
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
 }
-& $dart run tool\generate_brand_assets.dart
-if ($LASTEXITCODE -ne 0) { throw 'Brand generation failed' }
 & $flutter build windows --release --no-pub
 if ($LASTEXITCODE -ne 0) { throw 'Windows build failed' }
-& $flutter build apk --debug --no-pub
-if ($LASTEXITCODE -ne 0) { throw 'Android build failed' }
-
+# Android: a signed release (R8-shrunk, one small APK per CPU type and an app
+# bundle for Google Play) when android\key.properties exists, else a debug APK.
+$androidRelease = Test-Path -LiteralPath 'android\key.properties'
+if ($androidRelease) {
+    & $flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build\symbols --no-pub
+    if ($LASTEXITCODE -ne 0) { throw 'Android APK build failed' }
+    & $flutter build appbundle --release --obfuscate --split-debug-info=build\symbols --no-pub
+    if ($LASTEXITCODE -ne 0) { throw 'Android app bundle build failed' }
+} else {
+    & $flutter build apk --debug --no-pub
+    if ($LASTEXITCODE -ne 0) { throw 'Android build failed' }
+}
 # App-local Visual C++ runtime so the app runs on clean Windows machines.
 $release = Join-Path $root 'build\windows\x64\runner\Release'
 $redist = Join-Path $root '.tooling\vs\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT'
@@ -96,13 +105,26 @@ Copy-Item -LiteralPath '.tooling\nsis-3.11\COPYING' -Destination 'dist\NSIS-LICE
 & $compiler /V2 "/DAPP_VERSION=$version" packaging\windows\installer.nsi
 if ($LASTEXITCODE -ne 0) { throw 'Windows installer compilation failed' }
 Compress-Archive -Path (Join-Path $release '*') -DestinationPath "dist\AutopilotCompanion-$version-Windows-x64.zip" -Force
-Copy-Item -LiteralPath 'build\app\outputs\flutter-apk\app-debug.apk' -Destination "dist\AutopilotCompanion-$version-Android-debug.apk"
-
+$androidFiles = @()
+if ($androidRelease) {
+    Remove-Item -LiteralPath "dist\AutopilotCompanion-$version-Android-debug.apk" -ErrorAction SilentlyContinue
+    foreach ($abi in 'arm64-v8a', 'armeabi-v7a', 'x86_64') {
+        $name = "AutopilotCompanion-$version-Android-$abi.apk"
+        Copy-Item -LiteralPath "build\app\outputs\flutter-apk\app-$abi-release.apk" -Destination "dist\$name"
+        $androidFiles += $name
+    }
+    $name = "AutopilotCompanion-$version-Android.aab"
+    Copy-Item -LiteralPath 'build\app\outputs\bundle\release\app-release.aab' -Destination "dist\$name"
+    $androidFiles += $name
+} else {
+    $name = "AutopilotCompanion-$version-Android-debug.apk"
+    Copy-Item -LiteralPath 'build\app\outputs\flutter-apk\app-debug.apk' -Destination "dist\$name"
+    $androidFiles += $name
+}
 $names = @(
     "AutopilotCompanion-$version-Windows-x64-Setup.exe",
-    "AutopilotCompanion-$version-Windows-x64.zip",
-    "AutopilotCompanion-$version-Android-debug.apk"
-)
+    "AutopilotCompanion-$version-Windows-x64.zip"
+) + $androidFiles
 $sums = foreach ($name in $names) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $dist $name) -Algorithm SHA256).Hash.ToLowerInvariant()
     "$hash  $name"

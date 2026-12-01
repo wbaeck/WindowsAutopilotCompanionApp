@@ -94,7 +94,7 @@ Intune / Autopilot में:
 | प्लैटफ़ॉर्म | कैसे |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` चलाएँ, या `AutopilotCompanion-1.1.0-Windows-x64.zip` को अनज़िप करें और `autopilot_companion.exe` शुरू करें। |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` को फ़ोन में कॉपी करें, उसे खोलें और अपने फ़ाइल मैनेजर के लिए “Install unknown apps” की अनुमति दें। स्कैनर के पूछने पर कैमरे की अनुमति दें। |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` को फ़ोन में कॉपी करें, उसे खोलें और अपने फ़ाइल मैनेजर के लिए “Install unknown apps” की अनुमति दें। स्कैनर के पूछने पर कैमरे की अनुमति दें। |
 | **iOS** | Mac पर Xcode से बनाया जाता है और TestFlight या App Store के माध्यम से वितरित किया जाता है। |
 
 डाउनलोड सत्यापित करने के लिए फ़ाइलें `dist` फ़ोल्डर में `SHA256SUMS.txt` के साथ मिलती हैं।

@@ -95,7 +95,7 @@ của Mike’s MDM Blog. Dấu “–” nghĩa là chức năng không được
 | Nền tảng | Cách thực hiện |
 |---|---|
 | **Windows 10/11 (x64)** | Chạy `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, hoặc giải nén `AutopilotCompanion-1.1.0-Windows-x64.zip` và khởi động `autopilot_companion.exe`. |
-| **Android 7.0+** | Sao chép `AutopilotCompanion-1.1.0-Android-debug.apk` vào điện thoại, mở tệp và cho phép “Cài đặt ứng dụng không rõ nguồn gốc” cho trình quản lý tệp của bạn. Cho phép camera khi trình quét yêu cầu. |
+| **Android 7.0+** | Sao chép `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` vào điện thoại, mở tệp và cho phép “Cài đặt ứng dụng không rõ nguồn gốc” cho trình quản lý tệp của bạn. Cho phép camera khi trình quét yêu cầu. |
 | **iOS** | Được xây dựng bằng Xcode trên máy Mac và phân phối qua TestFlight hoặc App Store. |
 
 Các tệp nằm trong thư mục `dist` cùng với `SHA256SUMS.txt` để kiểm tra các tệp tải xuống.

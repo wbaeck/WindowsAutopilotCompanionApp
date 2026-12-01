@@ -99,7 +99,7 @@ oleh Mike’s MDM Blog. “–” bermaksud fungsi itu tidak diterangkan dalam s
 | Platform | Cara |
 |---|---|
 | **Windows 10/11 (x64)** | Jalankan `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, atau nyahzip `AutopilotCompanion-1.1.0-Windows-x64.zip` dan mulakan `autopilot_companion.exe`. |
-| **Android 7.0+** | Salin `AutopilotCompanion-1.1.0-Android-debug.apk` ke telefon, buka fail itu dan benarkan “Install unknown apps” untuk pengurus fail anda. Benarkan kamera apabila pengimbas memintanya. |
+| **Android 7.0+** | Salin `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ke telefon, buka fail itu dan benarkan “Install unknown apps” untuk pengurus fail anda. Benarkan kamera apabila pengimbas memintanya. |
 | **iOS** | Dibina dengan Xcode pada Mac dan diedarkan melalui TestFlight atau App Store. |
 
 Fail berada dalam folder `dist` bersama `SHA256SUMS.txt` untuk mengesahkan muat turun.

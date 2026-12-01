@@ -30,6 +30,7 @@ Flutter code base for **Android, iOS and Windows**.
 | 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Enrollment queue (scan several devices, start them together, status per device, skip the waiting, remove devices; section 3.6, screenshots 33–38), Recent tab with the recently enrolled devices (section 3.7, screenshots 39–40), demo user Peter Parker and group tag Bern_DE. |
 | 1.6.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Recent tab: tap a device to see its group tag, assigned user and groups (section 3.7, screenshot 41). |
 | 1.7.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | New app logo (QR code with a navigation arrow) in the app, the launcher icons of Android, iOS and Windows and this page; source in `assets/brand/logo.svg`. |
+| 1.8.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Android: release APKs of about 13 MB instead of the 207 MB debug build (R8, split per CPU type, compressed libraries, Google Play services barcode model) and an app bundle; the launcher icons now really show the new logo. |
 
 <p align="center">
   <img src="docs/screenshots/manual/en/01_login_browser.png" width="220" alt="Sign-in page">
@@ -360,11 +361,17 @@ The packages are built into the `dist` folder together with `SHA256SUMS.txt` (se
 | Platform | How |
 |---|---|
 | **Windows 10/11 (x64)** | Run `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, or unzip `AutopilotCompanion-1.1.0-Windows-x64.zip` and start `autopilot_companion.exe`. |
-| **Android 7.0+** | Copy `AutopilotCompanion-1.1.0-Android-debug.apk` to the phone, open it and allow “Install unknown apps”. Allow the camera when the scanner asks. |
+| **Android 7.0+** | Copy `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` (all current phones) to the phone, open it and allow “Install unknown apps”. Old 32-bit phones need `AutopilotCompanion-1.1.0-Android-armeabi-v7a.apk`, emulators `…-x86_64.apk`. Allow the camera when the scanner asks. |
 | **iOS 15+** | Build with Xcode on a Mac and distribute through TestFlight or the App Store. |
 
-The Android package is a **debug** build for testing. For the Play Store build a release keystore and
-`android/key.properties` (both are git-ignored and must never be committed).
+The Android APKs are **release builds of about 13 MB** each (one per CPU type; the former debug build had 207 MB). They are
+signed with a local key, not with a Play Store key. For Google Play use `AutopilotCompanion-1.1.0-Android.aab` and sign it
+with your own upload key. The signing key and `android/key.properties` are git-ignored and must never be committed.
+
+What makes the APK small: R8 removes unused code and resources, one APK per CPU type (`--split-per-abi`), compressed native
+libraries, tree-shaken icon font, Dart code obfuscation, and the barcode model comes from Google Play services
+(`dev.steenbakker.mobile_scanner.useUnbundled=true` in `android/gradle.properties`; set it to `false` for devices without
+Google Play services, at the price of about 2 MB more).
 
 ---
 
@@ -392,8 +399,8 @@ flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # replaces the built-in publ
 
 ```bash
 flutter build windows --release
-flutter build apk --release        # needs a signing configuration
-flutter build appbundle --release  # Google Play
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols   # needs android/key.properties
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols             # Google Play
 flutter build ios --release        # on a Mac
 ```
 
@@ -403,8 +410,18 @@ flutter build ios --release        # on a Mac
 powershell -ExecutionPolicy Bypass -File tool\build_local.ps1 [-SkipTests]
 ```
 
-The script analyzes, tests, builds the Windows release and the Android debug APK, packages an NSIS installer and a ZIP,
-and writes everything plus `SHA256SUMS.txt` to `dist/`.
+The script analyzes, tests, builds the Windows release and the Android APKs (release builds for arm64, armeabi-v7a and x86_64
+plus the app bundle when `android/key.properties` exists, else a debug APK), packages an NSIS installer and a ZIP, and writes
+everything plus `SHA256SUMS.txt` to `dist/`.
+
+Create a local signing key once (the files are git-ignored):
+
+```powershell
+keytool -genkeypair -keystore android\app\local-release.jks -storetype PKCS12 -alias companion -keyalg RSA -keysize 2048 -validity 10000
+# android\key.properties: storePassword=…, keyPassword=…, keyAlias=companion, storeFile=local-release.jks
+```
+
+The icons are generated from `assets/brand/logo.svg` with `python tool/generate_icons.py` (needs Pillow and Microsoft Edge).
 
 **Continuous integration:** [`.github/workflows/quality.yml`](.github/workflows/quality.yml) analyzes, tests and builds
 Windows, builds the Android debug APK and an iOS simulator build on every push.

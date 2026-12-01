@@ -94,7 +94,7 @@ uygulamasının işlevlerini devralır. “–” işareti, işlevin o kaynakta 
 | Platform | Nasıl |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` dosyasını çalıştırın veya `AutopilotCompanion-1.1.0-Windows-x64.zip` dosyasını açıp `autopilot_companion.exe` dosyasını başlatın. |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` dosyasını telefona kopyalayın, açın ve dosya yöneticiniz için “Bilinmeyen uygulamaları yükle” iznini verin. Tarayıcı istediğinde kameraya izin verin. |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` dosyasını telefona kopyalayın, açın ve dosya yöneticiniz için “Bilinmeyen uygulamaları yükle” iznini verin. Tarayıcı istediğinde kameraya izin verin. |
 | **iOS** | Mac üzerinde Xcode ile derlenir ve TestFlight veya App Store üzerinden dağıtılır. |
 
 Dosyalar, indirmeleri doğrulamak için `SHA256SUMS.txt` ile birlikte `dist` klasöründedir.

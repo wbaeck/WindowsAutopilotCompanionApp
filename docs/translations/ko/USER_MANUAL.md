@@ -90,7 +90,7 @@ Mike’s MDM Blog의
 | 플랫폼 | 방법 |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`를 실행하거나 `AutopilotCompanion-1.1.0-Windows-x64.zip`의 압축을 풀고 `autopilot_companion.exe`를 시작합니다. |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk`를 휴대폰에 복사하여 열고, 파일 관리자에 대해 “알 수 없는 앱 설치”를 허용합니다. 스캐너가 요청하면 카메라를 허용합니다. |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk`를 휴대폰에 복사하여 열고, 파일 관리자에 대해 “알 수 없는 앱 설치”를 허용합니다. 스캐너가 요청하면 카메라를 허용합니다. |
 | **iOS** | Mac에서 Xcode로 빌드하며 TestFlight 또는 App Store를 통해 배포됩니다. |
 
 파일은 `dist` 폴더에 있으며, 다운로드를 확인할 수 있는 `SHA256SUMS.txt`도 함께 제공됩니다.
