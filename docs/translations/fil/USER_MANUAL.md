@@ -99,7 +99,7 @@ ng Mike’s MDM Blog. Ang “–” ay nangangahulugang hindi inilalarawan ang f
 | Platform | Paano |
 |---|---|
 | **Windows 10/11 (x64)** | Patakbuhin ang `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, o i-unzip ang `AutopilotCompanion-1.1.0-Windows-x64.zip` at simulan ang `autopilot_companion.exe`. |
-| **Android 7.0+** | Kopyahin ang `AutopilotCompanion-1.1.0-Android-debug.apk` sa telepono, buksan ito at payagan ang “Install unknown apps” para sa inyong file manager. Payagan ang camera kapag hiniling ng scanner. |
+| **Android 7.0+** | Kopyahin ang `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` sa telepono, buksan ito at payagan ang “Install unknown apps” para sa inyong file manager. Payagan ang camera kapag hiniling ng scanner. |
 | **iOS** | Binubuo gamit ang Xcode sa isang Mac at ipinapamahagi sa pamamagitan ng TestFlight o App Store. |
 
 Ang mga file ay nasa folder na `dist` kasama ang `SHA256SUMS.txt` upang ma-verify ang mga download.

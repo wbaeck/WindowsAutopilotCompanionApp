@@ -94,7 +94,7 @@ Mike’s MDM Blog-இன் [Power Apps companion](https://mikemdm.de/2024/03/17
 | தளம் | எவ்வாறு |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` ஐ இயக்கவும், அல்லது `AutopilotCompanion-1.1.0-Windows-x64.zip` ஐ அன்சிப் செய்து `autopilot_companion.exe` ஐத் தொடங்கவும். |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` ஐ தொலைபேசிக்கு நகலெடுத்து, திறந்து, உங்கள் கோப்பு மேலாளருக்கு “Install unknown apps” என்பதை அனுமதிக்கவும். ஸ்கேனர் கேட்கும்போது கேமராவை அனுமதிக்கவும். |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ஐ தொலைபேசிக்கு நகலெடுத்து, திறந்து, உங்கள் கோப்பு மேலாளருக்கு “Install unknown apps” என்பதை அனுமதிக்கவும். ஸ்கேனர் கேட்கும்போது கேமராவை அனுமதிக்கவும். |
 | **iOS** | Mac-இல் Xcode மூலம் கட்டமைக்கப்பட்டு TestFlight அல்லது App Store மூலம் விநியோகிக்கப்படுகிறது. |
 
 பதிவிறக்கங்களைச் சரிபார்க்க உதவும் `SHA256SUMS.txt` உடன் கோப்புகள் `dist` கோப்புறையில் உள்ளன.

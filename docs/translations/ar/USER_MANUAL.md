@@ -94,7 +94,7 @@ Intune / Autopilot:
 | النظام الأساسي | الطريقة |
 |---|---|
 | **Windows 10/11 (x64)** | شغّل `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`، أو فك ضغط `AutopilotCompanion-1.1.0-Windows-x64.zip` وشغّل `autopilot_companion.exe`. |
-| **Android 7.0+** | انسخ `AutopilotCompanion-1.1.0-Android-debug.apk` إلى الهاتف وافتحه واسمح بخيار “تثبيت التطبيقات غير المعروفة” لمدير الملفات لديك. اسمح بالكاميرا عندما يطلب الماسح الضوئي ذلك. |
+| **Android 7.0+** | انسخ `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` إلى الهاتف وافتحه واسمح بخيار “تثبيت التطبيقات غير المعروفة” لمدير الملفات لديك. اسمح بالكاميرا عندما يطلب الماسح الضوئي ذلك. |
 | **iOS** | يُبنى باستخدام Xcode على جهاز Mac ويُوزَّع عبر TestFlight أو App Store. |
 
 توجد الملفات في المجلد `dist` مع `SHA256SUMS.txt` للتحقق من التنزيلات.

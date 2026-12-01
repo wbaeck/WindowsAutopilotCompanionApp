@@ -27,6 +27,7 @@ zugewiesener Benutzer. Eine Flutter-Codebasis für **Android, iOS und Windows**.
 | 1.2.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Registrierungswarteschlange (mehrere Geräte scannen, gemeinsam starten, Status je Gerät, Warten überspringen, Geräte entfernen; Abschnitt 3.6, Screenshots 33–38), Reiter Zuletzt mit den zuletzt registrierten Geräten (Abschnitt 3.7, Screenshots 39–40), Demo-Benutzer Peter Parker und Gruppentag Bern_DE, entspricht der englischen README 1.5.0. |
 | 1.3.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Reiter Zuletzt: Tippen auf ein Gerät zeigt Gruppentag, zugewiesenen Benutzer und Gruppen (Abschnitt 3.7, Screenshot 41), entspricht der englischen README 1.6.0. |
 | 1.4.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Neues App-Logo (QR-Code mit Navigationspfeil) in der App, den Startsymbolen von Android, iOS und Windows und auf dieser Seite; Quelle in `assets/brand/logo.svg`, entspricht der englischen README 1.7.0. |
+| 1.5.0 | 2026-12-01 | Carecon Engineering (AI-assisted) | Android: Release-APKs mit etwa 13 MB statt des 207-MB-Debug-Builds (R8, Aufteilung nach CPU-Typ, komprimierte Bibliotheken, Barcode-Modell der Google Play-Dienste) und ein App-Bundle; die Startsymbole zeigen jetzt wirklich das neue Logo, entspricht der englischen README 1.8.0. |
 
 <p align="center">
   <img src="docs/screenshots/manual/de/01_login_browser.png" width="220" alt="Anmeldeseite">
@@ -337,11 +338,18 @@ Die Pakete werden zusammen mit `SHA256SUMS.txt` in den Ordner `dist` gebaut (sie
 | Plattform | Vorgehen |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` ausführen, oder `AutopilotCompanion-1.1.0-Windows-x64.zip` entpacken und `autopilot_companion.exe` starten. |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` auf das Smartphone kopieren, öffnen und „Unbekannte Apps installieren“ erlauben. Die Kamera erlauben, wenn der Scanner danach fragt. |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` (alle aktuellen Smartphones) auf das Smartphone kopieren, öffnen und „Unbekannte Apps installieren“ erlauben. Alte 32-Bit-Geräte brauchen `AutopilotCompanion-1.1.0-Android-armeabi-v7a.apk`, Emulatoren `…-x86_64.apk`. Die Kamera erlauben, wenn der Scanner danach fragt. |
 | **iOS 15+** | Mit Xcode auf einem Mac bauen und über TestFlight oder den App Store verteilen. |
 
-Das Android-Paket ist ein **Debug**-Build zum Testen. Für den Play-Store-Build werden ein Release-Keystore und
-`android/key.properties` gebraucht (beide stehen in der `.gitignore` und dürfen nie eingecheckt werden).
+Die Android-APKs sind **Release-Builds mit etwa 13 MB** je APK (eine pro CPU-Typ; der frühere Debug-Build hatte 207 MB). Sie
+sind mit einem lokalen Schlüssel signiert, nicht mit einem Play-Store-Schlüssel. Für Google Play dient
+`AutopilotCompanion-1.1.0-Android.aab`, das Sie mit Ihrem eigenen Upload-Schlüssel signieren. Der Schlüssel und
+`android/key.properties` stehen in der `.gitignore` und dürfen nie eingecheckt werden.
+
+Das macht die APK klein: R8 entfernt ungenutzten Code und Ressourcen, eine APK pro CPU-Typ (`--split-per-abi`), komprimierte
+native Bibliotheken, verkleinerte Icon-Schrift, Dart-Obfuskation, und das Barcode-Modell kommt aus den Google Play-Diensten
+(`dev.steenbakker.mobile_scanner.useUnbundled=true` in `android/gradle.properties`; auf `false` setzen für Geräte ohne
+Google Play-Dienste, dann etwa 2 MB größer).
 
 ---
 
@@ -369,8 +377,8 @@ flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # ersetzt den eingebauten ö
 
 ```bash
 flutter build windows --release
-flutter build apk --release        # braucht eine Signierkonfiguration
-flutter build appbundle --release  # Google Play
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols   # braucht android/key.properties
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols             # Google Play
 flutter build ios --release        # auf einem Mac
 ```
 
@@ -381,8 +389,18 @@ Sitzung nie):
 powershell -ExecutionPolicy Bypass -File tool\build_local.ps1 [-SkipTests]
 ```
 
-Das Skript analysiert, testet, baut das Windows-Release und die Android-Debug-APK, packt einen NSIS-Installer und eine
-ZIP-Datei und schreibt alles zusammen mit `SHA256SUMS.txt` nach `dist/`.
+Das Skript analysiert, testet, baut das Windows-Release und die Android-APKs (Release-Builds für arm64, armeabi-v7a und
+x86_64 plus das App-Bundle, wenn `android/key.properties` existiert, sonst eine Debug-APK), packt einen NSIS-Installer und
+eine ZIP-Datei und schreibt alles mit `SHA256SUMS.txt` nach `dist/`.
+
+Einen lokalen Signierschlüssel legen Sie einmal an (die Dateien stehen in der `.gitignore`):
+
+```powershell
+keytool -genkeypair -keystore android\app\local-release.jks -storetype PKCS12 -alias companion -keyalg RSA -keysize 2048 -validity 10000
+# android\key.properties: storePassword=…, keyPassword=…, keyAlias=companion, storeFile=local-release.jks
+```
+
+Die Icons entstehen aus `assets/brand/logo.svg` mit `python tool/generate_icons.py` (braucht Pillow und Microsoft Edge).
 
 **Continuous Integration:** [`.github/workflows/quality.yml`](.github/workflows/quality.yml) analysiert, testet und baut
 bei jedem Push Windows, die Android-Debug-APK und einen iOS-Simulator-Build.

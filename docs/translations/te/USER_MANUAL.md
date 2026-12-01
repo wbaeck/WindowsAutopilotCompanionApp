@@ -97,7 +97,7 @@ Intune / Autopilot లో:
 | ప్లాట్‌ఫామ్ | ఎలా |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` ను అమలు చేయండి, లేదా `AutopilotCompanion-1.1.0-Windows-x64.zip` ను అన్‌జిప్ చేసి `autopilot_companion.exe` ను ప్రారంభించండి. |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` ను ఫోన్‌కు కాపీ చేసి, తెరిచి, మీ ఫైల్ మేనేజర్ కోసం “Install unknown apps” ను అనుమతించండి. స్కానర్ అడిగినప్పుడు కెమెరాను అనుమతించండి. |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ను ఫోన్‌కు కాపీ చేసి, తెరిచి, మీ ఫైల్ మేనేజర్ కోసం “Install unknown apps” ను అనుమతించండి. స్కానర్ అడిగినప్పుడు కెమెరాను అనుమతించండి. |
 | **iOS** | Mac లో Xcode తో నిర్మించబడి, TestFlight లేదా App Store ద్వారా పంపిణీ చేయబడుతుంది. |
 
 డౌన్‌లోడ్‌లను ధృవీకరించడానికి `SHA256SUMS.txt` తో పాటు ఫైల్‌లు `dist` ఫోల్డర్‌లో ఉన్నాయి.

@@ -92,7 +92,7 @@ Mike’s MDM Blog の
 | プラットフォーム | 方法 |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` を実行するか、`AutopilotCompanion-1.1.0-Windows-x64.zip` を展開して `autopilot_companion.exe` を起動します。 |
-| **Android 7.0 以降** | `AutopilotCompanion-1.1.0-Android-debug.apk` をスマートフォンにコピーして開き、ファイル マネージャーに対して「不明なアプリのインストール」を許可します。スキャナーが求めたら、カメラを許可してください。 |
+| **Android 7.0 以降** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` をスマートフォンにコピーして開き、ファイル マネージャーに対して「不明なアプリのインストール」を許可します。スキャナーが求めたら、カメラを許可してください。 |
 | **iOS** | Mac 上の Xcode でビルドし、TestFlight または App Store 経由で配布します。 |
 
 ダウンロードしたファイルを検証するための `SHA256SUMS.txt` とともに、これらのファイルは `dist` フォルダーにあります。

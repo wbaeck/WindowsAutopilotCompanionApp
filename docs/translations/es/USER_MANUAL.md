@@ -94,7 +94,7 @@ de Mike’s MDM Blog. “–” significa que la función no se describe en esa 
 | Plataforma | Cómo |
 |---|---|
 | **Windows 10/11 (x64)** | Ejecute `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, o descomprima `AutopilotCompanion-1.1.0-Windows-x64.zip` e inicie `autopilot_companion.exe`. |
-| **Android 7.0+** | Copie `AutopilotCompanion-1.1.0-Android-debug.apk` al teléfono, ábralo y permita “Instalar aplicaciones desconocidas” para su administrador de archivos. Permita el acceso a la cámara cuando el escáner lo solicite. |
+| **Android 7.0+** | Copie `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` al teléfono, ábralo y permita “Instalar aplicaciones desconocidas” para su administrador de archivos. Permita el acceso a la cámara cuando el escáner lo solicite. |
 | **iOS** | Compilada con Xcode en un Mac y distribuida mediante TestFlight o la App Store. |
 
 Los archivos se encuentran en la carpeta `dist`, junto con `SHA256SUMS.txt` para verificar las descargas.
