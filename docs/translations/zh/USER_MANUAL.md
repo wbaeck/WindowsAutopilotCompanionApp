@@ -94,7 +94,7 @@ Mike’s MDM Blog 的
 | 平台 | 方法 |
 |---|---|
 | **Windows 10/11 (x64)** | 运行 `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`，或解压 `AutopilotCompanion-1.1.0-Windows-x64.zip` 并启动 `autopilot_companion.exe`。 |
-| **Android 7.0+** | 将 `AutopilotCompanion-1.1.0-Android-debug.apk` 复制到手机，打开它，并为您的文件管理器允许“安装未知应用”。当扫描器提示时，请允许使用相机。 |
+| **Android 7.0+** | 将 `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` 复制到手机，打开它，并为您的文件管理器允许“安装未知应用”。当扫描器提示时，请允许使用相机。 |
 | **iOS** | 在 Mac 上使用 Xcode 构建，并通过 TestFlight 或 App Store 分发。 |
 
 这些文件位于 `dist` 文件夹中，并附有用于验证下载内容的 `SHA256SUMS.txt`。

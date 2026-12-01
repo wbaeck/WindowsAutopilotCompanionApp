@@ -8,6 +8,7 @@
 //   Version  Date        Author                            Change
 //   1.0.0    2026-10-20  Carecon Autopilot Companion Team  Initial version.
 //   1.1.0    2026-10-21  Carecon Autopilot Companion Team  Added file header, descriptions and English comments.
+//   1.2.0    2026-12-01  Carecon Engineering (AI-assisted) Release: R8 minify and resource shrinking, compressed native libraries.
 // =============================================================================
 
 import java.util.Properties
@@ -49,6 +50,14 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        jniLibs {
+            // Compressed native libraries make the APK about half the size (they
+            // are extracted on install instead of being mapped from the APK).
+            useLegacyPackaging = true
+        }
+    }
+
     signingConfigs {
         if (signingFile.exists()) {
             create("release") {
@@ -61,6 +70,10 @@ android {
     }
     buildTypes {
         release {
+            // Smallest possible APK: R8 removes unused code and resources.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Resolves to null when key.properties is missing; the task check below
             // then stops the release build instead of shipping an unsigned artifact.
             signingConfig = signingConfigs.findByName("release")

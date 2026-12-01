@@ -95,7 +95,7 @@ Mike’s MDM Blog-এর
 | প্ল্যাটফর্ম | পদ্ধতি |
 |---|---|
 | **Windows 10/11 (x64)** | `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` চালান, অথবা `AutopilotCompanion-1.1.0-Windows-x64.zip` আনজিপ করে `autopilot_companion.exe` চালু করুন। |
-| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-debug.apk` ফোনে কপি করুন, খুলুন এবং আপনার ফাইল ম্যানেজারের জন্য “অজানা অ্যাপ ইনস্টল” অনুমোদন করুন। স্ক্যানার চাইলে ক্যামেরার অনুমতি দিন। |
+| **Android 7.0+** | `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ফোনে কপি করুন, খুলুন এবং আপনার ফাইল ম্যানেজারের জন্য “অজানা অ্যাপ ইনস্টল” অনুমোদন করুন। স্ক্যানার চাইলে ক্যামেরার অনুমতি দিন। |
 | **iOS** | Mac-এ Xcode দিয়ে তৈরি এবং TestFlight বা App Store-এর মাধ্যমে বিতরণ করা হয়। |
 
 ডাউনলোডগুলো যাচাই করার জন্য ফাইলগুলো `SHA256SUMS.txt`-সহ `dist` ফোল্ডারে আছে।

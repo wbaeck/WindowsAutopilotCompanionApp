@@ -95,7 +95,7 @@ dari Mike’s MDM Blog. “–” berarti fungsi tersebut tidak dijelaskan di su
 | Platform | Cara |
 |---|---|
 | **Windows 10/11 (x64)** | Jalankan `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe`, atau ekstrak `AutopilotCompanion-1.1.0-Windows-x64.zip` dan mulai `autopilot_companion.exe`. |
-| **Android 7.0+** | Salin `AutopilotCompanion-1.1.0-Android-debug.apk` ke ponsel, buka, dan izinkan “Instal aplikasi tidak dikenal” untuk pengelola file Anda. Izinkan kamera saat pemindai memintanya. |
+| **Android 7.0+** | Salin `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` ke ponsel, buka, dan izinkan “Instal aplikasi tidak dikenal” untuk pengelola file Anda. Izinkan kamera saat pemindai memintanya. |
 | **iOS** | Dibuat dengan Xcode di Mac dan didistribusikan melalui TestFlight atau App Store. |
 
 File-file tersebut ada di folder `dist` bersama `SHA256SUMS.txt` untuk memverifikasi unduhan.

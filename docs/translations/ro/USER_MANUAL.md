@@ -99,7 +99,7 @@ de la Mike’s MDM Blog. „–” înseamnă că funcția nu este descrisă în
 | Platformă | Cum |
 |---|---|
 | **Windows 10/11 (x64)** | Rulați `AutopilotCompanion-1.1.0-Windows-x64-Setup.exe` sau dezarhivați `AutopilotCompanion-1.1.0-Windows-x64.zip` și porniți `autopilot_companion.exe`. |
-| **Android 7.0+** | Copiați `AutopilotCompanion-1.1.0-Android-debug.apk` pe telefon, deschideți-l și permiteți „Instalare aplicații necunoscute” pentru managerul dvs. de fișiere. Permiteți camera când o solicită scanerul. |
+| **Android 7.0+** | Copiați `AutopilotCompanion-1.1.0-Android-arm64-v8a.apk` pe telefon, deschideți-l și permiteți „Instalare aplicații necunoscute” pentru managerul dvs. de fișiere. Permiteți camera când o solicită scanerul. |
 | **iOS** | Compilat cu Xcode pe un Mac și distribuit prin TestFlight sau App Store. |
 
 Fișierele se află în folderul `dist`, împreună cu `SHA256SUMS.txt` pentru verificarea descărcărilor.
