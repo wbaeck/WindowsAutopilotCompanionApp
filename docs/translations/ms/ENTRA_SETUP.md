@@ -12,28 +12,52 @@ Asal bahasa Inggeris: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kunci aplikasi, kebenaran carian aplikasi Intune, nota kebenaran tag kumpulan. Diterjemahkan ke dalam 30 bahasa (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Terjemahan panduan bahasa Inggeris, versi 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Dikemas kini untuk panduan bahasa Inggeris versi 1.2.0 (mendaftarkan peranti baharu, kebenaran kumpulan). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Dikemas kini untuk panduan bahasa Inggeris versi 1.4.0 (log masuk pelayar hanya memerlukan nama pengguna; pendaftaran aplikasi sendiri adalah pilihan). |
 
 Aplikasi boleh disambungkan ke penyewa dengan empat cara. Pilih kaedah dalam **Tetapan → Kaedah pengesahan**.
-Kaedah pelayar dan aplikasi perusahaan menggunakan pendaftaran aplikasi anda sendiri; kaedah kod dan kata laluan menggunakan
-klien awam terbina dalam dan tidak memerlukan ID.
+Log masuk pengguna (pelayar, kod, kata laluan) menggunakan klien awam terbina dalam dan tidak memerlukan ID, hanya nama
+pengguna. Aplikasi perusahaan sentiasa menggunakan pendaftaran aplikasi anda sendiri; log masuk pelayar boleh
+menggunakannya sebagai pilihan.
 
 | Kaedah | Geran | ID diperlukan | Kebenaran | Memerlukan rahsia | MFA / Akses Bersyarat |
 |---|---|---|---|---|---|
-| **Log masuk pengguna (pelayar)** – disyorkan | Kod kebenaran + PKCE | ID penyewa + ID aplikasi | Diwakilkan | Tidak | Disokong |
+| **Log masuk pengguna (pelayar)** – disyorkan | Kod kebenaran + PKCE | Tiada (nama pengguna); pendaftaran aplikasi sendiri pilihan | Diwakilkan | Tidak | Disokong |
 | **Log masuk pengguna dengan kod (MFA)** | Kod peranti | Tiada (nama pengguna) | Diwakilkan | Tidak | **Disokong** |
 | **Nama pengguna & kata laluan** | Kata laluan pemilik sumber (ROPC) | Tiada (nama pengguna) | Diwakilkan | Tidak | Diteruskan sebagai log masuk dengan kod apabila MFA diperlukan |
 | **Aplikasi perusahaan (rahsia klien)** | Bukti kelayakan klien | ID penyewa + ID aplikasi | Aplikasi | Ya | t/b (tiada pengguna) |
 
 <a id="common-steps"></a>
 
-## Langkah umum
+## Langkah umum (pendaftaran aplikasi sendiri)
+
+Hanya untuk aplikasi perusahaan, atau untuk log masuk pelayar apabila organisasi anda menyekat klien terbina dalam.
 
 1. Pusat pentadbiran Entra → **Pendaftaran aplikasi** → **Pendaftaran baharu** (penyewa tunggal).
-2. Salin **ID Direktori (penyewa)** dan **ID Aplikasi (klien)** ke halaman log masuk.
+2. Salin **ID Direktori (penyewa)** dan **ID Aplikasi (klien)** ke halaman log masuk
+   (log masuk pelayar: **Pendaftaran aplikasi sendiri (pilihan)**).
 
 <a id="browser"></a>
 
 ## Log masuk pengguna (pelayar)
+
+Disyorkan. Menyokong MFA, kunci laluan (passkey) dan Akses Bersyarat. **Tiada ID penyewa, ID aplikasi atau pendaftaran
+aplikasi diperlukan**:
+
+1. Masukkan nama pengguna anda (`alex@contoso.com`). Penyewa diambil daripada domainnya; halaman Microsoft dibuka dengan
+   nama yang sudah diisi.
+2. Masukkan kata laluan dan MFA pada halaman Microsoft (pelayar dalam aplikasi pada Android/iOS, pelayar sistem pada
+   Windows).
+3. Aplikasi log masuk dengan klien awam Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) dan URI ubah hala berdaftarnya `http://localhost`: aplikasi mendengar pada
+   port setempat rawak dan menerima jawapan di situ.
+4. Kebenaran diwakilkan di bawah memerlukan **persetujuan pentadbir** sekali (*Consent on behalf of your organization*
+   semasa log masuk pertama seorang pentadbir, atau *Aplikasi perusahaan → Microsoft Graph Command Line Tools →
+   Kebenaran*).
+
+### Pilihan: pendaftaran aplikasi sendiri
+
+Hanya diperlukan jika organisasi anda menyekat klien terbina dalam. Buka **Pendaftaran aplikasi sendiri (pilihan)** pada
+halaman log masuk dan masukkan ID penyewa dan ID aplikasi; ia diingati pada peranti ini. Konfigurasikan pendaftaran:
 
 - **Pengesahan → Tambah platform → Aplikasi mudah alih dan desktop**. Tambah URI ubah hala ini:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -53,6 +77,8 @@ klien awam terbina dalam dan tidak memerlukan ID.
   (contohnya pemilik kumpulan atau peranan seperti *Groups Administrator*). Kumpulan dengan keahlian dinamik tidak boleh
   menerima peranti secara terus dan tidak ditawarkan.
 
+Kebenaran dan peranan Intune di atas juga terpakai untuk klien terbina dalam.
+
 <a id="device-code"></a>
 
 ## Log masuk pengguna dengan kod (MFA)
@@ -68,9 +94,9 @@ dengan MFA kerana ia **tidak memerlukan ID penyewa, ID aplikasi dan pendaftaran 
 
 Nota:
 
-- Aplikasi log masuk dengan klien awam *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), seperti yang dilakukan oleh Windows Autopilot Companion yang asal.
-  Penyewa mesti membenarkan aplikasi ini (*Aplikasi perusahaan → Microsoft Intune PowerShell*).
+- Aplikasi log masuk dengan klien awam *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), seperti yang dilakukan oleh Windows Autopilot Companion yang asal.
+  Penyewa mesti membenarkan aplikasi ini (*Aplikasi perusahaan → Microsoft Graph Command Line Tools*).
   Jika ia tidak tersedia, aplikasi melaporkan *“Aplikasi log masuk tidak tersedia dalam penyewa ini”*;
   gunakan log masuk pelayar dengan pendaftaran aplikasi anda sendiri jika begitu.
 - Akses Bersyarat boleh menyekat aliran kod peranti (syarat *Aliran pengesahan*). Aplikasi kemudian menunjukkan
@@ -92,12 +118,12 @@ MFA masih boleh log masuk.
 Companion yang asal:
 
 - Penyewa diambil daripada domain nama pengguna (`alex@contoso.com` → `contoso.com`).
-- Aplikasi log masuk dengan klien awam *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) dan meminta kebenaran yang telah dipersetujui untuknya
+- Aplikasi log masuk dengan klien awam *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) dan meminta kebenaran yang telah dipersetujui untuknya
   (`https://graph.microsoft.com/.default`). Untuk menggunakan klien awam lain, bina dengan
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Mendaftarkan peranti baharu ke dalam kumpulan hanya berfungsi jika kebenaran
   kumpulan di atas telah dipersetujui untuk klien itu.
-- Penyewa mesti membenarkan aplikasi itu (persetujuan pengguna atau pentadbir untuk aplikasi perusahaan Intune PowerShell) dan
+- Penyewa mesti membenarkan aplikasi itu (persetujuan pengguna atau pentadbir untuk aplikasi perusahaan Microsoft Graph Command Line Tools) dan
   pengguna memerlukan peranan Intune yang boleh mengurus peranti Windows Autopilot.
 - Akaun tidak boleh memerlukan MFA, passkey atau dasar Akses Bersyarat yang menyekat aliran ini.
   Jika tidak, aplikasi menunjukkan *“Akaun ini memerlukan pengesahan berbilang faktor”* atau

@@ -11,25 +11,48 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kunci aplikasi, izin pencarian aplikasi Intune, catatan izin tag grup. Diterjemahkan ke 30 bahasa (`translations/`). |
 | 1.0.0 (terjemahan) | 2026-11-30 | Wolfgang Bäck                     | Terjemahan panduan penyiapan bahasa Inggris, versi 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.2.0 (pendaftaran perangkat baru, izin grup). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.4.0 (masuk melalui browser hanya memerlukan nama pengguna; pendaftaran aplikasi sendiri opsional). |
+
 Aplikasi dapat terhubung ke tenant dengan empat cara. Pilih metodenya di **Pengaturan → Metode autentikasi**.
-Metode browser dan aplikasi enterprise menggunakan pendaftaran aplikasi Anda sendiri; metode kode dan kata sandi menggunakan
-klien publik bawaan dan tidak memerlukan ID.
+Metode masuk pengguna (browser, kode, kata sandi) menggunakan klien publik bawaan dan tidak memerlukan ID, hanya nama
+pengguna. Aplikasi enterprise selalu menggunakan pendaftaran aplikasi Anda sendiri; masuk melalui browser dapat
+menggunakannya secara opsional.
 
 | Metode | Grant | ID yang diperlukan | Izin | Memerlukan rahasia | MFA / Akses Bersyarat |
 |---|---|---|---|---|---|
-| **Masuk pengguna (browser)** – direkomendasikan | Authorization code + PKCE | Tenant + ID aplikasi | Didelegasikan | Tidak | Didukung |
+| **Masuk pengguna (browser)** – direkomendasikan | Authorization code + PKCE | Tidak ada (nama pengguna); pendaftaran aplikasi sendiri opsional | Didelegasikan | Tidak | Didukung |
 | **Masuk pengguna dengan kode (MFA)** | Device code | Tidak ada (nama pengguna) | Didelegasikan | Tidak | **Didukung** |
 | **Nama pengguna & kata sandi** | Resource owner password (ROPC) | Tidak ada (nama pengguna) | Didelegasikan | Tidak | Dilanjutkan sebagai masuk dengan kode jika MFA diperlukan |
 | **Aplikasi enterprise (rahasia klien)** | Client credentials | Tenant + ID aplikasi | Aplikasi | Ya | T/A (tanpa pengguna) |
 
 <a id="common-steps"></a>
-## Langkah umum
+## Langkah umum (pendaftaran aplikasi sendiri)
+
+Hanya untuk aplikasi enterprise, atau untuk masuk melalui browser jika organisasi Anda memblokir klien bawaan.
 
 1. Pusat admin Entra → **Pendaftaran aplikasi** → **Pendaftaran baru** (tenant tunggal).
-2. Salin **ID direktori (tenant)** dan **ID aplikasi (klien)** ke halaman masuk.
+2. Salin **ID direktori (tenant)** dan **ID aplikasi (klien)** ke halaman masuk
+   (masuk melalui browser: **Pendaftaran aplikasi sendiri (opsional)**).
 
 <a id="browser"></a>
 ## Masuk pengguna (browser)
+
+Direkomendasikan. Mendukung MFA, kunci sandi (passkey), dan Akses Bersyarat. **Tidak memerlukan ID tenant, ID aplikasi,
+maupun pendaftaran aplikasi**:
+
+1. Masukkan nama pengguna Anda (`alex@contoso.com`). Tenant diambil dari domainnya; halaman Microsoft terbuka dengan
+   nama yang sudah terisi.
+2. Masukkan kata sandi dan MFA di halaman Microsoft (browser dalam aplikasi di Android/iOS, browser sistem di Windows).
+3. Aplikasi masuk dengan klien publik Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) dan URI pengalihan terdaftarnya `http://localhost`: aplikasi mendengarkan
+   pada port lokal acak dan menerima jawabannya di sana.
+4. Izin yang didelegasikan di bawah ini memerlukan **persetujuan admin** satu kali (*Setujui atas nama organisasi Anda*
+   saat administrator pertama kali masuk, atau *Aplikasi enterprise → Microsoft Graph Command Line Tools → Izin*).
+
+### Opsional: pendaftaran aplikasi sendiri
+
+Hanya diperlukan jika organisasi Anda memblokir klien bawaan. Buka **Pendaftaran aplikasi sendiri (opsional)** di
+halaman masuk dan masukkan ID tenant dan ID aplikasi; keduanya diingat di perangkat ini. Konfigurasikan pendaftarannya:
 
 - **Autentikasi → Tambahkan platform → Aplikasi seluler dan desktop**. Tambahkan URI pengalihan berikut:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -49,6 +72,8 @@ klien publik bawaan dan tidak memerlukan ID.
   (misalnya pemilik grup atau peran seperti *Groups Administrator*). Grup dengan keanggotaan dinamis tidak dapat menerima perangkat
   secara langsung dan tidak ditawarkan.
 
+Izin dan peran Intune di atas juga berlaku untuk klien bawaan.
+
 <a id="device-code"></a>
 ## Masuk pengguna dengan kode (MFA)
 
@@ -63,9 +88,9 @@ dengan MFA karena **tidak memerlukan ID tenant, ID aplikasi, maupun pendaftaran 
 
 Catatan:
 
-- Aplikasi masuk dengan klien publik *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), seperti yang dilakukan Windows Autopilot Companion yang asli.
-  Tenant harus mengizinkan aplikasi ini (*Aplikasi enterprise → Microsoft Intune PowerShell*).
+- Aplikasi masuk dengan klien publik *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), seperti yang dilakukan Windows Autopilot Companion yang asli.
+  Tenant harus mengizinkan aplikasi ini (*Aplikasi enterprise → Microsoft Graph Command Line Tools*).
   Jika tidak tersedia, aplikasi melaporkan *“Aplikasi masuk tidak tersedia di tenant ini”*;
   gunakan masuk melalui browser dengan pendaftaran aplikasi Anda sendiri.
 - Akses Bersyarat dapat memblokir alur device code (kondisi *Alur autentikasi*). Aplikasi kemudian menampilkan
@@ -86,12 +111,12 @@ MFA tetap dapat masuk.
 Companion yang asli:
 
 - Tenant diambil dari domain nama pengguna (`alex@contoso.com` → `contoso.com`).
-- Aplikasi masuk dengan klien publik *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) dan meminta izin yang telah disetujui untuknya
+- Aplikasi masuk dengan klien publik *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) dan meminta izin yang telah disetujui untuknya
   (`https://graph.microsoft.com/.default`). Untuk menggunakan klien publik lain, build dengan
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Pendaftaran perangkat baru ke grup hanya berfungsi jika izin grup
   di atas telah disetujui untuk klien tersebut.
-- Tenant harus mengizinkan aplikasi tersebut (persetujuan pengguna atau admin untuk aplikasi enterprise Intune PowerShell) dan
+- Tenant harus mengizinkan aplikasi tersebut (persetujuan pengguna atau admin untuk aplikasi enterprise Microsoft Graph Command Line Tools) dan
   pengguna memerlukan peran Intune yang boleh mengelola perangkat Windows Autopilot.
 - Akun tidak boleh memerlukan MFA, passkey, atau kebijakan Akses Bersyarat yang memblokir alur ini.
   Jika tidak, aplikasi menampilkan *“Akun ini memerlukan autentikasi multifaktor”* atau

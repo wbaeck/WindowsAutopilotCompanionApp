@@ -73,7 +73,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Inahitaji usajili wa programu ya umma. Usiweke kamwe siri ya mteja. Programu hupokea ruhusa zilizokabidhiwa pekee.';
+      'Hakuna haja ya usajili wa programu: programu hutumia mteja wa umma wa Microsoft Graph Command Line Tools kutoka Microsoft. Nenosiri lako na MFA huwekwa kwenye ukurasa wa Microsoft pekee. Usiweke kamwe siri ya mteja.';
 
   @override
   String get signingIn => 'Inaingia …';
@@ -823,7 +823,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft haishauri njia hii. Ikiwa akaunti inahitaji MFA, programu huendelea kiotomatiki kwa kuingia kwa msimbo. Sera za Conditional Access au shirika lako zinaweza bado kuizuia, na programu ya Microsoft Intune PowerShell lazima iruhusiwe. Tumia kuingia kwa kivinjari kila inapowezekana.';
+      'Microsoft haishauri njia hii. Ikiwa akaunti inahitaji MFA, programu huendelea kiotomatiki kwa kuingia kwa msimbo. Sera za Conditional Access au shirika lako zinaweza bado kuizuia, na programu ya Microsoft Graph Command Line Tools lazima iruhusiwe. Tumia kuingia kwa kivinjari kila inapowezekana.';
 
   @override
   String get authDeviceCodeTitle => 'Kuingia kwa mtumiaji kwa msimbo (MFA)';
@@ -841,7 +841,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Hutumia mteja wa umma wa Microsoft Intune PowerShell. MFA inatumika. Baadhi ya mashirika huzuia njia hii ya kuingia kwa Conditional Access.';
+      'Hutumia mteja wa umma wa Microsoft Graph Command Line Tools. MFA inatumika. Baadhi ya mashirika huzuia njia hii ya kuingia kwa Conditional Access.';
 
   @override
   String get signInDeviceCode => 'Ingia kwa msimbo';
@@ -962,7 +962,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Hutumia mteja wa umma wa Microsoft Intune PowerShell, kama Windows Autopilot Companion ya awali. Hakuna MFA. Programu hupokea ruhusa zilizokabidhiwa pekee.';
+      'Hutumia mteja wa umma wa Microsoft Graph Command Line Tools kutoka Microsoft, hakuna haja ya usajili wa programu. Hakuna MFA. Programu hupokea ruhusa zilizokabidhiwa pekee.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1703,4 +1703,12 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Inachanganua kiotomatiki: shikilia kamera bila kuitikisa mbele ya skrini. Picha hukaguliwa takriban kila sekunde.';
+
+  @override
+  String get ownAppRegistration =>
+      'Usajili wako mwenyewe wa programu (si lazima)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Inahitajika tu ikiwa shirika lako linazuia mteja wa Microsoft. Acha tupu ili kutumia mteja uliojengewa ndani.';
 }

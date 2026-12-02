@@ -12,6 +12,9 @@
 // | 1.1.0   | 2026-10-22 | Wolfgang Bäck                     | English, one group
 // |         |            |                                   | per function, more
 // |         |            |                                   | edge cases.
+// | 1.2.0   | 2026-12-02 | Wolfgang Bäck                     | Built-in public
+// |         |            |                                   | client is Graph
+// |         |            |                                   | Command Line Tools.
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -352,11 +355,12 @@ void main() {
       tenantId: 'contoso.com',
       clientId: defaultPublicClientId,
     );
-    test('password sign-in accepts a tenant domain', () {
+    test('user sign-ins accept a tenant domain', () {
       expect(domainConfig.isValidFor(AuthMethod.password), isTrue);
+      expect(domainConfig.isValidFor(AuthMethod.deviceCode), isTrue);
+      expect(domainConfig.isValidFor(AuthMethod.interactive), isTrue);
     });
-    test('the other methods still require GUIDs', () {
-      expect(domainConfig.isValidFor(AuthMethod.interactive), isFalse);
+    test('the enterprise app still requires GUIDs', () {
       expect(domainConfig.isValidFor(AuthMethod.enterpriseApp), isFalse);
     });
     test('password sign-in still rejects an empty or invalid tenant', () {
@@ -365,10 +369,15 @@ void main() {
       expect(empty.isValidFor(AuthMethod.password), isFalse);
       expect(bad.isValidFor(AuthMethod.password), isFalse);
     });
-    test('the built-in public client is the Intune PowerShell app', () {
-      expect(defaultPublicClientId, 'd1ddf0e4-d672-4dae-b554-9d5bdfd93547');
-      expect(guidPattern.hasMatch(defaultPublicClientId), isTrue);
-    });
+    test(
+      'the built-in public client is Microsoft Graph Command Line Tools',
+      () {
+        // The former Intune PowerShell client (d1ddf0e4-...) was retired by
+        // Microsoft and fails with AADSTS700016 in every tenant.
+        expect(defaultPublicClientId, '14d82eec-204b-4c2f-b7e8-296a70dab67e');
+        expect(guidPattern.hasMatch(defaultPublicClientId), isTrue);
+      },
+    );
   });
 
   group('usernameIssue', () {

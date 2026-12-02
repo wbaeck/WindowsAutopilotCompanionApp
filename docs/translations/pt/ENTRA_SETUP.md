@@ -11,26 +11,51 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Bloqueio do aplicativo, permissão para a pesquisa de aplicativos do Intune, observação sobre a permissão da marca de grupo. Traduzido para 30 idiomas (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Tradução do documento em inglês, versão 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Atualizado para a versão 1.2.0 do guia em inglês (registro de novos dispositivos, permissões de grupo). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Atualizado para a versão 1.4.0 do guia em inglês (a entrada pelo navegador precisa apenas do nome de usuário; registro de aplicativo próprio opcional). |
 
 O aplicativo pode se conectar a um locatário de quatro maneiras. Escolha o método em **Configurações → Método de autenticação**.
-Os métodos de navegador e de aplicativo corporativo usam o seu próprio registro de aplicativo; os métodos de código e de senha usam o
-cliente público integrado e não precisam de IDs.
+As entradas do usuário (navegador, código, senha) usam o cliente público integrado e não precisam de IDs, apenas do nome
+de usuário. O aplicativo corporativo sempre usa o seu próprio registro de aplicativo; a entrada pelo navegador pode usar
+um opcionalmente.
 
 | Método | Concessão | IDs necessárias | Permissões | Precisa de segredo | MFA / Acesso Condicional |
 |---|---|---|---|---|---|
-| **Entrada do usuário (navegador)** – recomendada | Código de autorização + PKCE | ID do locatário + ID do aplicativo | Delegadas | Não | Compatível |
+| **Entrada do usuário (navegador)** – recomendada | Código de autorização + PKCE | Nenhuma (nome de usuário); registro de aplicativo próprio opcional | Delegadas | Não | Compatível |
 | **Entrada do usuário com código (MFA)** | Código do dispositivo | Nenhuma (nome de usuário) | Delegadas | Não | **Compatível** |
 | **Nome de usuário e senha** | Senha do proprietário do recurso (ROPC) | Nenhuma (nome de usuário) | Delegadas | Não | Continua como entrada por código quando a MFA é exigida |
 | **Aplicativo corporativo (segredo do cliente)** | Credenciais do cliente | ID do locatário + ID do aplicativo | Aplicativo | Sim | n/d (sem usuário) |
 
 <a id="common"></a>
-## Etapas comuns
+## Etapas comuns (registro de aplicativo próprio)
+
+Somente para o aplicativo corporativo ou para a entrada pelo navegador quando sua organização bloqueia o cliente integrado.
 
 1. Centro de administração do Entra → **Registros de aplicativo** → **Novo registro** (locatário único).
-2. Copie a **ID do diretório (locatário)** e a **ID do aplicativo (cliente)** para a página de entrada.
+2. Copie a **ID do diretório (locatário)** e a **ID do aplicativo (cliente)** para a página de entrada
+   (entrada pelo navegador: **Registro de aplicativo próprio (opcional)**).
 
 <a id="browser"></a>
 ## Entrada do usuário (navegador)
+
+Recomendada. Compatível com MFA, chaves de acesso (passkeys) e Acesso Condicional. **Não é necessário ID do locatário,
+ID do aplicativo nem registro de aplicativo**:
+
+1. Informe seu nome de usuário (`alex@contoso.com`). O locatário é obtido do domínio; a página da Microsoft é aberta com
+   o nome já preenchido.
+2. Informe a senha e a MFA na página da Microsoft (navegador no aplicativo no Android/iOS, navegador do sistema no
+   Windows).
+3. O aplicativo entra com o cliente público da Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) e seu URI de redirecionamento registrado `http://localhost`: o aplicativo
+   escuta em uma porta local aleatória e recebe a resposta ali.
+4. As permissões delegadas abaixo precisam de **consentimento do administrador** uma vez (*Consentimento em nome da sua
+   organização* na primeira entrada de um administrador, ou *Aplicativos empresariais → Microsoft Graph Command Line
+   Tools → Permissões*).
+
+### Opcional: registro de aplicativo próprio
+
+Necessário apenas se sua organização bloquear o cliente integrado. Abra **Registro de aplicativo próprio (opcional)** na
+página de entrada e informe a ID do locatário e a ID do aplicativo; elas são lembradas neste dispositivo. Configure o
+registro:
 
 - **Autenticação → Adicionar uma plataforma → Aplicativos móveis e de desktop**. Adicione estes URIs de redirecionamento:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +75,8 @@ cliente público integrado e não precisam de IDs.
   (por exemplo, proprietário do grupo ou uma função como *Administrador de grupos*). Grupos com associação dinâmica não podem receber dispositivos
   diretamente e não são oferecidos.
 
+As permissões e a função do Intune acima também se aplicam ao cliente integrado.
+
 <a id="code"></a>
 ## Entrada do usuário com código (MFA)
 
@@ -64,9 +91,9 @@ com MFA, pois **não precisa de ID do locatário, de ID do aplicativo nem de reg
 
 Observações:
 
-- O aplicativo entra com o cliente público *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), como fazia o Windows Autopilot Companion original.
-  O locatário deve permitir este aplicativo (*Aplicativos empresariais → Microsoft Intune PowerShell*).
+- O aplicativo entra com o cliente público *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), como fazia o Windows Autopilot Companion original.
+  O locatário deve permitir este aplicativo (*Aplicativos empresariais → Microsoft Graph Command Line Tools*).
   Se ele não estiver disponível, o aplicativo informa *"O aplicativo de entrada não está disponível neste locatário"*;
   nesse caso, use a entrada pelo navegador com o seu próprio registro de aplicativo.
 - O Acesso Condicional pode bloquear o fluxo de código do dispositivo (condição *Fluxos de autenticação*). O aplicativo então mostra
@@ -87,12 +114,12 @@ com MFA ainda possam entrar.
 Companion original fazia:
 
 - O locatário é obtido do domínio do nome de usuário (`alex@contoso.com` → `contoso.com`).
-- O aplicativo entra com o cliente público *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) e solicita as permissões que foram consentidas para ele
+- O aplicativo entra com o cliente público *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) e solicita as permissões que foram consentidas para ele
   (`https://graph.microsoft.com/.default`). Para usar outro cliente público, compile com
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. O registro de novos dispositivos em grupos só funciona quando as permissões de grupo
   acima têm consentimento para esse cliente.
-- O locatário deve permitir esse aplicativo (consentimento do usuário ou do administrador para o aplicativo empresarial Intune PowerShell) e
+- O locatário deve permitir esse aplicativo (consentimento do usuário ou do administrador para o aplicativo empresarial Microsoft Graph Command Line Tools) e
   o usuário precisa de uma função do Intune que possa gerenciar dispositivos Windows Autopilot.
 - A conta não deve exigir MFA, uma chave de acesso (passkey) nem uma política de Acesso Condicional que bloqueie este fluxo.
   Caso contrário, o aplicativo mostra *"Esta conta exige autenticação multifator"* ou

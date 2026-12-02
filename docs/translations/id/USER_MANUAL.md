@@ -18,6 +18,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Antrean pendaftaran: pindai beberapa perangkat, mulai bersamaan, status per perangkat, lewati penantian, hapus perangkat (bagian 5.2, tangkapan layar 33–38); tab Terbaru yang baru dengan perangkat yang terdaftar dalam 30 menit hingga 24 jam terakhir atau jumlah jam kustom (bagian 5.3, tangkapan layar 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag grup Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.7.0. Tab Terbaru: ketuk perangkat untuk melihat tag grup, pengguna yang ditetapkan, dan grupnya (bagian 5.3, tangkapan layar 41). |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.9.0. Pemindai untuk kode QR yang berputar: ikhtisar bagian, bagian yang kurang, lama satu putaran, mulai ulang, pengambilan otomatis di Windows (bagian 5.2). |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Diperbarui untuk panduan bahasa Inggris versi 1.11.0. Masuk melalui browser hanya memerlukan nama pengguna; pendaftaran aplikasi sendiri bersifat opsional (bagian 3.1). |
 
 Tangkapan layar menampilkan antarmuka bahasa Inggris di ponsel, kecuali dinyatakan lain. Tangkapan layar dibuat dari
 aplikasi itu sendiri (`tool/generate_manual_screenshots.ps1`), sehingga sesuai dengan versi saat ini.
@@ -62,8 +63,8 @@ Setiap perubahan memerlukan konfirmasi Anda.
 
 - Akun kerja Microsoft di tenant yang memiliki perangkat tersebut, dengan peran Intune yang boleh mengelola
   perangkat Windows Autopilot.
-- Untuk metode masuk browser dan aplikasi enterprise: ID tenant dan ID aplikasi (klien) dari sebuah
-  pendaftaran aplikasi (lihat [ENTRA_SETUP.md](ENTRA_SETUP.md)). Metode lainnya tidak memerlukan keduanya.
+- Untuk metode masuk aplikasi enterprise: ID tenant dan ID aplikasi (klien) dari sebuah pendaftaran aplikasi (lihat
+  [ENTRA_SETUP.md](ENTRA_SETUP.md)). Metode masuk pengguna (browser, kode, kata sandi) tidak memerlukan keduanya.
 
 **Perbandingan dengan dua aplikasi yang menjadi dasar aplikasi ini**
 
@@ -123,13 +124,17 @@ aplikasi independen oleh Carecon dan tidak berafiliasi dengan Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Masuk pengguna (browser) – direkomendasikan
 
-Mendukung MFA dan Akses Bersyarat.
+Mendukung MFA dan Akses Bersyarat. **Tidak memerlukan ID tenant maupun ID aplikasi.**
 
-1. Masukkan **ID direktori (tenant)** dan **ID aplikasi (klien)** dari pendaftaran aplikasi Anda.
-2. Ketuk **Masuk dengan Microsoft**. Browser sistem terbuka; masuklah dan setujui MFA.
+1. Masukkan **Nama pengguna (UPN)** Anda, misalnya `alex@contoso.com`. Tenant diambil dari domainnya.
+2. Ketuk **Masuk dengan Microsoft**. Halaman Microsoft terbuka di browser dengan nama Anda sudah terisi; masukkan kata
+   sandi dan setujui MFA.
 3. Browser kembali ke aplikasi, yang kemudian membuka ruang kerja.
 
-Kedua ID diingat di perangkat ini (keduanya tidak rahasia). **Hapus konfigurasi** menghapusnya.
+Saat pertama kali masuk di sebuah tenant, persetujuan admin diperlukan satu kali, lihat
+[Penyiapan Entra](ENTRA_SETUP.md). Hanya jika organisasi Anda memblokir klien Microsoft bawaan: buka **Pendaftaran
+aplikasi sendiri (opsional)** dan masukkan **ID direktori (tenant)** dan **ID aplikasi (klien)** dari pendaftaran
+aplikasi Anda. ID ini diingat di perangkat ini (tidak rahasia); **Hapus konfigurasi** menghapusnya.
 
 <a id="sec-3-2"></a>
 ### 3.2 Masuk pengguna dengan kode (MFA)
@@ -514,7 +519,7 @@ mengatur bahasa per aplikasi di pengaturan sistem.
 | Nama pengguna atau kata sandi tidak valid. | Periksa akun. Coba masuk melalui browser atau kode. |
 | Akun ini memerlukan autentikasi multifaktor… | Gunakan **Masuk pengguna dengan kode (MFA)** atau masuk melalui browser. |
 | Kebijakan Akses Bersyarat memblokir proses masuk. | Organisasi Anda memblokir metode ini. Gunakan masuk melalui browser dengan pendaftaran aplikasi Anda. |
-| Aplikasi masuk tidak tersedia di tenant ini. | Aplikasi Microsoft Intune PowerShell tidak diizinkan di tenant. Hubungi administrator Anda atau gunakan masuk melalui browser. |
+| Aplikasi masuk tidak tersedia di tenant ini. | Aplikasi Microsoft Graph Command Line Tools tidak diizinkan di tenant. Hubungi administrator Anda atau gunakan masuk melalui browser. |
 | Persetujuan untuk izin aplikasi belum ada. | Administrator harus memberikan persetujuan admin. |
 | Tenant tidak ditemukan. | Periksa domain nama pengguna atau ID tenant. |
 | Masukkan nama pengguna sebagai nama@perusahaan.com… | Tenant diambil dari domain nama pengguna. |

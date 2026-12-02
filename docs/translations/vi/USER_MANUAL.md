@@ -18,6 +18,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Hàng đợi đăng ký: quét nhiều thiết bị, bắt đầu chúng cùng lúc, trạng thái của từng thiết bị, bỏ qua việc chờ, xóa thiết bị (mục 5.2, ảnh chụp màn hình 33–38); tab Gần đây mới với các thiết bị đã đăng ký trong 30 phút đến 24 giờ qua hoặc số giờ tùy chỉnh (mục 5.3, ảnh chụp màn hình 39–40); người dùng demo Peter Parker (peter@contoso.com) và thẻ nhóm Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tab Gần đây: nhấn vào một thiết bị để xem thẻ nhóm, người dùng được gán và các nhóm của thiết bị (mục 5.3, ảnh chụp màn hình 41); hướng dẫn sử dụng tiếng Anh phiên bản 1.7.0. |
 | 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Trình quét cho các mã QR xoay vòng: tổng quan các phần, các phần còn thiếu, thời gian của một vòng, bắt đầu lại, tự động chụp trên Windows (mục 5.2); hướng dẫn sử dụng tiếng Anh phiên bản 1.9.0. |
+| 1.9.0 | 2026-12-02 | Wolfgang Bäck                     | Đăng nhập bằng trình duyệt chỉ cần tên người dùng; đăng ký ứng dụng riêng là một phần tùy chọn (mục 3.1); hướng dẫn sử dụng tiếng Anh phiên bản 1.11.0. |
 
 Ảnh chụp màn hình hiển thị giao diện tiếng Anh trên điện thoại, trừ khi có ghi chú khác. Chúng được tạo từ chính ứng dụng
 (`tool/generate_manual_screenshots.ps1`), nên khớp với phiên bản hiện tại.
@@ -62,8 +63,9 @@ Mọi thay đổi đều cần bạn xác nhận.
 
 - Một tài khoản cơ quan Microsoft trong người thuê sở hữu các thiết bị, với vai trò Intune được phép quản lý
   thiết bị Windows Autopilot.
-- Đối với các phương thức đăng nhập bằng trình duyệt và ứng dụng doanh nghiệp: ID người thuê và ID ứng dụng (ứng dụng khách) của một
-  đăng ký ứng dụng (xem [ENTRA_SETUP.md](ENTRA_SETUP.md)). Các phương thức khác không cần cả hai.
+- Đối với phương thức đăng nhập bằng ứng dụng doanh nghiệp: ID người thuê và ID ứng dụng (ứng dụng khách) của một đăng
+  ký ứng dụng (xem [ENTRA_SETUP.md](ENTRA_SETUP.md)). Các phương thức đăng nhập người dùng (trình duyệt, mã, mật khẩu)
+  không cần cả hai.
 
 **So sánh với hai ứng dụng mà ứng dụng này dựa trên**
 
@@ -123,13 +125,17 @@ Thẻ bắt đầu bằng tiêu đề **Ứng dụng đồng hành cho Microsoft
 <a id="sec-3-1"></a>
 ### 3.1 Đăng nhập người dùng (trình duyệt) – khuyến nghị
 
-Hỗ trợ MFA và Truy nhập có điều kiện.
+Hỗ trợ MFA và Truy nhập có điều kiện. **Không cần ID người thuê và ID ứng dụng.**
 
-1. Nhập **ID thư mục (người thuê)** và **ID ứng dụng (ứng dụng khách)** của đăng ký ứng dụng của bạn.
-2. Nhấn **Đăng nhập bằng Microsoft**. Trình duyệt hệ thống mở ra; hãy đăng nhập và phê duyệt MFA.
+1. Nhập **Tên người dùng (UPN)** của bạn, ví dụ `alex@contoso.com`. Người thuê được xác định từ tên miền của nó.
+2. Nhấn **Đăng nhập bằng Microsoft**. Trang Microsoft mở ra trong trình duyệt với tên của bạn đã được điền; hãy nhập mật
+   khẩu và phê duyệt MFA.
 3. Trình duyệt quay lại ứng dụng, và ứng dụng mở không gian làm việc.
 
-Hai ID này được ghi nhớ trên thiết bị này (chúng không phải là bí mật). **Xóa cấu hình** sẽ xóa chúng.
+Lần đăng nhập đầu tiên trong một người thuê cần sự đồng ý của quản trị viên một lần, xem
+[Thiết lập Entra](ENTRA_SETUP.md). Chỉ khi tổ chức của bạn chặn ứng dụng khách Microsoft tích hợp sẵn: mở **Đăng ký ứng
+dụng riêng (tùy chọn)** và nhập **ID thư mục (người thuê)** và **ID ứng dụng (ứng dụng khách)** của đăng ký ứng dụng của
+bạn. Các ID này được ghi nhớ trên thiết bị này (chúng không phải là bí mật); **Xóa cấu hình** sẽ xóa chúng.
 
 <a id="sec-3-2"></a>
 ### 3.2 Đăng nhập người dùng bằng mã (MFA)
@@ -513,7 +519,7 @@ Các ngôn ngữ khác hiển thị tiếng Anh. Tiếng Ả Rập, tiếng Ba T
 | Tên người dùng hoặc mật khẩu không hợp lệ. | Kiểm tra tài khoản. Thử đăng nhập bằng trình duyệt hoặc bằng mã. |
 | Tài khoản này yêu cầu xác thực đa yếu tố… | Dùng **Đăng nhập người dùng bằng mã (MFA)** hoặc đăng nhập bằng trình duyệt. |
 | Một chính sách Truy nhập có điều kiện đã chặn đăng nhập. | Tổ chức của bạn chặn phương thức này. Dùng đăng nhập bằng trình duyệt với đăng ký ứng dụng của bạn. |
-| Ứng dụng đăng nhập không khả dụng trong người thuê này. | Ứng dụng Microsoft Intune PowerShell không được cho phép trong người thuê. Hãy liên hệ quản trị viên hoặc dùng đăng nhập bằng trình duyệt. |
+| Ứng dụng đăng nhập không khả dụng trong người thuê này. | Ứng dụng Microsoft Graph Command Line Tools không được cho phép trong người thuê. Hãy liên hệ quản trị viên hoặc dùng đăng nhập bằng trình duyệt. |
 | Thiếu sự đồng ý cho các quyền của ứng dụng. | Quản trị viên phải cấp sự đồng ý của quản trị viên. |
 | Không tìm thấy người thuê. | Kiểm tra miền của tên người dùng hoặc ID người thuê. |
 | Hãy nhập tên người dùng dưới dạng name@company.com… | Người thuê được lấy từ miền của tên người dùng. |

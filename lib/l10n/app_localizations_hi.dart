@@ -73,7 +73,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'सार्वजनिक ऐप पंजीकरण आवश्यक है। क्लाइंट सीक्रेट कभी दर्ज न करें। ऐप को केवल delegated अनुमतियाँ मिलती हैं।';
+      'किसी ऐप पंजीकरण की आवश्यकता नहीं: ऐप Microsoft के सार्वजनिक Microsoft Graph Command Line Tools क्लाइंट का उपयोग करता है। आपका पासवर्ड और MFA केवल Microsoft पेज पर दर्ज किए जाते हैं। क्लाइंट सीक्रेट कभी दर्ज न करें।';
 
   @override
   String get signingIn => 'साइन इन हो रहा है …';
@@ -813,7 +813,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft इस विधि को हतोत्साहित करता है। यदि खाते के लिए MFA आवश्यक है, तो ऐप अपने आप कोड साइन-इन के साथ आगे बढ़ता है। Conditional Access नीतियाँ या आपका संगठन फिर भी इसे अवरुद्ध कर सकते हैं, और Microsoft Intune PowerShell ऐप की अनुमति होना आवश्यक है। जब भी संभव हो, ब्राउज़र साइन-इन का उपयोग करें।';
+      'Microsoft इस विधि को हतोत्साहित करता है। यदि खाते के लिए MFA आवश्यक है, तो ऐप अपने आप कोड साइन-इन के साथ आगे बढ़ता है। Conditional Access नीतियाँ या आपका संगठन फिर भी इसे अवरुद्ध कर सकते हैं, और Microsoft Graph Command Line Tools ऐप की अनुमति होना आवश्यक है। जब भी संभव हो, ब्राउज़र साइन-इन का उपयोग करें।';
 
   @override
   String get authDeviceCodeTitle => 'कोड के साथ उपयोगकर्ता साइन-इन (MFA)';
@@ -831,7 +831,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'सार्वजनिक Microsoft Intune PowerShell क्लाइंट का उपयोग करता है। MFA समर्थित है। कुछ संगठन Conditional Access से इस साइन-इन विधि को अवरुद्ध करते हैं।';
+      'सार्वजनिक Microsoft Graph Command Line Tools क्लाइंट का उपयोग करता है। MFA समर्थित है। कुछ संगठन Conditional Access से इस साइन-इन विधि को अवरुद्ध करते हैं।';
 
   @override
   String get signInDeviceCode => 'कोड से साइन इन करें';
@@ -949,7 +949,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'मूल Windows Autopilot Companion की तरह सार्वजनिक Microsoft Intune PowerShell क्लाइंट का उपयोग करता है। MFA नहीं। ऐप को केवल delegated अनुमतियाँ मिलती हैं।';
+      'Microsoft के सार्वजनिक Microsoft Graph Command Line Tools क्लाइंट का उपयोग करता है, किसी ऐप पंजीकरण की आवश्यकता नहीं। MFA नहीं। ऐप को केवल delegated अनुमतियाँ मिलती हैं।';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1689,4 +1689,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'अपने आप स्कैन हो रहा है: कैमरे को स्क्रीन के सामने स्थिर रखें। लगभग हर सेकंड एक चित्र जाँचा जाता है।';
+
+  @override
+  String get ownAppRegistration => 'अपना ऐप पंजीकरण (वैकल्पिक)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'केवल तभी आवश्यक है जब आपका संगठन Microsoft क्लाइंट को अवरुद्ध करता है। बिल्ट-इन क्लाइंट का उपयोग करने के लिए खाली छोड़ें।';
 }

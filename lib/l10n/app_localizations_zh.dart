@@ -70,7 +70,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clientIdLabel => '应用程序（客户端）ID';
 
   @override
-  String get clientSecretNote => '需要公共应用注册。切勿输入客户端密码。应用仅获得委托权限。';
+  String get clientSecretNote =>
+      '无需应用注册：应用使用 Microsoft 提供的公共 Microsoft Graph Command Line Tools 客户端。密码和 MFA 仅在 Microsoft 页面上输入。切勿输入客户端密码。';
 
   @override
   String get signingIn => '正在登录 …';
@@ -751,7 +752,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft 不建议使用此流程。如果帐户需要 MFA，应用会自动改用代码登录。条件访问策略或您的组织仍可能阻止此方式，并且必须允许 Microsoft Intune PowerShell 应用。请尽可能使用浏览器登录。';
+      'Microsoft 不建议使用此流程。如果帐户需要 MFA，应用会自动改用代码登录。条件访问策略或您的组织仍可能阻止此方式，并且必须允许 Microsoft Graph Command Line Tools 应用。请尽可能使用浏览器登录。';
 
   @override
   String get authDeviceCodeTitle => '使用代码的用户登录（MFA）';
@@ -769,7 +770,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      '使用公共 Microsoft Intune PowerShell 客户端。支持 MFA。部分组织会通过条件访问阻止此登录方式。';
+      '使用公共 Microsoft Graph Command Line Tools 客户端。支持 MFA。部分组织会通过条件访问阻止此登录方式。';
 
   @override
   String get signInDeviceCode => '使用代码登录';
@@ -883,7 +884,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      '与原版 Windows Autopilot Companion 一样，使用公共 Microsoft Intune PowerShell 客户端。不支持 MFA。应用仅获得委托权限。';
+      '使用 Microsoft 提供的公共 Microsoft Graph Command Line Tools 客户端，无需应用注册。不支持 MFA。应用仅获得委托权限。';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1589,4 +1590,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hashAutoScan => '正在自动扫描：请将相机稳定地对准屏幕。大约每秒检查一张图像。';
+
+  @override
+  String get ownAppRegistration => '自有应用注册（可选）';
+
+  @override
+  String get ownAppRegistrationHint => '仅当您的组织阻止 Microsoft 客户端时才需要。留空则使用内置客户端。';
 }

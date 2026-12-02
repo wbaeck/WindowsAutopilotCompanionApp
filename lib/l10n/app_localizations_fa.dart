@@ -73,7 +73,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'به ثبت برنامه عمومی نیاز دارد. هرگز Client Secret وارد نکنید. برنامه فقط مجوزهای واگذارشده (Delegated) دریافت می‌کند.';
+      'به ثبت برنامه نیازی نیست: برنامه از کلاینت عمومی Microsoft Graph Command Line Tools متعلق به Microsoft استفاده می‌کند. رمز عبور و MFA شما فقط در صفحه Microsoft وارد می‌شوند. هرگز Client Secret وارد نکنید.';
 
   @override
   String get signingIn => 'در حال ورود …';
@@ -808,7 +808,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft این روش را توصیه نمی‌کند. اگر حساب به MFA نیاز داشته باشد، برنامه به‌طور خودکار با ورود مبتنی بر کد ادامه می‌دهد. سیاست‌های Conditional Access یا سازمان شما ممکن است همچنان آن را مسدود کنند و برنامه Microsoft Intune PowerShell باید مجاز باشد. در صورت امکان از ورود با مرورگر استفاده کنید.';
+      'Microsoft این روش را توصیه نمی‌کند. اگر حساب به MFA نیاز داشته باشد، برنامه به‌طور خودکار با ورود مبتنی بر کد ادامه می‌دهد. سیاست‌های Conditional Access یا سازمان شما ممکن است همچنان آن را مسدود کنند و برنامه Microsoft Graph Command Line Tools باید مجاز باشد. در صورت امکان از ورود با مرورگر استفاده کنید.';
 
   @override
   String get authDeviceCodeTitle => 'ورود کاربر با کد (MFA)';
@@ -826,7 +826,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'از کلاینت عمومی Microsoft Intune PowerShell استفاده می‌کند. MFA پشتیبانی می‌شود. برخی سازمان‌ها این روش ورود را با Conditional Access مسدود می‌کنند.';
+      'از کلاینت عمومی Microsoft Graph Command Line Tools استفاده می‌کند. MFA پشتیبانی می‌شود. برخی سازمان‌ها این روش ورود را با Conditional Access مسدود می‌کنند.';
 
   @override
   String get signInDeviceCode => 'ورود با کد';
@@ -944,7 +944,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'مانند Windows Autopilot Companion اصلی، از کلاینت عمومی Microsoft Intune PowerShell استفاده می‌کند. بدون MFA. برنامه فقط مجوزهای واگذارشده (Delegated) دریافت می‌کند.';
+      'از کلاینت عمومی Microsoft Graph Command Line Tools متعلق به Microsoft استفاده می‌کند و به ثبت برنامه نیازی نیست. بدون MFA. برنامه فقط مجوزهای واگذارشده (Delegated) دریافت می‌کند.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1681,4 +1681,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'اسکن خودکار: دوربین را بدون حرکت جلوی صفحه نگه دارید. تقریباً هر ثانیه یک تصویر بررسی می‌شود.';
+
+  @override
+  String get ownAppRegistration => 'ثبت برنامه اختصاصی (اختیاری)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'فقط در صورتی لازم است که سازمان شما کلاینت Microsoft را مسدود کند. برای استفاده از کلاینت داخلی، خالی بگذارید.';
 }

@@ -73,7 +73,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Yêu cầu đăng ký ứng dụng công khai. Không bao giờ nhập bí mật ứng dụng khách. Ứng dụng chỉ nhận các quyền được ủy quyền.';
+      'Không cần đăng ký ứng dụng: ứng dụng sử dụng ứng dụng khách công khai Microsoft Graph Command Line Tools của Microsoft. Mật khẩu và MFA của bạn chỉ được nhập trên trang của Microsoft. Không bao giờ nhập bí mật ứng dụng khách.';
 
   @override
   String get signingIn => 'Đang đăng nhập …';
@@ -813,7 +813,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft không khuyến khích luồng này. Nếu tài khoản yêu cầu MFA, ứng dụng sẽ tự động chuyển sang đăng nhập bằng mã. Các chính sách Truy nhập có điều kiện hoặc tổ chức của bạn vẫn có thể chặn, và ứng dụng Microsoft Intune PowerShell phải được cho phép. Hãy dùng đăng nhập bằng trình duyệt bất cứ khi nào có thể.';
+      'Microsoft không khuyến khích luồng này. Nếu tài khoản yêu cầu MFA, ứng dụng sẽ tự động chuyển sang đăng nhập bằng mã. Các chính sách Truy nhập có điều kiện hoặc tổ chức của bạn vẫn có thể chặn, và ứng dụng Microsoft Graph Command Line Tools phải được cho phép. Hãy dùng đăng nhập bằng trình duyệt bất cứ khi nào có thể.';
 
   @override
   String get authDeviceCodeTitle => 'Đăng nhập người dùng bằng mã (MFA)';
@@ -831,7 +831,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Sử dụng ứng dụng khách công khai Microsoft Intune PowerShell. Hỗ trợ MFA. Một số tổ chức chặn phương thức đăng nhập này bằng Truy nhập có điều kiện.';
+      'Sử dụng ứng dụng khách công khai Microsoft Graph Command Line Tools. Hỗ trợ MFA. Một số tổ chức chặn phương thức đăng nhập này bằng Truy nhập có điều kiện.';
 
   @override
   String get signInDeviceCode => 'Đăng nhập bằng mã';
@@ -950,7 +950,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Sử dụng ứng dụng khách công khai Microsoft Intune PowerShell, giống Windows Autopilot Companion gốc. Không hỗ trợ MFA. Ứng dụng chỉ nhận các quyền được ủy quyền.';
+      'Sử dụng ứng dụng khách công khai Microsoft Graph Command Line Tools của Microsoft, không cần đăng ký ứng dụng. Không hỗ trợ MFA. Ứng dụng chỉ nhận các quyền được ủy quyền.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1690,4 +1690,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Đang quét tự động: hãy giữ camera yên trước màn hình. Khoảng mỗi giây có một ảnh được kiểm tra.';
+
+  @override
+  String get ownAppRegistration => 'Đăng ký ứng dụng riêng (tùy chọn)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Chỉ cần thiết nếu tổ chức của bạn chặn ứng dụng khách của Microsoft. Để trống để sử dụng ứng dụng khách tích hợp sẵn.';
 }

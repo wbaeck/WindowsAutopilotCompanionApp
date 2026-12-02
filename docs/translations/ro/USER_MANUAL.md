@@ -19,6 +19,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Coada de înrolare: scanarea mai multor dispozitive, pornirea lor împreună, starea fiecărui dispozitiv, omiterea așteptării, eliminarea dispozitivelor (secțiunea 5.2, capturile de ecran 33–38); filă nouă Recente cu dispozitivele înrolate în ultimele 30 de minute până la 24 de ore sau în numărul de ore ales (secțiunea 5.3, capturile de ecran 39–40); utilizatorul demo Peter Parker (peter@contoso.com) și eticheta de grup Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Fila Recente: atingeți un dispozitiv pentru a vedea eticheta de grup, utilizatorul atribuit și grupurile (secțiunea 5.3, captura de ecran 41); versiunea 1.7.0 a manualului în limba engleză. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scaner pentru codurile QR rotative: prezentarea părților, părțile lipsă, durata unei runde, începeți din nou, captură automată pe Windows (secțiunea 5.2); versiunea 1.9.0 a manualului în limba engleză. |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Conectarea prin browser necesită doar numele de utilizator; înregistrarea de aplicație proprie este o secțiune opțională (secțiunea 3.1); versiunea 1.11.0 a manualului în limba engleză. |
 Capturile de ecran arată interfața pe un telefon, dacă nu se specifică altfel. Ele sunt generate chiar din aplicație
 (`tool/generate_manual_screenshots.ps1`), deci corespund versiunii curente.
 
@@ -64,8 +65,9 @@ Fiecare modificare necesită confirmarea dvs.
 
 - Un cont de serviciu Microsoft în chiriașul care deține dispozitivele, cu un rol Intune care poate administra
   dispozitive Windows Autopilot.
-- Pentru metodele de conectare prin browser și cu aplicație enterprise: ID-ul chiriașului și ID-ul aplicației (client) al unei
-  înregistrări de aplicație (consultați [ENTRA_SETUP.md](ENTRA_SETUP.md)). Celelalte metode nu necesită niciunul dintre ele.
+- Pentru metoda de conectare cu aplicație enterprise: ID-ul chiriașului și ID-ul aplicației (client) al unei
+  înregistrări de aplicație (consultați [ENTRA_SETUP.md](ENTRA_SETUP.md)). Conectările utilizatorului (browser, cod,
+  parolă) nu necesită niciunul dintre ele.
 
 **Comparație cu cele două aplicații pe care se bazează aceasta**
 
@@ -128,13 +130,19 @@ aplicație independentă de la Carecon și nu este afiliată cu Microsoft.
 
 ### 3.1 Conectare utilizator (browser) – recomandat
 
-Acceptă MFA și Acces condiționat.
+Acceptă MFA și Acces condiționat. **Nu sunt necesare ID de chiriaș și ID de aplicație.**
 
-1. Introduceți **ID director (chiriaș)** și **ID aplicație (client)** ale înregistrării dvs. de aplicație.
-2. Atingeți **Conectare cu Microsoft**. Se deschide browserul sistemului; conectați-vă și aprobați MFA.
+1. Introduceți **Nume de utilizator (UPN)**, de exemplu `alex@contoso.com`. Chiriașul este determinat din domeniul
+   acestuia.
+2. Atingeți **Conectare cu Microsoft**. Pagina Microsoft se deschide în browser cu numele dvs. completat; introduceți
+   parola și aprobați MFA.
 3. Browserul revine în aplicație, care deschide spațiul de lucru.
 
-Cele două ID-uri sunt reținute pe acest dispozitiv (nu sunt secrete). **Ștergere configurație** le elimină.
+Prima conectare într-un chiriaș necesită o singură dată consimțământul administratorului, consultați
+[Configurarea Entra](ENTRA_SETUP.md). Numai dacă organizația dvs. blochează clientul Microsoft încorporat: deschideți
+**Înregistrare de aplicație proprie (opțional)** și introduceți **ID director (chiriaș)** și **ID aplicație (client)**
+ale înregistrării dvs. de aplicație. Aceste ID-uri sunt reținute pe acest dispozitiv (nu sunt secrete); **Ștergere
+configurație** le elimină.
 
 <a id="sec-3-2"></a>
 
@@ -532,7 +540,7 @@ setați limba pentru fiecare aplicație în setările sistemului.
 | Nume de utilizator sau parolă nevalide. | Verificați contul. Încercați conectarea prin browser sau prin cod. |
 | Acest cont necesită autentificare multifactor… | Utilizați **Conectare utilizator cu cod (MFA)** sau conectarea prin browser. |
 | O politică de Acces condiționat a blocat conectarea. | Organizația dvs. blochează această metodă. Utilizați conectarea prin browser cu înregistrarea dvs. de aplicație. |
-| Aplicația de conectare nu este disponibilă în acest chiriaș. | Aplicația Microsoft Intune PowerShell nu este permisă în chiriaș. Solicitați ajutor administratorului sau utilizați conectarea prin browser. |
+| Aplicația de conectare nu este disponibilă în acest chiriaș. | Aplicația Microsoft Graph Command Line Tools nu este permisă în chiriaș. Solicitați ajutor administratorului sau utilizați conectarea prin browser. |
 | Lipsește consimțământul pentru permisiunile aplicației. | Un administrator trebuie să acorde consimțământul administratorului. |
 | Chiriașul nu a fost găsit. | Verificați domeniul din numele de utilizator sau ID-ul chiriașului. |
 | Introduceți numele de utilizator în forma nume@companie.com… | Chiriașul este determinat din domeniul numelui de utilizator. |

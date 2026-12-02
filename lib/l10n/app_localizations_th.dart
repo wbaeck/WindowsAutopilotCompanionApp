@@ -73,7 +73,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'ต้องใช้การลงทะเบียนแอปแบบสาธารณะ ห้ามป้อนรหัสลับไคลเอ็นต์ แอปจะได้รับเฉพาะสิทธิ์แบบมอบอำนาจเท่านั้น';
+      'ไม่ต้องลงทะเบียนแอป: แอปใช้ไคลเอ็นต์สาธารณะ Microsoft Graph Command Line Tools จาก Microsoft รหัสผ่านและ MFA ของคุณจะป้อนในหน้าของ Microsoft เท่านั้น ห้ามป้อนรหัสลับไคลเอ็นต์';
 
   @override
   String get signingIn => 'กำลังลงชื่อเข้าใช้ …';
@@ -808,7 +808,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft ไม่แนะนำให้ใช้วิธีนี้ หากบัญชีต้องใช้ MFA แอปจะดำเนินการต่อด้วยการลงชื่อเข้าใช้ด้วยรหัสโดยอัตโนมัติ นโยบายการเข้าถึงแบบมีเงื่อนไขหรือองค์กรของคุณอาจยังบล็อกวิธีนี้ได้ และต้องอนุญาตแอป Microsoft Intune PowerShell โปรดใช้การลงชื่อเข้าใช้ผ่านเบราว์เซอร์เมื่อเป็นไปได้';
+      'Microsoft ไม่แนะนำให้ใช้วิธีนี้ หากบัญชีต้องใช้ MFA แอปจะดำเนินการต่อด้วยการลงชื่อเข้าใช้ด้วยรหัสโดยอัตโนมัติ นโยบายการเข้าถึงแบบมีเงื่อนไขหรือองค์กรของคุณอาจยังบล็อกวิธีนี้ได้ และต้องอนุญาตแอป Microsoft Graph Command Line Tools โปรดใช้การลงชื่อเข้าใช้ผ่านเบราว์เซอร์เมื่อเป็นไปได้';
 
   @override
   String get authDeviceCodeTitle => 'การลงชื่อเข้าใช้ของผู้ใช้ด้วยรหัส (MFA)';
@@ -826,7 +826,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'ใช้ไคลเอ็นต์สาธารณะ Microsoft Intune PowerShell รองรับ MFA บางองค์กรบล็อกวิธีลงชื่อเข้าใช้นี้ด้วยการเข้าถึงแบบมีเงื่อนไข';
+      'ใช้ไคลเอ็นต์สาธารณะ Microsoft Graph Command Line Tools รองรับ MFA บางองค์กรบล็อกวิธีลงชื่อเข้าใช้นี้ด้วยการเข้าถึงแบบมีเงื่อนไข';
 
   @override
   String get signInDeviceCode => 'ลงชื่อเข้าใช้ด้วยรหัส';
@@ -943,7 +943,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'ใช้ไคลเอ็นต์สาธารณะ Microsoft Intune PowerShell เช่นเดียวกับ Windows Autopilot Companion ดั้งเดิม ไม่รองรับ MFA แอปจะได้รับเฉพาะสิทธิ์แบบมอบอำนาจเท่านั้น';
+      'ใช้ไคลเอ็นต์สาธารณะ Microsoft Graph Command Line Tools จาก Microsoft ไม่ต้องลงทะเบียนแอป ไม่รองรับ MFA แอปจะได้รับเฉพาะสิทธิ์แบบมอบอำนาจเท่านั้น';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1676,4 +1676,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'กำลังสแกนอัตโนมัติ: ถือกล้องให้นิ่งหน้าหน้าจอ ระบบจะตรวจสอบภาพประมาณทุกวินาที';
+
+  @override
+  String get ownAppRegistration => 'การลงทะเบียนแอปของคุณเอง (ไม่บังคับ)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'จำเป็นเฉพาะเมื่อองค์กรของคุณบล็อกไคลเอ็นต์ของ Microsoft เว้นว่างไว้เพื่อใช้ไคลเอ็นต์ในตัว';
 }

@@ -18,6 +18,7 @@
 | 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Foleni ya usajili: changanua vifaa kadhaa, vianze pamoja, hali ya kila kifaa, kuruka kusubiri, kuondoa vifaa (sehemu ya 5.2, picha za skrini 33–38); kichupo kipya cha Za hivi karibuni chenye vifaa vilivyosajiliwa katika dakika 30 hadi saa 24 zilizopita au saa maalum (sehemu ya 5.3, picha za skrini 39–40); mtumiaji wa onyesho Peter Parker (peter@contoso.com) na group tag Bern_DE; toleo la Kiingereza la mwongozo 1.6.0. |
 | 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Kichupo cha Za hivi karibuni: gusa kifaa ili kuona group tag yake, mtumiaji aliyekabidhiwa na vikundi (sehemu ya 5.3, picha ya skrini 41); toleo la Kiingereza la mwongozo 1.7.0. |
 | 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Kichanganuzi cha misimbo QR inayozunguka: muhtasari wa sehemu, sehemu zinazokosekana, muda wa raundi moja, kuanza upya, kunasa kiotomatiki kwenye Windows (sehemu ya 5.2); toleo la Kiingereza la mwongozo 1.9.0. |
+| 1.5.0 | 2026-12-02 | Wolfgang Bäck                     | Kuingia kwa kivinjari kunahitaji jina la mtumiaji pekee; usajili wako mwenyewe wa programu ni sehemu ya hiari (sehemu ya 3.1); toleo la Kiingereza la mwongozo 1.11.0. |
 
 Picha za skrini zinaonyesha kiolesura cha Kiingereza kwenye simu isipokuwa pale inapotajwa vinginevyo. Zinatengenezwa
 kutoka kwenye programu yenyewe (`tool/generate_manual_screenshots.ps1`), kwa hiyo zinalingana na toleo la sasa.
@@ -62,8 +63,9 @@ Kila mabadiliko yanahitaji uthibitisho wako.
 
 - Akaunti ya kazi ya Microsoft katika tenant inayomiliki vifaa, yenye jukumu la Intune linaloruhusiwa kusimamia
   vifaa vya Windows Autopilot.
-- Kwa njia za kuingia za kivinjari na programu ya biashara: kitambulisho cha tenant na kitambulisho cha programu (mteja) cha
-  usajili wa programu (angalia [ENTRA_SETUP.md](ENTRA_SETUP.md)). Njia nyingine hazihitaji vyote viwili.
+- Kwa njia ya kuingia ya programu ya biashara: kitambulisho cha tenant na kitambulisho cha programu (mteja) cha usajili
+  wa programu (angalia [ENTRA_SETUP.md](ENTRA_SETUP.md)). Kuingia kwa mtumiaji (kivinjari, msimbo, nenosiri) hakuhitaji
+  vyote viwili.
 
 **Ulinganisho na programu mbili ambazo hii imejengwa juu yake**
 
@@ -123,13 +125,18 @@ programu huru ya Carecon na haihusiani na Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Kuingia kwa mtumiaji (kivinjari) – kunapendekezwa
 
-Inasaidia MFA na Conditional Access.
+Inasaidia MFA na Conditional Access. **Hakuna kitambulisho cha tenant wala kitambulisho cha programu kinachohitajika.**
 
-1. Weka **Kitambulisho cha saraka (tenant)** na **Kitambulisho cha programu (mteja)** cha usajili wa programu yako.
-2. Gusa **Ingia kwa Microsoft**. Kivinjari cha mfumo hufunguka; ingia na uidhinishe MFA.
+1. Weka **Jina la mtumiaji (UPN)** lako, kwa mfano `alex@contoso.com`. Tenant huchukuliwa kutoka kwa kikoa chake.
+2. Gusa **Ingia kwa Microsoft**. Ukurasa wa Microsoft hufunguka kwenye kivinjari jina lako likiwa limejazwa; weka
+   nenosiri lako na uidhinishe MFA.
 3. Kivinjari kinarudi kwenye programu, ambayo hufungua eneo la kazi.
 
-Vitambulisho hivi viwili hukumbukwa kwenye kifaa hiki (si siri). **Futa usanidi** huviondoa.
+Kuingia kwa mara ya kwanza katika tenant kunahitaji idhini ya msimamizi mara moja, angalia
+[Usanidi wa Entra](ENTRA_SETUP.md). Ikiwa tu shirika lako linazuia mteja wa Microsoft uliojengewa ndani: fungua
+**Usajili wako mwenyewe wa programu (si lazima)** na uweke **Kitambulisho cha saraka (tenant)** na **Kitambulisho cha
+programu (mteja)** cha usajili wa programu yako. Vitambulisho hivi hukumbukwa kwenye kifaa hiki (si siri); **Futa
+usanidi** huviondoa.
 
 <a id="sec-3-2"></a>
 ### 3.2 Kuingia kwa mtumiaji kwa msimbo (MFA)
@@ -512,7 +519,7 @@ kuweka lugha kwa kila programu katika mipangilio ya mfumo.
 | Jina la mtumiaji au nenosiri si sahihi. | Kagua akaunti. Jaribu kuingia kwa kivinjari au kwa msimbo. |
 | Akaunti hii inahitaji uthibitishaji wa vipengele vingi… | Tumia **Kuingia kwa mtumiaji kwa msimbo (MFA)** au kuingia kwa kivinjari. |
 | Sera ya Conditional Access imezuia kuingia. | Shirika lako linazuia njia hii. Tumia kuingia kwa kivinjari na usajili wako wa programu. |
-| Programu ya kuingia haipatikani katika tenant hii. | Programu ya Microsoft Intune PowerShell haijaruhusiwa katika tenant. Mwombe msimamizi wako au tumia kuingia kwa kivinjari. |
+| Programu ya kuingia haipatikani katika tenant hii. | Programu ya Microsoft Graph Command Line Tools haijaruhusiwa katika tenant. Mwombe msimamizi wako au tumia kuingia kwa kivinjari. |
 | Idhini ya ruhusa za programu haipo. | Msimamizi lazima atoe idhini ya msimamizi. |
 | Tenant haijapatikana. | Kagua kikoa cha jina la mtumiaji au kitambulisho cha tenant. |
 | Weka jina la mtumiaji kama jina@kampuni.com… | Tenant huchukuliwa kutoka kikoa cha jina la mtumiaji. |

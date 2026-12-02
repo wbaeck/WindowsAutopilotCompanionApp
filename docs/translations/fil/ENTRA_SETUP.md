@@ -12,28 +12,52 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App lock, pahintulot para sa paghahanap ng Intune app, tala sa pahintulot ng group tag. Isinalin sa 30 wika (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Pagsasalin ng gabay sa Ingles, bersyon 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.2.0 ng gabay sa Ingles (pag-enroll ng mga bagong device, mga pahintulot ng grupo). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Na-update para sa bersyon 1.4.0 ng gabay sa Ingles (user name lang ang kailangan ng pag-sign in gamit ang browser; opsyonal ang sariling app registration). |
 
 Maaaring kumonekta ang app sa isang tenant sa apat na paraan. Piliin ang paraan sa **Mga Setting → Paraan ng authentication**.
-Gumagamit ng sarili ninyong app registration ang mga paraang browser at enterprise app; ang mga paraang code at password ay gumagamit ng
-built-in na public client at hindi nangangailangan ng mga ID.
+Gumagamit ang mga pag-sign in ng user (browser, code, password) ng built-in na public client at hindi nangangailangan ng
+mga ID, user name lang. Laging gumagamit ang enterprise app ng sarili ninyong app registration; maaaring gumamit ng isa
+ang pag-sign in gamit ang browser kung nais.
 
 | Paraan | Grant | Kinakailangang ID | Mga pahintulot | Nangangailangan ng secret | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Pag-sign in ng user (browser)** – inirerekomenda | Authorization code + PKCE | Tenant + app ID | Delegated | Hindi | Sinusuportahan |
+| **Pag-sign in ng user (browser)** – inirerekomenda | Authorization code + PKCE | Wala (user name); opsyonal ang sariling app registration | Delegated | Hindi | Sinusuportahan |
 | **Pag-sign in ng user gamit ang code (MFA)** | Device code | Wala (user name) | Delegated | Hindi | **Sinusuportahan** |
 | **User name at password** | Resource owner password (ROPC) | Wala (user name) | Delegated | Hindi | Nagpapatuloy bilang pag-sign in gamit ang code kapag kailangan ang MFA |
 | **Enterprise app (client secret)** | Client credentials | Tenant + app ID | Application | Oo | n/a (walang user) |
 
 <a id="common-steps"></a>
 
-## Mga karaniwang hakbang
+## Mga karaniwang hakbang (sariling app registration)
+
+Para lamang sa enterprise app, o para sa pag-sign in gamit ang browser kapag hinaharangan ng inyong organisasyon ang built-in na client.
 
 1. Entra admin center → **App registrations** → **New registration** (single tenant).
-2. Kopyahin ang **Directory (tenant) ID** at **Application (client) ID** sa pahina ng pag-sign in.
+2. Kopyahin ang **Directory (tenant) ID** at **Application (client) ID** sa pahina ng pag-sign in
+   (pag-sign in gamit ang browser: **Sariling app registration (opsyonal)**).
 
 <a id="browser"></a>
 
 ## Pag-sign in ng user (browser)
+
+Inirerekomenda. Sinusuportahan ang MFA, passkey at Conditional Access. **Hindi kailangan ng tenant ID, app ID o app
+registration**:
+
+1. Ilagay ang inyong user name (`alex@contoso.com`). Kinukuha ang tenant mula sa domain nito; bubukas ang pahina ng
+   Microsoft na nakalagay na ang pangalan.
+2. Ilagay ang password at MFA sa pahina ng Microsoft (in-app browser sa Android/iOS, system browser sa Windows).
+3. Nagsa-sign in ang app gamit ang public na Microsoft client na *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) at ang nakarehistro nitong redirect URI na `http://localhost`: nakikinig ang
+   app sa isang random na lokal na port at doon tinatanggap ang sagot.
+4. Kailangan ng mga delegated na pahintulot sa ibaba ng **admin consent** nang isang beses (*Consent on behalf of your
+   organization* sa unang pag-sign in ng isang administrator, o *Enterprise applications → Microsoft Graph Command Line
+   Tools → Permissions*).
+
+### Opsyonal: sariling app registration
+
+Kailangan lamang kung hinaharangan ng inyong organisasyon ang built-in na client. Buksan ang **Sariling app registration
+(opsyonal)** sa pahina ng pag-sign in at ilagay ang tenant at app ID; natatandaan ang mga ito sa device na ito.
+I-configure ang registration:
 
 - **Authentication → Add a platform → Mobile and desktop applications**. Idagdag ang mga redirect URI na ito:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -53,6 +77,8 @@ built-in na public client at hindi nangangailangan ng mga ID.
   naka-sign in na user na baguhin ang membership ng mga grupo (halimbawa group owner o isang role gaya ng *Groups Administrator*).
   Hindi direktang makatanggap ng mga device ang mga grupong may dynamic membership at hindi sila iniaalok.
 
+Nalalapat din sa built-in na client ang mga pahintulot at ang Intune role sa itaas.
+
 <a id="device-code"></a>
 
 ## Pag-sign in ng user gamit ang code (MFA)
@@ -68,9 +94,9 @@ na may MFA dahil **hindi nito kailangan ng tenant ID, app ID o app registration*
 
 Mga tala:
 
-- Nagsa-sign in ang app gamit ang public na *Microsoft Intune PowerShell* client
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), tulad ng ginawa ng orihinal na Windows Autopilot Companion.
-  Dapat payagan ng tenant ang app na ito (*Enterprise applications → Microsoft Intune PowerShell*).
+- Nagsa-sign in ang app gamit ang public na *Microsoft Graph Command Line Tools* client
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), tulad ng ginawa ng orihinal na Windows Autopilot Companion.
+  Dapat payagan ng tenant ang app na ito (*Enterprise applications → Microsoft Graph Command Line Tools*).
   Kung hindi ito available, iuulat ng app ang *“Hindi available ang app sa pag-sign in sa tenant na ito”*;
   gamitin na lamang ang pag-sign in sa browser gamit ang sarili ninyong app registration.
 - Maaaring harangin ng Conditional Access ang device code flow (kondisyong *Authentication flows*). Ipapakita ng app ang
@@ -92,12 +118,12 @@ makakapag-sign in pa rin ang mga MFA account.
 Companion:
 
 - Kinukuha ang tenant mula sa domain ng user name (`alex@contoso.com` → `contoso.com`).
-- Nagsa-sign in ang app gamit ang public na *Microsoft Intune PowerShell* client
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) at humihiling ng mga pahintulot na may consent para dito
+- Nagsa-sign in ang app gamit ang public na *Microsoft Graph Command Line Tools* client
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) at humihiling ng mga pahintulot na may consent para dito
   (`https://graph.microsoft.com/.default`). Upang gumamit ng ibang public client, mag-build gamit ang
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Gumagana lamang ang pag-enroll ng mga bagong device sa mga grupo kung may consent
   para sa client na iyon ang mga pahintulot ng grupo sa itaas.
-- Dapat payagan ng tenant ang app na iyon (consent ng user o admin para sa Intune PowerShell enterprise app) at
+- Dapat payagan ng tenant ang app na iyon (consent ng user o admin para sa Microsoft Graph Command Line Tools enterprise app) at
   kailangan ng user ng Intune role na maaaring mamahala ng mga Windows Autopilot device.
 - Hindi dapat mangailangan ang account ng MFA, passkey o patakaran ng Conditional Access na humaharang sa flow na ito.
   Kung hindi, ipapakita ng app ang *“Nangangailangan ng multi-factor authentication ang account na ito”* o

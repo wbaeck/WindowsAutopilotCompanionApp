@@ -26,6 +26,11 @@
 // |         |            |                                   | notice.
 // | 1.6.0   | 2026-11-30 | Wolfgang Bäck                     | Right-to-left safe
 // |         |            |                                   | hero padding.
+// | 1.7.0   | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in
+// |         |            |                                   | needs only the user
+// |         |            |                                   | name; own app
+// |         |            |                                   | registration is an
+// |         |            |                                   | optional section.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
@@ -111,6 +116,10 @@ class _LoginScreenState extends State<LoginScreen> {
   AuthMethod _method = AuthMethod.interactive;
   bool _remember = false;
   bool _showSecret = false;
+
+  /// Whether the optional "own app registration" section of the browser
+  /// sign-in is expanded.
+  bool _showOwnApp = false;
   bool _busy = false;
   bool _loading = true;
   AppFailure? _error;
@@ -133,6 +142,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (_clientId.text.isEmpty) {
         _clientId.text = prefs.getString(clientIdKey) ?? '';
       }
+      // Saved or preset IDs of an own app registration stay visible.
+      _showOwnApp = _tenant.text.isNotEmpty || _clientId.text.isNotEmpty;
       await _loadSettings();
     } on PlatformException {
       if (mounted) {
@@ -264,10 +275,10 @@ class _LoginScreenState extends State<LoginScreen> {
       _busy = true;
       _error = null;
     });
-    // User name based sign-in (password, device code) needs no IDs: the tenant
-    // comes from the domain of the user name and the app is built in.
-    final byUsername =
-        method == AuthMethod.password || method == AuthMethod.deviceCode;
+    // User sign-ins need no IDs: the tenant comes from the domain of the user
+    // name and the app is built in. Only an own app registration (browser
+    // sign-in) or the enterprise app use the entered IDs.
+    final byUsername = method != AuthMethod.enterpriseApp && !_usesOwnApp;
     final config = byUsername
         ? TenantConfig(
             tenantId: tenantDomainOf(_username.text) ?? '',
@@ -378,6 +389,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       _tenant.clear();
       _clientId.clear();
+      _showOwnApp = false;
       _username.clear();
       _password.clear();
       _secret.clear();
@@ -495,9 +507,68 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  /// True when the method signs in with a user name (no tenant or app ID).
-  bool get _usesUsername =>
-      _method == AuthMethod.password || _method == AuthMethod.deviceCode;
+  /// True when the method shows the user name field.
+  bool get _usesUsername => _method != AuthMethod.enterpriseApp;
+
+  /// True when the browser sign-in uses the IDs of an own app registration
+  /// instead of the built-in client.
+  bool get _usesOwnApp =>
+      _method == AuthMethod.interactive &&
+      _showOwnApp &&
+      (_tenant.text.trim().isNotEmpty || _clientId.text.trim().isNotEmpty);
+
+  /// Tenant and app ID fields (enterprise app, own app registration).
+  List<Widget> _idFields(AppLocalizations l10n, bool locked) {
+    // An empty own app registration section is ignored.
+    String? validate(String? value) =>
+        _method == AuthMethod.enterpriseApp || _usesOwnApp
+        ? l10n.issue(guidIssue(value))
+        : null;
+    return [
+      TextFormField(
+        controller: _tenant,
+        enabled: !locked,
+        autocorrect: false,
+        decoration: InputDecoration(
+          labelText: l10n.tenantIdLabel,
+          hintText: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
+          prefixIcon: const Icon(Icons.domain_outlined),
+        ),
+        validator: validate,
+      ),
+      const SizedBox(height: 16),
+      TextFormField(
+        controller: _clientId,
+        enabled: !locked,
+        autocorrect: false,
+        decoration: InputDecoration(
+          labelText: l10n.clientIdLabel,
+          prefixIcon: const Icon(Icons.key_outlined),
+        ),
+        validator: validate,
+        textInputAction: _method == AuthMethod.interactive
+            ? TextInputAction.done
+            : TextInputAction.next,
+        onFieldSubmitted: (_) {
+          if (_method == AuthMethod.interactive && !_busy) {
+            unawaited(_connect());
+          }
+        },
+      ),
+    ];
+  }
+
+  /// Expands or collapses the optional own app registration section.
+  Widget _ownAppToggle(AppLocalizations l10n, bool locked) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton.icon(
+      onPressed: locked
+          ? null
+          : () => setState(() => _showOwnApp = !_showOwnApp),
+      icon: Icon(_showOwnApp ? Icons.expand_less : Icons.expand_more),
+      label: Text(l10n.ownAppRegistration),
+    ),
+  );
 
   /// Shows the selected authentication method with a shortcut to Settings.
   Widget _methodRow(AppLocalizations l10n, bool locked) {
@@ -620,40 +691,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 12),
                 _methodRow(l10n, locked),
                 const SizedBox(height: 16),
-                // User name based sign-in (password, device code) needs no
-                // IDs: the tenant comes from the user name, the app is built in.
-                if (!_usesUsername) ...[
-                  TextFormField(
-                    controller: _tenant,
-                    enabled: !locked,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: l10n.tenantIdLabel,
-                      hintText: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
-                      prefixIcon: const Icon(Icons.domain_outlined),
-                    ),
-                    validator: (value) => l10n.issue(guidIssue(value)),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _clientId,
-                    enabled: !locked,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: l10n.clientIdLabel,
-                      prefixIcon: const Icon(Icons.key_outlined),
-                    ),
-                    validator: (value) => l10n.issue(guidIssue(value)),
-                    textInputAction: _method == AuthMethod.interactive
-                        ? TextInputAction.done
-                        : TextInputAction.next,
-                    onFieldSubmitted: (_) {
-                      if (_method == AuthMethod.interactive && !_busy) {
-                        unawaited(_connect());
-                      }
-                    },
-                  ),
-                ],
+                // User sign-ins need no IDs: the tenant comes from the user
+                // name, the app is built in. The enterprise app needs IDs.
+                if (_method == AuthMethod.enterpriseApp)
+                  ..._idFields(l10n, locked),
                 if (_usesUsername) ...[
                   TextFormField(
                     controller: _username,
@@ -661,11 +702,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     autocorrect: false,
                     enableSuggestions: false,
                     keyboardType: TextInputType.emailAddress,
-                    textInputAction: _method == AuthMethod.deviceCode
-                        ? TextInputAction.done
-                        : TextInputAction.next,
+                    textInputAction: _method == AuthMethod.password
+                        ? TextInputAction.next
+                        : TextInputAction.done,
                     onFieldSubmitted: (_) {
-                      if (_method == AuthMethod.deviceCode && !_busy) {
+                      if (_method != AuthMethod.password && !_busy) {
                         unawaited(_connect());
                       }
                     },
@@ -674,7 +715,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       hintText: 'name@company.com',
                       prefixIcon: const Icon(Icons.person_outline),
                     ),
-                    validator: (value) => l10n.issue(usernameIssue(value)),
+                    // With an own app registration the user name is only a
+                    // hint for the Microsoft page.
+                    validator: (value) =>
+                        _usesOwnApp && (value ?? '').trim().isEmpty
+                        ? null
+                        : l10n.issue(usernameIssue(value)),
                   ),
                   if (_method == AuthMethod.password) ...[
                     const SizedBox(height: 16),
@@ -685,6 +731,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       locked: locked,
                       l10n: l10n,
                     ),
+                  ],
+                  if (_method == AuthMethod.interactive) ...[
+                    const SizedBox(height: 8),
+                    _ownAppToggle(l10n, locked),
+                    if (_showOwnApp) ...[
+                      Text(l10n.ownAppRegistrationHint, style: text.bodySmall),
+                      const SizedBox(height: 12),
+                      ..._idFields(l10n, locked),
+                    ],
                   ],
                 ],
                 if (_method == AuthMethod.enterpriseApp) ...[

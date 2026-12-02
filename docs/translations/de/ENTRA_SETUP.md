@@ -11,26 +11,49 @@ Englisches Original: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App-Sperre, Berechtigung für die Intune-App-Suche, Hinweis zur Berechtigung für Gruppentags. In 30 Sprachen übersetzt (`translations/`). |
 | 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Übersetzung der englischen Anleitung (Version 1.1.0). |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Aktualisiert für die englische Anleitung, Version 1.2.0 (Registrieren neuer Geräte, Gruppenberechtigungen). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Code- und Kennwortanmeldung verwenden *Microsoft Graph Command Line Tools*; der abgeschaltete Client *Microsoft Intune PowerShell* scheiterte mit AADSTS700016. Explizite Berechtigungen und Einwilligung. |
+| 1.4.0 | 2026-12-02 | Wolfgang Bäck                     | Browser-Anmeldung braucht nur den Benutzernamen (integrierter Client, Umleitung `http://localhost`); die eigene App-Registrierung ist optional. |
 
 Die App kann sich auf vier Arten mit einem Mandanten verbinden. Wählen Sie die Methode unter **Einstellungen → Authentifizierungsmethode**.
-Die Methoden Browser und Unternehmens-App verwenden Ihre eigene App-Registrierung; die Methoden Code und Kennwort verwenden den
-integrierten öffentlichen Client und benötigen keine IDs.
+Die Benutzeranmeldungen (Browser, Code, Kennwort) verwenden den integrierten öffentlichen Client und benötigen keine IDs, nur den
+Benutzernamen. Die Unternehmens-App verwendet immer Ihre eigene App-Registrierung; die Browser-Anmeldung kann optional eine verwenden.
 
 | Methode | Grant | Benötigte IDs | Berechtigungen | Benötigt ein Geheimnis | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Benutzeranmeldung (Browser)** – empfohlen | Authorization Code + PKCE | Mandant + App-ID | Delegiert | Nein | Unterstützt |
+| **Benutzeranmeldung (Browser)** – empfohlen | Authorization Code + PKCE | Keine (Benutzername); eigene App-Registrierung optional | Delegiert | Nein | Unterstützt |
 | **Benutzeranmeldung mit Code (MFA)** | Gerätecode | Keine (Benutzername) | Delegiert | Nein | **Unterstützt** |
 | **Benutzername & Kennwort** | Resource Owner Password (ROPC) | Keine (Benutzername) | Delegiert | Nein | Wechselt zur Codeanmeldung, wenn MFA erforderlich ist |
 | **Unternehmens-App (Clientgeheimnis)** | Client Credentials | Mandant + App-ID | Anwendung | Ja | entfällt (kein Benutzer) |
 
 <a id="sec-common"></a>
-## Gemeinsame Schritte
+## Gemeinsame Schritte (eigene App-Registrierung)
+
+Nur für die Unternehmens-App oder für die Browser-Anmeldung, wenn Ihre Organisation den integrierten Client sperrt.
 
 1. Entra Admin Center → **App-Registrierungen** → **Neue Registrierung** (einzelner Mandant).
-2. **Verzeichnis-ID (Mandant)** und **Anwendungs-ID (Client)** kopieren und auf der Anmeldeseite eintragen.
+2. **Verzeichnis-ID (Mandant)** und **Anwendungs-ID (Client)** kopieren und auf der Anmeldeseite eintragen (Browser-Anmeldung:
+   **Eigene App-Registrierung (optional)**).
 
 <a id="sec-browser"></a>
 ## Benutzeranmeldung (Browser)
+
+Empfohlen. Unterstützt MFA, Passkeys und Conditional Access. **Keine Mandanten-ID, keine App-ID und keine App-Registrierung
+nötig**:
+
+1. Geben Sie Ihren Benutzernamen ein (`alex@contoso.com`). Der Mandant wird aus der Domäne ermittelt; die Microsoft-Seite öffnet
+   sich mit bereits eingetragenem Namen.
+2. Geben Sie Kennwort und MFA auf der Microsoft-Seite ein (In-App-Browser unter Android/iOS, Systembrowser unter Windows).
+3. Die App meldet sich mit dem öffentlichen Microsoft-Client *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) und dessen registrierter Umleitungs-URI `http://localhost` an: Die App
+   lauscht auf einem zufälligen lokalen Port und empfängt dort die Antwort.
+4. Die unten aufgeführten delegierten Berechtigungen benötigen einmalig die **Administratoreinwilligung** (*Im Namen Ihrer
+   Organisation zustimmen* bei der ersten Anmeldung eines Administrators oder *Unternehmensanwendungen → Microsoft Graph
+   Command Line Tools → Berechtigungen*).
+
+### Optional: eigene App-Registrierung
+
+Nur nötig, wenn Ihre Organisation den integrierten Client sperrt. Öffnen Sie auf der Anmeldeseite **Eigene App-Registrierung
+(optional)** und tragen Sie Mandanten- und App-ID ein; sie werden auf diesem Gerät gespeichert. Konfigurieren Sie die Registrierung:
 
 - **Authentifizierung → Plattform hinzufügen → Mobil- und Desktopanwendungen**. Fügen Sie diese Umleitungs-URIs hinzu:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +73,8 @@ integrierten öffentlichen Client und benötigen keine IDs.
   (zum Beispiel als Gruppenbesitzer oder mit einer Rolle wie *Gruppenadministrator*). Gruppen mit dynamischer Mitgliedschaft können Geräte nicht
   direkt aufnehmen und werden nicht angeboten.
 
+Die Berechtigungen und die Intune-Rolle oben gelten auch für den integrierten Client.
+
 <a id="sec-devicecode"></a>
 ## Benutzeranmeldung mit Code (MFA)
 
@@ -64,11 +89,18 @@ mit MFA anzumelden, da sie **keine Mandanten-ID, keine App-ID und keine App-Regi
 
 Hinweise:
 
-- Die App meldet sich mit dem öffentlichen Client *Microsoft Intune PowerShell* an
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), wie es der ursprüngliche Windows Autopilot Companion tat.
-  Der Mandant muss diese App zulassen (*Unternehmensanwendungen → Microsoft Intune PowerShell*).
-  Ist sie nicht verfügbar, meldet die App *„Die Anmelde-App ist in diesem Mandanten nicht verfügbar“*;
-  verwenden Sie dann die Browser-Anmeldung mit Ihrer eigenen App-Registrierung.
+- Die App meldet sich mit dem öffentlichen Microsoft-Client *Microsoft Graph Command Line Tools* an
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`, der Client von `Connect-MgGraph`). Er ist in jedem Mandanten verfügbar.
+  Der frühere Client *Microsoft Intune PowerShell* (`d1ddf0e4-…`) des ursprünglichen Windows Autopilot Companion
+  wurde von Microsoft abgeschaltet und wird mit AADSTS700016 abgelehnt (*„Die Anmelde-App ist in diesem Mandanten
+  nicht verfügbar“*); App-Versionen vor dieser Änderung müssen aktualisiert werden.
+- Die App fordert die delegierten Berechtigungen an, die unter der Browser-Anmeldung aufgeführt sind (plus die
+  Gruppenberechtigungen, wenn **Einstellungen → Neue Geräte zu Gruppen hinzufügen** eingeschaltet ist). Sie benötigen eine
+  **Administratoreinwilligung**: Bei der ersten Anmeldung bestätigt ein Administrator sie auf der Microsoft-Seite
+  (*Im Namen Ihrer Organisation zustimmen*), oder er erteilt sie unter *Unternehmensanwendungen → Microsoft Graph
+  Command Line Tools → Berechtigungen*. Ohne Einwilligung meldet die App, dass die Einwilligung fehlt.
+- Blockiert Ihr Mandant diese App (*Aktiviert für die Benutzeranmeldung?* = Nein oder *Zuweisung erforderlich*), lassen Sie
+  sie zu oder verwenden Sie die Browser-Anmeldung mit Ihrer eigenen App-Registrierung.
 - Conditional Access kann den Gerätecode-Flow blockieren (Bedingung *Authentifizierungsflüsse*). Die App zeigt dann
   *„Eine Conditional Access-Richtlinie hat die Anmeldung blockiert“*; verwenden Sie die Browser-Anmeldung.
 - Der Code ist 15 Minuten gültig. **Abbrechen** schließt den Dialog und beendet das Warten.
@@ -83,17 +115,14 @@ Nur für Testmandanten oder Dienstkonten, die von MFA ausgenommen sind. Microsof
 **Verlangt das Konto MFA, macht die App automatisch mit der oben beschriebenen Codeanmeldung weiter**, sodass sich auch
 MFA-Konten anmelden können.
 
-**Es werden keine App-Registrierung, Mandanten-ID oder App-ID benötigt.** Die App verhält sich wie der ursprüngliche Windows Autopilot
-Companion:
+**Es werden keine App-Registrierung, Mandanten-ID oder App-ID benötigt:**
 
 - Der Mandant wird aus der Domäne des Benutzernamens übernommen (`alex@contoso.com` → `contoso.com`).
-- Die App meldet sich mit dem öffentlichen Client *Microsoft Intune PowerShell* an
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) und fordert die Berechtigungen an, für die eine Einwilligung vorliegt
-  (`https://graph.microsoft.com/.default`). Um einen anderen öffentlichen Client zu verwenden, erstellen Sie die App mit
-  `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Das Registrieren neuer Geräte in Gruppen funktioniert nur, wenn die oben genannten Gruppenberechtigungen
-  für diesen Client eingewilligt sind.
-- Der Mandant muss diese App zulassen (Benutzer- oder Administratoreinwilligung für die Unternehmensanwendung Intune PowerShell), und
-  der Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf.
+- Die App meldet sich mit demselben öffentlichen Client wie die Codeanmeldung an (*Microsoft Graph Command Line Tools*,
+  `14d82eec-204b-4c2f-b7e8-296a70dab67e`) und fordert dieselben delegierten Berechtigungen an. Um einen anderen öffentlichen Client zu verwenden,
+  erstellen Sie die App mit `--dart-define=PUBLIC_CLIENT_ID=<app id>`.
+- Die Berechtigungen benötigen vorab eine Administratoreinwilligung (der Kennwort-Flow kann keine Einwilligungsseite anzeigen;
+  melden Sie sich einmal als Administrator mit Code an), und der Benutzer benötigt eine Intune-Rolle, die Windows-Autopilot-Geräte verwalten darf.
 - Das Konto darf weder MFA, einen Passkey noch eine Conditional-Access-Richtlinie verlangen, die diesen Flow blockiert.
   Andernfalls zeigt die App *„Dieses Konto erfordert Multi-Faktor-Authentifizierung (MFA)“* oder
   *„Eine Conditional Access-Richtlinie hat die Anmeldung blockiert“*. Verwenden Sie dann die Browser-Anmeldung.

@@ -11,26 +11,50 @@ Originale inglese: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blocco dell’app, autorizzazione per la ricerca delle app Intune, nota sull’autorizzazione per il tag di gruppo. Tradotto in 30 lingue (`translations/`). |
 | 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduzione della guida inglese, versione 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.2.0 della guida inglese (registrazione di nuovi dispositivi, autorizzazioni per i gruppi). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Aggiornato per la versione 1.4.0 della guida inglese (l’accesso tramite browser richiede solo il nome utente; registrazione app propria facoltativa). |
 
 L’app può connettersi a un tenant in quattro modi. Scelga il metodo in **Impostazioni → Metodo di autenticazione**.
-I metodi tramite browser e tramite app aziendale utilizzano la Sua registrazione dell’app; i metodi con codice e con password utilizzano il
-client pubblico integrato e non richiedono ID.
+Gli accessi utente (browser, codice, password) utilizzano il client pubblico integrato e non richiedono ID, ma solo il
+nome utente. L’app aziendale utilizza sempre la Sua registrazione dell’app; l’accesso tramite browser può utilizzarne
+una facoltativamente.
 
 | Metodo | Concessione | ID necessari | Autorizzazioni | Richiede un segreto | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Accesso utente (browser)** – consigliato | Codice di autorizzazione + PKCE | ID tenant + ID app | Delegate | No | Supportato |
+| **Accesso utente (browser)** – consigliato | Codice di autorizzazione + PKCE | Nessuno (nome utente); registrazione app propria facoltativa | Delegate | No | Supportato |
 | **Accesso utente con codice (MFA)** | Codice dispositivo | Nessuno (nome utente) | Delegate | No | **Supportato** |
 | **Nome utente e password** | Password del proprietario della risorsa (ROPC) | Nessuno (nome utente) | Delegate | No | Prosegue come accesso con codice quando è richiesta la MFA |
 | **App aziendale (segreto client)** | Credenziali client | ID tenant + ID app | Applicazione | Sì | n/d (nessun utente) |
 
 <a id="common"></a>
-## Passaggi comuni
+## Passaggi comuni (registrazione app propria)
+
+Solo per l’app aziendale, oppure per l’accesso tramite browser se la Sua organizzazione blocca il client integrato.
 
 1. Interfaccia di amministrazione di Entra → **Registrazioni app** → **Nuova registrazione** (tenant singolo).
-2. Copi l’**ID directory (tenant)** e l’**ID applicazione (client)** nella pagina di accesso.
+2. Copi l’**ID directory (tenant)** e l’**ID applicazione (client)** nella pagina di accesso
+   (accesso tramite browser: **Registrazione app propria (facoltativa)**).
 
 <a id="browser"></a>
 ## Accesso utente (browser)
+
+Consigliato. Supporta MFA, passkey e Conditional Access. **Non sono necessari né un ID tenant, né un ID app, né una
+registrazione dell’app**:
+
+1. Inserisca il Suo nome utente (`alex@contoso.com`). Il tenant viene ricavato dal dominio; la pagina Microsoft si apre
+   con il nome già compilato.
+2. Inserisca la password e la MFA nella pagina Microsoft (browser in-app su Android/iOS, browser di sistema su Windows).
+3. L’app accede con il client pubblico Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) e il relativo URI di reindirizzamento registrato `http://localhost`: l’app
+   resta in ascolto su una porta locale casuale e riceve lì la risposta.
+4. Le autorizzazioni delegate indicate di seguito richiedono una sola volta il **consenso dell’amministratore**
+   (*Consenso per conto dell’organizzazione* al primo accesso di un amministratore, oppure *Applicazioni aziendali →
+   Microsoft Graph Command Line Tools → Autorizzazioni*).
+
+### Facoltativo: registrazione app propria
+
+Necessaria solo se la Sua organizzazione blocca il client integrato. Apra **Registrazione app propria (facoltativa)**
+nella pagina di accesso e inserisca l’ID tenant e l’ID app; vengono memorizzati su questo dispositivo. Configuri la
+registrazione:
 
 - **Autenticazione → Aggiungi una piattaforma → Applicazioni per dispositivi mobili e desktop**. Aggiunga questi URI di reindirizzamento:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +74,8 @@ client pubblico integrato e non richiedono ID.
   (ad esempio come proprietario del gruppo o con un ruolo come *Amministratore dei gruppi*). I gruppi con appartenenza dinamica non possono accettare dispositivi
   direttamente e non vengono proposti.
 
+Le autorizzazioni e il ruolo Intune indicati sopra valgono anche per il client integrato.
+
 <a id="device-code"></a>
 ## Accesso utente con codice (MFA)
 
@@ -64,9 +90,9 @@ con la MFA, perché non richiede **né ID tenant, né ID app, né registrazione 
 
 Note:
 
-- L’app accede con il client pubblico *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), come faceva il Windows Autopilot Companion originale.
-  Il tenant deve consentire questa app (*Applicazioni aziendali → Microsoft Intune PowerShell*).
+- L’app accede con il client pubblico *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), come faceva il Windows Autopilot Companion originale.
+  Il tenant deve consentire questa app (*Applicazioni aziendali → Microsoft Graph Command Line Tools*).
   Se non è disponibile, l’app segnala *“L’app di accesso non è disponibile in questo tenant”*;
   in tal caso utilizzi l’accesso tramite browser con la Sua registrazione dell’app.
 - Conditional Access può bloccare il flusso con codice dispositivo (condizione *Flussi di autenticazione*). L’app mostra allora
@@ -87,12 +113,12 @@ account con MFA possono comunque accedere.
 Companion originale:
 
 - Il tenant viene ricavato dal dominio del nome utente (`alex@contoso.com` → `contoso.com`).
-- L’app accede con il client pubblico *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) e richiede le autorizzazioni per le quali è stato concesso il consenso
+- L’app accede con il client pubblico *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) e richiede le autorizzazioni per le quali è stato concesso il consenso
   (`https://graph.microsoft.com/.default`). Per utilizzare un altro client pubblico, compili con
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. La registrazione di nuovi dispositivi nei gruppi funziona solo se le autorizzazioni per i gruppi
   indicate sopra sono state concesse per tale client.
-- Il tenant deve consentire tale app (consenso dell’utente o dell’amministratore per l’applicazione aziendale Intune PowerShell) e
+- Il tenant deve consentire tale app (consenso dell’utente o dell’amministratore per l’applicazione aziendale Microsoft Graph Command Line Tools) e
   l’utente deve disporre di un ruolo Intune autorizzato a gestire i dispositivi Windows Autopilot.
 - L’account non deve richiedere la MFA, una passkey o un criterio di Conditional Access che blocchi questo flusso.
   In caso contrario l’app mostra *“Questo account richiede l’autenticazione a più fattori”* oppure

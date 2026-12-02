@@ -11,26 +11,51 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Kufuli ya programu, ruhusa ya utafutaji wa programu za Intune, dokezo kuhusu ruhusa ya group tag. Imetafsiriwa katika lugha 30 (`translations/`). |
 | 1.1.0-sw | 2026-11-30 | Wolfgang Bäck                     | Tafsiri ya mwongozo wa Kiingereza, toleo 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Imesasishwa kwa toleo la Kiingereza la mwongozo 1.2.0 (kusajili vifaa vipya, ruhusa za vikundi). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Imesasishwa kwa toleo la Kiingereza la mwongozo 1.4.0 (kuingia kwa kivinjari kunahitaji jina la mtumiaji pekee; usajili wako mwenyewe wa programu si lazima). |
 
 Programu inaweza kuunganishwa na tenant kwa njia nne. Chagua njia katika **Mipangilio → Njia ya uthibitishaji**.
-Njia za kivinjari na programu ya biashara hutumia usajili wako wa programu; njia za msimbo na nenosiri hutumia
-mteja wa umma uliojengewa ndani na hazihitaji vitambulisho.
+Kuingia kwa mtumiaji (kivinjari, msimbo, nenosiri) hutumia mteja wa umma uliojengewa ndani na hakuhitaji vitambulisho,
+ni jina la mtumiaji pekee. Programu ya biashara daima hutumia usajili wako mwenyewe wa programu; kuingia kwa kivinjari
+kunaweza kutumia mmoja kwa hiari.
 
 | Njia | Grant | Vitambulisho vinavyohitajika | Ruhusa | Inahitaji siri | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Kuingia kwa mtumiaji (kivinjari)** – inapendekezwa | Authorization code + PKCE | Tenant + kitambulisho cha programu | Delegated | Hapana | Inasaidiwa |
+| **Kuingia kwa mtumiaji (kivinjari)** – inapendekezwa | Authorization code + PKCE | Hakuna (jina la mtumiaji); usajili wako mwenyewe wa programu si lazima | Delegated | Hapana | Inasaidiwa |
 | **Kuingia kwa mtumiaji kwa msimbo (MFA)** | Device code | Hakuna (jina la mtumiaji) | Delegated | Hapana | **Inasaidiwa** |
 | **Jina la mtumiaji na nenosiri** | Resource owner password (ROPC) | Hakuna (jina la mtumiaji) | Delegated | Hapana | Huendelea kama kuingia kwa msimbo MFA inapohitajika |
 | **Programu ya biashara (siri ya mteja)** | Client credentials | Tenant + kitambulisho cha programu | Application | Ndiyo | Haihusiki (hakuna mtumiaji) |
 
 <a id="common"></a>
-## Hatua za pamoja
+## Hatua za pamoja (usajili wako mwenyewe wa programu)
+
+Kwa programu ya biashara pekee, au kwa kuingia kwa kivinjari wakati shirika lako linazuia mteja uliojengewa ndani.
 
 1. Entra admin center → **App registrations** → **New registration** (tenant moja).
-2. Nakili **Directory (tenant) ID** na **Application (client) ID** kwenye ukurasa wa kuingia.
+2. Nakili **Directory (tenant) ID** na **Application (client) ID** kwenye ukurasa wa kuingia
+   (kuingia kwa kivinjari: **Usajili wako mwenyewe wa programu (si lazima)**).
 
 <a id="browser"></a>
 ## Kuingia kwa mtumiaji (kivinjari)
+
+Inapendekezwa. Inasaidia MFA, passkeys na Conditional Access. **Hakuna kitambulisho cha tenant, kitambulisho cha
+programu wala usajili wa programu unaohitajika**:
+
+1. Weka jina lako la mtumiaji (`alex@contoso.com`). Tenant huchukuliwa kutoka kwa kikoa chake; ukurasa wa Microsoft
+   hufunguka jina likiwa tayari limejazwa.
+2. Weka nenosiri na MFA kwenye ukurasa wa Microsoft (kivinjari ndani ya programu kwenye Android/iOS, kivinjari cha mfumo
+   kwenye Windows).
+3. Programu huingia kwa mteja wa umma wa Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) na redirect URI yake iliyosajiliwa `http://localhost`: programu husikiliza
+   kwenye port ya ndani ya nasibu na kupokea jibu hapo.
+4. Ruhusa za Delegated zilizo hapa chini zinahitaji **idhini ya msimamizi** mara moja (*Consent on behalf of your
+   organization* msimamizi anapoingia kwa mara ya kwanza, au *Enterprise applications → Microsoft Graph Command Line
+   Tools → Permissions*).
+
+### Si lazima: usajili wako mwenyewe wa programu
+
+Unahitajika tu ikiwa shirika lako linazuia mteja uliojengewa ndani. Fungua **Usajili wako mwenyewe wa programu (si
+lazima)** kwenye ukurasa wa kuingia na uweke kitambulisho cha tenant na kitambulisho cha programu; hukumbukwa kwenye
+kifaa hiki. Sanidi usajili:
 
 - **Authentication → Add a platform → Mobile and desktop applications**. Ongeza redirect URI hizi:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +75,8 @@ mteja wa umma uliojengewa ndani na hazihitaji vitambulisho.
   vikundi (kwa mfano mmiliki wa kikundi au jukumu kama *Groups Administrator*). Vikundi vyenye uanachama unaobadilika
   haviwezi kupokea vifaa moja kwa moja na havitolewi.
 
+Ruhusa na jukumu la Intune hapo juu zinatumika pia kwa mteja uliojengewa ndani.
+
 <a id="code"></a>
 ## Kuingia kwa mtumiaji kwa msimbo (MFA)
 
@@ -64,9 +91,9 @@ kwa MFA kwa sababu **haihitaji kitambulisho cha tenant, kitambulisho cha program
 
 Vidokezo:
 
-- Programu huingia kwa mteja wa umma wa *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), kama Windows Autopilot Companion ya awali ilivyofanya.
-  Tenant lazima iruhusu programu hii (*Enterprise applications → Microsoft Intune PowerShell*).
+- Programu huingia kwa mteja wa umma wa *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), kama Windows Autopilot Companion ya awali ilivyofanya.
+  Tenant lazima iruhusu programu hii (*Enterprise applications → Microsoft Graph Command Line Tools*).
   Isipopatikana, programu huripoti *"Programu ya kuingia haipatikani katika tenant hii"*;
   tumia kuingia kwa kivinjari na usajili wako wa programu basi.
 - Conditional Access inaweza kuzuia mtiririko wa device code (sharti la *Authentication flows*). Programu kisha huonyesha
@@ -87,12 +114,12 @@ MFA bado zinaweza kuingia.
 Companion ya awali ilifanya:
 
 - Tenant huchukuliwa kutoka kikoa cha jina la mtumiaji (`alex@contoso.com` → `contoso.com`).
-- Programu huingia kwa mteja wa umma wa *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) na kuomba ruhusa ambazo zimeidhinishwa kwa ajili yake
+- Programu huingia kwa mteja wa umma wa *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) na kuomba ruhusa ambazo zimeidhinishwa kwa ajili yake
   (`https://graph.microsoft.com/.default`). Ili kutumia mteja mwingine wa umma, jenga kwa
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Kusajili vifaa vipya kwenye vikundi kunafanya kazi tu ikiwa ruhusa za vikundi
   zilizo hapo juu zimeidhinishwa kwa mteja huyo.
-- Tenant lazima iruhusu programu hiyo (idhini ya mtumiaji au msimamizi kwa programu ya biashara ya Intune PowerShell) na
+- Tenant lazima iruhusu programu hiyo (idhini ya mtumiaji au msimamizi kwa programu ya biashara ya Microsoft Graph Command Line Tools) na
   mtumiaji anahitaji jukumu la Intune linaloruhusiwa kusimamia vifaa vya Windows Autopilot.
 - Akaunti isihitaji MFA, passkey wala sera ya Conditional Access inayozuia mtiririko huu.
   Vinginevyo programu huonyesha *"Akaunti hii inahitaji uthibitishaji wa vipengele vingi"* au

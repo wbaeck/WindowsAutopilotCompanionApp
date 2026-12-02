@@ -73,7 +73,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'सार्वजनिक ॲप नोंदणी आवश्यक आहे. क्लायंट सिक्रेट कधीही प्रविष्ट करू नका. ॲपला फक्त delegated परवानग्या मिळतात.';
+      'ॲप नोंदणीची आवश्यकता नाही: ॲप Microsoft चा सार्वजनिक Microsoft Graph Command Line Tools क्लायंट वापरतो. तुमचा पासवर्ड आणि MFA फक्त Microsoft पृष्ठावर प्रविष्ट केले जातात. क्लायंट सिक्रेट कधीही प्रविष्ट करू नका.';
 
   @override
   String get signingIn => 'साइन इन होत आहे …';
@@ -812,7 +812,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft ही पद्धत वापरण्यास परावृत्त करते. खात्यासाठी MFA आवश्यक असल्यास, ॲप आपोआप कोड साइन-इनने पुढे जाते. सशर्त प्रवेश धोरणे किंवा तुमची संस्था तरीही ते अवरोधित करू शकते आणि Microsoft Intune PowerShell ॲपला परवानगी असणे आवश्यक आहे. शक्य असेल तेव्हा ब्राउझर साइन-इन वापरा.';
+      'Microsoft ही पद्धत वापरण्यास परावृत्त करते. खात्यासाठी MFA आवश्यक असल्यास, ॲप आपोआप कोड साइन-इनने पुढे जाते. सशर्त प्रवेश धोरणे किंवा तुमची संस्था तरीही ते अवरोधित करू शकते आणि Microsoft Graph Command Line Tools ॲपला परवानगी असणे आवश्यक आहे. शक्य असेल तेव्हा ब्राउझर साइन-इन वापरा.';
 
   @override
   String get authDeviceCodeTitle => 'कोडसह वापरकर्ता साइन-इन (MFA)';
@@ -830,7 +830,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'सार्वजनिक Microsoft Intune PowerShell क्लायंट वापरतो. MFA समर्थित आहे. काही संस्था ही साइन-इन पद्धत सशर्त प्रवेशाने अवरोधित करतात.';
+      'सार्वजनिक Microsoft Graph Command Line Tools क्लायंट वापरतो. MFA समर्थित आहे. काही संस्था ही साइन-इन पद्धत सशर्त प्रवेशाने अवरोधित करतात.';
 
   @override
   String get signInDeviceCode => 'कोडसह साइन इन करा';
@@ -949,7 +949,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'मूळ Windows Autopilot Companion प्रमाणेच सार्वजनिक Microsoft Intune PowerShell क्लायंट वापरतो. MFA नाही. ॲपला फक्त delegated परवानग्या मिळतात.';
+      'Microsoft चा सार्वजनिक Microsoft Graph Command Line Tools क्लायंट वापरतो, ॲप नोंदणीची आवश्यकता नाही. MFA नाही. ॲपला फक्त delegated परवानग्या मिळतात.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1687,4 +1687,11 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'आपोआप स्कॅन होत आहे: कॅमेरा स्क्रीनसमोर स्थिर धरा. सुमारे प्रत्येक सेकंदाला एक चित्र तपासले जाते.';
+
+  @override
+  String get ownAppRegistration => 'स्वतःची ॲप नोंदणी (पर्यायी)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'तुमची संस्था Microsoft क्लायंट अवरोधित करत असेल तरच आवश्यक. अंगभूत क्लायंट वापरण्यासाठी रिक्त सोडा.';
 }

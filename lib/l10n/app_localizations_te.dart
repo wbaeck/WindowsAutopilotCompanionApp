@@ -74,7 +74,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'పబ్లిక్ యాప్ రిజిస్ట్రేషన్ అవసరం. క్లయింట్ సీక్రెట్‌ను ఎప్పుడూ నమోదు చేయవద్దు. యాప్ కేవలం డెలిగేటెడ్ అనుమతులను మాత్రమే పొందుతుంది.';
+      'యాప్ రిజిస్ట్రేషన్ అవసరం లేదు: యాప్ Microsoft అందించే పబ్లిక్ Microsoft Graph Command Line Tools క్లయింట్‌ను ఉపయోగిస్తుంది. మీ పాస్‌వర్డ్ మరియు MFA కేవలం Microsoft పేజీలో మాత్రమే నమోదు చేయబడతాయి. క్లయింట్ సీక్రెట్‌ను ఎప్పుడూ నమోదు చేయవద్దు.';
 
   @override
   String get signingIn => 'సైన్ ఇన్ అవుతోంది …';
@@ -823,7 +823,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft ఈ విధానాన్ని ప్రోత్సహించదు. ఖాతాకు MFA అవసరమైతే, యాప్ స్వయంచాలకంగా కోడ్ సైన్-ఇన్‌తో కొనసాగుతుంది. Conditional Access విధానాలు లేదా మీ సంస్థ దీనిని ఇప్పటికీ నిరోధించవచ్చు మరియు Microsoft Intune PowerShell యాప్‌ను అనుమతించి ఉండాలి. వీలైనప్పుడల్లా బ్రౌజర్ సైన్-ఇన్ ఉపయోగించండి.';
+      'Microsoft ఈ విధానాన్ని ప్రోత్సహించదు. ఖాతాకు MFA అవసరమైతే, యాప్ స్వయంచాలకంగా కోడ్ సైన్-ఇన్‌తో కొనసాగుతుంది. Conditional Access విధానాలు లేదా మీ సంస్థ దీనిని ఇప్పటికీ నిరోధించవచ్చు మరియు Microsoft Graph Command Line Tools యాప్‌ను అనుమతించి ఉండాలి. వీలైనప్పుడల్లా బ్రౌజర్ సైన్-ఇన్ ఉపయోగించండి.';
 
   @override
   String get authDeviceCodeTitle => 'కోడ్‌తో వినియోగదారు సైన్-ఇన్ (MFA)';
@@ -841,7 +841,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'పబ్లిక్ Microsoft Intune PowerShell క్లయింట్‌ను ఉపయోగిస్తుంది. MFA కు మద్దతు ఉంది. కొన్ని సంస్థలు Conditional Access తో ఈ సైన్-ఇన్ పద్ధతిని నిరోధిస్తాయి.';
+      'పబ్లిక్ Microsoft Graph Command Line Tools క్లయింట్‌ను ఉపయోగిస్తుంది. MFA కు మద్దతు ఉంది. కొన్ని సంస్థలు Conditional Access తో ఈ సైన్-ఇన్ పద్ధతిని నిరోధిస్తాయి.';
 
   @override
   String get signInDeviceCode => 'కోడ్‌తో సైన్ ఇన్ చేయండి';
@@ -958,7 +958,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'అసలైన Windows Autopilot Companion లాగానే పబ్లిక్ Microsoft Intune PowerShell క్లయింట్‌ను ఉపయోగిస్తుంది. MFA లేదు. యాప్ కేవలం డెలిగేటెడ్ అనుమతులను మాత్రమే పొందుతుంది.';
+      'Microsoft అందించే పబ్లిక్ Microsoft Graph Command Line Tools క్లయింట్‌ను ఉపయోగిస్తుంది, యాప్ రిజిస్ట్రేషన్ అవసరం లేదు. MFA లేదు. యాప్ కేవలం డెలిగేటెడ్ అనుమతులను మాత్రమే పొందుతుంది.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1702,4 +1702,11 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'స్వయంచాలకంగా స్కాన్ చేస్తోంది: కెమెరాను స్క్రీన్ ముందు స్థిరంగా ఉంచండి. సుమారు ప్రతి సెకనుకు ఒక చిత్రం తనిఖీ చేయబడుతుంది.';
+
+  @override
+  String get ownAppRegistration => 'సొంత యాప్ రిజిస్ట్రేషన్ (ఐచ్ఛికం)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'మీ సంస్థ Microsoft క్లయింట్‌ను నిరోధిస్తే మాత్రమే అవసరం. అంతర్నిర్మిత క్లయింట్‌ను ఉపయోగించడానికి ఖాళీగా ఉంచండి.';
 }

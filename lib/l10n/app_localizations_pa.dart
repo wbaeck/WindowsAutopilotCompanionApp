@@ -73,7 +73,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'ਇੱਕ ਜਨਤਕ ਐਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੈ। ਕਦੇ ਵੀ ਕਲਾਇੰਟ ਸੀਕਰੇਟ ਦਾਖਲ ਨਾ ਕਰੋ। ਐਪ ਨੂੰ ਸਿਰਫ਼ ਡੈਲੀਗੇਟ ਕੀਤੀਆਂ ਇਜਾਜ਼ਤਾਂ ਮਿਲਦੀਆਂ ਹਨ।';
+      'ਕਿਸੇ ਐਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਨਹੀਂ: ਐਪ Microsoft ਦਾ ਜਨਤਕ Microsoft Graph Command Line Tools ਕਲਾਇੰਟ ਵਰਤਦੀ ਹੈ। ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਅਤੇ MFA ਸਿਰਫ਼ Microsoft ਪੰਨੇ ਉੱਤੇ ਦਾਖਲ ਕੀਤੇ ਜਾਂਦੇ ਹਨ। ਕਦੇ ਵੀ ਕਲਾਇੰਟ ਸੀਕਰੇਟ ਦਾਖਲ ਨਾ ਕਰੋ।';
 
   @override
   String get signingIn => 'ਸਾਈਨ ਇਨ ਹੋ ਰਿਹਾ ਹੈ …';
@@ -810,7 +810,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft ਇਸ ਵਿਧੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਕਰਦਾ। ਜੇ ਖਾਤੇ ਲਈ MFA ਲਾਜ਼ਮੀ ਹੈ, ਤਾਂ ਐਪ ਆਪਣੇ ਆਪ ਕੋਡ ਸਾਈਨ-ਇਨ ਨਾਲ ਜਾਰੀ ਰਹਿੰਦੀ ਹੈ। Conditional Access ਨੀਤੀਆਂ ਜਾਂ ਤੁਹਾਡੀ ਸੰਸਥਾ ਫਿਰ ਵੀ ਇਸਨੂੰ ਰੋਕ ਸਕਦੀ ਹੈ, ਅਤੇ Microsoft Intune PowerShell ਐਪ ਨੂੰ ਇਜਾਜ਼ਤ ਮਿਲਣੀ ਲਾਜ਼ਮੀ ਹੈ। ਜਦੋਂ ਵੀ ਸੰਭਵ ਹੋਵੇ ਬ੍ਰਾਊਜ਼ਰ ਸਾਈਨ-ਇਨ ਵਰਤੋ।';
+      'Microsoft ਇਸ ਵਿਧੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਕਰਦਾ। ਜੇ ਖਾਤੇ ਲਈ MFA ਲਾਜ਼ਮੀ ਹੈ, ਤਾਂ ਐਪ ਆਪਣੇ ਆਪ ਕੋਡ ਸਾਈਨ-ਇਨ ਨਾਲ ਜਾਰੀ ਰਹਿੰਦੀ ਹੈ। Conditional Access ਨੀਤੀਆਂ ਜਾਂ ਤੁਹਾਡੀ ਸੰਸਥਾ ਫਿਰ ਵੀ ਇਸਨੂੰ ਰੋਕ ਸਕਦੀ ਹੈ, ਅਤੇ Microsoft Graph Command Line Tools ਐਪ ਨੂੰ ਇਜਾਜ਼ਤ ਮਿਲਣੀ ਲਾਜ਼ਮੀ ਹੈ। ਜਦੋਂ ਵੀ ਸੰਭਵ ਹੋਵੇ ਬ੍ਰਾਊਜ਼ਰ ਸਾਈਨ-ਇਨ ਵਰਤੋ।';
 
   @override
   String get authDeviceCodeTitle => 'ਕੋਡ ਨਾਲ ਉਪਭੋਗਤਾ ਸਾਈਨ-ਇਨ (MFA)';
@@ -828,7 +828,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'ਜਨਤਕ Microsoft Intune PowerShell ਕਲਾਇੰਟ ਵਰਤਦਾ ਹੈ। MFA ਸਮਰਥਿਤ ਹੈ। ਕੁਝ ਸੰਸਥਾਵਾਂ Conditional Access ਨਾਲ ਇਸ ਸਾਈਨ-ਇਨ ਵਿਧੀ ਨੂੰ ਰੋਕਦੀਆਂ ਹਨ।';
+      'ਜਨਤਕ Microsoft Graph Command Line Tools ਕਲਾਇੰਟ ਵਰਤਦਾ ਹੈ। MFA ਸਮਰਥਿਤ ਹੈ। ਕੁਝ ਸੰਸਥਾਵਾਂ Conditional Access ਨਾਲ ਇਸ ਸਾਈਨ-ਇਨ ਵਿਧੀ ਨੂੰ ਰੋਕਦੀਆਂ ਹਨ।';
 
   @override
   String get signInDeviceCode => 'ਕੋਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ';
@@ -946,7 +946,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'ਅਸਲ Windows Autopilot Companion ਵਾਂਗ ਜਨਤਕ Microsoft Intune PowerShell ਕਲਾਇੰਟ ਵਰਤਦਾ ਹੈ। MFA ਨਹੀਂ। ਐਪ ਨੂੰ ਸਿਰਫ਼ ਡੈਲੀਗੇਟ ਕੀਤੀਆਂ ਇਜਾਜ਼ਤਾਂ ਮਿਲਦੀਆਂ ਹਨ।';
+      'Microsoft ਦਾ ਜਨਤਕ Microsoft Graph Command Line Tools ਕਲਾਇੰਟ ਵਰਤਦਾ ਹੈ, ਕਿਸੇ ਐਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਨਹੀਂ। MFA ਨਹੀਂ। ਐਪ ਨੂੰ ਸਿਰਫ਼ ਡੈਲੀਗੇਟ ਕੀਤੀਆਂ ਇਜਾਜ਼ਤਾਂ ਮਿਲਦੀਆਂ ਹਨ।';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1686,4 +1686,11 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'ਆਪਣੇ-ਆਪ ਸਕੈਨ ਹੋ ਰਿਹਾ ਹੈ: ਕੈਮਰੇ ਨੂੰ ਸਕ੍ਰੀਨ ਦੇ ਸਾਹਮਣੇ ਸਥਿਰ ਰੱਖੋ। ਲਗਭਗ ਹਰ ਸਕਿੰਟ ਇੱਕ ਤਸਵੀਰ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ।';
+
+  @override
+  String get ownAppRegistration => 'ਆਪਣੀ ਐਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ (ਵਿਕਲਪਿਕ)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'ਸਿਰਫ਼ ਤਾਂ ਹੀ ਲੋੜੀਂਦਾ ਹੈ ਜੇ ਤੁਹਾਡੀ ਸੰਸਥਾ Microsoft ਕਲਾਇੰਟ ਨੂੰ ਰੋਕਦੀ ਹੈ। ਬਿਲਟ-ਇਨ ਕਲਾਇੰਟ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।';
 }

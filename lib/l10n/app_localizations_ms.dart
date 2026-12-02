@@ -73,7 +73,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Memerlukan pendaftaran aplikasi awam. Jangan sekali-kali memasukkan rahsia klien. Aplikasi hanya menerima kebenaran yang diwakilkan.';
+      'Tiada pendaftaran aplikasi diperlukan: aplikasi menggunakan klien awam Microsoft Graph Command Line Tools daripada Microsoft. Kata laluan dan MFA anda dimasukkan pada halaman Microsoft sahaja. Jangan sekali-kali memasukkan rahsia klien.';
 
   @override
   String get signingIn => 'Sedang log masuk …';
@@ -818,7 +818,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft tidak menggalakkan aliran ini. Jika akaun memerlukan MFA, aplikasi akan menyambung secara automatik dengan log masuk menggunakan kod. Dasar Akses Bersyarat atau organisasi anda mungkin masih menyekatnya, dan aplikasi Microsoft Intune PowerShell mesti dibenarkan. Gunakan log masuk pelayar apabila boleh.';
+      'Microsoft tidak menggalakkan aliran ini. Jika akaun memerlukan MFA, aplikasi akan menyambung secara automatik dengan log masuk menggunakan kod. Dasar Akses Bersyarat atau organisasi anda mungkin masih menyekatnya, dan aplikasi Microsoft Graph Command Line Tools mesti dibenarkan. Gunakan log masuk pelayar apabila boleh.';
 
   @override
   String get authDeviceCodeTitle => 'Log masuk pengguna dengan kod (MFA)';
@@ -836,7 +836,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Menggunakan klien awam Microsoft Intune PowerShell. MFA disokong. Sesetengah organisasi menyekat kaedah log masuk ini dengan Akses Bersyarat.';
+      'Menggunakan klien awam Microsoft Graph Command Line Tools. MFA disokong. Sesetengah organisasi menyekat kaedah log masuk ini dengan Akses Bersyarat.';
 
   @override
   String get signInDeviceCode => 'Log masuk dengan kod';
@@ -955,7 +955,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Menggunakan klien awam Microsoft Intune PowerShell, seperti Windows Autopilot Companion yang asal. Tiada MFA. Aplikasi hanya menerima kebenaran yang diwakilkan.';
+      'Menggunakan klien awam Microsoft Graph Command Line Tools daripada Microsoft, tiada pendaftaran aplikasi diperlukan. Tiada MFA. Aplikasi hanya menerima kebenaran yang diwakilkan.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1702,4 +1702,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Mengimbas secara automatik: pegang kamera dengan stabil di hadapan skrin. Satu gambar disemak kira-kira setiap saat.';
+
+  @override
+  String get ownAppRegistration => 'Pendaftaran aplikasi sendiri (pilihan)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Hanya diperlukan jika organisasi anda menyekat klien Microsoft. Biarkan kosong untuk menggunakan klien terbina dalam.';
 }

@@ -73,7 +73,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Wymaga rejestracji aplikacji publicznej. Nigdy nie wprowadzaj wpisu tajnego klienta. Aplikacja otrzymuje tylko uprawnienia delegowane.';
+      'Rejestracja aplikacji nie jest potrzebna: aplikacja używa publicznego klienta Microsoft Graph Command Line Tools firmy Microsoft. Hasło i MFA wprowadzasz wyłącznie na stronie Microsoft. Nigdy nie wprowadzaj wpisu tajnego klienta.';
 
   @override
   String get signingIn => 'Trwa logowanie …';
@@ -823,7 +823,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft odradza ten przepływ. Jeśli konto wymaga MFA, aplikacja automatycznie przechodzi do logowania za pomocą kodu. Zasady dostępu warunkowego lub Twoja organizacja mogą nadal go blokować, a aplikacja Microsoft Intune PowerShell musi być dozwolona. Jeśli to możliwe, używaj logowania w przeglądarce.';
+      'Microsoft odradza ten przepływ. Jeśli konto wymaga MFA, aplikacja automatycznie przechodzi do logowania za pomocą kodu. Zasady dostępu warunkowego lub Twoja organizacja mogą nadal go blokować, a aplikacja Microsoft Graph Command Line Tools musi być dozwolona. Jeśli to możliwe, używaj logowania w przeglądarce.';
 
   @override
   String get authDeviceCodeTitle =>
@@ -842,7 +842,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Używa publicznego klienta Microsoft Intune PowerShell. MFA jest obsługiwane. Niektóre organizacje blokują tę metodę logowania za pomocą dostępu warunkowego.';
+      'Używa publicznego klienta Microsoft Graph Command Line Tools. MFA jest obsługiwane. Niektóre organizacje blokują tę metodę logowania za pomocą dostępu warunkowego.';
 
   @override
   String get signInDeviceCode => 'Zaloguj się za pomocą kodu';
@@ -960,7 +960,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Używa publicznego klienta Microsoft Intune PowerShell, tak jak oryginalna aplikacja Windows Autopilot Companion. Bez MFA. Aplikacja otrzymuje tylko uprawnienia delegowane.';
+      'Używa publicznego klienta Microsoft Graph Command Line Tools firmy Microsoft, rejestracja aplikacji nie jest potrzebna. Bez MFA. Aplikacja otrzymuje tylko uprawnienia delegowane.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1705,4 +1705,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Skanowanie automatyczne: trzymaj aparat nieruchomo przed ekranem. Obraz jest sprawdzany mniej więcej co sekundę.';
+
+  @override
+  String get ownAppRegistration => 'Własna rejestracja aplikacji (opcjonalnie)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Potrzebne tylko wtedy, gdy Twoja organizacja blokuje klienta Microsoft. Pozostaw puste, aby użyć wbudowanego klienta.';
 }

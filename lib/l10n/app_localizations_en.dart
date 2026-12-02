@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Requires a public app registration. Never enter a client secret. The app only receives delegated permissions.';
+      'No app registration needed: the app uses the public Microsoft Graph Command Line Tools client from Microsoft. Your password and MFA are entered on the Microsoft page only. Never enter a client secret.';
 
   @override
   String get signingIn => 'Signing in …';
@@ -806,7 +806,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft discourages this flow. If the account requires MFA, the app continues automatically with a code sign-in. Conditional Access policies or your organisation may still block it, and the Microsoft Intune PowerShell app must be allowed. Use the browser sign-in whenever possible.';
+      'Microsoft discourages this flow. If the account requires MFA, the app continues automatically with a code sign-in. Conditional Access policies or your organisation may still block it, and the Microsoft Graph Command Line Tools app must be allowed. Use the browser sign-in whenever possible.';
 
   @override
   String get authDeviceCodeTitle => 'User sign-in with code (MFA)';
@@ -824,7 +824,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Uses the public Microsoft Intune PowerShell client. MFA is supported. Some organisations block this sign-in method with Conditional Access.';
+      'Uses the public Microsoft Graph Command Line Tools client. MFA is supported. Some organisations block this sign-in method with Conditional Access.';
 
   @override
   String get signInDeviceCode => 'Sign in with code';
@@ -941,7 +941,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Uses the public Microsoft Intune PowerShell client, like the original Windows Autopilot Companion. No MFA. The app only receives delegated permissions.';
+      'Uses the public Microsoft Graph Command Line Tools client from Microsoft, no app registration needed. No MFA. The app only receives delegated permissions.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1678,4 +1678,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Scanning automatically: hold the camera still in front of the screen. A picture is checked about every second.';
+
+  @override
+  String get ownAppRegistration => 'Own app registration (optional)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Only needed if your organisation blocks the Microsoft client. Leave empty to use the built-in client.';
 }

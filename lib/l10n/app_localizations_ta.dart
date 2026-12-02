@@ -74,7 +74,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'பொது பயன்பாட்டுப் பதிவு தேவை. கிளையன்ட் ரகசியத்தை ஒருபோதும் உள்ளிட வேண்டாம். பயன்பாடு ஒப்படைக்கப்பட்ட அனுமதிகளை மட்டுமே பெறும்.';
+      'பயன்பாட்டுப் பதிவு தேவையில்லை: பயன்பாடு Microsoft வழங்கும் பொது Microsoft Graph Command Line Tools கிளையன்ட்டைப் பயன்படுத்துகிறது. உங்கள் கடவுச்சொல்லும் MFA-வும் Microsoft பக்கத்தில் மட்டுமே உள்ளிடப்படும். கிளையன்ட் ரகசியத்தை ஒருபோதும் உள்ளிட வேண்டாம்.';
 
   @override
   String get signingIn => 'உள்நுழைகிறது …';
@@ -823,7 +823,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'இந்த முறையை Microsoft பரிந்துரைப்பதில்லை. கணக்குக்கு MFA தேவைப்பட்டால், பயன்பாடு தானாகவே குறியீட்டு உள்நுழைவுடன் தொடரும். Conditional Access கொள்கைகள் அல்லது உங்கள் நிறுவனம் இதைத் தடுக்கலாம்; மேலும் Microsoft Intune PowerShell பயன்பாடு அனுமதிக்கப்பட வேண்டும். முடிந்தவரை உலாவி உள்நுழைவைப் பயன்படுத்தவும்.';
+      'இந்த முறையை Microsoft பரிந்துரைப்பதில்லை. கணக்குக்கு MFA தேவைப்பட்டால், பயன்பாடு தானாகவே குறியீட்டு உள்நுழைவுடன் தொடரும். Conditional Access கொள்கைகள் அல்லது உங்கள் நிறுவனம் இதைத் தடுக்கலாம்; மேலும் Microsoft Graph Command Line Tools பயன்பாடு அனுமதிக்கப்பட வேண்டும். முடிந்தவரை உலாவி உள்நுழைவைப் பயன்படுத்தவும்.';
 
   @override
   String get authDeviceCodeTitle => 'குறியீட்டுடன் பயனர் உள்நுழைவு (MFA)';
@@ -841,7 +841,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'பொது Microsoft Intune PowerShell கிளையன்ட்டைப் பயன்படுத்துகிறது. MFA ஆதரிக்கப்படுகிறது. சில நிறுவனங்கள் இந்த உள்நுழைவு முறையை Conditional Access மூலம் தடுக்கின்றன.';
+      'பொது Microsoft Graph Command Line Tools கிளையன்ட்டைப் பயன்படுத்துகிறது. MFA ஆதரிக்கப்படுகிறது. சில நிறுவனங்கள் இந்த உள்நுழைவு முறையை Conditional Access மூலம் தடுக்கின்றன.';
 
   @override
   String get signInDeviceCode => 'குறியீட்டுடன் உள்நுழை';
@@ -960,7 +960,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'அசல் Windows Autopilot Companion போலவே பொது Microsoft Intune PowerShell கிளையன்ட்டைப் பயன்படுத்துகிறது. MFA இல்லை. பயன்பாடு ஒப்படைக்கப்பட்ட அனுமதிகளை மட்டுமே பெறும்.';
+      'Microsoft வழங்கும் பொது Microsoft Graph Command Line Tools கிளையன்ட்டைப் பயன்படுத்துகிறது, பயன்பாட்டுப் பதிவு தேவையில்லை. MFA இல்லை. பயன்பாடு ஒப்படைக்கப்பட்ட அனுமதிகளை மட்டுமே பெறும்.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1709,4 +1709,11 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'தானாக ஸ்கேன் செய்கிறது: கேமராவைத் திரைக்கு முன் அசையாமல் பிடித்திருக்கவும். சுமார் ஒவ்வொரு விநாடியும் ஒரு படம் சரிபார்க்கப்படுகிறது.';
+
+  @override
+  String get ownAppRegistration => 'சொந்த பயன்பாட்டுப் பதிவு (விருப்பத்தேர்வு)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'உங்கள் நிறுவனம் Microsoft கிளையன்ட்டைத் தடுத்தால் மட்டுமே தேவை. உள்ளமைந்த கிளையன்ட்டைப் பயன்படுத்த காலியாக விடவும்.';
 }

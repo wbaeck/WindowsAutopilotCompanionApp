@@ -22,6 +22,7 @@
 | 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Der Neustart eines bereiten Geräts geht auch mit `Restart-Computer` in PowerShell (Abschnitt 5.2, Schritt 7). |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner für die wechselnden QR-Codes: Übersicht der Teile, fehlende Teile, Dauer einer Runde, Neu beginnen, automatische Aufnahme auf Windows (Abschnitt 5.2). |
 | 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Serie von 20 oder mehr QR-Codes (bis 100): Die Übersicht der Teile zeigt gescannte Teile grün und fehlende rot (Abschnitt 5.2). |
+| 1.11.0 | 2026-12-02 | Wolfgang Bäck                     | Browser-Anmeldung braucht nur den Benutzernamen; die eigene App-Registrierung ist ein optionaler Bereich (Abschnitt 3.1). |
 
 Die Screenshots zeigen die deutsche Oberfläche auf einem Smartphone, sofern nichts anderes steht. Sie werden aus
 der App selbst erzeugt (`tool/generate_manual_screenshots.ps1`) und entsprechen deshalb der aktuellen Version.
@@ -61,8 +62,8 @@ etwas. Jede Änderung braucht Ihre Bestätigung.
 
 - Ein Microsoft-Geschäftskonto im Mandanten, dem die Geräte gehören, mit einer Intune-Rolle, die Windows-Autopilot-Geräte
   verwalten darf.
-- Für Browser-Anmeldung und Unternehmens-App: die Mandanten-ID und die Anwendungs-ID (Client-ID) einer App-Registrierung
-  (siehe [ENTRA_SETUP.md](ENTRA_SETUP.md)). Die anderen Methoden brauchen keine der beiden IDs.
+- Für die Unternehmens-App: die Mandanten-ID und die Anwendungs-ID (Client-ID) einer App-Registrierung
+  (siehe [ENTRA_SETUP.md](ENTRA_SETUP.md)). Die Benutzeranmeldungen (Browser, Code, Kennwort) brauchen keine der beiden IDs.
 
 **Vergleich mit den beiden Apps, auf denen diese App aufbaut**
 
@@ -119,13 +120,18 @@ ist eine unabhängige App von Carecon und steht in keiner Verbindung zu Microsof
 
 ### 3.1 Benutzeranmeldung (Browser) – empfohlen
 
-Unterstützt MFA und Conditional Access.
+Unterstützt MFA und Conditional Access. **Keine Mandanten-ID und keine App-ID nötig.**
 
-1. **Verzeichnis-ID (Mandant)** und **Anwendungs-ID (Client)** Ihrer App-Registrierung eingeben.
-2. **Mit Microsoft anmelden** tippen. Der Systembrowser öffnet sich; melden Sie sich an und bestätigen Sie MFA.
+1. **Benutzername (UPN)** eingeben, zum Beispiel `alex@contoso.com`. Der Mandant wird aus der Domäne ermittelt.
+2. **Mit Microsoft anmelden** tippen. Die Microsoft-Seite öffnet sich im Browser mit Ihrem Namen; geben Sie das Kennwort
+   ein und bestätigen Sie MFA.
 3. Der Browser kehrt zur App zurück, die den Arbeitsbereich öffnet.
 
-Beide IDs werden auf diesem Gerät gemerkt (sie sind nicht geheim). **Konfiguration löschen** entfernt sie.
+Die erste Anmeldung in einem Mandanten braucht einmalig die Administratoreinwilligung, siehe
+[Entra-Einrichtung](translations/de/ENTRA_SETUP.md). Nur wenn Ihre Organisation den integrierten Microsoft-Client sperrt:
+**Eigene App-Registrierung (optional)** öffnen und **Verzeichnis-ID (Mandant)** und **Anwendungs-ID (Client)** Ihrer
+App-Registrierung eingeben. Diese IDs werden auf diesem Gerät gemerkt (sie sind nicht geheim); **Konfiguration löschen**
+entfernt sie.
 
 ### 3.2 Benutzeranmeldung mit Code (MFA)
 
@@ -518,7 +524,7 @@ Sprache auch pro App in den Systemeinstellungen setzen.
 | Ungültiger Benutzername oder ungültiges Kennwort. | Konto prüfen. Browser- oder Code-Anmeldung versuchen. |
 | Dieses Konto erfordert Multi-Faktor-Authentifizierung (MFA)… | **Benutzeranmeldung mit Code (MFA)** oder die Browser-Anmeldung nutzen. |
 | Eine Conditional Access-Richtlinie hat die Anmeldung blockiert. | Ihre Organisation blockiert diese Methode. Browser-Anmeldung mit Ihrer App-Registrierung nutzen. |
-| Die Anmelde-App ist in diesem Mandanten nicht verfügbar. | Die App „Microsoft Intune PowerShell“ ist im Mandanten nicht zugelassen. Administrator fragen oder die Browser-Anmeldung nutzen. |
+| Die Anmelde-App ist in diesem Mandanten nicht verfügbar. | Der Mandant kennt die Anmelde-App nicht oder blockiert sie. Auf die aktuelle App-Version aktualisieren (ältere Versionen nutzten den abgeschalteten Client „Microsoft Intune PowerShell“); sonst den Administrator bitten, „Microsoft Graph Command Line Tools“ zuzulassen, oder die Browser-Anmeldung nutzen. |
 | Die Zustimmung für die App-Berechtigungen fehlt. | Ein Administrator muss die Administratorzustimmung erteilen. |
 | Der Mandant wurde nicht gefunden. | Domain des Benutzernamens oder Mandanten-ID prüfen. |
 | Geben Sie den Benutzernamen im Format name@company.com ein… | Der Mandant wird aus der Domain des Benutzernamens ermittelt. |

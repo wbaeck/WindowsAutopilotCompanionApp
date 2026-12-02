@@ -73,7 +73,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Necesită o înregistrare de aplicație publică. Nu introduceți niciodată un secret client. Aplicația primește doar permisiuni delegate.';
+      'Nu este necesară nicio înregistrare de aplicație: aplicația utilizează clientul public Microsoft Graph Command Line Tools de la Microsoft. Parola și MFA se introduc doar pe pagina Microsoft. Nu introduceți niciodată un secret client.';
 
   @override
   String get signingIn => 'Se conectează …';
@@ -829,7 +829,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft descurajează acest flux. Dacă are nevoie de MFA, contul continuă automat cu o conectare prin cod. Politicile de Acces condiționat sau organizația dvs. o pot totuși bloca, iar aplicația Microsoft Intune PowerShell trebuie să fie permisă. Utilizați conectarea prin browser ori de câte ori este posibil.';
+      'Microsoft descurajează acest flux. Dacă are nevoie de MFA, contul continuă automat cu o conectare prin cod. Politicile de Acces condiționat sau organizația dvs. o pot totuși bloca, iar aplicația Microsoft Graph Command Line Tools trebuie să fie permisă. Utilizați conectarea prin browser ori de câte ori este posibil.';
 
   @override
   String get authDeviceCodeTitle => 'Conectare utilizator cu cod (MFA)';
@@ -847,7 +847,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Utilizează clientul public Microsoft Intune PowerShell. MFA este acceptat. Unele organizații blochează această metodă de conectare prin Acces condiționat.';
+      'Utilizează clientul public Microsoft Graph Command Line Tools. MFA este acceptat. Unele organizații blochează această metodă de conectare prin Acces condiționat.';
 
   @override
   String get signInDeviceCode => 'Conectare cu cod';
@@ -965,7 +965,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Utilizează clientul public Microsoft Intune PowerShell, ca aplicația originală Windows Autopilot Companion. Fără MFA. Aplicația primește doar permisiuni delegate.';
+      'Utilizează clientul public Microsoft Graph Command Line Tools de la Microsoft, nu este necesară nicio înregistrare de aplicație. Fără MFA. Aplicația primește doar permisiuni delegate.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1711,4 +1711,12 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Scanare automată: țineți camera nemișcată în fața ecranului. O imagine este verificată aproximativ în fiecare secundă.';
+
+  @override
+  String get ownAppRegistration =>
+      'Înregistrare de aplicație proprie (opțional)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Necesar doar dacă organizația dvs. blochează clientul Microsoft. Lăsați gol pentru a utiliza clientul integrat.';
 }

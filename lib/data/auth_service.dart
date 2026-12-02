@@ -7,7 +7,11 @@
 //              Tokens and secrets are kept in memory only. The browser round
 //              trip is abstracted behind
 //              [AuthorizationSession] so the protocol logic is unit testable:
-//              * Android/iOS: system browser with a custom-scheme callback.
+//              * Own app registration on Android/iOS: in-app browser with a
+//                custom-scheme callback.
+//              * Built-in Microsoft client on Android/iOS: in-app browser
+//                with a loopback listener (`http://localhost`, the redirect
+//                URI of that client) that sends the browser back to the app.
 //              * Windows: system browser with a 127.0.0.1 loopback listener.
 //
 // History:
@@ -27,6 +31,14 @@
 // |         |            |                                   | (client secret).
 // | 1.4.0   | 2026-11-21 | Wolfgang Bäck                     | Device code flow
 // |         |            |                                   | (MFA without IDs).
+// | 1.5.0   | 2026-12-02 | Wolfgang Bäck                     | Code and password
+// |         |            |                                   | sign-in request
+// |         |            |                                   | explicit scopes.
+// | 1.6.0   | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in
+// |         |            |                                   | with the built-in
+// |         |            |                                   | client (no IDs),
+// |         |            |                                   | login hint, loopback
+// |         |            |                                   | on mobile.
 // -----------------------------------------------------------------------------
 
 import 'dart:async';
@@ -60,11 +72,18 @@ abstract interface class AuthorizationSession {
   Future<void> close();
 }
 
-/// Creates a new [AuthorizationSession] for each sign-in attempt.
-typedef AuthorizationSessionFactory = Future<AuthorizationSession> Function();
+/// Creates a new [AuthorizationSession] for each sign-in attempt. [config]
+/// tells which client signs in; its registered redirect URI decides the kind
+/// of session.
+typedef AuthorizationSessionFactory =
+    Future<AuthorizationSession> Function(TenantConfig config);
 
 /// Opens a URL in the system browser. Returns false if nothing was opened.
 typedef UrlLauncher = Future<bool> Function(Uri url);
+
+/// Opens a URL in an in-app browser (Custom Tab, ASWebAuthenticationSession)
+/// and completes with the custom-scheme URL that closed it.
+typedef InAppBrowser = Future<String> Function(Uri url);
 
 /// Custom URI scheme registered for Android/iOS callbacks.
 const callbackScheme = 'com.carecon.autopilot.companionapp';
@@ -96,73 +115,133 @@ class CustomSchemeAuthorizationSession implements AuthorizationSession {
   Future<void> close() async {}
 }
 
-/// Windows callback: `http://localhost:<random port>/callback`.
+/// Loopback callback: `http://localhost:<random port><path>`.
 ///
-/// The listener binds to the IPv4 loopback interface only and accepts a
-/// single GET request to `/callback` that carries the expected `state`.
+/// Windows: the system browser is opened with [UrlLauncher] and the page
+/// tells the user to return to the app.
+///
+/// Android/iOS with the built-in Microsoft client, whose only usable redirect
+/// URI is `http://localhost`: the sign-in runs in the [InAppBrowser]. The
+/// app stays in the foreground, so its listener receives the code; the answer
+/// redirects the browser to `com.carecon.autopilot.companionapp://oauthredirect`
+/// which closes it.
+///
+/// The listener binds to the loopback interfaces only and accepts a single
+/// GET request to [path] that carries the expected `state`.
 class LoopbackAuthorizationSession implements AuthorizationSession {
-  LoopbackAuthorizationSession._(this._server, this._launch, this._timeout)
-    : _requests = StreamIterator(_server);
+  LoopbackAuthorizationSession._(
+    this._servers,
+    this._launch,
+    this._inAppBrowser,
+    this._timeout,
+    this._path,
+  );
 
   /// Binds a loopback listener on a random free port.
+  ///
+  /// [path] is the redirect path: `/callback` for an own app registration,
+  /// empty for the built-in client (registered as plain `http://localhost`).
+  /// [inAppBrowser] switches to the mobile mode described above.
   static Future<LoopbackAuthorizationSession> bind({
     UrlLauncher? launch,
+    InAppBrowser? inAppBrowser,
     Duration timeout = const Duration(minutes: 5),
+    String path = '/callback',
   }) async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final ipv4 = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final servers = [ipv4];
+    // Browsers may resolve "localhost" to ::1 first; listen there too.
+    try {
+      servers.add(
+        await HttpServer.bind(InternetAddress.loopbackIPv6, ipv4.port),
+      );
+    } on SocketException {
+      // No IPv6 loopback on this device: IPv4 alone is enough.
+    }
     return LoopbackAuthorizationSession._(
-      server,
+      servers,
       launch ?? (url) => launchUrl(url, mode: LaunchMode.externalApplication),
+      inAppBrowser,
       timeout,
+      path,
     );
   }
 
-  final HttpServer _server;
-  final StreamIterator<HttpRequest> _requests;
+  final List<HttpServer> _servers;
   final UrlLauncher _launch;
+  final InAppBrowser? _inAppBrowser;
   final Duration _timeout;
+  final String _path;
   bool _closed = false;
 
   @override
-  Uri get redirectUri => Uri.parse('http://localhost:${_server.port}/callback');
+  Uri get redirectUri =>
+      Uri.parse('http://localhost:${_servers.first.port}$_path');
 
   @override
   Future<Uri> authorize(Uri authorizeUrl, String expectedState) async {
-    if (!await _launch(authorizeUrl)) {
-      throw AppFailure.of(MessageCode.browserNotOpened);
-    }
-    final deadline = DateTime.now().add(_timeout);
-    while (true) {
-      final remaining = deadline.difference(DateTime.now());
-      bool received;
-      try {
-        received =
-            !remaining.isNegative &&
-            await _requests.moveNext().timeout(remaining);
-      } on TimeoutException {
-        received = false;
-      }
-      if (!received) {
-        throw AppFailure.of(MessageCode.signInExpired);
-      }
-      final request = _requests.current;
+    final callback = Completer<Uri>();
+    final requestPath = _path.isEmpty ? '/' : _path;
+    final inApp = _inAppBrowser != null;
+    Future<void> handle(HttpRequest request) async {
       final valid =
           request.method == 'GET' &&
-          request.uri.path == '/callback' &&
+          request.uri.path == requestPath &&
           request.uri.queryParameters['state'] == expectedState;
-      request.response
-        ..statusCode = valid ? HttpStatus.ok : HttpStatus.badRequest
-        ..headers.contentType = ContentType.html
-        ..write(
-          valid
-              ? '<!doctype html><html lang="en"><meta charset="utf-8">'
-                    '<title>Autopilot Companion</title>'
-                    '<p>Response received. Return to the app.</p></html>'
-              : 'Invalid authentication callback.',
-        );
-      await request.response.close();
-      // Unrelated requests (favicon, wrong state) are answered and ignored.
-      if (valid) return request.uri;
+      final response = request.response;
+      if (valid && inApp) {
+        // Back into the app: the in-app browser closes on this redirect.
+        response
+          ..statusCode = HttpStatus.found
+          ..headers.set(
+            HttpHeaders.locationHeader,
+            '$callbackScheme://oauthredirect',
+          );
+      } else {
+        response
+          ..statusCode = valid ? HttpStatus.ok : HttpStatus.badRequest
+          ..headers.contentType = ContentType.html
+          ..write(
+            valid
+                ? '<!doctype html><html lang="en"><meta charset="utf-8">'
+                      '<title>Autopilot Companion</title>'
+                      '<p>Response received. Return to the app.</p></html>'
+                : 'Invalid authentication callback.',
+          );
+      }
+      // Complete before answering: the redirect closes the in-app browser,
+      // which must find the code already received. Unrelated requests
+      // (favicon, wrong state) are answered and ignored.
+      if (valid && !callback.isCompleted) callback.complete(request.uri);
+      await response.close();
+    }
+
+    final subscriptions = [
+      for (final server in _servers)
+        server.listen((request) => unawaited(handle(request))),
+    ];
+    try {
+      final browser = _inAppBrowser;
+      if (browser == null) {
+        if (!await _launch(authorizeUrl)) {
+          throw AppFailure.of(MessageCode.browserNotOpened);
+        }
+      } else {
+        // Completes when the redirect above closed the browser; a browser
+        // closed by the user throws (PlatformException) and ends the wait.
+        final closed = browser(authorizeUrl);
+        await closed.timeout(_timeout);
+        if (!callback.isCompleted) {
+          throw AppFailure.of(MessageCode.invalidCallback);
+        }
+      }
+      return await callback.future.timeout(_timeout);
+    } on TimeoutException {
+      throw AppFailure.of(MessageCode.signInExpired);
+    } finally {
+      for (final subscription in subscriptions) {
+        await subscription.cancel();
+      }
     }
   }
 
@@ -170,16 +249,36 @@ class LoopbackAuthorizationSession implements AuthorizationSession {
   Future<void> close() async {
     if (_closed) return;
     _closed = true;
-    await _requests.cancel();
-    await _server.close(force: true);
+    for (final server in _servers) {
+      await server.close(force: true);
+    }
   }
 }
 
-/// Default platform selection used by the app.
-Future<AuthorizationSession> platformAuthorizationSession() async =>
-    Platform.isWindows
-    ? await LoopbackAuthorizationSession.bind()
-    : CustomSchemeAuthorizationSession();
+/// Opens [url] in the in-app browser used for sign-ins on Android and iOS.
+Future<String> _inAppSignInBrowser(Uri url) => FlutterWebAuth2.authenticate(
+  url: url.toString(),
+  callbackUrlScheme: callbackScheme,
+  options: const FlutterWebAuth2Options(preferEphemeral: true, timeout: 300),
+);
+
+/// Default platform selection used by the app. The built-in Microsoft client
+/// only knows the redirect URI `http://localhost` (any port), an own app
+/// registration uses the URIs documented in docs/ENTRA_SETUP.md.
+Future<AuthorizationSession> platformAuthorizationSession(
+  TenantConfig config,
+) async {
+  final builtIn = config.clientId == defaultPublicClientId;
+  if (Platform.isWindows) {
+    return LoopbackAuthorizationSession.bind(path: builtIn ? '' : '/callback');
+  }
+  return builtIn
+      ? LoopbackAuthorizationSession.bind(
+          path: '',
+          inAppBrowser: _inAppSignInBrowser,
+        )
+      : CustomSchemeAuthorizationSession();
+}
 
 /// Creates a PKCE S256 challenge for [verifier] (RFC 7636).
 String pkceChallenge(String verifier) => base64UrlEncode(
@@ -274,9 +373,8 @@ class AuthService implements TokenProvider {
   /// groups (search groups, add members). They need admin consent.
   static const groupScopes = ['Group.Read.All', 'GroupMember.ReadWrite.All'];
 
-  /// Whether the browser sign-in also asks for [groupScopes]. Set from the
-  /// settings before every sign-in; the other sign-in methods use whatever
-  /// the app registration or the built-in client has been granted.
+  /// Whether the user sign-ins also ask for [groupScopes]. Set from the
+  /// settings before every sign-in.
   bool requestGroupAccess = false;
 
   String get _scopeString =>
@@ -285,11 +383,6 @@ class AuthService implements TokenProvider {
   /// Scope of the app-only (client credentials) token: all application
   /// permissions that were granted to the enterprise app.
   static const applicationScope = 'https://graph.microsoft.com/.default';
-
-  /// Scope of the user name and password sign-in: everything that is
-  /// consented for the public client, like the original companion app.
-  static const delegatedDefaultScope =
-      'openid profile offline_access https://graph.microsoft.com/.default';
 
   /// True while a token (or refresh token) for a signed-in user is held.
   bool get isSignedIn => _config != null && _accessToken != null;
@@ -309,7 +402,8 @@ class AuthService implements TokenProvider {
   ///
   /// [username] and [password] are required for [AuthMethod.password],
   /// [username] for [AuthMethod.deviceCode] (it selects the tenant, the user
-  /// signs in on the Microsoft page), [clientSecret] for
+  /// signs in on the Microsoft page); for [AuthMethod.interactive] it is
+  /// optional and prefills the Microsoft page. [clientSecret] for
   /// [AuthMethod.enterpriseApp]. For [AuthMethod.deviceCode], [onDeviceCode]
   /// receives the code to show and [cancel] aborts the wait.
   Future<void> signIn(
@@ -338,16 +432,18 @@ class AuthService implements TokenProvider {
     }
     clear();
     final generation = _generation;
-    final scope = switch (method) {
-      AuthMethod.interactive => _scopeString,
-      AuthMethod.deviceCode || AuthMethod.password => delegatedDefaultScope,
-      AuthMethod.enterpriseApp => applicationScope,
-    };
+    // Explicit scopes rather than `.default`: the built-in public client has
+    // no Intune permissions consented in a fresh tenant, and naming them lets
+    // Microsoft ask for consent on the sign-in page.
+    final scope = method == AuthMethod.enterpriseApp
+        ? applicationScope
+        : _scopeString;
     try {
       final token = switch (method) {
-        AuthMethod.interactive => await _interactiveToken(config),
+        AuthMethod.interactive => await _interactiveToken(config, user),
         AuthMethod.deviceCode => await _deviceCodeToken(
           config,
+          scope,
           onDeviceCode,
           cancel,
         ),
@@ -385,6 +481,7 @@ class AuthService implements TokenProvider {
   /// MFA, on the Microsoft page.
   Future<Map<String, dynamic>> _deviceCodeToken(
     TenantConfig config,
+    String scope,
     void Function(DeviceCodeChallenge challenge)? onDeviceCode,
     SignInCancel? cancel,
   ) async {
@@ -392,7 +489,7 @@ class AuthService implements TokenProvider {
     final start = await client
         .post(
           Uri.https('login.microsoftonline.com', '$base/devicecode'),
-          body: {'client_id': config.clientId, 'scope': delegatedDefaultScope},
+          body: {'client_id': config.clientId, 'scope': scope},
         )
         .timeout(const Duration(seconds: 40));
     if (start.statusCode != 200) throw _tokenFailure(start);
@@ -472,13 +569,17 @@ class AuthService implements TokenProvider {
     }
   }
 
-  /// Authorization code flow with PKCE in the system browser.
-  Future<Map<String, dynamic>> _interactiveToken(TenantConfig config) async {
+  /// Authorization code flow with PKCE in the browser. [loginHint] (the user
+  /// name, may be empty) prefills the Microsoft sign-in page.
+  Future<Map<String, dynamic>> _interactiveToken(
+    TenantConfig config,
+    String loginHint,
+  ) async {
     final state = _randomString();
     final verifier = _randomString();
     AuthorizationSession? session;
     try {
-      session = await _sessionFactory();
+      session = await _sessionFactory(config);
       final redirect = session.redirectUri.toString();
       final authorize = Uri.https(
         'login.microsoftonline.com',
@@ -493,6 +594,7 @@ class AuthService implements TokenProvider {
           'code_challenge': pkceChallenge(verifier),
           'code_challenge_method': 'S256',
           'prompt': 'select_account',
+          if (loginHint.isNotEmpty) 'login_hint': loginHint,
         },
       );
       final callback = await session.authorize(authorize, state);

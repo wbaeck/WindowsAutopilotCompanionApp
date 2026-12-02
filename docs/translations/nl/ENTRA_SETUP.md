@@ -12,28 +12,51 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | App-vergrendeling, machtiging voor het opzoeken van Intune-apps, opmerking over de machtiging voor groepstags. Vertaald in 30 talen (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Vertaling van de Engelse handleiding, versie 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Bijgewerkt voor Engelse handleiding versie 1.2.0 (nieuwe apparaten inschrijven, groepsmachtigingen). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Bijgewerkt voor Engelse handleiding versie 1.4.0 (aanmelden via de browser vereist alleen de gebruikersnaam; eigen app-registratie optioneel). |
 
 De app kan op vier manieren verbinding maken met een tenant. Kies de methode via **Instellingen → Verificatiemethode**.
-De methoden via de browser en de enterprise-app gebruiken uw eigen app-registratie; de methoden met code en wachtwoord gebruiken de
-ingebouwde openbare client en hebben geen id’s nodig.
+De gebruikersaanmeldingen (browser, code, wachtwoord) gebruiken de ingebouwde openbare client en hebben geen id’s nodig,
+alleen de gebruikersnaam. De enterprise-app gebruikt altijd uw eigen app-registratie; de aanmelding via de browser kan
+er optioneel een gebruiken.
 
 | Methode | Grant | Benodigde id’s | Machtigingen | Geheim nodig | MFA / Voorwaardelijke toegang |
 |---|---|---|---|---|---|
-| **Gebruikersaanmelding (browser)** – aanbevolen | Autorisatiecode + PKCE | Tenant- en app-id | Gedelegeerd | Nee | Ondersteund |
+| **Gebruikersaanmelding (browser)** – aanbevolen | Autorisatiecode + PKCE | Geen (gebruikersnaam); eigen app-registratie optioneel | Gedelegeerd | Nee | Ondersteund |
 | **Gebruikersaanmelding met code (MFA)** | Apparaatcode | Geen (gebruikersnaam) | Gedelegeerd | Nee | **Ondersteund** |
 | **Gebruikersnaam en wachtwoord** | Resource owner password (ROPC) | Geen (gebruikersnaam) | Gedelegeerd | Nee | Gaat verder als aanmelding met code wanneer MFA vereist is |
 | **Enterprise-app (clientgeheim)** | Clientreferenties | Tenant- en app-id | Toepassing | Ja | n.v.t. (geen gebruiker) |
 
 <a id="common-steps"></a>
 
-## Gemeenschappelijke stappen
+## Gemeenschappelijke stappen (eigen app-registratie)
+
+Alleen voor de enterprise-app, of voor de aanmelding via de browser als uw organisatie de ingebouwde client blokkeert.
 
 1. Entra-beheercentrum → **App-registraties** → **Nieuwe registratie** (één tenant).
-2. Kopieer de **Map-id (tenant-id)** en de **Toepassings-id (client-id)** naar de aanmeldpagina.
+2. Kopieer de **Map-id (tenant-id)** en de **Toepassings-id (client-id)** naar de aanmeldpagina
+   (aanmelding via de browser: **Eigen app-registratie (optioneel)**).
 
 <a id="browser"></a>
 
 ## Gebruikersaanmelding (browser)
+
+Aanbevolen. Ondersteunt MFA, passkeys en Voorwaardelijke toegang. **Er zijn geen tenant-id, geen app-id en geen
+app-registratie nodig**:
+
+1. Voer uw gebruikersnaam in (`alex@contoso.com`). De tenant wordt afgeleid uit het domein; de Microsoft-pagina wordt
+   geopend met de naam al ingevuld.
+2. Voer wachtwoord en MFA in op de Microsoft-pagina (in-app-browser op Android/iOS, systeembrowser op Windows).
+3. De app meldt zich aan met de openbare Microsoft-client *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) en de daarvoor geregistreerde omleidings-URI `http://localhost`: de app
+   luistert op een willekeurige lokale poort en ontvangt daar het antwoord.
+4. De onderstaande gedelegeerde machtigingen vereisen eenmalig **beheerderstoestemming** (*Toestemming geven namens uw
+   organisatie* bij de eerste aanmelding van een beheerder, of *Enterprise-toepassingen → Microsoft Graph Command Line
+   Tools → Machtigingen*).
+
+### Optioneel: eigen app-registratie
+
+Alleen nodig als uw organisatie de ingebouwde client blokkeert. Open **Eigen app-registratie (optioneel)** op de
+aanmeldpagina en voer de tenant-id en app-id in; deze worden op dit apparaat onthouden. Configureer de registratie:
 
 - **Verificatie → Een platform toevoegen → Mobiele en bureaublad-apps**. Voeg deze omleidings-URI’s toe:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -53,6 +76,8 @@ ingebouwde openbare client en hebben geen id’s nodig.
   (bijvoorbeeld als groepseigenaar of met een rol zoals *Groups Administrator*). Groepen met dynamisch lidmaatschap kunnen geen apparaten
   rechtstreeks opnemen en worden niet aangeboden.
 
+De machtigingen en de Intune-rol hierboven gelden ook voor de ingebouwde client.
+
 <a id="code"></a>
 
 ## Gebruikersaanmelding met code (MFA)
@@ -68,9 +93,9 @@ MFA aan te melden, omdat er **geen tenant-id, geen app-id en geen app-registrati
 
 Opmerkingen:
 
-- De app meldt zich aan met de openbare client *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), zoals de oorspronkelijke Windows Autopilot Companion deed.
-  De tenant moet deze app toestaan (*Enterprise-toepassingen → Microsoft Intune PowerShell*).
+- De app meldt zich aan met de openbare client *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), zoals de oorspronkelijke Windows Autopilot Companion deed.
+  De tenant moet deze app toestaan (*Enterprise-toepassingen → Microsoft Graph Command Line Tools*).
   Als de app niet beschikbaar is, meldt de app *“De aanmeldings-app is niet beschikbaar in deze tenant”*;
   gebruik dan de aanmelding via de browser met uw eigen app-registratie.
 - Voorwaardelijke toegang kan de apparaatcodestroom blokkeren (voorwaarde *Verificatiestromen*). De app toont dan
@@ -92,12 +117,12 @@ zich toch kunnen aanmelden.
 Companion deed:
 
 - De tenant wordt bepaald op basis van het domein van de gebruikersnaam (`alex@contoso.com` → `contoso.com`).
-- De app meldt zich aan met de openbare client *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) en vraagt de machtigingen aan waarvoor toestemming is verleend
+- De app meldt zich aan met de openbare client *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) en vraagt de machtigingen aan waarvoor toestemming is verleend
   (`https://graph.microsoft.com/.default`). Om een andere openbare client te gebruiken, bouwt u met
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Nieuwe apparaten inschrijven in groepen werkt alleen als de bovenstaande groepsmachtigingen
   voor die client zijn toegestaan.
-- De tenant moet die app toestaan (toestemming van gebruiker of beheerder voor de enterprise-app Intune PowerShell) en
+- De tenant moet die app toestaan (toestemming van gebruiker of beheerder voor de enterprise-app Microsoft Graph Command Line Tools) en
   de gebruiker heeft een Intune-rol nodig die Windows Autopilot-apparaten mag beheren.
 - Het account mag geen MFA, passkey of beleid voor Voorwaardelijke toegang vereisen dat deze stroom blokkeert.
   Anders toont de app *“Dit account vereist meervoudige verificatie”* of

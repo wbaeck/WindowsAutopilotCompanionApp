@@ -18,6 +18,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Coda di registrazione: scansione di più dispositivi, avvio simultaneo, stato per dispositivo, salto dell’attesa, rimozione dei dispositivi (sezione 5.2, schermate 33–38); nuova scheda Recenti con i dispositivi registrati negli ultimi 30 minuti fino a 24 ore o in un numero di ore personalizzato (sezione 5.3, schermate 39–40); utente demo Peter Parker (peter@contoso.com) e tag di gruppo Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.7.0 del manuale inglese. Scheda Recenti: toccando un dispositivo si vedono tag di gruppo, utente assegnato e gruppi (sezione 5.3, schermata 41). |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Aggiornato per la versione 1.9.0 del manuale inglese. Scanner per i codici QR a rotazione: panoramica delle parti, parti mancanti, durata di un giro, ricomincia, acquisizione automatica su Windows (sezione 5.2). |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Aggiornato per la versione 1.11.0 del manuale inglese. L’accesso tramite browser richiede solo il nome utente; la registrazione app propria è una sezione facoltativa (sezione 3.1). |
 
 Salvo diversa indicazione, le schermate mostrano l’interfaccia inglese su uno smartphone. Vengono generate dall’app
 stessa (`tool/generate_manual_screenshots.ps1`) e corrispondono quindi alla versione attuale.
@@ -61,8 +62,9 @@ Ogni modifica richiede la Sua conferma.
 
 - Un account aziendale Microsoft nel tenant che possiede i dispositivi, con un ruolo Intune autorizzato a gestire i
   dispositivi Windows Autopilot.
-- Per i metodi di accesso tramite browser e tramite app aziendale: l’ID tenant e l’ID applicazione (client) di una
-  registrazione dell’app (vedere [ENTRA_SETUP.md](ENTRA_SETUP.md)). Gli altri metodi non richiedono né l’uno né l’altro.
+- Per il metodo di accesso tramite app aziendale: l’ID tenant e l’ID applicazione (client) di una registrazione dell’app
+  (vedere [ENTRA_SETUP.md](ENTRA_SETUP.md)). Gli accessi utente (browser, codice, password) non richiedono né l’uno né
+  l’altro.
 
 **Confronto con le due app su cui si basa questa**
 
@@ -122,13 +124,18 @@ un’app indipendente di Carecon e non è affiliata a Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Accesso utente (browser) – consigliato
 
-Supporta MFA e Conditional Access.
+Supporta MFA e Conditional Access. **Non sono necessari né un ID tenant né un ID app.**
 
-1. Inserisca l’**ID directory (tenant)** e l’**ID applicazione (client)** della Sua registrazione dell’app.
-2. Tocchi **Accedi con Microsoft**. Si apre il browser di sistema; acceda e approvi la MFA.
+1. Inserisca il Suo **Nome utente (UPN)**, ad esempio `alex@contoso.com`. Il tenant viene ricavato dal dominio.
+2. Tocchi **Accedi con Microsoft**. La pagina Microsoft si apre nel browser con il Suo nome già compilato; inserisca la
+   password e approvi la MFA.
 3. Il browser torna all’app, che apre il workspace.
 
-I due ID vengono memorizzati su questo dispositivo (non sono segreti). **Cancella configurazione** li rimuove.
+Il primo accesso in un tenant richiede una sola volta il consenso dell’amministratore, vedere
+[Configurazione di Entra](ENTRA_SETUP.md). Solo se la Sua organizzazione blocca il client Microsoft integrato: apra
+**Registrazione app propria (facoltativa)** e inserisca l’**ID directory (tenant)** e l’**ID applicazione (client)**
+della Sua registrazione dell’app. Questi ID vengono memorizzati su questo dispositivo (non sono segreti); **Cancella
+configurazione** li rimuove.
 
 <a id="sec-3-2"></a>
 ### 3.2 Accesso utente con codice (MFA)
@@ -522,7 +529,7 @@ impostare la lingua per singola app nelle impostazioni di sistema.
 | Nome utente o password non validi. | Controlli l’account. Provi l’accesso tramite browser o tramite codice. |
 | Questo account richiede l’autenticazione a più fattori… | Utilizzi **Accesso utente con codice (MFA)** oppure l’accesso tramite browser. |
 | Un criterio di Conditional Access ha bloccato l’accesso. | La Sua organizzazione blocca questo metodo. Utilizzi l’accesso tramite browser con la Sua registrazione dell’app. |
-| L’app di accesso non è disponibile in questo tenant. | L’app Microsoft Intune PowerShell non è consentita nel tenant. Si rivolga al Suo amministratore oppure utilizzi l’accesso tramite browser. |
+| L’app di accesso non è disponibile in questo tenant. | L’app Microsoft Graph Command Line Tools non è consentita nel tenant. Si rivolga al Suo amministratore oppure utilizzi l’accesso tramite browser. |
 | Manca il consenso per le autorizzazioni dell’applicazione. | Un amministratore deve concedere il consenso dell’amministratore. |
 | Il tenant non è stato trovato. | Controlli il dominio del nome utente o l’ID tenant. |
 | Inserisca il nome utente nel formato name@company.com… | Il tenant viene individuato dal dominio del nome utente. |

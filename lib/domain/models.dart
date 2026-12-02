@@ -39,6 +39,13 @@
 // |         |            |                                   | and the Entra
 // |         |            |                                   | device ID of an
 // |         |            |                                   | [EnrolledDevice].
+// | 1.10.0  | 2026-12-02 | Wolfgang Bäck                     | Built-in public
+// |         |            |                                   | client is Graph
+// |         |            |                                   | Command Line Tools.
+// | 1.11.0  | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in
+// |         |            |                                   | accepts a tenant
+// |         |            |                                   | domain (built-in
+// |         |            |                                   | client, no IDs).
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -53,8 +60,9 @@ final _controlCharacters = RegExp(r'[\x00-\x1f]');
 /// How the app authenticates against the Microsoft tenant.
 enum AuthMethod {
   /// Delegated user sign-in in the system browser (authorization code with
-  /// PKCE). Supports MFA and Conditional Access. Needs the tenant and app ID
-  /// of the customer's own app registration.
+  /// PKCE). Supports MFA and Conditional Access. Needs only the user name:
+  /// the tenant is taken from its domain and the built-in public client is
+  /// used. An own app registration (tenant and app ID) is optional.
   interactive,
 
   /// Delegated user sign-in with a device code: the user opens
@@ -363,23 +371,24 @@ class TenantConfig {
   bool get isValid =>
       guidPattern.hasMatch(tenantId) && guidPattern.hasMatch(clientId);
 
-  /// Whether this configuration is acceptable for [method]. User name and
-  /// password sign-in may address the tenant by its domain name, which is
-  /// taken from the user name.
-  bool isValidFor(AuthMethod method) =>
-      method == AuthMethod.password || method == AuthMethod.deviceCode
+  /// Whether this configuration is acceptable for [method]. The user sign-ins
+  /// may address the tenant by its domain name, which is taken from the user
+  /// name; the enterprise app needs GUIDs.
+  bool isValidFor(AuthMethod method) => method != AuthMethod.enterpriseApp
       ? guidPattern.hasMatch(clientId) &&
             (guidPattern.hasMatch(tenantId) || isTenantDomain(tenantId))
       : isValid;
 }
 
-/// Application ID of the public "Microsoft Intune PowerShell" client from the
-/// Microsoft Intune samples. The original Windows Autopilot Companion signs in
-/// with it as well, so user name and password sign-in needs no app
-/// registration. Override at build time with `--dart-define=PUBLIC_CLIENT_ID=`.
+/// Application ID of the Microsoft first-party public client "Microsoft Graph
+/// Command Line Tools" (the client of `Connect-MgGraph`). It exists in every
+/// tenant, so the code and the user name sign-in need no app registration.
+/// The former "Microsoft Intune PowerShell" client (d1ddf0e4-…) was retired by
+/// Microsoft and fails with AADSTS700016. Override at build time with
+/// `--dart-define=PUBLIC_CLIENT_ID=`.
 const defaultPublicClientId = String.fromEnvironment(
   'PUBLIC_CLIENT_ID',
-  defaultValue: 'd1ddf0e4-d672-4dae-b554-9d5bdfd93547',
+  defaultValue: '14d82eec-204b-4c2f-b7e8-296a70dab67e',
 );
 
 final _domainPattern = RegExp(

@@ -11,26 +11,51 @@ Version originale en anglais : [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Verrouillage de l’application, autorisation pour la recherche d’applications Intune, remarque sur l’autorisation de la balise de groupe. Traduit en 30 langues (`translations/`). |
 | 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traduction du guide anglais, version 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Mise à jour pour la version 1.2.0 du guide anglais (inscription de nouveaux appareils, autorisations de groupe). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Mise à jour pour la version 1.4.0 du guide anglais (la connexion par navigateur n’a besoin que du nom d’utilisateur ; inscription d’application propre facultative). |
 
 L’application peut se connecter à un locataire de quatre façons. Choisissez la méthode dans **Paramètres → Méthode d’authentification**.
-Les méthodes par navigateur et par application d’entreprise utilisent votre propre inscription d’application ; les méthodes par code et par mot de passe utilisent le
-client public intégré et n’ont besoin d’aucun ID.
+Les connexions utilisateur (navigateur, code, mot de passe) utilisent le client public intégré et n’ont besoin d’aucun
+ID, seulement du nom d’utilisateur. L’application d’entreprise utilise toujours votre propre inscription d’application ;
+la connexion par navigateur peut en utiliser une de manière facultative.
 
 | Méthode | Flux d’octroi | ID requis | Autorisations | Secret requis | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Connexion utilisateur (navigateur)** – recommandée | Code d’autorisation + PKCE | Locataire + ID de l’application | Déléguées | Non | Pris en charge |
+| **Connexion utilisateur (navigateur)** – recommandée | Code d’autorisation + PKCE | Aucun (nom d’utilisateur) ; inscription d’application propre facultative | Déléguées | Non | Pris en charge |
 | **Connexion utilisateur avec un code (MFA)** | Code d’appareil | Aucun (nom d’utilisateur) | Déléguées | Non | **Pris en charge** |
 | **Nom d’utilisateur et mot de passe** | Mot de passe du propriétaire de la ressource (ROPC) | Aucun (nom d’utilisateur) | Déléguées | Non | Se poursuit comme connexion par code lorsque MFA est exigé |
 | **Application d’entreprise (secret client)** | Informations d’identification du client | Locataire + ID de l’application | Application | Oui | s. o. (aucun utilisateur) |
 
 <a id="sec-common"></a>
-## Étapes communes
+## Étapes communes (inscription d’application propre)
+
+Uniquement pour l’application d’entreprise, ou pour la connexion par navigateur lorsque votre organisation bloque le client intégré.
 
 1. Centre d’administration Entra → **Inscriptions d’applications** → **Nouvelle inscription** (locataire unique).
-2. Copiez l’**ID de l’annuaire (locataire)** et l’**ID de l’application (client)** dans la page de connexion.
+2. Copiez l’**ID de l’annuaire (locataire)** et l’**ID de l’application (client)** dans la page de connexion
+   (connexion par navigateur : **Inscription d’application propre (facultatif)**).
 
 <a id="sec-browser"></a>
 ## Connexion utilisateur (navigateur)
+
+Recommandée. Prend en charge MFA, les clés d’accès (passkeys) et Conditional Access. **Aucun ID de locataire, aucun ID
+d’application et aucune inscription d’application ne sont nécessaires** :
+
+1. Saisissez votre nom d’utilisateur (`alex@contoso.com`). Le locataire est déterminé à partir de son domaine ; la page
+   Microsoft s’ouvre avec le nom déjà renseigné.
+2. Saisissez le mot de passe et MFA sur la page Microsoft (navigateur intégré à l’application sous Android/iOS,
+   navigateur système sous Windows).
+3. L’application se connecte avec le client public Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) et son URI de redirection inscrit `http://localhost` : l’application écoute
+   sur un port local aléatoire et y reçoit la réponse.
+4. Les autorisations déléguées ci-dessous nécessitent une fois le **consentement administrateur** (*Consentement au nom
+   de votre organisation* lors de la première connexion d’un administrateur, ou *Applications d’entreprise → Microsoft
+   Graph Command Line Tools → Autorisations*).
+
+### Facultatif : inscription d’application propre
+
+Nécessaire uniquement si votre organisation bloque le client intégré. Ouvrez **Inscription d’application propre
+(facultatif)** sur la page de connexion et saisissez l’ID du locataire et l’ID de l’application ; ils sont mémorisés sur
+cet appareil. Configurez l’inscription :
 
 - **Authentification → Ajouter une plateforme → Applications mobiles et de bureau**. Ajoutez ces URI de redirection :
   - Android / iOS : `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +75,8 @@ client public intégré et n’ont besoin d’aucun ID.
   (par exemple propriétaire du groupe ou rôle tel que *Administrateur de groupes*). Les groupes à appartenance dynamique ne peuvent pas recevoir
   directement des appareils et ne sont pas proposés.
 
+Les autorisations et le rôle Intune ci-dessus s’appliquent également au client intégré.
+
 <a id="sec-code"></a>
 ## Connexion utilisateur avec un code (MFA)
 
@@ -64,9 +91,9 @@ avec MFA, car elle ne nécessite **ni ID de locataire, ni ID d’application, ni
 
 Remarques :
 
-- L’application se connecte avec le client public *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), comme le faisait le Windows Autopilot Companion d’origine.
-  Le locataire doit autoriser cette application (*Applications d’entreprise → Microsoft Intune PowerShell*).
+- L’application se connecte avec le client public *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), comme le faisait le Windows Autopilot Companion d’origine.
+  Le locataire doit autoriser cette application (*Applications d’entreprise → Microsoft Graph Command Line Tools*).
   Si elle n’est pas disponible, l’application signale *« L’application de connexion n’est pas disponible dans ce locataire »* ;
   utilisez alors la connexion par navigateur avec votre propre inscription d’application.
 - Conditional Access peut bloquer le flux de code d’appareil (condition *Flux d’authentification*). L’application affiche alors
@@ -87,12 +114,12 @@ MFA peuvent tout de même se connecter.
 Companion d’origine :
 
 - Le locataire est déterminé à partir du domaine du nom d’utilisateur (`alex@contoso.com` → `contoso.com`).
-- L’application se connecte avec le client public *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) et demande les autorisations qui ont fait l’objet d’un consentement pour celui-ci
+- L’application se connecte avec le client public *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) et demande les autorisations qui ont fait l’objet d’un consentement pour celui-ci
   (`https://graph.microsoft.com/.default`). Pour utiliser un autre client public, compilez avec
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. L’inscription de nouveaux appareils dans des groupes ne fonctionne que si les autorisations de groupe
   ci-dessus ont fait l’objet d’un consentement pour ce client.
-- Le locataire doit autoriser cette application (consentement de l’utilisateur ou de l’administrateur pour l’application d’entreprise Intune PowerShell) et
+- Le locataire doit autoriser cette application (consentement de l’utilisateur ou de l’administrateur pour l’application d’entreprise Microsoft Graph Command Line Tools) et
   l’utilisateur a besoin d’un rôle Intune autorisé à gérer les appareils Windows Autopilot.
 - Le compte ne doit pas exiger MFA, une clé d’accès (passkey) ni une stratégie Conditional Access qui bloque ce flux.
   Sinon, l’application affiche *« Ce compte nécessite l’authentification multifacteur »* ou

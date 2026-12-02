@@ -73,7 +73,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'يتطلب تسجيل تطبيق عامًا. لا تُدخل سر العميل أبدًا. يحصل التطبيق على الأذونات المفوّضة فقط.';
+      'لا حاجة إلى تسجيل تطبيق: يستخدم التطبيق عميل Microsoft Graph Command Line Tools العام من Microsoft. تُدخل كلمة المرور وMFA في صفحة Microsoft فقط. لا تُدخل سر العميل أبدًا.';
 
   @override
   String get signingIn => 'جارٍ تسجيل الدخول …';
@@ -809,7 +809,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'لا توصي Microsoft بهذا التدفق. إذا كان الحساب يتطلب MFA، يتابع التطبيق تلقائيًا بتسجيل الدخول بالرمز. قد تحظره سياسات الوصول المشروط أو مؤسستك، ويجب السماح بتطبيق Microsoft Intune PowerShell. استخدم تسجيل الدخول عبر المتصفح كلما أمكن.';
+      'لا توصي Microsoft بهذا التدفق. إذا كان الحساب يتطلب MFA، يتابع التطبيق تلقائيًا بتسجيل الدخول بالرمز. قد تحظره سياسات الوصول المشروط أو مؤسستك، ويجب السماح بتطبيق Microsoft Graph Command Line Tools. استخدم تسجيل الدخول عبر المتصفح كلما أمكن.';
 
   @override
   String get authDeviceCodeTitle => 'تسجيل دخول المستخدم بالرمز (MFA)';
@@ -827,7 +827,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'يستخدم عميل Microsoft Intune PowerShell العام. MFA مدعوم. تحظر بعض المؤسسات طريقة تسجيل الدخول هذه عبر الوصول المشروط.';
+      'يستخدم عميل Microsoft Graph Command Line Tools العام. MFA مدعوم. تحظر بعض المؤسسات طريقة تسجيل الدخول هذه عبر الوصول المشروط.';
 
   @override
   String get signInDeviceCode => 'تسجيل الدخول بالرمز';
@@ -945,7 +945,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'يستخدم عميل Microsoft Intune PowerShell العام، مثل تطبيق Windows Autopilot Companion الأصلي. بدون MFA. يحصل التطبيق على الأذونات المفوّضة فقط.';
+      'يستخدم عميل Microsoft Graph Command Line Tools العام من Microsoft، ولا حاجة إلى تسجيل تطبيق. بدون MFA. يحصل التطبيق على الأذونات المفوّضة فقط.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1681,4 +1681,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'المسح تلقائي: أبقِ الكاميرا ثابتة أمام الشاشة. يتم فحص صورة واحدة تقريبًا كل ثانية.';
+
+  @override
+  String get ownAppRegistration => 'تسجيل تطبيق خاص (اختياري)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'مطلوب فقط إذا كانت مؤسستك تحظر عميل Microsoft. اتركه فارغًا لاستخدام العميل المدمج.';
 }

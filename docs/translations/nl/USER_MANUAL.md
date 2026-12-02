@@ -19,6 +19,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Inschrijvingswachtrij: meerdere apparaten scannen, samen starten, status per apparaat, het wachten overslaan, apparaten verwijderen (paragraaf 5.2, schermafbeeldingen 33–38); nieuw tabblad Recent met de apparaten die in de afgelopen 30 minuten tot 24 uur of een aangepast aantal uren zijn ingeschreven (paragraaf 5.3, schermafbeeldingen 39–40); demogebruiker Peter Parker (peter@contoso.com) en groepstag Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tabblad Recent: tik op een apparaat om de groepstag, de toegewezen gebruiker en de groepen te zien (paragraaf 5.3, schermafbeelding 41); Engelse handleiding versie 1.7.0. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner voor de roterende QR-codes: overzicht van de delen, ontbrekende delen, duur van een ronde, opnieuw beginnen, automatische opname op Windows (paragraaf 5.2); Engelse handleiding versie 1.9.0. |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Aanmelden via de browser vereist alleen de gebruikersnaam; eigen app-registratie is een optionele sectie (paragraaf 3.1); Engelse handleiding versie 1.11.0. |
 De schermafbeeldingen tonen standaard de Engelstalige interface op een telefoon, tenzij anders vermeld. Ze worden gegenereerd door de app zelf
 (`tool/generate_manual_screenshots.ps1`), zodat ze overeenkomen met de actuele versie.
 
@@ -64,8 +65,9 @@ Elke wijziging vereist uw bevestiging.
 
 - Een werkaccount van Microsoft in de tenant die eigenaar is van de apparaten, met een Intune-rol die
   Windows Autopilot-apparaten mag beheren.
-- Voor de aanmeldmethoden via de browser en de enterprise-app: de tenant-id en de toepassings-id (client-id) van een
-  app-registratie (zie [ENTRA_SETUP.md](ENTRA_SETUP.md)). De andere methoden hebben geen van beide nodig.
+- Voor de aanmeldmethode via de enterprise-app: de tenant-id en de toepassings-id (client-id) van een app-registratie
+  (zie [ENTRA_SETUP.md](ENTRA_SETUP.md)). De gebruikersaanmeldingen (browser, code, wachtwoord) hebben geen van beide
+  nodig.
 
 **Vergeleken met de twee apps waarop deze app voortbouwt**
 
@@ -128,13 +130,17 @@ onafhankelijke app van Carecon en is niet verbonden met Microsoft.
 
 ### 3.1 Gebruikersaanmelding (browser) – aanbevolen
 
-Ondersteunt MFA en Voorwaardelijke toegang.
+Ondersteunt MFA en Voorwaardelijke toegang. **Er zijn geen tenant-id en geen app-id nodig.**
 
-1. Voer de **Map-id (tenant-id)** en de **Toepassings-id (client-id)** van uw app-registratie in.
-2. Tik op **Aanmelden met Microsoft**. De systeembrowser wordt geopend; meld u aan en keur MFA goed.
+1. Voer uw **Gebruikersnaam (UPN)** in, bijvoorbeeld `alex@contoso.com`. De tenant wordt afgeleid uit het domein.
+2. Tik op **Aanmelden met Microsoft**. De Microsoft-pagina wordt in de browser geopend met uw naam al ingevuld; voer uw
+   wachtwoord in en keur MFA goed.
 3. De browser keert terug naar de app, die de werkruimte opent.
 
-De twee id’s worden op dit apparaat onthouden (ze zijn niet geheim). **Configuratie wissen** verwijdert ze.
+De eerste aanmelding in een tenant vereist eenmalig beheerderstoestemming, zie [Entra-configuratie](ENTRA_SETUP.md).
+Alleen als uw organisatie de ingebouwde Microsoft-client blokkeert: open **Eigen app-registratie (optioneel)** en voer
+de **Map-id (tenant-id)** en de **Toepassings-id (client-id)** van uw app-registratie in. Deze id’s worden op dit
+apparaat onthouden (ze zijn niet geheim); **Configuratie wissen** verwijdert ze.
 
 <a id="sec-3-2"></a>
 
@@ -534,7 +540,7 @@ per app instellen in de systeeminstellingen.
 | Ongeldige gebruikersnaam of ongeldig wachtwoord. | Controleer het account. Probeer de aanmelding via de browser of met een code. |
 | Dit account vereist meervoudige verificatie… | Gebruik **Gebruikersaanmelding met code (MFA)** of de aanmelding via de browser. |
 | Een beleid voor Voorwaardelijke toegang heeft de aanmelding geblokkeerd. | Uw organisatie blokkeert deze methode. Gebruik de aanmelding via de browser met uw app-registratie. |
-| De aanmeldings-app is niet beschikbaar in deze tenant. | De app Microsoft Intune PowerShell is in de tenant niet toegestaan. Neem contact op met uw beheerder of gebruik de aanmelding via de browser. |
+| De aanmeldings-app is niet beschikbaar in deze tenant. | De app Microsoft Graph Command Line Tools is in de tenant niet toegestaan. Neem contact op met uw beheerder of gebruik de aanmelding via de browser. |
 | Toestemming voor de app-machtigingen ontbreekt. | Een beheerder moet beheerderstoestemming verlenen. |
 | De tenant is niet gevonden. | Controleer het domein van de gebruikersnaam of de tenant-id. |
 | Voer de gebruikersnaam in als naam@bedrijf.com… | De tenant wordt bepaald op basis van het domein van de gebruikersnaam. |

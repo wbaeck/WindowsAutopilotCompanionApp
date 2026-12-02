@@ -18,6 +18,7 @@
 | 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Kayıt kuyruğu: birkaç cihazı tarama, birlikte başlatma, cihaz başına durum, beklemeyi atlama, cihazları kaldırma (bölüm 5.2, ekran görüntüleri 33–38); son 30 dakika ile 24 saat arasında veya özel saat sayısında kaydolan cihazları gösteren yeni Son sekmesi (bölüm 5.3, ekran görüntüleri 39–40); demo kullanıcısı Peter Parker (peter@contoso.com) ve grup etiketi Bern_DE; İngilizce kılavuzun 1.6.0 sürümü. |
 | 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Son sekmesi: bir cihaza dokunarak grup etiketini, atanan kullanıcıyı ve gruplarını görme (bölüm 5.3, ekran görüntüsü 41); İngilizce kılavuzun 1.7.0 sürümü. |
 | 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Dönen QR kodları için tarayıcı: parçaların genel görünümü, eksik parçalar, bir turun süresi, baştan başlama, Windows’ta otomatik yakalama (bölüm 5.2); İngilizce kılavuzun 1.9.0 sürümü. |
+| 1.5.0 | 2026-12-02 | Wolfgang Bäck                     | Tarayıcıyla oturum açma yalnızca kullanıcı adı gerektirir; kendi uygulama kaydınız isteğe bağlı bir bölümdür (bölüm 3.1); İngilizce kılavuzun 1.11.0 sürümü. |
 
 Ekran görüntüleri, aksi belirtilmedikçe telefondaki İngilizce arayüzü gösterir. Ekran görüntüleri uygulamanın kendisinden
 oluşturulur (`tool/generate_manual_screenshots.ps1`), bu nedenle geçerli sürümle eşleşir.
@@ -62,8 +63,9 @@ Her değişiklik sizin onayınızı gerektirir.
 
 - Cihazlara sahip olan kiracıda, Windows Autopilot cihazlarını yönetebilen bir Intune rolüne sahip
   bir Microsoft iş hesabı.
-- Tarayıcı ve kurumsal uygulama oturum açma yöntemleri için: bir uygulama kaydının kiracı kimliği ve uygulama (istemci) kimliği
-  ([ENTRA_SETUP.md](ENTRA_SETUP.md) belgesine bakın). Diğer yöntemlerin ikisine de ihtiyacı yoktur.
+- Kurumsal uygulama oturum açma yöntemi için: bir uygulama kaydının kiracı kimliği ve uygulama (istemci) kimliği
+  ([ENTRA_SETUP.md](ENTRA_SETUP.md) belgesine bakın). Kullanıcı oturumlarının (tarayıcı, kod, parola) ikisine de
+  ihtiyacı yoktur.
 
 **Bu uygulamanın dayandığı iki uygulamayla karşılaştırma**
 
@@ -122,13 +124,18 @@ Carecon’un bağımsız bir uygulamasıdır ve Microsoft ile bağlantılı değ
 <a id="sec-3-1"></a>
 ### 3.1 Kullanıcı oturumu (tarayıcı) – önerilir
 
-MFA ve Koşullu Erişim desteklenir.
+MFA ve Koşullu Erişim desteklenir. **Kiracı kimliği ve uygulama kimliği gerekmez.**
 
-1. Uygulama kaydınızın **Dizin (kiracı) kimliği** ve **Uygulama (istemci) kimliği** değerlerini girin.
-2. **Microsoft ile oturum aç** düğmesine dokunun. Sistem tarayıcısı açılır; oturum açın ve MFA’yı onaylayın.
+1. **Kullanıcı adı (UPN)** alanına kullanıcı adınızı girin, örneğin `alex@contoso.com`. Kiracı, etki alanından
+   belirlenir.
+2. **Microsoft ile oturum aç** düğmesine dokunun. Microsoft sayfası tarayıcıda adınız doldurulmuş olarak açılır;
+   parolanızı girin ve MFA’yı onaylayın.
 3. Tarayıcı uygulamaya döner ve uygulama çalışma alanını açar.
 
-İki kimlik bu cihazda hatırlanır (gizli değildirler). **Yapılandırmayı temizle** bunları kaldırır.
+Bir kiracıdaki ilk oturum açma bir kez yönetici onayı gerektirir, bkz. [Entra kurulumu](ENTRA_SETUP.md). Yalnızca
+kuruluşunuz yerleşik Microsoft istemcisini engelliyorsa: **Kendi uygulama kaydınız (isteğe bağlı)** bölümünü açın ve
+uygulama kaydınızın **Dizin (kiracı) kimliği** ve **Uygulama (istemci) kimliği** değerlerini girin. Bu kimlikler bu
+cihazda hatırlanır (gizli değildirler); **Yapılandırmayı temizle** bunları kaldırır.
 
 <a id="sec-3-2"></a>
 ### 3.2 Kodla kullanıcı oturumu (MFA)
@@ -510,7 +517,7 @@ uygulama bazında da ayarlayabilirsiniz.
 | Geçersiz kullanıcı adı veya parola. | Hesabı kontrol edin. Tarayıcı veya kodla oturum açmayı deneyin. |
 | Bu hesap çok faktörlü kimlik doğrulaması gerektiriyor… | **Kodla kullanıcı oturumu (MFA)** veya tarayıcı oturumunu kullanın. |
 | Bir Koşullu Erişim ilkesi oturum açmayı engelledi. | Kuruluşunuz bu yöntemi engelliyor. Uygulama kaydınızla tarayıcı oturumunu kullanın. |
-| Oturum açma uygulaması bu kiracıda kullanılamıyor. | Microsoft Intune PowerShell uygulamasına kiracıda izin verilmemiş. Yöneticinize başvurun veya tarayıcı oturumunu kullanın. |
+| Oturum açma uygulaması bu kiracıda kullanılamıyor. | Microsoft Graph Command Line Tools uygulamasına kiracıda izin verilmemiş. Yöneticinize başvurun veya tarayıcı oturumunu kullanın. |
 | Uygulama izinleri için onay eksik. | Bir yönetici, yönetici onayı vermelidir. |
 | Kiracı bulunamadı. | Kullanıcı adının etki alanını veya kiracı kimliğini kontrol edin. |
 | Kullanıcı adını ad@sirket.com biçiminde girin… | Kiracı, kullanıcı adının etki alanından alınır. |

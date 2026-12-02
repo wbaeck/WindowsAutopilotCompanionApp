@@ -11,26 +11,49 @@
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Uygulama kilidi, Intune uygulama araması izni, grup etiketi izni notu. 30 dile çevrildi (`translations/`). |
 | 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | İngilizce kılavuzun 1.1.0 sürümünün çevirisi. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | İngilizce kılavuzun 1.2.0 sürümüne göre güncellendi (yeni cihazları kaydetme, grup izinleri). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | İngilizce kılavuzun 1.4.0 sürümüne göre güncellendi (tarayıcıyla oturum açma yalnızca kullanıcı adı gerektirir; kendi uygulama kaydınız isteğe bağlıdır). |
 
 Uygulama bir kiracıya dört yolla bağlanabilir. Yöntemi **Ayarlar → Kimlik doğrulama yöntemi** bölümünden seçin.
-Tarayıcı ve kurumsal uygulama yöntemleri kendi uygulama kaydınızı kullanır; kod ve parola yöntemleri
-yerleşik genel istemciyi kullanır ve kimlik gerektirmez.
+Kullanıcı oturumları (tarayıcı, kod, parola) yerleşik genel istemciyi kullanır ve kimlik gerektirmez, yalnızca kullanıcı
+adı gerekir. Kurumsal uygulama her zaman kendi uygulama kaydınızı kullanır; tarayıcıyla oturum açma isteğe bağlı olarak
+bir kayıt kullanabilir.
 
 | Yöntem | Akış | Gerekli kimlikler | İzinler | Gizli anahtar gerekir | MFA / Koşullu Erişim |
 |---|---|---|---|---|---|
-| **Kullanıcı oturumu (tarayıcı)** – önerilir | Yetkilendirme kodu + PKCE | Kiracı + uygulama kimliği | Temsilci | Hayır | Desteklenir |
+| **Kullanıcı oturumu (tarayıcı)** – önerilir | Yetkilendirme kodu + PKCE | Yok (kullanıcı adı); kendi uygulama kaydınız isteğe bağlı | Temsilci | Hayır | Desteklenir |
 | **Kodla kullanıcı oturumu (MFA)** | Cihaz kodu | Yok (kullanıcı adı) | Temsilci | Hayır | **Desteklenir** |
 | **Kullanıcı adı ve parola** | Kaynak sahibi parolası (ROPC) | Yok (kullanıcı adı) | Temsilci | Hayır | MFA gerekiyorsa kodla oturum açma olarak devam eder |
 | **Kurumsal uygulama (istemci gizli anahtarı)** | İstemci kimlik bilgileri | Kiracı + uygulama kimliği | Uygulama | Evet | yok (kullanıcı yok) |
 
 <a id="common-steps"></a>
-## Ortak adımlar
+## Ortak adımlar (kendi uygulama kaydınız)
+
+Yalnızca kurumsal uygulama için veya kuruluşunuz yerleşik istemciyi engellediğinde tarayıcıyla oturum açma için.
 
 1. Entra yönetim merkezi → **Uygulama kayıtları** → **Yeni kayıt** (tek kiracı).
-2. **Dizin (kiracı) kimliği** ve **Uygulama (istemci) kimliği** değerlerini kopyalayıp oturum açma sayfasına girin.
+2. **Dizin (kiracı) kimliği** ve **Uygulama (istemci) kimliği** değerlerini kopyalayıp oturum açma sayfasına girin
+   (tarayıcıyla oturum açma: **Kendi uygulama kaydınız (isteğe bağlı)**).
 
 <a id="sign-in-browser"></a>
 ## Kullanıcı oturumu (tarayıcı)
+
+Önerilir. MFA, geçiş anahtarları (passkeys) ve Koşullu Erişim desteklenir. **Kiracı kimliği, uygulama kimliği veya
+uygulama kaydı gerekmez**:
+
+1. Kullanıcı adınızı girin (`alex@contoso.com`). Kiracı, etki alanından belirlenir; Microsoft sayfası ad önceden
+   doldurulmuş olarak açılır.
+2. Parolayı ve MFA’yı Microsoft sayfasında girin (Android/iOS’ta uygulama içi tarayıcı, Windows’ta sistem tarayıcısı).
+3. Uygulama, genel Microsoft istemcisi *Microsoft Graph Command Line Tools* (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) ve
+   onun kayıtlı yeniden yönlendirme URI’si `http://localhost` ile oturum açar: uygulama rastgele bir yerel bağlantı
+   noktasını dinler ve yanıtı orada alır.
+4. Aşağıdaki temsilci izinleri bir kez **yönetici onayı** gerektirir (bir yöneticinin ilk oturum açışında *Kuruluşunuz
+   adına onay verin* veya *Kurumsal uygulamalar → Microsoft Graph Command Line Tools → İzinler*).
+
+### İsteğe bağlı: kendi uygulama kaydınız
+
+Yalnızca kuruluşunuz yerleşik istemciyi engelliyorsa gereklidir. Oturum açma sayfasında **Kendi uygulama kaydınız
+(isteğe bağlı)** bölümünü açın ve kiracı kimliğini ve uygulama kimliğini girin; bunlar bu cihazda hatırlanır. Kaydı
+yapılandırın:
 
 - **Kimlik doğrulama → Platform ekle → Mobil ve masaüstü uygulamaları**. Şu yeniden yönlendirme URI’lerini ekleyin:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +73,8 @@ yerleşik genel istemciyi kullanır ve kimlik gerektirmez.
   (örneğin grup sahibi veya *Groups Administrator* gibi bir rol). Dinamik üyeliği olan gruplar cihazları
   doğrudan alamaz ve sunulmaz.
 
+Yukarıdaki izinler ve Intune rolü yerleşik istemci için de geçerlidir.
+
 <a id="sign-in-code"></a>
 ## Kodla kullanıcı oturumu (MFA)
 
@@ -64,9 +89,9 @@ gerektirmediği** için MFA ile oturum açmanın en kolay yoludur.
 
 Notlar:
 
-- Uygulama, orijinal Windows Autopilot Companion’ın yaptığı gibi genel *Microsoft Intune PowerShell* istemcisiyle
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) oturum açar.
-  Kiracının bu uygulamaya izin vermesi gerekir (*Kurumsal uygulamalar → Microsoft Intune PowerShell*).
+- Uygulama, orijinal Windows Autopilot Companion’ın yaptığı gibi genel *Microsoft Graph Command Line Tools* istemcisiyle
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) oturum açar.
+  Kiracının bu uygulamaya izin vermesi gerekir (*Kurumsal uygulamalar → Microsoft Graph Command Line Tools*).
   Uygulama kullanılamıyorsa "Oturum açma uygulaması bu kiracıda kullanılamıyor" iletisi gösterilir;
   bu durumda kendi uygulama kaydınızla tarayıcı oturumunu kullanın.
 - Koşullu Erişim, cihaz kodu akışını engelleyebilir (*Kimlik doğrulama akışları* koşulu). Uygulama bu durumda
@@ -87,12 +112,12 @@ gerektiren hesaplar da oturum açabilir.
 Companion’ın yaptığını yapar:
 
 - Kiracı, kullanıcı adının etki alanından alınır (`alex@contoso.com` → `contoso.com`).
-- Uygulama genel *Microsoft Intune PowerShell* istemcisiyle
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) oturum açar ve bu istemci için onaylanmış izinleri ister
+- Uygulama genel *Microsoft Graph Command Line Tools* istemcisiyle
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) oturum açar ve bu istemci için onaylanmış izinleri ister
   (`https://graph.microsoft.com/.default`). Başka bir genel istemci kullanmak için
   `--dart-define=PUBLIC_CLIENT_ID=<app id>` ile derleyin. Yeni cihazları gruplara kaydetme, yalnızca yukarıdaki grup izinleri
   o istemci için onaylanmışsa çalışır.
-- Kiracının bu uygulamaya izin vermesi (Intune PowerShell kurumsal uygulaması için kullanıcı veya yönetici onayı) ve
+- Kiracının bu uygulamaya izin vermesi (Microsoft Graph Command Line Tools kurumsal uygulaması için kullanıcı veya yönetici onayı) ve
   kullanıcının Windows Autopilot cihazlarını yönetebilen bir Intune rolüne sahip olması gerekir.
 - Hesap MFA, geçiş anahtarı (passkey) veya bu akışı engelleyen bir Koşullu Erişim ilkesi gerektirmemelidir.
   Aksi halde uygulama *"Bu hesap çok faktörlü kimlik doğrulaması gerektiriyor"* veya

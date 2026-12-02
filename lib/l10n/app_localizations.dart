@@ -277,7 +277,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientSecretNote.
   ///
   /// In en, this message translates to:
-  /// **'Requires a public app registration. Never enter a client secret. The app only receives delegated permissions.'**
+  /// **'No app registration needed: the app uses the public Microsoft Graph Command Line Tools client from Microsoft. Your password and MFA are entered on the Microsoft page only. Never enter a client secret.'**
   String get clientSecretNote;
 
   /// No description provided for @signingIn.
@@ -1538,7 +1538,7 @@ abstract class AppLocalizations {
   /// No description provided for @authPasswordWarning.
   ///
   /// In en, this message translates to:
-  /// **'Microsoft discourages this flow. If the account requires MFA, the app continues automatically with a code sign-in. Conditional Access policies or your organisation may still block it, and the Microsoft Intune PowerShell app must be allowed. Use the browser sign-in whenever possible.'**
+  /// **'Microsoft discourages this flow. If the account requires MFA, the app continues automatically with a code sign-in. Conditional Access policies or your organisation may still block it, and the Microsoft Graph Command Line Tools app must be allowed. Use the browser sign-in whenever possible.'**
   String get authPasswordWarning;
 
   /// No description provided for @authDeviceCodeTitle.
@@ -1568,7 +1568,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientSecretNoteDeviceCode.
   ///
   /// In en, this message translates to:
-  /// **'Uses the public Microsoft Intune PowerShell client. MFA is supported. Some organisations block this sign-in method with Conditional Access.'**
+  /// **'Uses the public Microsoft Graph Command Line Tools client. MFA is supported. Some organisations block this sign-in method with Conditional Access.'**
   String get clientSecretNoteDeviceCode;
 
   /// No description provided for @signInDeviceCode.
@@ -1778,7 +1778,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientSecretNotePassword.
   ///
   /// In en, this message translates to:
-  /// **'Uses the public Microsoft Intune PowerShell client, like the original Windows Autopilot Companion. No MFA. The app only receives delegated permissions.'**
+  /// **'Uses the public Microsoft Graph Command Line Tools client from Microsoft, no app registration needed. No MFA. The app only receives delegated permissions.'**
   String get clientSecretNotePassword;
 
   /// No description provided for @clientSecretNoteEnterprise.
@@ -3028,6 +3028,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scanning automatically: hold the camera still in front of the screen. A picture is checked about every second.'**
   String get hashAutoScan;
+
+  /// No description provided for @ownAppRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Own app registration (optional)'**
+  String get ownAppRegistration;
+
+  /// No description provided for @ownAppRegistrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only needed if your organisation blocks the Microsoft client. Leave empty to use the built-in client.'**
+  String get ownAppRegistrationHint;
 }
 
 class _AppLocalizationsDelegate

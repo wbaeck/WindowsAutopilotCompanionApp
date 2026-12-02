@@ -19,6 +19,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Baris gilir pendaftaran: imbas beberapa peranti, mulakan bersama-sama, status bagi setiap peranti, langkau penantian, keluarkan peranti (bahagian 5.2, tangkapan skrin 33–38); tab Terkini baharu dengan peranti yang didaftarkan dalam 30 minit hingga 24 jam yang lalu atau jam tersuai (bahagian 5.3, tangkapan skrin 39–40); pengguna demo Peter Parker (peter@contoso.com) dan tag kumpulan Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Tab Terkini: ketik peranti untuk melihat tag kumpulan, pengguna yang ditetapkan dan kumpulannya (bahagian 5.3, tangkapan skrin 41); manual bahasa Inggeris versi 1.7.0. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Pengimbas untuk kod QR berputar: gambaran keseluruhan bahagian, bahagian yang tiada, masa satu pusingan, mulakan semula, tangkapan automatik pada Windows (bahagian 5.2); manual bahasa Inggeris versi 1.9.0. |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Log masuk pelayar hanya memerlukan nama pengguna; pendaftaran aplikasi sendiri ialah bahagian pilihan (bahagian 3.1); manual bahasa Inggeris versi 1.11.0. |
 Tangkapan skrin menunjukkan antara muka bahasa Inggeris pada telefon melainkan dinyatakan sebaliknya. Tangkapan skrin ini dijana daripada aplikasi itu sendiri
 (`tool/generate_manual_screenshots.ps1`), jadi ia sepadan dengan versi semasa.
 
@@ -64,8 +65,8 @@ Setiap perubahan memerlukan pengesahan anda.
 
 - Akaun kerja Microsoft dalam penyewa yang memiliki peranti tersebut, dengan peranan Intune yang boleh mengurus
   peranti Windows Autopilot.
-- Untuk kaedah log masuk pelayar dan aplikasi perusahaan: ID penyewa dan ID aplikasi (klien) bagi sebuah
-  pendaftaran aplikasi (lihat [ENTRA_SETUP.md](ENTRA_SETUP.md)). Kaedah lain tidak memerlukan kedua-duanya.
+- Untuk kaedah log masuk aplikasi perusahaan: ID penyewa dan ID aplikasi (klien) bagi sebuah pendaftaran aplikasi (lihat
+  [ENTRA_SETUP.md](ENTRA_SETUP.md)). Log masuk pengguna (pelayar, kod, kata laluan) tidak memerlukan kedua-duanya.
 
 **Perbandingan dengan dua aplikasi yang menjadi asas aplikasi ini**
 
@@ -128,13 +129,18 @@ aplikasi bebas oleh Carecon dan tidak berafiliasi dengan Microsoft.
 
 ### 3.1 Log masuk pengguna (pelayar) – disyorkan
 
-Menyokong MFA dan Akses Bersyarat.
+Menyokong MFA dan Akses Bersyarat. **Tiada ID penyewa dan tiada ID aplikasi diperlukan.**
 
-1. Masukkan **ID Direktori (penyewa)** dan **ID Aplikasi (klien)** bagi pendaftaran aplikasi anda.
-2. Ketik **Log masuk dengan Microsoft**. Pelayar sistem dibuka; log masuk dan luluskan MFA.
+1. Masukkan **Nama pengguna (UPN)** anda, contohnya `alex@contoso.com`. Penyewa diambil daripada domainnya.
+2. Ketik **Log masuk dengan Microsoft**. Halaman Microsoft dibuka dalam pelayar dengan nama anda sudah diisi; masukkan
+   kata laluan anda dan luluskan MFA.
 3. Pelayar kembali ke aplikasi, yang kemudian membuka ruang kerja.
 
-Kedua-dua ID diingati pada peranti ini (ia bukan rahsia). **Kosongkan konfigurasi** mengalih keluarnya.
+Log masuk pertama dalam sesebuah penyewa memerlukan persetujuan pentadbir sekali, lihat
+[Persediaan Entra](ENTRA_SETUP.md). Hanya jika organisasi anda menyekat klien Microsoft terbina dalam: buka
+**Pendaftaran aplikasi sendiri (pilihan)** dan masukkan **ID Direktori (penyewa)** dan **ID Aplikasi (klien)** bagi
+pendaftaran aplikasi anda. ID ini diingati pada peranti ini (ia bukan rahsia); **Kosongkan konfigurasi** mengalih
+keluarnya.
 
 <a id="sec-3-2"></a>
 
@@ -541,7 +547,7 @@ menetapkan bahasa bagi setiap aplikasi dalam tetapan sistem.
 | Nama pengguna atau kata laluan tidak sah. | Semak akaun. Cuba log masuk pelayar atau kod. |
 | Akaun ini memerlukan pengesahan berbilang faktor… | Gunakan **Log masuk pengguna dengan kod (MFA)** atau log masuk pelayar. |
 | Dasar Akses Bersyarat telah menyekat log masuk. | Organisasi anda menyekat kaedah ini. Gunakan log masuk pelayar dengan pendaftaran aplikasi anda. |
-| Aplikasi log masuk tidak tersedia dalam penyewa ini. | Aplikasi Microsoft Intune PowerShell tidak dibenarkan dalam penyewa. Hubungi pentadbir anda atau gunakan log masuk pelayar. |
+| Aplikasi log masuk tidak tersedia dalam penyewa ini. | Aplikasi Microsoft Graph Command Line Tools tidak dibenarkan dalam penyewa. Hubungi pentadbir anda atau gunakan log masuk pelayar. |
 | Persetujuan untuk kebenaran aplikasi tiada. | Pentadbir mesti memberikan persetujuan pentadbir. |
 | Penyewa tidak ditemui. | Semak domain nama pengguna atau ID penyewa. |
 | Masukkan nama pengguna sebagai nama@syarikat.com… | Penyewa diambil daripada domain nama pengguna. |

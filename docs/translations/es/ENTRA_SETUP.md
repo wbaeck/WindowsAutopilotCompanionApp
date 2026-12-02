@@ -11,26 +11,51 @@ Original en inglés: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Bloqueo de la aplicación, permiso de búsqueda de aplicaciones de Intune, nota sobre el permiso de la etiqueta de grupo. Traducida a 30 idiomas (`translations/`). |
 | 1.0.0 | 2026-11-30 | Wolfgang Bäck                     | Traducción de la guía en inglés, versión 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Actualizada para la versión 1.2.0 de la guía en inglés (inscripción de dispositivos nuevos, permisos de grupo). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Actualizada para la versión 1.4.0 de la guía en inglés (el inicio de sesión mediante navegador solo necesita el nombre de usuario; registro de aplicación propio opcional). |
 
 La aplicación puede conectarse a un inquilino de cuatro maneras. Elija el método en **Configuración → Método de autenticación**.
-Los métodos de navegador y de aplicación empresarial utilizan su propio registro de aplicación; los métodos de código y de contraseña utilizan el
-cliente público integrado y no necesitan ningún ID.
+Los inicios de sesión de usuario (navegador, código, contraseña) utilizan el cliente público integrado y no necesitan
+ningún ID, solo el nombre de usuario. La aplicación empresarial siempre utiliza su propio registro de aplicación; el
+inicio de sesión mediante navegador puede utilizar uno de forma opcional.
 
 | Método | Concesión | ID necesarios | Permisos | Necesita un secreto | MFA / Conditional Access |
 |---|---|---|---|---|---|
-| **Inicio de sesión de usuario (navegador)** – recomendado | Código de autorización + PKCE | Inquilino + ID de aplicación | Delegados | No | Compatible |
+| **Inicio de sesión de usuario (navegador)** – recomendado | Código de autorización + PKCE | Ninguno (nombre de usuario); registro de aplicación propio opcional | Delegados | No | Compatible |
 | **Inicio de sesión de usuario con código (MFA)** | Código de dispositivo | Ninguno (nombre de usuario) | Delegados | No | **Compatible** |
 | **Nombre de usuario y contraseña** | Contraseña del propietario del recurso (ROPC) | Ninguno (nombre de usuario) | Delegados | No | Continúa como inicio de sesión con código cuando se requiere MFA |
 | **Aplicación empresarial (secreto de cliente)** | Credenciales de cliente | Inquilino + ID de aplicación | Aplicación | Sí | n. a. (sin usuario) |
 
 <a id="common-steps"></a>
-## Pasos comunes
+## Pasos comunes (registro de aplicación propio)
+
+Solo para la aplicación empresarial, o para el inicio de sesión mediante navegador cuando su organización bloquea el cliente integrado.
 
 1. Centro de administración de Entra → **Registros de aplicaciones** → **Nuevo registro** (inquilino único).
-2. Copie el **ID de directorio (inquilino)** y el **ID de aplicación (cliente)** en la página de inicio de sesión.
+2. Copie el **ID de directorio (inquilino)** y el **ID de aplicación (cliente)** en la página de inicio de sesión
+   (inicio de sesión mediante navegador: **Registro de aplicación propio (opcional)**).
 
 <a id="browser"></a>
 ## Inicio de sesión de usuario (navegador)
+
+Recomendado. Admite MFA, claves de acceso (passkeys) y Conditional Access. **No se necesita ningún ID de inquilino, ID
+de aplicación ni registro de aplicación**:
+
+1. Introduzca su nombre de usuario (`alex@contoso.com`). El inquilino se obtiene de su dominio; la página de Microsoft
+   se abre con el nombre ya rellenado.
+2. Introduzca la contraseña y la MFA en la página de Microsoft (navegador integrado en la aplicación en Android/iOS,
+   navegador del sistema en Windows).
+3. La aplicación inicia sesión con el cliente público de Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) y su URI de redirección registrado `http://localhost`: la aplicación escucha
+   en un puerto local aleatorio y recibe allí la respuesta.
+4. Los permisos delegados indicados a continuación necesitan una vez el **consentimiento del administrador** (*Dar
+   consentimiento en nombre de su organización* en el primer inicio de sesión de un administrador, o *Aplicaciones
+   empresariales → Microsoft Graph Command Line Tools → Permisos*).
+
+### Opcional: registro de aplicación propio
+
+Solo es necesario si su organización bloquea el cliente integrado. Abra **Registro de aplicación propio (opcional)** en
+la página de inicio de sesión e introduzca el ID de inquilino y el ID de aplicación; se recuerdan en este dispositivo.
+Configure el registro:
 
 - **Autenticación → Agregar una plataforma → Aplicaciones móviles y de escritorio**. Agregue estos URI de redirección:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +75,8 @@ cliente público integrado y no necesitan ningún ID.
   (por ejemplo, propietario del grupo o un rol como *Administrador de grupos*). Los grupos con pertenencia dinámica no pueden recibir dispositivos
   directamente y no se ofrecen.
 
+Los permisos y el rol de Intune anteriores también se aplican al cliente integrado.
+
 <a id="device-code"></a>
 ## Inicio de sesión de usuario con código (MFA)
 
@@ -64,9 +91,9 @@ con MFA porque **no necesita ID de inquilino, ID de aplicación ni registro de a
 
 Notas:
 
-- La aplicación inicia sesión con el cliente público *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), como hacía el Windows Autopilot Companion original.
-  El inquilino debe permitir esta aplicación (*Aplicaciones empresariales → Microsoft Intune PowerShell*).
+- La aplicación inicia sesión con el cliente público *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), como hacía el Windows Autopilot Companion original.
+  El inquilino debe permitir esta aplicación (*Aplicaciones empresariales → Microsoft Graph Command Line Tools*).
   Si no está disponible, la aplicación indica *"La aplicación de inicio de sesión no está disponible en este inquilino"*;
   en ese caso, utilice el inicio de sesión mediante navegador con su propio registro de aplicación.
 - Conditional Access puede bloquear el flujo de código de dispositivo (condición *Flujos de autenticación*). Entonces la aplicación muestra
@@ -87,12 +114,12 @@ con MFA también pueden iniciar sesión.
 Companion original:
 
 - El inquilino se obtiene del dominio del nombre de usuario (`alex@contoso.com` → `contoso.com`).
-- La aplicación inicia sesión con el cliente público *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) y solicita los permisos que tienen consentimiento para él
+- La aplicación inicia sesión con el cliente público *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) y solicita los permisos que tienen consentimiento para él
   (`https://graph.microsoft.com/.default`). Para usar otro cliente público, compile con
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. La inscripción de dispositivos nuevos en grupos solo funciona si los permisos de grupo
   anteriores tienen consentimiento para ese cliente.
-- El inquilino debe permitir esa aplicación (consentimiento del usuario o del administrador para la aplicación empresarial Intune PowerShell) y
+- El inquilino debe permitir esa aplicación (consentimiento del usuario o del administrador para la aplicación empresarial Microsoft Graph Command Line Tools) y
   el usuario necesita un rol de Intune que pueda administrar dispositivos Windows Autopilot.
 - La cuenta no debe requerir MFA, una clave de acceso (passkey) ni una directiva de Conditional Access que bloquee este flujo.
   De lo contrario, la aplicación muestra *"Esta cuenta requiere autenticación multifactor"* o

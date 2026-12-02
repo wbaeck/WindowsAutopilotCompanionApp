@@ -22,6 +22,7 @@
 | 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | The restart of a ready device is also possible with `Restart-Computer` in PowerShell (section 5.2, step 7). |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner for the rotating QR codes: part overview, missing parts, time of a round, start over, automatic capture on Windows (section 5.2). |
 | 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Series of 20 or more QR codes (up to 100): the part overview shows scanned parts in green and missing parts in red (section 5.2). |
+| 1.11.0 | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in needs only the user name; the own app registration is an optional section (section 3.1). |
 
 The screenshots show the English interface on a phone unless noted. They are generated from the app itself
 (`tool/generate_manual_screenshots.ps1`), so they match the current version.
@@ -62,8 +63,8 @@ Every change needs your confirmation.
 
 - A Microsoft work account in the tenant that owns the devices, with an Intune role that may manage
   Windows Autopilot devices.
-- For the browser and enterprise app sign-in methods: the tenant ID and the application (client) ID of an
-  app registration (see [ENTRA_SETUP.md](ENTRA_SETUP.md)). The other methods need neither.
+- For the enterprise app sign-in method: the tenant ID and the application (client) ID of an app registration
+  (see [ENTRA_SETUP.md](ENTRA_SETUP.md)). The user sign-ins (browser, code, password) need neither.
 
 **Compared with the two apps this one builds on**
 
@@ -120,13 +121,17 @@ independent app by Carecon and is not affiliated with Microsoft.
 
 ### 3.1 User sign-in (browser) – recommended
 
-Supports MFA and Conditional Access.
+Supports MFA and Conditional Access. **No tenant ID and no app ID are needed.**
 
-1. Enter the **Directory (tenant) ID** and the **Application (client) ID** of your app registration.
-2. Tap **Sign in with Microsoft**. The system browser opens; sign in and approve MFA.
+1. Enter your **User name (UPN)**, for example `alex@contoso.com`. The tenant is taken from its domain.
+2. Tap **Sign in with Microsoft**. The Microsoft page opens in the browser with your name filled in; enter your
+   password and approve MFA.
 3. The browser returns to the app, which opens the workspace.
 
-The two IDs are remembered on this device (they are not secret). **Clear configuration** removes them.
+The first sign-in in a tenant needs admin consent once, see [Entra setup](ENTRA_SETUP.md). Only if your organisation
+blocks the built-in Microsoft client: open **Own app registration (optional)** and enter the **Directory (tenant) ID**
+and the **Application (client) ID** of your app registration. These IDs are remembered on this device (they are not
+secret); **Clear configuration** removes them.
 
 ### 3.2 User sign-in with code (MFA)
 
@@ -504,7 +509,7 @@ set the language per app in the system settings.
 | Invalid user name or password. | Check the account. Try the browser or code sign-in. |
 | This account requires multi-factor authentication… | Use **User sign-in with code (MFA)** or the browser sign-in. |
 | A Conditional Access policy blocked the sign-in. | Your organisation blocks this method. Use the browser sign-in with your app registration. |
-| The sign-in app is not available in this tenant. | The Microsoft Intune PowerShell app is not allowed in the tenant. Ask your administrator or use the browser sign-in. |
+| The sign-in app is not available in this tenant. | The tenant does not know or blocks the sign-in app. Update to the current app version (older versions used the retired Microsoft Intune PowerShell client); otherwise ask your administrator to allow *Microsoft Graph Command Line Tools* or use the browser sign-in. |
 | Consent for the app permissions is missing. | An administrator must grant admin consent. |
 | The tenant was not found. | Check the domain of the user name or the tenant ID. |
 | Enter the user name as name@company.com… | The tenant is taken from the domain of the user name. |

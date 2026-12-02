@@ -73,7 +73,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Nangangailangan ng public na app registration. Huwag kailanman maglagay ng client secret. Delegated permissions lamang ang natatanggap ng app.';
+      'Hindi kailangan ng app registration: ginagamit ng app ang public na Microsoft Graph Command Line Tools client mula sa Microsoft. Sa pahina lamang ng Microsoft inilalagay ang iyong password at MFA. Huwag kailanman maglagay ng client secret.';
 
   @override
   String get signingIn => 'Nagsa-sign in …';
@@ -827,7 +827,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Hindi inirerekomenda ng Microsoft ang flow na ito. Kung nangangailangan ng MFA ang account, awtomatikong magpapatuloy ang app sa pag-sign in gamit ang code. Maaari pa rin itong harangin ng mga patakaran ng Conditional Access o ng inyong organisasyon, at dapat pahintulutan ang Microsoft Intune PowerShell app. Gamitin ang pag-sign in sa browser hangga’t maaari.';
+      'Hindi inirerekomenda ng Microsoft ang flow na ito. Kung nangangailangan ng MFA ang account, awtomatikong magpapatuloy ang app sa pag-sign in gamit ang code. Maaari pa rin itong harangin ng mga patakaran ng Conditional Access o ng inyong organisasyon, at dapat pahintulutan ang Microsoft Graph Command Line Tools app. Gamitin ang pag-sign in sa browser hangga’t maaari.';
 
   @override
   String get authDeviceCodeTitle => 'Pag-sign in ng user gamit ang code (MFA)';
@@ -845,7 +845,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Gumagamit ng public na Microsoft Intune PowerShell client. Sinusuportahan ang MFA. Hinaharang ng ilang organisasyon ang paraang ito ng pag-sign in gamit ang Conditional Access.';
+      'Gumagamit ng public na Microsoft Graph Command Line Tools client. Sinusuportahan ang MFA. Hinaharang ng ilang organisasyon ang paraang ito ng pag-sign in gamit ang Conditional Access.';
 
   @override
   String get signInDeviceCode => 'Mag-sign in gamit ang code';
@@ -965,7 +965,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Gumagamit ng public na Microsoft Intune PowerShell client, tulad ng orihinal na Windows Autopilot Companion. Walang MFA. Delegated permissions lamang ang natatanggap ng app.';
+      'Gumagamit ng public na Microsoft Graph Command Line Tools client mula sa Microsoft, hindi kailangan ng app registration. Walang MFA. Delegated permissions lamang ang natatanggap ng app.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1708,4 +1708,11 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Awtomatikong nag-i-scan: panatilihing nakatigil ang camera sa harap ng screen. Isang larawan ang sinusuri kada segundo.';
+
+  @override
+  String get ownAppRegistration => 'Sariling app registration (opsyonal)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Kailangan lamang kung hinaharang ng iyong organisasyon ang Microsoft client. Iwanang blangko para gamitin ang built-in na client.';
 }

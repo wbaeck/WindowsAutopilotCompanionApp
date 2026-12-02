@@ -33,6 +33,7 @@ Flutter code base for **Android, iOS and Windows**.
 | 1.8.0 | 2026-12-01 | Wolfgang Bäck                     | Android: release APKs of about 13 MB instead of the 207 MB debug build (R8, split per CPU type, compressed libraries, Google Play services barcode model) and an app bundle; the launcher icons now really show the new logo. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner for the rotating QR codes (20 or more codes of 1 second each): part overview, missing parts, time of a round, start over, automatic capture on Windows. |
 | 1.10.0 | 2026-12-01 | Wolfgang Bäck                     | Series of 20 or more QR codes (up to 100); part overview in green (scanned) and red (missing). |
+| 1.11.0 | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in needs only the user name (built-in Microsoft client); own app registration optional. |
 
 <p align="center">
   <img src="docs/screenshots/manual/en/01_login_browser.png" width="220" alt="Sign-in page">
@@ -138,12 +139,12 @@ Intune Autopilot** and ends with links to the two projects this app builds on.
 
 | Screen | What it shows |
 |---|---|
-| <img src="docs/screenshots/manual/en/01_login_browser.png" width="240" alt="Sign-in with the browser"> | **Browser sign-in** (`01_login_browser`)<br>The recommended method. Enter the **Directory (tenant) ID** and the **Application (client) ID** of your app registration and tap **Sign in with Microsoft**. The system browser opens for the Microsoft sign-in and MFA. The two IDs are not secret and are remembered on the device; **Clear configuration** removes them. The line **Authentication: …** shows the method, and **Change** opens the settings. |
+| <img src="docs/screenshots/manual/en/01_login_browser.png" width="240" alt="Sign-in with the browser"> | **Browser sign-in** (`01_login_browser`)<br>The recommended method. Enter only your **User name (UPN)** and tap **Sign in with Microsoft**; no tenant ID, app ID or app registration is needed. The browser opens the Microsoft page for password and MFA. **Own app registration (optional)** takes the tenant and app ID of your own registration if your organisation blocks the built-in client; these IDs are not secret and are remembered on the device, **Clear configuration** removes them. The line **Authentication: …** shows the method, and **Change** opens the settings. |
 | <img src="docs/screenshots/manual/en/02_login_code.png" width="240" alt="Sign-in with a code"> | **Sign-in with a code (MFA)** (`02_login_code`)<br>Only the **User name (UPN)** is needed: no tenant ID and no app ID. The app finds the tenant from the domain of the user name and shows a short code that you enter on the Microsoft page, on any device. Works with MFA. |
 | <img src="docs/screenshots/manual/en/03_login_password.png" width="240" alt="User name and password"> | **User name & password** (`03_login_password`)<br>For test tenants and accounts without MFA. Enter the user name and password (the eye icon shows or hides it). No tenant ID or app ID is needed. Microsoft discourages this flow; if the account needs MFA the app continues with the code sign-in automatically. |
 | <img src="docs/screenshots/manual/en/04_login_enterprise.png" width="240" alt="Enterprise app"> | **Enterprise app** (`04_login_enterprise`)<br>The app acts as the app registration itself, without a signed-in user. Enter tenant ID, application ID and the **client secret value** (not the secret ID). Use a dedicated registration with the least privilege. |
 | <img src="docs/screenshots/manual/en/05_login_desktop.png" width="420" alt="Sign-in page on a desktop"> | **Desktop layout** (`05_login_desktop`)<br>On a wide window the page gets a hero panel next to the form. The buttons at the top right switch the language and open the settings. **Explore offline demo** opens the workspace with fictitious data and no network access. |
-| <img src="docs/screenshots/manual/en/06_login_validation.png" width="240" alt="Input checks"> | **Input checks** (`06_login_validation`)<br>Empty or invalid fields are reported next to the field before anything is sent, for example "Please enter a valid GUID". Below the buttons you find **Privacy**, **Clear configuration** and the **Based on** block with links to Microsoft’s sample app and the Power Apps companion, plus the note that this is an independent app. |
+| <img src="docs/screenshots/manual/en/06_login_validation.png" width="240" alt="Input checks"> | **Input checks** (`06_login_validation`)<br>Empty or invalid fields are reported next to the field before anything is sent, for example "This field is required". Below the buttons you find **Privacy**, **Clear configuration** and the **Based on** block with links to Microsoft’s sample app and the Power Apps companion, plus the note that this is an independent app. |
 | <img src="docs/screenshots/manual/en/07_language_menu.png" width="240" alt="Language menu"> | **Language menu** (`07_language_menu`)<br>The translate icon opens the list of the 30 languages (it scrolls) or goes back to **System default**. The choice applies at once and is remembered. Arabic, Persian and Urdu mirror the whole layout. |
 | <img src="docs/screenshots/manual/en/11_device_code_dialog.png" width="240" alt="Code dialog"> | **Code dialog** (`11_device_code_dialog`)<br>Shown during the code sign-in. It displays the short **sign-in code** and the Microsoft page. **Open sign-in page** opens it in the browser, **Copy code** copies the code, and the app signs in by itself when you finish (also on another device, for example your phone). **Cancel** stops waiting; the code is valid for 15 minutes. |
 | <img src="docs/screenshots/manual/en/12_mfa_fallback_dialog.png" width="240" alt="Automatic MFA fallback"> | **Automatic MFA fallback** (`12_mfa_fallback_dialog`)<br>When a password sign-in is rejected because the account requires multi-factor authentication, the app explains this and continues with the code sign-in instead of failing. |
@@ -268,7 +269,7 @@ endpoints; the app never handles a password for the browser and code methods.
 
 | Method | Needs tenant and app ID | MFA | Use when |
 |---|:---:|:---:|---|
-| **User sign-in (browser)**, authorization code with PKCE | yes (own app registration) | yes | Recommended. Works with Conditional Access. |
+| **User sign-in (browser)**, authorization code with PKCE | no (own app registration optional) | yes | Recommended. Works with Conditional Access. |
 | **User sign-in with code**, device code flow | no | yes | The account requires MFA and you want no app registration. |
 | **User name & password**, resource owner password | no | no, falls back to the code flow | Quick start for accounts without MFA. Microsoft discourages this flow. |
 | **Enterprise app**, client credentials | yes + client secret | n/a | App-only access without a signed-in user. |
@@ -394,7 +395,7 @@ Optional build-time defaults (no secrets):
 
 ```bash
 flutter run --dart-define=TENANT_ID=<tenant-guid> --dart-define=CLIENT_ID=<app-guid>
-flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # replaces the built-in public client for user name sign-in
+flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # replaces the built-in public client for the user sign-ins
 ```
 
 **Release builds**

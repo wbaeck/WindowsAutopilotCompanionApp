@@ -134,7 +134,7 @@ CompanionApp app(
   pageLauncher: pageLauncher,
   auth: AuthService(
     backend.client,
-    sessionFactory: () async => FakeSession(),
+    sessionFactory: (_) async => FakeSession(),
     random: Random(1),
     // Short real-time wait so the widget tests can step through the polling.
     delay: (_) => Future<void>.delayed(const Duration(milliseconds: 50)),
@@ -343,14 +343,16 @@ void main() {
   group('sign-in page', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    testWidgets('defaults to the browser sign-in with two fields', (
+    testWidgets('defaults to the browser sign-in with only the user name', (
       tester,
     ) async {
       setSurface(tester, const Size(1440, 1000));
       await tester.pumpWidget(app(backend, settings));
       await tester.pumpAndSettle();
       expect(find.text('Authentication: User sign-in'), findsOneWidget);
-      expect(find.byType(TextFormField), findsNWidgets(2));
+      expect(find.byType(TextFormField), findsOneWidget);
+      expect(find.text('User name (UPN)'), findsOneWidget);
+      expect(find.text('Own app registration (optional)'), findsOneWidget);
       expect(find.text('Sign in with Microsoft'), findsOneWidget);
     });
 
@@ -461,10 +463,10 @@ void main() {
       expect(backend.tokenForm['grant_type'], 'password');
       expect(backend.tokenForm['username'], username);
       expect(backend.tokenForm['password'], password);
-      // Tenant from the user name domain, built-in public client, .default.
+      // Tenant from the user name domain, built-in public client, scopes.
       expect(backend.tokenUrl.path, '/contoso.com/oauth2/v2.0/token');
       expect(backend.tokenForm['client_id'], defaultPublicClientId);
-      expect(backend.tokenForm['scope'], AuthService.delegatedDefaultScope);
+      expect(backend.tokenForm['scope'], AuthService.scopes.join(' '));
       expect(find.text('Alex Admin'), findsOneWidget);
       expect(find.text('Autopilot devices'), findsOneWidget);
       // The IDs of the other methods are not touched.
@@ -606,7 +608,7 @@ void main() {
       setSurface(tester, const Size(1440, 1000));
       await tester.pumpWidget(app(backend, settings));
       await tester.pumpAndSettle();
-      await enterIds(tester);
+      await tester.enterText(find.byType(TextFormField), username);
       await tapText(tester, 'Sign in with Microsoft');
       expect(find.text('Alex Admin'), findsOneWidget);
       expect(secrets.keys, isEmpty);

@@ -73,7 +73,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'একটি পাবলিক অ্যাপ রেজিস্ট্রেশন প্রয়োজন। কখনোই ক্লায়েন্ট সিক্রেট লিখবেন না। অ্যাপ শুধুমাত্র ডেলিগেটেড অনুমতি পায়।';
+      'কোনো অ্যাপ রেজিস্ট্রেশন প্রয়োজন নেই: অ্যাপটি Microsoft-এর পাবলিক Microsoft Graph Command Line Tools ক্লায়েন্ট ব্যবহার করে। আপনার পাসওয়ার্ড ও MFA শুধুমাত্র Microsoft-এর পেজে লেখা হয়। কখনোই ক্লায়েন্ট সিক্রেট লিখবেন না।';
 
   @override
   String get signingIn => 'সাইন ইন হচ্ছে …';
@@ -813,7 +813,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft এই পদ্ধতি ব্যবহারে নিরুৎসাহিত করে। অ্যাকাউন্টে MFA প্রয়োজন হলে অ্যাপ স্বয়ংক্রিয়ভাবে কোডের মাধ্যমে সাইন-ইনে এগিয়ে যায়। Conditional Access নীতি বা আপনার প্রতিষ্ঠান তবুও এটি ব্লক করতে পারে, এবং Microsoft Intune PowerShell অ্যাপটি অনুমোদিত থাকতে হবে। সম্ভব হলে ব্রাউজার সাইন-ইন ব্যবহার করুন।';
+      'Microsoft এই পদ্ধতি ব্যবহারে নিরুৎসাহিত করে। অ্যাকাউন্টে MFA প্রয়োজন হলে অ্যাপ স্বয়ংক্রিয়ভাবে কোডের মাধ্যমে সাইন-ইনে এগিয়ে যায়। Conditional Access নীতি বা আপনার প্রতিষ্ঠান তবুও এটি ব্লক করতে পারে, এবং Microsoft Graph Command Line Tools অ্যাপটি অনুমোদিত থাকতে হবে। সম্ভব হলে ব্রাউজার সাইন-ইন ব্যবহার করুন।';
 
   @override
   String get authDeviceCodeTitle => 'কোড দিয়ে ব্যবহারকারী সাইন-ইন (MFA)';
@@ -831,7 +831,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'পাবলিক Microsoft Intune PowerShell ক্লায়েন্ট ব্যবহার করে। MFA সমর্থিত। কিছু প্রতিষ্ঠান Conditional Access দিয়ে এই সাইন-ইন পদ্ধতি ব্লক করে।';
+      'পাবলিক Microsoft Graph Command Line Tools ক্লায়েন্ট ব্যবহার করে। MFA সমর্থিত। কিছু প্রতিষ্ঠান Conditional Access দিয়ে এই সাইন-ইন পদ্ধতি ব্লক করে।';
 
   @override
   String get signInDeviceCode => 'কোড দিয়ে সাইন ইন করুন';
@@ -949,7 +949,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'মূল Windows Autopilot Companion-এর মতো পাবলিক Microsoft Intune PowerShell ক্লায়েন্ট ব্যবহার করে। MFA নেই। অ্যাপ শুধুমাত্র ডেলিগেটেড অনুমতি পায়।';
+      'Microsoft-এর পাবলিক Microsoft Graph Command Line Tools ক্লায়েন্ট ব্যবহার করে, কোনো অ্যাপ রেজিস্ট্রেশন প্রয়োজন নেই। MFA নেই। অ্যাপ শুধুমাত্র ডেলিগেটেড অনুমতি পায়।';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1692,4 +1692,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'স্বয়ংক্রিয়ভাবে স্ক্যান হচ্ছে: ক্যামেরা স্ক্রিনের সামনে স্থির রাখুন। প্রায় প্রতি সেকেন্ডে একটি ছবি পরীক্ষা করা হয়।';
+
+  @override
+  String get ownAppRegistration => 'নিজস্ব অ্যাপ রেজিস্ট্রেশন (ঐচ্ছিক)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'শুধুমাত্র তখনই প্রয়োজন, যদি আপনার প্রতিষ্ঠান Microsoft ক্লায়েন্ট ব্লক করে। বিল্ট-ইন ক্লায়েন্ট ব্যবহার করতে খালি রাখুন।';
 }

@@ -10,6 +10,11 @@
 // History:
 // | Version | Date       | Author                            | Change
 // | 1.0.0   | 2026-10-22 | Wolfgang Bäck                     | Initial version.
+// | 1.1.0   | 2026-12-02 | Wolfgang Bäck                     | Browser sign-in
+// |         |            |                                   | with the user name
+// |         |            |                                   | only; own app
+// |         |            |                                   | registration is
+// |         |            |                                   | optional.
 // -----------------------------------------------------------------------------
 
 import 'dart:convert';
@@ -17,6 +22,7 @@ import 'dart:math';
 
 import 'package:autopilot_companion/data/auth_service.dart';
 import 'package:autopilot_companion/data/settings_repository.dart';
+import 'package:autopilot_companion/domain/models.dart';
 import 'package:autopilot_companion/main.dart';
 import 'package:autopilot_companion/ui/login_screen.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +59,7 @@ CompanionApp app(http.Client client, {List<FakeSession>? sessions}) =>
       client: client,
       auth: AuthService(
         client,
-        sessionFactory: () async {
+        sessionFactory: (_) async {
           final session = FakeSession();
           sessions?.add(session);
           return session;
@@ -62,9 +68,11 @@ CompanionApp app(http.Client client, {List<FakeSession>? sessions}) =>
       ),
     );
 
+/// Opens the optional "own app registration" section and enters its IDs.
 Future<void> enterIds(WidgetTester tester) async {
-  await tester.enterText(find.byType(TextFormField).at(0), tenantA);
-  await tester.enterText(find.byType(TextFormField).at(1), clientId);
+  await tapText(tester, 'Own app registration (optional)');
+  await tester.enterText(find.byType(TextFormField).at(1), tenantA);
+  await tester.enterText(find.byType(TextFormField).at(2), clientId);
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -90,13 +98,50 @@ void main() {
   });
 
   group('LoginScreen', () {
-    testWidgets('shows both validation errors and opens no browser', (
+    testWidgets('asks only for the user name and opens no browser without', (
       tester,
     ) async {
       setSurface(tester, const Size(1440, 1000));
       final sessions = <FakeSession>[];
       await tester.pumpWidget(app(microsoft(), sessions: sessions));
       await tester.pumpAndSettle();
+      expect(find.byType(TextFormField), findsOneWidget);
+      expect(find.text('User name (UPN)'), findsOneWidget);
+      expect(find.text('Directory (tenant) ID'), findsNothing);
+      expect(find.text('Application (client) ID'), findsNothing);
+      await tapText(tester, 'Sign in with Microsoft');
+      expect(find.text('This field is required.'), findsOneWidget);
+      expect(sessions, isEmpty);
+    });
+
+    testWidgets('browser sign-in with the user name uses the built-in client', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(1440, 1000));
+      final sessions = <FakeSession>[];
+      await tester.pumpWidget(app(microsoft(), sessions: sessions));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'alex@contoso.com');
+      await tapText(tester, 'Sign in with Microsoft');
+      final url = sessions.single.lastAuthorizeUrl!;
+      expect(url.path, '/contoso.com/oauth2/v2.0/authorize');
+      expect(url.queryParameters['client_id'], defaultPublicClientId);
+      expect(url.queryParameters['login_hint'], 'alex@contoso.com');
+      expect(find.text('Alex Admin'), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(tenantIdKey), isNull);
+      expect(prefs.getString(clientIdKey), isNull);
+    });
+
+    testWidgets('own app registration IDs are validated when entered', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(1440, 1000));
+      final sessions = <FakeSession>[];
+      await tester.pumpWidget(app(microsoft(), sessions: sessions));
+      await tester.pumpAndSettle();
+      await tapText(tester, 'Own app registration (optional)');
+      await tester.enterText(find.byType(TextFormField).at(1), 'contoso');
       await tapText(tester, 'Sign in with Microsoft');
       expect(find.text('Please enter a valid GUID.'), findsNWidgets(2));
       expect(sessions, isEmpty);
@@ -109,6 +154,7 @@ void main() {
       });
       await tester.pumpWidget(app(microsoft()));
       await tester.pumpAndSettle();
+      // Saved IDs open the "own app registration" section.
       expect(find.text(tenantA), findsOneWidget);
       expect(find.text(clientId), findsOneWidget);
     });
@@ -130,9 +176,8 @@ void main() {
       expect(prefs.getString(clientIdKey), isNull);
     });
 
-    testWidgets('successful sign-in saves IDs and opens the workspace', (
-      tester,
-    ) async {
+    testWidgets('own app registration: sign-in saves IDs and opens the '
+        'workspace', (tester) async {
       setSurface(tester, const Size(1440, 1000));
       final sessions = <FakeSession>[];
       await tester.pumpWidget(app(microsoft(), sessions: sessions));
@@ -140,6 +185,9 @@ void main() {
       await enterIds(tester);
       await tapText(tester, 'Sign in with Microsoft');
       expect(sessions, hasLength(1));
+      final url = sessions.single.lastAuthorizeUrl!;
+      expect(url.path, '/$tenantA/oauth2/v2.0/authorize');
+      expect(url.queryParameters['client_id'], clientId);
       expect(sessions.single.closeCalls, 1);
       expect(find.text('Alex Admin'), findsOneWidget);
       expect(find.text('Autopilot devices'), findsOneWidget);

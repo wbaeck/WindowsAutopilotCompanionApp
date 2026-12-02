@@ -17,6 +17,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Fila de registro: escanear vários dispositivos, iniciá-los juntos, status por dispositivo, pular a espera, remover dispositivos (seção 5.2, capturas de tela 33–38); nova guia Recentes com os dispositivos registrados nos últimos 30 minutos a 24 horas ou em horas personalizadas (seção 5.3, capturas de tela 39–40); usuário de demonstração Peter Parker (peter@contoso.com) e marca de grupo Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Guia Recentes: toque em um dispositivo para ver sua marca de grupo, o usuário atribuído e os grupos (seção 5.3, captura de tela 41); manual em inglês versão 1.7.0. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner para os códigos QR rotativos: visão geral das partes, partes que faltam, duração de uma rodada, recomeçar, captura automática no Windows (seção 5.2); manual em inglês versão 1.9.0. |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | A entrada pelo navegador precisa apenas do nome de usuário; o registro de aplicativo próprio é uma seção opcional (seção 3.1); manual em inglês versão 1.11.0. |
 As capturas de tela mostram a interface em inglês em um smartphone, salvo indicação em contrário. Elas são geradas
 pelo próprio aplicativo (`tool/generate_manual_screenshots.ps1`), portanto correspondem à versão atual.
 
@@ -60,8 +61,9 @@ Toda alteração precisa da sua confirmação.
 
 - Uma conta corporativa Microsoft no locatário proprietário dos dispositivos, com uma função do Intune que possa gerenciar
   dispositivos Windows Autopilot.
-- Para os métodos de entrada pelo navegador e por aplicativo corporativo: a ID do locatário e a ID do aplicativo (cliente) de um
-  registro de aplicativo (consulte [ENTRA_SETUP.md](ENTRA_SETUP.md)). Os outros métodos não precisam de nenhuma das duas.
+- Para o método de entrada por aplicativo corporativo: a ID do locatário e a ID do aplicativo (cliente) de um registro
+  de aplicativo (consulte [ENTRA_SETUP.md](ENTRA_SETUP.md)). As entradas do usuário (navegador, código, senha) não
+  precisam de nenhuma das duas.
 
 **Comparação com os dois aplicativos nos quais este se baseia**
 
@@ -121,13 +123,18 @@ aplicativo independente da Carecon e não tem afiliação com a Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Entrada do usuário (navegador) – recomendada
 
-Compatível com MFA e Acesso Condicional.
+Compatível com MFA e Acesso Condicional. **Não é necessária ID do locatário nem ID do aplicativo.**
 
-1. Informe a **ID do diretório (locatário)** e a **ID do aplicativo (cliente)** do seu registro de aplicativo.
-2. Toque em **Entrar com a Microsoft**. O navegador do sistema é aberto; entre e aprove a MFA.
+1. Informe seu **Nome de usuário (UPN)**, por exemplo `alex@contoso.com`. O locatário é obtido do domínio.
+2. Toque em **Entrar com a Microsoft**. A página da Microsoft é aberta no navegador com seu nome preenchido; informe sua
+   senha e aprove a MFA.
 3. O navegador retorna ao aplicativo, que abre o workspace.
 
-As duas IDs são lembradas neste dispositivo (elas não são secretas). **Limpar configuração** as remove.
+A primeira entrada em um locatário precisa de consentimento do administrador uma vez; consulte
+[Configuração do Entra](ENTRA_SETUP.md). Somente se sua organização bloquear o cliente integrado da Microsoft: abra
+**Registro de aplicativo próprio (opcional)** e informe a **ID do diretório (locatário)** e a **ID do aplicativo
+(cliente)** do seu registro de aplicativo. Essas IDs são lembradas neste dispositivo (elas não são secretas); **Limpar
+configuração** as remove.
 
 <a id="sec-3-2"></a>
 ### 3.2 Entrada do usuário com código (MFA)
@@ -508,7 +515,7 @@ definir o idioma por aplicativo nas configurações do sistema.
 | Nome de usuário ou senha inválidos. | Verifique a conta. Experimente a entrada pelo navegador ou por código. |
 | Esta conta exige autenticação multifator… | Use **Entrada do usuário com código (MFA)** ou a entrada pelo navegador. |
 | Uma política de Acesso Condicional bloqueou a entrada. | Sua organização bloqueia este método. Use a entrada pelo navegador com o seu registro de aplicativo. |
-| O aplicativo de entrada não está disponível neste locatário. | O aplicativo Microsoft Intune PowerShell não é permitido no locatário. Consulte seu administrador ou use a entrada pelo navegador. |
+| O aplicativo de entrada não está disponível neste locatário. | O aplicativo Microsoft Graph Command Line Tools não é permitido no locatário. Consulte seu administrador ou use a entrada pelo navegador. |
 | Falta o consentimento para as permissões do aplicativo. | Um administrador deve conceder o consentimento do administrador. |
 | O locatário não foi encontrado. | Verifique o domínio do nome de usuário ou a ID do locatário. |
 | Informe o nome de usuário como nome@empresa.com… | O locatário é identificado pelo domínio do nome de usuário. |

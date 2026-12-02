@@ -17,6 +17,7 @@
 | 1.1.0 | 2026-12-01 | Wolfgang Bäck                     | File d’attente d’inscription : scanner plusieurs appareils, les lancer ensemble, état par appareil, ignorer l’attente, retirer des appareils (section 5.2, captures d’écran 33–38) ; nouvel onglet Récents avec les appareils inscrits au cours des 30 dernières minutes à 24 heures ou d’un nombre d’heures personnalisé (section 5.3, captures d’écran 39–40) ; utilisateur de démo Peter Parker (peter@contoso.com) et balise de groupe Bern_DE. |
 | 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Mis à jour pour la version 1.7.0 du manuel anglais. Onglet Récents : appuyer sur un appareil affiche sa balise de groupe, l’utilisateur attribué et les groupes (section 5.3, capture d’écran 41). |
 | 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Mis à jour pour la version 1.9.0 du manuel anglais. Scanner des codes QR rotatifs : aperçu des parties, parties manquantes, durée d’un tour, recommencer, capture automatique sous Windows (section 5.2). |
+| 1.4.0 | 2026-12-02 | Wolfgang Bäck                     | Mis à jour pour la version 1.11.0 du manuel anglais. La connexion par navigateur n’a besoin que du nom d’utilisateur ; l’inscription d’application propre est une section facultative (section 3.1). |
 
 Les captures d’écran montrent l’interface anglaise sur un téléphone, sauf indication contraire. Elles sont générées par l’application elle-même
 (`tool/generate_manual_screenshots.ps1`) et correspondent donc à la version actuelle.
@@ -60,8 +61,9 @@ Chaque modification nécessite votre confirmation.
 
 - Un compte professionnel Microsoft dans le locataire propriétaire des appareils, avec un rôle Intune autorisé à gérer
   les appareils Windows Autopilot.
-- Pour les méthodes de connexion par navigateur et par application d’entreprise : l’ID du locataire et l’ID de l’application (client) d’une
-  inscription d’application (voir [ENTRA_SETUP.md](ENTRA_SETUP.md)). Les autres méthodes n’en ont pas besoin.
+- Pour la méthode de connexion par application d’entreprise : l’ID du locataire et l’ID de l’application (client) d’une
+  inscription d’application (voir [ENTRA_SETUP.md](ENTRA_SETUP.md)). Les connexions utilisateur (navigateur, code, mot
+  de passe) n’en ont pas besoin.
 
 **Comparaison avec les deux applications dont celle-ci s’inspire**
 
@@ -120,13 +122,19 @@ application indépendante de Carecon, non affiliée à Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Connexion utilisateur (navigateur) – recommandée
 
-Prend en charge MFA et Conditional Access.
+Prend en charge MFA et Conditional Access. **Aucun ID de locataire ni ID d’application n’est nécessaire.**
 
-1. Saisissez l’**ID de l’annuaire (locataire)** et l’**ID de l’application (client)** de votre inscription d’application.
-2. Appuyez sur **Se connecter avec Microsoft**. Le navigateur système s’ouvre ; connectez-vous et approuvez MFA.
+1. Saisissez votre **Nom d’utilisateur (UPN)**, par exemple `alex@contoso.com`. Le locataire est déterminé à partir de
+   son domaine.
+2. Appuyez sur **Se connecter avec Microsoft**. La page Microsoft s’ouvre dans le navigateur avec votre nom déjà
+   renseigné ; saisissez votre mot de passe et approuvez MFA.
 3. Le navigateur revient dans l’application, qui ouvre l’espace de travail.
 
-Les deux ID sont mémorisés sur cet appareil (ils ne sont pas secrets). **Effacer la configuration** les supprime.
+La première connexion dans un locataire nécessite une fois le consentement de l’administrateur, voir
+[Configuration d’Entra](ENTRA_SETUP.md). Uniquement si votre organisation bloque le client Microsoft intégré : ouvrez
+**Inscription d’application propre (facultatif)** et saisissez l’**ID de l’annuaire (locataire)** et l’**ID de
+l’application (client)** de votre inscription d’application. Ces ID sont mémorisés sur cet appareil (ils ne sont pas
+secrets) ; **Effacer la configuration** les supprime.
 
 <a id="sec-3-2"></a>
 ### 3.2 Connexion utilisateur avec un code (MFA)
@@ -508,7 +516,7 @@ définir la langue par application dans les paramètres du système.
 | Nom d’utilisateur ou mot de passe incorrect. | Vérifiez le compte. Essayez la connexion par navigateur ou par code. |
 | Ce compte nécessite l’authentification multifacteur… | Utilisez **Connexion utilisateur avec un code (MFA)** ou la connexion par navigateur. |
 | Une stratégie d’accès conditionnel (Conditional Access) a bloqué la connexion. | Votre organisation bloque cette méthode. Utilisez la connexion par navigateur avec votre inscription d’application. |
-| L’application de connexion n’est pas disponible dans ce locataire. | L’application Microsoft Intune PowerShell n’est pas autorisée dans le locataire. Contactez votre administrateur ou utilisez la connexion par navigateur. |
+| L’application de connexion n’est pas disponible dans ce locataire. | L’application Microsoft Graph Command Line Tools n’est pas autorisée dans le locataire. Contactez votre administrateur ou utilisez la connexion par navigateur. |
 | Le consentement pour les autorisations de l’application est manquant. | Un administrateur doit accorder le consentement de l’administrateur. |
 | Le locataire est introuvable. | Vérifiez le domaine du nom d’utilisateur ou l’ID du locataire. |
 | Saisissez le nom d’utilisateur sous la forme name@company.com… | Le locataire est déterminé à partir du domaine du nom d’utilisateur. |

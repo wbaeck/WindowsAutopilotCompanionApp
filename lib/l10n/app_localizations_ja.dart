@@ -73,7 +73,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'パブリック アプリの登録が必要です。クライアント シークレットは入力しないでください。アプリが受け取るのは委任されたアクセス許可のみです。';
+      'アプリの登録は不要です。アプリは Microsoft のパブリックな Microsoft Graph Command Line Tools クライアントを使用します。パスワードと MFA は Microsoft のページでのみ入力します。クライアント シークレットは入力しないでください。';
 
   @override
   String get signingIn => 'サインインしています …';
@@ -777,7 +777,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft はこのフローを推奨していません。アカウントで MFA が必要な場合、アプリは自動的にコードによるサインインに切り替わります。条件付きアクセス ポリシーや組織の設定によりブロックされる場合があり、Microsoft Intune PowerShell アプリを許可する必要があります。可能な限りブラウザー サインインを使用してください。';
+      'Microsoft はこのフローを推奨していません。アカウントで MFA が必要な場合、アプリは自動的にコードによるサインインに切り替わります。条件付きアクセス ポリシーや組織の設定によりブロックされる場合があり、Microsoft Graph Command Line Tools アプリを許可する必要があります。可能な限りブラウザー サインインを使用してください。';
 
   @override
   String get authDeviceCodeTitle => 'コードによるユーザー サインイン (MFA)';
@@ -795,7 +795,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'パブリックな Microsoft Intune PowerShell クライアントを使用します。MFA に対応しています。組織によっては、条件付きアクセスでこのサインイン方法をブロックしている場合があります。';
+      'パブリックな Microsoft Graph Command Line Tools クライアントを使用します。MFA に対応しています。組織によっては、条件付きアクセスでこのサインイン方法をブロックしている場合があります。';
 
   @override
   String get signInDeviceCode => 'コードでサインイン';
@@ -910,7 +910,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      '元の Windows Autopilot Companion と同様に、パブリックな Microsoft Intune PowerShell クライアントを使用します。MFA は使用できません。アプリが受け取るのは委任されたアクセス許可のみです。';
+      'Microsoft のパブリックな Microsoft Graph Command Line Tools クライアントを使用するため、アプリの登録は不要です。MFA は使用できません。アプリが受け取るのは委任されたアクセス許可のみです。';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1632,4 +1632,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get hashAutoScan =>
       '自動スキャン中: カメラを画面の前で動かさずに保持してください。約 1 秒ごとに画像が確認されます。';
+
+  @override
+  String get ownAppRegistration => '独自のアプリの登録 (省略可能)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      '組織で Microsoft のクライアントがブロックされている場合にのみ必要です。組み込みのクライアントを使用するには、空のままにしてください。';
 }

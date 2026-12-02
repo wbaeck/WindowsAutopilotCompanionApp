@@ -73,7 +73,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Требуется регистрация общедоступного приложения. Никогда не вводите секрет клиента. Приложение получает только делегированные разрешения.';
+      'Регистрация приложения не требуется: приложение использует общедоступный клиент Microsoft Graph Command Line Tools от Microsoft. Пароль и MFA вводятся только на странице Microsoft. Никогда не вводите секрет клиента.';
 
   @override
   String get signingIn => 'Выполняется вход …';
@@ -820,7 +820,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft не рекомендует этот способ. Если для учётной записи требуется MFA, приложение автоматически перейдёт к входу по коду. Политики условного доступа или ваша организация могут по-прежнему блокировать его, а приложение Microsoft Intune PowerShell должно быть разрешено. По возможности используйте вход через браузер.';
+      'Microsoft не рекомендует этот способ. Если для учётной записи требуется MFA, приложение автоматически перейдёт к входу по коду. Политики условного доступа или ваша организация могут по-прежнему блокировать его, а приложение Microsoft Graph Command Line Tools должно быть разрешено. По возможности используйте вход через браузер.';
 
   @override
   String get authDeviceCodeTitle => 'Вход пользователя по коду (MFA)';
@@ -838,7 +838,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Используется общедоступный клиент Microsoft Intune PowerShell. MFA поддерживается. Некоторые организации блокируют этот способ входа с помощью условного доступа.';
+      'Используется общедоступный клиент Microsoft Graph Command Line Tools. MFA поддерживается. Некоторые организации блокируют этот способ входа с помощью условного доступа.';
 
   @override
   String get signInDeviceCode => 'Войти по коду';
@@ -957,7 +957,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Используется общедоступный клиент Microsoft Intune PowerShell, как в оригинальном Windows Autopilot Companion. MFA не поддерживается. Приложение получает только делегированные разрешения.';
+      'Используется общедоступный клиент Microsoft Graph Command Line Tools от Microsoft, регистрация приложения не требуется. MFA не поддерживается. Приложение получает только делегированные разрешения.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1699,4 +1699,12 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Автоматическое сканирование: держите камеру неподвижно перед экраном. Изображение проверяется примерно раз в секунду.';
+
+  @override
+  String get ownAppRegistration =>
+      'Собственная регистрация приложения (необязательно)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Требуется, только если ваша организация блокирует клиент Microsoft. Оставьте поле пустым, чтобы использовать встроенный клиент.';
 }

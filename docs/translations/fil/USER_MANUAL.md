@@ -19,6 +19,7 @@
 | 1.2.0 | 2026-12-01 | Wolfgang Bäck                     | Enrollment queue: mag-scan ng ilang device, simulan ang mga ito nang sabay, status bawat device, laktawan ang paghihintay, mag-alis ng mga device (seksyon 5.2, mga screenshot 33–38); bagong tab na Kamakailan na may mga device na na-enroll sa nakalipas na 30 minuto hanggang 24 na oras o custom na oras (seksyon 5.3, mga screenshot 39–40); demo user na si Peter Parker (peter@contoso.com) at group tag na Bern_DE. |
 | 1.3.0 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.7.0 ng gabay sa Ingles. Tab na Kamakailan: i-tap ang isang device para makita ang group tag, nakatalagang user at mga grupo nito (seksyon 5.3, screenshot 41). |
 | 1.4.0 | 2026-12-01 | Wolfgang Bäck                     | Na-update para sa bersyon 1.9.0 ng gabay sa Ingles. Scanner para sa mga umiikot na QR code: overview ng mga bahagi, mga kulang na bahagi, tagal ng isang ikot, magsimulang muli, awtomatikong capture sa Windows (seksyon 5.2). |
+| 1.5.0 | 2026-12-02 | Wolfgang Bäck                     | Na-update para sa bersyon 1.11.0 ng gabay sa Ingles. User name lang ang kailangan ng pag-sign in gamit ang browser; opsyonal na seksyon ang sariling app registration (seksyon 3.1). |
 
 Ipinapakita ng mga screenshot ang interface sa Ingles sa isang telepono maliban kung nakasaad. Nabuo ang mga ito mula mismo sa app
 (`tool/generate_manual_screenshots.ps1`), kaya tugma ang mga ito sa kasalukuyang bersyon.
@@ -65,8 +66,9 @@ Kailangan ng inyong kumpirmasyon ang bawat pagbabago.
 
 - Isang Microsoft work account sa tenant na nagmamay-ari ng mga device, na may Intune role na maaaring mamahala ng
   mga Windows Autopilot device.
-- Para sa mga paraan ng pag-sign in gamit ang browser at enterprise app: ang tenant ID at ang application (client) ID ng isang
-  app registration (tingnan ang [ENTRA_SETUP.md](ENTRA_SETUP.md)). Hindi kailangan ng iba pang paraan ang alinman sa mga ito.
+- Para sa paraan ng pag-sign in gamit ang enterprise app: ang tenant ID at ang application (client) ID ng isang app
+  registration (tingnan ang [ENTRA_SETUP.md](ENTRA_SETUP.md)). Hindi kailangan ng mga pag-sign in ng user (browser,
+  code, password) ang alinman sa mga ito.
 
 **Kumpara sa dalawang app na pinagbatayan nito**
 
@@ -129,13 +131,18 @@ independiyenteng app ng Carecon at hindi kaanib ng Microsoft.
 
 ### 3.1 Pag-sign in ng user (browser) – inirerekomenda
 
-Sinusuportahan ang MFA at Conditional Access.
+Sinusuportahan ang MFA at Conditional Access. **Hindi kailangan ng tenant ID at app ID.**
 
-1. Ilagay ang **Directory (tenant) ID** at ang **Application (client) ID** ng inyong app registration.
-2. I-tap ang **Mag-sign in gamit ang Microsoft**. Bubukas ang system browser; mag-sign in at aprubahan ang MFA.
+1. Ilagay ang inyong **User name (UPN)**, halimbawa `alex@contoso.com`. Kinukuha ang tenant mula sa domain nito.
+2. I-tap ang **Mag-sign in gamit ang Microsoft**. Bubukas ang pahina ng Microsoft sa browser na nakalagay na ang inyong
+   pangalan; ilagay ang inyong password at aprubahan ang MFA.
 3. Babalik ang browser sa app, na magbubukas ng workspace.
 
-Natatandaan sa device na ito ang dalawang ID (hindi sila lihim). Inaalis ang mga ito ng **I-clear ang configuration**.
+Kailangan ng admin consent nang isang beses ang unang pag-sign in sa isang tenant, tingnan ang
+[Entra setup](ENTRA_SETUP.md). Kung hinaharangan ng inyong organisasyon ang built-in na Microsoft client (at sa kasong
+iyon lamang): buksan ang **Sariling app registration (opsyonal)** at ilagay ang **Directory (tenant) ID** at ang
+**Application (client) ID** ng inyong app registration. Natatandaan sa device na ito ang mga ID na ito (hindi sila
+lihim); inaalis ang mga ito ng **I-clear ang configuration**.
 
 <a id="sec-3-2"></a>
 
@@ -536,7 +543,7 @@ itakda ang wika kada app sa mga setting ng system.
 | Di-wastong user name o password. | Suriin ang account. Subukan ang pag-sign in gamit ang browser o code. |
 | Nangangailangan ng multi-factor authentication ang account na ito… | Gamitin ang **Pag-sign in ng user gamit ang code (MFA)** o ang pag-sign in sa browser. |
 | Hinarang ng patakaran ng Conditional Access ang pag-sign in. | Hinaharang ng inyong organisasyon ang paraang ito. Gamitin ang pag-sign in sa browser gamit ang inyong app registration. |
-| Hindi available ang app sa pag-sign in sa tenant na ito. | Hindi pinapayagan sa tenant ang Microsoft Intune PowerShell app. Magtanong sa inyong administrator o gamitin ang pag-sign in sa browser. |
+| Hindi available ang app sa pag-sign in sa tenant na ito. | Hindi pinapayagan sa tenant ang Microsoft Graph Command Line Tools app. Magtanong sa inyong administrator o gamitin ang pag-sign in sa browser. |
 | Kulang ang consent para sa mga pahintulot ng app. | Dapat magbigay ng admin consent ang isang administrator. |
 | Hindi nakita ang tenant. | Suriin ang domain ng user name o ang tenant ID. |
 | Ilagay ang user name bilang name@company.com… | Kinukuha ang tenant mula sa domain ng user name. |

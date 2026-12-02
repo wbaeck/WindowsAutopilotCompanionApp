@@ -17,6 +17,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Cola de inscripción: escanear varios dispositivos, iniciarlos juntos, estado por dispositivo, omitir la espera, quitar dispositivos (sección 5.2, capturas 33–38); nueva pestaña Recientes con los dispositivos inscritos en los últimos 30 minutos hasta 24 horas o en horas personalizadas (sección 5.3, capturas 39–40); usuario de demostración Peter Parker (peter@contoso.com) y etiqueta de grupo Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Actualizado para la versión 1.7.0 del manual en inglés. Pestaña Recientes: al pulsar un dispositivo se muestran su etiqueta de grupo, el usuario asignado y los grupos (sección 5.3, captura 41). |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Actualizado para la versión 1.9.0 del manual en inglés. Escáner de los códigos QR rotativos: vista general de las partes, partes que faltan, duración de una vuelta, empezar de nuevo y captura automática en Windows (sección 5.2). |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Actualizado para la versión 1.11.0 del manual en inglés. El inicio de sesión mediante navegador solo necesita el nombre de usuario; el registro de aplicación propio es una sección opcional (sección 3.1). |
 
 Las capturas de pantalla muestran la interfaz en inglés en un teléfono, salvo que se indique lo contrario. Se generan a partir de la propia aplicación
 (`tool/generate_manual_screenshots.ps1`), por lo que coinciden con la versión actual.
@@ -61,8 +62,9 @@ Cada cambio requiere su confirmación.
 
 - Una cuenta profesional de Microsoft en el inquilino propietario de los dispositivos, con un rol de Intune que pueda administrar
   dispositivos Windows Autopilot.
-- Para los métodos de inicio de sesión mediante navegador y aplicación empresarial: el ID de inquilino y el ID de aplicación (cliente) de un
-  registro de aplicación (véase [ENTRA_SETUP.md](ENTRA_SETUP.md)). Los demás métodos no necesitan ninguno de los dos.
+- Para el método de inicio de sesión mediante aplicación empresarial: el ID de inquilino y el ID de aplicación (cliente)
+  de un registro de aplicación (véase [ENTRA_SETUP.md](ENTRA_SETUP.md)). Los inicios de sesión de usuario (navegador,
+  código, contraseña) no necesitan ninguno de los dos.
 
 **Comparación con las dos aplicaciones en las que se basa esta**
 
@@ -122,13 +124,18 @@ aplicación independiente de Carecon y no está afiliada a Microsoft.
 <a id="sec-3-1"></a>
 ### 3.1 Inicio de sesión de usuario (navegador) – recomendado
 
-Admite MFA y Conditional Access.
+Admite MFA y Conditional Access. **No se necesita ningún ID de inquilino ni ID de aplicación.**
 
-1. Introduzca el **ID de directorio (inquilino)** y el **ID de aplicación (cliente)** de su registro de aplicación.
-2. Pulse **Iniciar sesión con Microsoft**. Se abre el navegador del sistema; inicie sesión y apruebe la MFA.
+1. Introduzca su **Nombre de usuario (UPN)**, por ejemplo `alex@contoso.com`. El inquilino se obtiene de su dominio.
+2. Pulse **Iniciar sesión con Microsoft**. La página de Microsoft se abre en el navegador con su nombre ya rellenado;
+   introduzca la contraseña y apruebe la MFA.
 3. El navegador vuelve a la aplicación, que abre el espacio de trabajo.
 
-Los dos ID se recuerdan en este dispositivo (no son secretos). **Borrar configuración** los elimina.
+El primer inicio de sesión en un inquilino necesita una vez el consentimiento del administrador, véase
+[Configuración de Entra](ENTRA_SETUP.md). Solo si su organización bloquea el cliente integrado de Microsoft: abra
+**Registro de aplicación propio (opcional)** e introduzca el **ID de directorio (inquilino)** y el **ID de aplicación
+(cliente)** de su registro de aplicación. Estos ID se recuerdan en este dispositivo (no son secretos); **Borrar
+configuración** los elimina.
 
 <a id="sec-3-2"></a>
 ### 3.2 Inicio de sesión de usuario con código (MFA)
@@ -511,7 +518,7 @@ establecer el idioma por aplicación en la configuración del sistema.
 | Nombre de usuario o contraseña no válidos. | Compruebe la cuenta. Pruebe el inicio de sesión mediante navegador o con código. |
 | Esta cuenta requiere autenticación multifactor… | Utilice **Inicio de sesión de usuario con código (MFA)** o el inicio de sesión mediante navegador. |
 | Una directiva de Conditional Access bloqueó el inicio de sesión. | Su organización bloquea este método. Utilice el inicio de sesión mediante navegador con su registro de aplicación. |
-| La aplicación de inicio de sesión no está disponible en este inquilino. | La aplicación Microsoft Intune PowerShell no está permitida en el inquilino. Consulte a su administrador o utilice el inicio de sesión mediante navegador. |
+| La aplicación de inicio de sesión no está disponible en este inquilino. | La aplicación Microsoft Graph Command Line Tools no está permitida en el inquilino. Consulte a su administrador o utilice el inicio de sesión mediante navegador. |
 | Falta el consentimiento para los permisos de la aplicación. | Un administrador debe conceder el consentimiento del administrador. |
 | No se encontró el inquilino. | Compruebe el dominio del nombre de usuario o el ID de inquilino. |
 | Introduzca el nombre de usuario como name@company.com… | El inquilino se determina a partir del dominio del nombre de usuario. |

@@ -30,6 +30,7 @@ zugewiesener Benutzer. Eine Flutter-Codebasis für **Android, iOS und Windows**.
 | 1.5.0 | 2026-12-01 | Wolfgang Bäck                     | Android: Release-APKs mit etwa 13 MB statt des 207-MB-Debug-Builds (R8, Aufteilung nach CPU-Typ, komprimierte Bibliotheken, Barcode-Modell der Google Play-Dienste) und ein App-Bundle; die Startsymbole zeigen jetzt wirklich das neue Logo, entspricht der englischen README 1.8.0. |
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Scanner für die wechselnden QR-Codes (20 oder mehr Codes zu je 1 Sekunde): Übersicht der Teile, fehlende Teile, Dauer einer Runde, Neu starten, automatische Aufnahme auf Windows, entspricht der englischen README 1.9.0. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Serie von 20 oder mehr QR-Codes (bis 100); Übersicht der Teile grün (gescannt) und rot (fehlt), entspricht der englischen README 1.10.0. |
+| 1.8.0 | 2026-12-02 | Wolfgang Bäck                     | Browser-Anmeldung braucht nur den Benutzernamen (integrierter Microsoft-Client); eigene App-Registrierung optional, entspricht der englischen README 1.11.0. |
 
 <p align="center">
   <img src="docs/screenshots/manual/de/01_login_browser.png" width="220" alt="Anmeldeseite">
@@ -137,7 +138,7 @@ beiden Projekten, auf denen diese App aufbaut.
 
 | Bildschirm | Was er zeigt |
 |---|---|
-| <img src="docs/screenshots/manual/de/01_login_browser.png" width="240" alt="Anmeldung mit dem Browser"> | **Browser-Anmeldung** (`01_login_browser`)<br>Die empfohlene Methode. Geben Sie die **Verzeichnis-ID (Mandant)** und die **Anwendungs-ID (Client)** Ihrer App-Registrierung ein und tippen Sie auf **Mit Microsoft anmelden**. Der Systembrowser öffnet sich für die Microsoft-Anmeldung und MFA. Beide IDs sind nicht geheim und werden auf dem Gerät gemerkt; **Konfiguration löschen** entfernt sie. Die Zeile **Authentifizierung: …** zeigt die Methode, **Ändern** öffnet die Einstellungen. |
+| <img src="docs/screenshots/manual/de/01_login_browser.png" width="240" alt="Anmeldung mit dem Browser"> | **Browser-Anmeldung** (`01_login_browser`)<br>Die empfohlene Methode. Geben Sie nur Ihren **Benutzernamen (UPN)** ein und tippen Sie auf **Mit Microsoft anmelden**; Mandanten-ID, App-ID oder App-Registrierung sind nicht nötig. Der Browser öffnet die Microsoft-Seite für Kennwort und MFA. **Eigene App-Registrierung (optional)** nimmt Mandanten- und App-ID Ihrer eigenen Registrierung auf, falls Ihre Organisation den integrierten Client sperrt; diese IDs sind nicht geheim und werden auf dem Gerät gemerkt, **Konfiguration löschen** entfernt sie. Die Zeile **Authentifizierung: …** zeigt die Methode, **Ändern** öffnet die Einstellungen. |
 | <img src="docs/screenshots/manual/de/02_login_code.png" width="240" alt="Anmeldung mit Code"> | **Anmeldung mit Code (MFA)** (`02_login_code`)<br>Nur der **Benutzername (UPN)** wird gebraucht: keine Mandanten-ID und keine App-ID. Die App ermittelt den Mandanten aus der Domäne des Benutzernamens und zeigt einen kurzen Code, den Sie auf der Microsoft-Seite eingeben, auf einem beliebigen Gerät. Funktioniert mit MFA. |
 | <img src="docs/screenshots/manual/de/03_login_password.png" width="240" alt="Benutzername und Kennwort"> | **Benutzername & Kennwort** (`03_login_password`)<br>Für Testmandanten und Konten ohne MFA. Geben Sie Benutzername und Kennwort ein (das Augensymbol zeigt oder verbirgt es). Mandanten-ID und App-ID sind nicht nötig. Microsoft rät von diesem Verfahren ab; verlangt das Konto MFA, macht die App automatisch mit der Code-Anmeldung weiter. |
 | <img src="docs/screenshots/manual/de/04_login_enterprise.png" width="240" alt="Unternehmens-App"> | **Unternehmens-App** (`04_login_enterprise`)<br>Die App tritt selbst als App-Registrierung auf, ohne angemeldeten Benutzer. Geben Sie Mandanten-ID, Anwendungs-ID und den **Wert des Clientgeheimnisses** ein (nicht die Geheimnis-ID). Verwenden Sie eine eigene Registrierung mit minimalen Rechten. |
@@ -242,7 +243,7 @@ Anmeldeseiten oder Endpunkte von Microsoft; bei den Methoden Browser und Code ve
 
 | Methode | Braucht Mandanten- und App-ID | MFA | Einsatz |
 |---|:---:|:---:|---|
-| **Benutzeranmeldung (Browser)**, Autorisierungscode mit PKCE | ja (eigene App-Registrierung) | ja | Empfohlen. Funktioniert mit Conditional Access. |
+| **Benutzeranmeldung (Browser)**, Autorisierungscode mit PKCE | nein (eigene App-Registrierung optional) | ja | Empfohlen. Funktioniert mit Conditional Access. |
 | **Benutzeranmeldung mit Code**, Device-Code-Flow | nein | ja | Das Konto verlangt MFA und Sie wollen keine App-Registrierung. |
 | **Benutzername & Kennwort**, Resource Owner Password | nein | nein, weicht auf den Code-Flow aus | Schneller Start für Konten ohne MFA. Microsoft rät von diesem Verfahren ab. |
 | **Unternehmens-App**, Client Credentials | ja + Clientgeheimnis | entfällt | Reiner App-Zugriff ohne angemeldeten Benutzer. |
@@ -372,7 +373,7 @@ Optionale Vorgaben zur Build-Zeit (keine Geheimnisse):
 
 ```bash
 flutter run --dart-define=TENANT_ID=<tenant-guid> --dart-define=CLIENT_ID=<app-guid>
-flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # ersetzt den eingebauten öffentlichen Client für die Anmeldung mit Benutzername
+flutter run --dart-define=PUBLIC_CLIENT_ID=<guid>   # ersetzt den eingebauten öffentlichen Client für die Benutzeranmeldungen
 ```
 
 **Release-Builds**

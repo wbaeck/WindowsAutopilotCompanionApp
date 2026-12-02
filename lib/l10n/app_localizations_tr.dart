@@ -73,7 +73,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'Genel bir uygulama kaydı gerektirir. Hiçbir zaman istemci gizli anahtarı girmeyin. Uygulama yalnızca temsilci izinleri alır.';
+      'Uygulama kaydı gerekmez: Uygulama, Microsoft’un genel Microsoft Graph Command Line Tools istemcisini kullanır. Parolanız ve MFA yalnızca Microsoft sayfasında girilir. Hiçbir zaman istemci gizli anahtarı girmeyin.';
 
   @override
   String get signingIn => 'Oturum açılıyor …';
@@ -814,7 +814,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft bu akışı önermez. Hesap MFA gerektiriyorsa uygulama otomatik olarak kodla oturum açmaya devam eder. Koşullu Erişim ilkeleri veya kuruluşunuz yine de engelleyebilir ve Microsoft Intune PowerShell uygulamasına izin verilmiş olmalıdır. Mümkün olduğunda tarayıcı oturumunu kullanın.';
+      'Microsoft bu akışı önermez. Hesap MFA gerektiriyorsa uygulama otomatik olarak kodla oturum açmaya devam eder. Koşullu Erişim ilkeleri veya kuruluşunuz yine de engelleyebilir ve Microsoft Graph Command Line Tools uygulamasına izin verilmiş olmalıdır. Mümkün olduğunda tarayıcı oturumunu kullanın.';
 
   @override
   String get authDeviceCodeTitle => 'Kodla kullanıcı oturumu (MFA)';
@@ -832,7 +832,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'Genel Microsoft Intune PowerShell istemcisini kullanır. MFA desteklenir. Bazı kuruluşlar bu oturum açma yöntemini Koşullu Erişim ile engeller.';
+      'Genel Microsoft Graph Command Line Tools istemcisini kullanır. MFA desteklenir. Bazı kuruluşlar bu oturum açma yöntemini Koşullu Erişim ile engeller.';
 
   @override
   String get signInDeviceCode => 'Kodla oturum aç';
@@ -951,7 +951,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'Orijinal Windows Autopilot Companion gibi genel Microsoft Intune PowerShell istemcisini kullanır. MFA yok. Uygulama yalnızca temsilci izinleri alır.';
+      'Microsoft’un genel Microsoft Graph Command Line Tools istemcisini kullanır, uygulama kaydı gerekmez. MFA yok. Uygulama yalnızca temsilci izinleri alır.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1693,4 +1693,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'Otomatik taranıyor: kamerayı ekranın önünde sabit tutun. Yaklaşık her saniye bir görüntü kontrol edilir.';
+
+  @override
+  String get ownAppRegistration => 'Kendi uygulama kaydınız (isteğe bağlı)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'Yalnızca kuruluşunuz Microsoft istemcisini engelliyorsa gereklidir. Yerleşik istemciyi kullanmak için boş bırakın.';
 }

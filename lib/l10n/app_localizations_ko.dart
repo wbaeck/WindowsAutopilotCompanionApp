@@ -73,7 +73,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      '퍼블릭 앱 등록이 필요합니다. 클라이언트 암호는 절대 입력하지 마십시오. 앱은 위임된 권한만 받습니다.';
+      '앱 등록이 필요하지 않습니다. 앱은 Microsoft의 퍼블릭 Microsoft Graph Command Line Tools 클라이언트를 사용합니다. 암호와 MFA는 Microsoft 페이지에서만 입력합니다. 클라이언트 암호는 절대 입력하지 마십시오.';
 
   @override
   String get signingIn => '로그인 중 …';
@@ -777,7 +777,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft는 이 흐름을 권장하지 않습니다. 계정에 MFA가 필요한 경우 앱은 자동으로 코드 로그인으로 이어서 진행합니다. 조건부 액세스 정책이나 조직에서 차단할 수 있으며, Microsoft Intune PowerShell 앱이 허용되어야 합니다. 가능하면 브라우저 로그인을 사용하십시오.';
+      'Microsoft는 이 흐름을 권장하지 않습니다. 계정에 MFA가 필요한 경우 앱은 자동으로 코드 로그인으로 이어서 진행합니다. 조건부 액세스 정책이나 조직에서 차단할 수 있으며, Microsoft Graph Command Line Tools 앱이 허용되어야 합니다. 가능하면 브라우저 로그인을 사용하십시오.';
 
   @override
   String get authDeviceCodeTitle => '코드를 사용한 사용자 로그인(MFA)';
@@ -795,7 +795,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      '퍼블릭 Microsoft Intune PowerShell 클라이언트를 사용합니다. MFA를 지원합니다. 일부 조직에서는 조건부 액세스로 이 로그인 방법을 차단합니다.';
+      '퍼블릭 Microsoft Graph Command Line Tools 클라이언트를 사용합니다. MFA를 지원합니다. 일부 조직에서는 조건부 액세스로 이 로그인 방법을 차단합니다.';
 
   @override
   String get signInDeviceCode => '코드로 로그인';
@@ -910,7 +910,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      '원래 Windows Autopilot Companion과 마찬가지로 퍼블릭 Microsoft Intune PowerShell 클라이언트를 사용합니다. MFA는 지원되지 않습니다. 앱은 위임된 권한만 받습니다.';
+      'Microsoft의 퍼블릭 Microsoft Graph Command Line Tools 클라이언트를 사용하므로 앱 등록이 필요하지 않습니다. MFA는 지원되지 않습니다. 앱은 위임된 권한만 받습니다.';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1631,4 +1631,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get hashAutoScan =>
       '자동 스캔 중: 카메라를 화면 앞에서 움직이지 말고 고정하십시오. 약 1초마다 이미지를 확인합니다.';
+
+  @override
+  String get ownAppRegistration => '자체 앱 등록(선택 사항)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      '조직에서 Microsoft 클라이언트를 차단하는 경우에만 필요합니다. 기본 제공 클라이언트를 사용하려면 비워 두십시오.';
 }

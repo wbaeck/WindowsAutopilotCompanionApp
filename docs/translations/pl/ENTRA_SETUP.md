@@ -12,28 +12,53 @@ Oryginał angielski: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blokada aplikacji, uprawnienie do wyszukiwania aplikacji Intune, uwaga o uprawnieniu dla tagu grupy. Przetłumaczono na 30 języków (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Tłumaczenie angielskiego przewodnika w wersji 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Zaktualizowano pod kątem angielskiego przewodnika w wersji 1.2.0 (rejestracja nowych urządzeń, uprawnienia dla grup). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Zaktualizowano pod kątem angielskiego przewodnika w wersji 1.4.0 (logowanie przez przeglądarkę wymaga tylko nazwy użytkownika; własna rejestracja aplikacji opcjonalna). |
 
 Aplikacja może połączyć się z dzierżawą na cztery sposoby. Wybierz metodę w **Ustawienia → Metoda uwierzytelniania**.
-Metody przeglądarkowa i aplikacji firmowej używają Twojej własnej rejestracji aplikacji; metody z kodem i hasłem korzystają z
-wbudowanego klienta publicznego i nie wymagają żadnych identyfikatorów.
+Logowania użytkownika (przeglądarka, kod, hasło) korzystają z wbudowanego klienta publicznego i nie wymagają żadnych
+identyfikatorów, tylko nazwy użytkownika. Aplikacja firmowa zawsze używa Twojej własnej rejestracji aplikacji; logowanie
+przez przeglądarkę może jej opcjonalnie używać.
 
 | Metoda | Przepływ | Wymagane identyfikatory | Uprawnienia | Wymaga wpisu tajnego | MFA / dostęp warunkowy |
 |---|---|---|---|---|---|
-| **Logowanie użytkownika (przeglądarka)** – zalecane | Kod autoryzacji + PKCE | Dzierżawa + identyfikator aplikacji | Delegowane | Nie | Obsługiwane |
+| **Logowanie użytkownika (przeglądarka)** – zalecane | Kod autoryzacji + PKCE | Brak (nazwa użytkownika); własna rejestracja aplikacji opcjonalna | Delegowane | Nie | Obsługiwane |
 | **Logowanie użytkownika za pomocą kodu (MFA)** | Kod urządzenia | Brak (nazwa użytkownika) | Delegowane | Nie | **Obsługiwane** |
 | **Nazwa użytkownika i hasło** | Hasło właściciela zasobu (ROPC) | Brak (nazwa użytkownika) | Delegowane | Nie | Przechodzi do logowania za pomocą kodu, gdy wymagane jest MFA |
 | **Aplikacja firmowa (wpis tajny klienta)** | Poświadczenia klienta | Dzierżawa + identyfikator aplikacji | Aplikacji | Tak | nie dotyczy (brak użytkownika) |
 
 <a id="common-steps"></a>
 
-## Kroki wspólne
+## Kroki wspólne (własna rejestracja aplikacji)
+
+Tylko dla aplikacji firmowej lub dla logowania przez przeglądarkę, gdy Twoja organizacja blokuje wbudowanego klienta.
 
 1. Centrum administracyjne Entra → **Rejestracje aplikacji** → **Nowa rejestracja** (jedna dzierżawa).
-2. Skopiuj **Identyfikator katalogu (dzierżawy)** i **Identyfikator aplikacji (klienta)** na stronę logowania.
+2. Skopiuj **Identyfikator katalogu (dzierżawy)** i **Identyfikator aplikacji (klienta)** na stronę logowania
+   (logowanie przez przeglądarkę: **Własna rejestracja aplikacji (opcjonalnie)**).
 
 <a id="browser"></a>
 
 ## Logowanie użytkownika (przeglądarka)
+
+Zalecane. Obsługuje MFA, klucze dostępu (passkeys) i dostęp warunkowy. **Nie jest potrzebny identyfikator dzierżawy,
+identyfikator aplikacji ani rejestracja aplikacji**:
+
+1. Wprowadź swoją nazwę użytkownika (`alex@contoso.com`). Dzierżawa jest ustalana na podstawie jej domeny; strona
+   Microsoft otwiera się z już wypełnioną nazwą.
+2. Wprowadź hasło i MFA na stronie Microsoft (przeglądarka w aplikacji na Android/iOS, przeglądarka systemowa w systemie
+   Windows).
+3. Aplikacja loguje się za pomocą publicznego klienta Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) i jego zarejestrowanego identyfikatora URI przekierowania
+   `http://localhost`: aplikacja nasłuchuje na losowym porcie lokalnym i tam odbiera odpowiedź.
+4. Poniższe uprawnienia delegowane wymagają jednorazowej **zgody administratora** (*Wyraź zgodę w imieniu organizacji*
+   przy pierwszym logowaniu administratora lub *Aplikacje przedsiębiorstwa → Microsoft Graph Command Line Tools →
+   Uprawnienia*).
+
+### Opcjonalnie: własna rejestracja aplikacji
+
+Potrzebna tylko wtedy, gdy Twoja organizacja blokuje wbudowanego klienta. Otwórz **Własna rejestracja aplikacji
+(opcjonalnie)** na stronie logowania i wprowadź identyfikator dzierżawy i identyfikator aplikacji; są one zapamiętywane
+na tym urządzeniu. Skonfiguruj rejestrację:
 
 - **Uwierzytelnianie → Dodaj platformę → Aplikacje mobilne i klasyczne**. Dodaj te identyfikatory URI przekierowania:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -53,6 +78,8 @@ wbudowanego klienta publicznego i nie wymagają żadnych identyfikatorów.
   (na przykład właściciel grupy lub rola, taka jak *Groups Administrator*). Grupy z członkostwem dynamicznym nie mogą bezpośrednio przyjmować urządzeń
   i nie są oferowane.
 
+Powyższe uprawnienia i rola Intune dotyczą również wbudowanego klienta.
+
 <a id="code-mfa"></a>
 
 ## Logowanie użytkownika za pomocą kodu (MFA)
@@ -68,9 +95,9 @@ z MFA, ponieważ **nie wymaga identyfikatora dzierżawy, identyfikatora aplikacj
 
 Uwagi:
 
-- Aplikacja loguje się za pomocą publicznego klienta *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), tak jak robiła to oryginalna aplikacja Windows Autopilot Companion.
-  Dzierżawa musi zezwalać na tę aplikację (*Aplikacje przedsiębiorstwa → Microsoft Intune PowerShell*).
+- Aplikacja loguje się za pomocą publicznego klienta *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), tak jak robiła to oryginalna aplikacja Windows Autopilot Companion.
+  Dzierżawa musi zezwalać na tę aplikację (*Aplikacje przedsiębiorstwa → Microsoft Graph Command Line Tools*).
   Jeśli nie jest dostępna, aplikacja zgłasza *„Aplikacja logowania nie jest dostępna w tej dzierżawie”*;
   użyj wtedy logowania w przeglądarce z własną rejestracją aplikacji.
 - Dostęp warunkowy może blokować przepływ kodu urządzenia (warunek *Przepływy uwierzytelniania*). Aplikacja wyświetla wtedy
@@ -92,12 +119,12 @@ nadal mogą się logować.
 Companion:
 
 - Dzierżawa jest ustalana na podstawie domeny nazwy użytkownika (`alex@contoso.com` → `contoso.com`).
-- Aplikacja loguje się za pomocą publicznego klienta *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) i żąda uprawnień, na które udzielono dla niego zgody
+- Aplikacja loguje się za pomocą publicznego klienta *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) i żąda uprawnień, na które udzielono dla niego zgody
   (`https://graph.microsoft.com/.default`). Aby użyć innego klienta publicznego, skompiluj aplikację z opcją
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Rejestracja nowych urządzeń w grupach działa tylko wtedy, gdy powyższe uprawnienia dla grup
   mają zgodę dla tego klienta.
-- Dzierżawa musi zezwalać na tę aplikację (zgoda użytkownika lub administratora dla aplikacji przedsiębiorstwa Intune PowerShell), a
+- Dzierżawa musi zezwalać na tę aplikację (zgoda użytkownika lub administratora dla aplikacji przedsiębiorstwa Microsoft Graph Command Line Tools), a
   użytkownik potrzebuje roli Intune umożliwiającej zarządzanie urządzeniami Windows Autopilot.
 - Konto nie może wymagać MFA, klucza dostępu (passkey) ani zasad dostępu warunkowego blokujących ten przepływ.
   W przeciwnym razie aplikacja wyświetla *„To konto wymaga uwierzytelniania wieloskładnikowego”* lub

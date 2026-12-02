@@ -59,8 +59,9 @@ class Harness {
         requests.add(request);
         return handler(request);
       }),
-      sessionFactory: () async {
+      sessionFactory: (config) async {
         sessionsCreated++;
+        sessionConfigs.add(config);
         return this.session;
       },
       random: Random(1),
@@ -78,6 +79,7 @@ class Harness {
   final requests = <http.Request>[];
   final waits = <Duration>[];
   int sessionsCreated = 0;
+  final sessionConfigs = <TenantConfig>[];
   DateTime now = DateTime.utc(2026, 10, 22, 8);
 }
 
@@ -152,6 +154,31 @@ void main() {
       expect(q['state'], h.session.lastExpectedState);
       expect(q['prompt'], 'select_account');
       expect(q['scope']!.split(' '), containsAll(AuthService.scopes));
+    });
+
+    test('browser sign-in with the built-in client needs only the user name '
+        'domain and passes the user name as login hint', () async {
+      final h = Harness((_) async => tokenResponse('AT1'));
+      const builtIn = TenantConfig(
+        tenantId: 'contoso.com',
+        clientId: defaultPublicClientId,
+      );
+      await h.auth.signIn(builtIn, username: ' alex@contoso.com ');
+      expect(h.sessionConfigs.single.clientId, defaultPublicClientId);
+      final url = h.session.lastAuthorizeUrl!;
+      expect(url.path, '/contoso.com/oauth2/v2.0/authorize');
+      expect(url.queryParameters['client_id'], defaultPublicClientId);
+      expect(url.queryParameters['login_hint'], 'alex@contoso.com');
+      expect(h.requests.single.url.path, '/contoso.com/oauth2/v2.0/token');
+    });
+
+    test('sends no login hint without a user name', () async {
+      final h = Harness((_) async => tokenResponse('AT1'));
+      await h.auth.signIn(config);
+      expect(
+        h.session.lastAuthorizeUrl!.queryParameters.containsKey('login_hint'),
+        isFalse,
+      );
     });
 
     test(
@@ -465,6 +492,95 @@ void main() {
         throwsA(isA<SocketException>()),
       );
     });
+
+    test(
+      'the built-in client redirect has no path, like Connect-MgGraph',
+      () async {
+        final session = await LoopbackAuthorizationSession.bind(
+          launch: (_) async => true,
+          path: '',
+        );
+        addTearDown(session.close);
+        expect(
+          session.redirectUri.toString(),
+          'http://localhost:${session.redirectUri.port}',
+        );
+      },
+    );
+  });
+
+  group('LoopbackAuthorizationSession in the in-app browser (mobile)', () {
+    /// GET without following redirects; returns status and Location header.
+    Future<(int, String?)> getRaw(Uri uri) async {
+      final client = HttpClient();
+      try {
+        final request = await client.getUrl(uri)
+          ..followRedirects = false;
+        final response = await request.close();
+        await response.drain<void>();
+        return (
+          response.statusCode,
+          response.headers.value(HttpHeaders.locationHeader),
+        );
+      } finally {
+        client.close(force: true);
+      }
+    }
+
+    test('hands the code over and sends the browser back to the app', () async {
+      late LoopbackAuthorizationSession session;
+      final answers = <(int, String?)>[];
+      Uri? opened;
+      session = await LoopbackAuthorizationSession.bind(
+        path: '',
+        inAppBrowser: (url) async {
+          opened = url;
+          final base = 'http://127.0.0.1:${session.redirectUri.port}';
+          answers
+            ..add(await getRaw(Uri.parse('$base/favicon.ico')))
+            ..add(await getRaw(Uri.parse('$base/?code=c1&state=good')));
+          // The browser follows the redirect into the app and closes.
+          return '$callbackScheme://oauthredirect';
+        },
+      );
+      addTearDown(session.close);
+      final authorizeUrl = Uri.parse('https://login.invalid/authorize');
+      final result = await session.authorize(authorizeUrl, 'good');
+      expect(opened, authorizeUrl);
+      expect(result.queryParameters['code'], 'c1');
+      expect(answers.first.$1, 400);
+      expect(answers.last, (302, '$callbackScheme://oauthredirect'));
+    });
+
+    test('a closed browser cancels the sign-in', () async {
+      final session = await LoopbackAuthorizationSession.bind(
+        path: '',
+        inAppBrowser: (_) async => throw PlatformException(code: 'CANCELED'),
+      );
+      addTearDown(session.close);
+      await expectLater(
+        session.authorize(Uri.parse('https://login.invalid'), 's'),
+        throwsA(isA<PlatformException>()),
+      );
+    });
+
+    test('a browser that returns without the code is rejected', () async {
+      final session = await LoopbackAuthorizationSession.bind(
+        path: '',
+        inAppBrowser: (_) async => '$callbackScheme://oauthredirect',
+      );
+      addTearDown(session.close);
+      await expectLater(
+        session.authorize(Uri.parse('https://login.invalid'), 's'),
+        throwsA(
+          isA<AppFailure>().having(
+            (e) => e.code,
+            'code',
+            MessageCode.invalidCallback,
+          ),
+        ),
+      );
+    });
   });
 
   group('AuthService.signIn with user name and password', () {
@@ -709,7 +825,7 @@ void main() {
         Uri.splitQueryString(request.body)[key] ?? '';
 
     test(
-      'works with a tenant domain and the delegated .default scope',
+      'works with a tenant domain and the explicit delegated scopes',
       () async {
         final h = Harness((_) async => tokenResponse('AT-d'));
         await h.auth.signIn(
@@ -724,7 +840,7 @@ void main() {
         final request = h.requests.single;
         expect(request.url.path, '/contoso.com/oauth2/v2.0/token');
         expect(formField(request, 'client_id'), defaultPublicClientId);
-        expect(formField(request, 'scope'), AuthService.delegatedDefaultScope);
+        expect(formField(request, 'scope'), AuthService.scopes.join(' '));
         expect(h.auth.tenantId, 'contoso.com');
       },
     );
@@ -764,10 +880,7 @@ void main() {
       );
       h.now = h.now.add(const Duration(hours: 1));
       await h.auth.accessToken();
-      expect(
-        formField(h.requests.last, 'scope'),
-        AuthService.delegatedDefaultScope,
-      );
+      expect(formField(h.requests.last, 'scope'), AuthService.scopes.join(' '));
     });
 
     String jwt(Map<String, Object?> claims) =>
@@ -887,7 +1000,7 @@ void main() {
         final start = h.requests.first;
         expect(start.url.path, '/contoso.com/oauth2/v2.0/devicecode');
         expect(form(start)['client_id'], defaultPublicClientId);
-        expect(form(start)['scope'], AuthService.delegatedDefaultScope);
+        expect(form(start)['scope'], AuthService.scopes.join(' '));
         final poll = h.requests.last;
         expect(
           form(poll)['grant_type'],
@@ -1155,10 +1268,7 @@ void main() {
         );
         h.now = h.now.add(const Duration(hours: 1));
         expect(await h.auth.accessToken(), 'AT-2');
-        expect(
-          form(h.requests.last)['scope'],
-          AuthService.delegatedDefaultScope,
-        );
+        expect(form(h.requests.last)['scope'], AuthService.scopes.join(' '));
       },
     );
   });

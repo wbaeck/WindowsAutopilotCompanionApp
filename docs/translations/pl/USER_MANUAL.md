@@ -19,6 +19,7 @@
 | 1.6.0 | 2026-12-01 | Wolfgang Bäck                     | Kolejka rejestracji: skanowanie kilku urządzeń, uruchamianie ich razem, stan każdego urządzenia, pomijanie oczekiwania, usuwanie urządzeń (sekcja 5.2, zrzuty ekranu 33–38); nowa karta Ostatnie z urządzeniami zarejestrowanymi w ciągu ostatnich 30 minut do 24 godzin lub własnej liczby godzin (sekcja 5.3, zrzuty ekranu 39–40); użytkownik demo Peter Parker (peter@contoso.com) i tag grupy Bern_DE. |
 | 1.7.0 | 2026-12-01 | Wolfgang Bäck                     | Karta Ostatnie: dotknięcie urządzenia pokazuje jego tag grupy, przypisanego użytkownika i grupy (sekcja 5.3, zrzut ekranu 41); angielska instrukcja w wersji 1.7.0. |
 | 1.9.0 | 2026-12-01 | Wolfgang Bäck                     | Skaner wirujących kodów QR: przegląd części, brakujące części, czas jednej rundy, zacznij od nowa, automatyczne przechwytywanie w systemie Windows (sekcja 5.2); angielska instrukcja w wersji 1.9.0. |
+| 1.10.0 | 2026-12-02 | Wolfgang Bäck                     | Logowanie przez przeglądarkę wymaga tylko nazwy użytkownika; własna rejestracja aplikacji jest sekcją opcjonalną (sekcja 3.1); angielska instrukcja w wersji 1.11.0. |
 Zrzuty ekranu przedstawiają interfejs w języku angielskim na telefonie, o ile nie zaznaczono inaczej. Są generowane z samej aplikacji
 (`tool/generate_manual_screenshots.ps1`), więc odpowiadają bieżącej wersji.
 Zrzuty ekranu pokazują interfejs w języku angielskim; nazwy przycisków i pól w tekście podano w języku polskim, tak jak w aplikacji.
@@ -63,8 +64,9 @@ Każda zmiana wymaga Twojego potwierdzenia.
 
 - Konta służbowego Microsoft w dzierżawie, do której należą urządzenia, z rolą Intune umożliwiającą zarządzanie
   urządzeniami Windows Autopilot.
-- Dla metod logowania przez przeglądarkę i aplikację firmową: identyfikatora dzierżawy oraz identyfikatora aplikacji (klienta) rejestracji
-  aplikacji (zobacz [ENTRA_SETUP.md](ENTRA_SETUP.md)). Pozostałe metody nie wymagają żadnego z nich.
+- Dla metody logowania przez aplikację firmową: identyfikatora dzierżawy oraz identyfikatora aplikacji (klienta)
+  rejestracji aplikacji (zobacz [ENTRA_SETUP.md](ENTRA_SETUP.md)). Logowania użytkownika (przeglądarka, kod, hasło) nie
+  wymagają żadnego z nich.
 
 **Porównanie z dwiema aplikacjami, na których oparto to rozwiązanie**
 
@@ -127,13 +129,19 @@ niezależna aplikacja firmy Carecon, niepowiązana z Microsoft.
 
 ### 3.1 Logowanie użytkownika (przeglądarka) – zalecane
 
-Obsługuje MFA i dostęp warunkowy.
+Obsługuje MFA i dostęp warunkowy. **Nie jest potrzebny ani identyfikator dzierżawy, ani identyfikator aplikacji.**
 
-1. Wprowadź **Identyfikator katalogu (dzierżawy)** i **Identyfikator aplikacji (klienta)** swojej rejestracji aplikacji.
-2. Dotknij **Zaloguj się przez Microsoft**. Otworzy się przeglądarka systemowa; zaloguj się i zatwierdź MFA.
+1. Wprowadź **Nazwa użytkownika (UPN)**, na przykład `alex@contoso.com`. Dzierżawa jest ustalana na podstawie jej
+   domeny.
+2. Dotknij **Zaloguj się przez Microsoft**. Strona Microsoft otwiera się w przeglądarce z wypełnioną nazwą; wprowadź
+   hasło i zatwierdź MFA.
 3. Przeglądarka wraca do aplikacji, która otwiera obszar roboczy.
 
-Oba identyfikatory są zapamiętywane na tym urządzeniu (nie są tajne). Opcja **Wyczyść konfigurację** je usuwa.
+Pierwsze logowanie w dzierżawie wymaga jednorazowej zgody administratora, zobacz [Konfiguracja Entra](ENTRA_SETUP.md).
+Tylko jeśli Twoja organizacja blokuje wbudowanego klienta Microsoft: otwórz **Własna rejestracja aplikacji
+(opcjonalnie)** i wprowadź **Identyfikator katalogu (dzierżawy)** oraz **Identyfikator aplikacji (klienta)** swojej
+rejestracji aplikacji. Te identyfikatory są zapamiętywane na tym urządzeniu (nie są tajne); opcja **Wyczyść
+konfigurację** je usuwa.
 
 <a id="sec-3-2"></a>
 
@@ -531,7 +539,7 @@ ustawić język dla poszczególnych aplikacji w ustawieniach systemu.
 | Nieprawidłowa nazwa użytkownika lub hasło. | Sprawdź konto. Spróbuj logowania w przeglądarce lub za pomocą kodu. |
 | To konto wymaga uwierzytelniania wieloskładnikowego… | Użyj **Logowanie użytkownika za pomocą kodu (MFA)** lub logowania w przeglądarce. |
 | Zasady dostępu warunkowego zablokowały logowanie. | Twoja organizacja blokuje tę metodę. Użyj logowania w przeglądarce z własną rejestracją aplikacji. |
-| Aplikacja logowania nie jest dostępna w tej dzierżawie. | Aplikacja Microsoft Intune PowerShell nie jest dozwolona w dzierżawie. Skontaktuj się z administratorem lub użyj logowania w przeglądarce. |
+| Aplikacja logowania nie jest dostępna w tej dzierżawie. | Aplikacja Microsoft Graph Command Line Tools nie jest dozwolona w dzierżawie. Skontaktuj się z administratorem lub użyj logowania w przeglądarce. |
 | Brak zgody na uprawnienia aplikacji. | Administrator musi udzielić zgody administratora. |
 | Nie znaleziono dzierżawy. | Sprawdź domenę w nazwie użytkownika lub identyfikator dzierżawy. |
 | Wprowadź nazwę użytkownika w formacie nazwa@firma.com… | Dzierżawa jest ustalana na podstawie domeny nazwy użytkownika. |

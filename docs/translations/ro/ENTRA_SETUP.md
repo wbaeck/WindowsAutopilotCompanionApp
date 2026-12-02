@@ -12,27 +12,52 @@ Original în engleză: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Blocarea aplicației, permisiunea pentru căutarea aplicațiilor Intune, notă despre permisiunea pentru eticheta de grup. Tradus în 30 de limbi (`translations/`). |
 | 1.1.1 | 2026-11-30 | Wolfgang Bäck                     | Traducerea ghidului în limba engleză, versiunea 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Actualizat pentru ghidul în limba engleză, versiunea 1.2.0 (înrolarea dispozitivelor noi, permisiuni pentru grupuri). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Actualizat pentru ghidul în limba engleză, versiunea 1.4.0 (conectarea prin browser necesită doar numele de utilizator; înregistrarea de aplicație proprie este opțională). |
+
 Aplicația se poate conecta la un chiriaș în patru moduri. Alegeți metoda în **Setări → Metodă de autentificare**.
-Metodele prin browser și cu aplicație enterprise utilizează propria dvs. înregistrare de aplicație; metodele prin cod și prin parolă utilizează
-clientul public încorporat și nu necesită ID-uri.
+Conectările utilizatorului (browser, cod, parolă) utilizează clientul public încorporat și nu necesită ID-uri, ci doar
+numele de utilizator. Aplicația enterprise utilizează întotdeauna propria dvs. înregistrare de aplicație; conectarea
+prin browser poate utiliza una opțional.
 
 | Metodă | Flux | ID-uri necesare | Permisiuni | Necesită un secret | MFA / Acces condiționat |
 |---|---|---|---|---|---|
-| **Conectare utilizator (browser)** – recomandat | Authorization code + PKCE | Chiriaș + ID aplicație | Delegate | Nu | Acceptat |
+| **Conectare utilizator (browser)** – recomandat | Authorization code + PKCE | Niciunul (nume de utilizator); înregistrare de aplicație proprie opțională | Delegate | Nu | Acceptat |
 | **Conectare utilizator cu cod (MFA)** | Cod de dispozitiv | Niciunul (nume de utilizator) | Delegate | Nu | **Acceptat** |
 | **Nume de utilizator și parolă** | Parola proprietarului resursei (ROPC) | Niciunul (nume de utilizator) | Delegate | Nu | Continuă ca conectare prin cod când este necesar MFA |
 | **Aplicație enterprise (secret client)** | Credențiale client | Chiriaș + ID aplicație | Aplicație | Da | n/a (fără utilizator) |
 
 <a id="common-steps"></a>
 
-## Pașii comuni
+## Pașii comuni (înregistrare de aplicație proprie)
+
+Numai pentru aplicația enterprise sau pentru conectarea prin browser atunci când organizația dvs. blochează clientul încorporat.
 
 1. Centrul de administrare Entra → **Înregistrări aplicații** → **Înregistrare nouă** (un singur chiriaș).
-2. Copiați **ID director (chiriaș)** și **ID aplicație (client)** în pagina de conectare.
+2. Copiați **ID director (chiriaș)** și **ID aplicație (client)** în pagina de conectare
+   (conectare prin browser: **Înregistrare de aplicație proprie (opțional)**).
 
 <a id="browser"></a>
 
 ## Conectare utilizator (browser)
+
+Recomandat. Acceptă MFA, chei de acces (passkeys) și Acces condiționat. **Nu sunt necesare ID de chiriaș, ID de
+aplicație sau înregistrare de aplicație**:
+
+1. Introduceți numele de utilizator (`alex@contoso.com`). Chiriașul este determinat din domeniul acestuia; pagina
+   Microsoft se deschide cu numele deja completat.
+2. Introduceți parola și MFA pe pagina Microsoft (browser în aplicație pe Android/iOS, browserul sistemului pe Windows).
+3. Aplicația se conectează cu clientul public Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) și URI-ul său de redirecționare înregistrat `http://localhost`: aplicația
+   ascultă pe un port local aleatoriu și primește răspunsul acolo.
+4. Permisiunile delegate de mai jos necesită o singură dată **consimțământul administratorului** (*Consimțământ în
+   numele organizației dvs.* la prima conectare a unui administrator sau *Aplicații enterprise → Microsoft Graph Command
+   Line Tools → Permisiuni*).
+
+### Opțional: înregistrare de aplicație proprie
+
+Necesară numai dacă organizația dvs. blochează clientul încorporat. Deschideți **Înregistrare de aplicație proprie
+(opțional)** pe pagina de conectare și introduceți ID-ul chiriașului și ID-ul aplicației; acestea sunt reținute pe acest
+dispozitiv. Configurați înregistrarea:
 
 - **Autentificare → Adăugare platformă → Aplicații pentru dispozitive mobile și desktop**. Adăugați acești URI de redirecționare:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -52,6 +77,8 @@ clientul public încorporat și nu necesită ID-uri.
   (de exemplu proprietar al grupului sau un rol precum *Administrator de grupuri*). Grupurile cu membri dinamici nu pot primi dispozitive
   direct și nu sunt oferite.
 
+Permisiunile și rolul Intune de mai sus se aplică și clientului încorporat.
+
 <a id="code"></a>
 
 ## Conectare utilizator cu cod (MFA)
@@ -67,9 +94,9 @@ cu MFA, deoarece nu necesită **niciun ID de chiriaș, niciun ID de aplicație �
 
 Note:
 
-- Aplicația se conectează cu clientul public *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), ca aplicația originală Windows Autopilot Companion.
-  Chiriașul trebuie să permită această aplicație (*Aplicații enterprise → Microsoft Intune PowerShell*).
+- Aplicația se conectează cu clientul public *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), ca aplicația originală Windows Autopilot Companion.
+  Chiriașul trebuie să permită această aplicație (*Aplicații enterprise → Microsoft Graph Command Line Tools*).
   Dacă nu este disponibilă, aplicația raportează *„Aplicația de conectare nu este disponibilă în acest chiriaș”*;
   utilizați atunci conectarea prin browser cu propria înregistrare de aplicație.
 - Accesul condiționat poate bloca fluxul de cod de dispozitiv (condiția *Fluxuri de autentificare*). Aplicația afișează atunci
@@ -91,12 +118,12 @@ cu MFA se pot conecta în continuare.
 Companion:
 
 - Chiriașul este determinat din domeniul numelui de utilizator (`alex@contoso.com` → `contoso.com`).
-- Aplicația se conectează cu clientul public *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) și solicită permisiunile pentru care există consimțământ
+- Aplicația se conectează cu clientul public *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) și solicită permisiunile pentru care există consimțământ
   (`https://graph.microsoft.com/.default`). Pentru a utiliza un alt client public, compilați cu
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Înrolarea dispozitivelor noi în grupuri funcționează numai dacă permisiunile pentru grupuri
     de mai sus au consimțământ pentru acel client.
-- Chiriașul trebuie să permită acea aplicație (consimțământ al utilizatorului sau al administratorului pentru aplicația enterprise Intune PowerShell), iar
+- Chiriașul trebuie să permită acea aplicație (consimțământ al utilizatorului sau al administratorului pentru aplicația enterprise Microsoft Graph Command Line Tools), iar
   utilizatorul are nevoie de un rol Intune care poate administra dispozitive Windows Autopilot.
 - Contul nu trebuie să necesite MFA, o cheie de acces (passkey) sau o politică de Acces condiționat care blochează acest flux.
   În caz contrar, aplicația afișează *„Acest cont necesită autentificare multifactor”* sau

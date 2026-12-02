@@ -11,26 +11,50 @@ Bản gốc tiếng Anh: [ENTRA_SETUP.md](../../ENTRA_SETUP.md)
 | 1.1.0 | 2026-11-30 | Wolfgang Bäck                     | Khóa ứng dụng, quyền tra cứu ứng dụng Intune, ghi chú về quyền thẻ nhóm. Được dịch sang 30 ngôn ngữ (`translations/`). |
 | 1.1.0-vi | 2026-11-30 | Wolfgang Bäck                     | Bản dịch của hướng dẫn tiếng Anh, phiên bản 1.1.0. |
 | 1.2.1 | 2026-12-01 | Wolfgang Bäck                     | Cập nhật theo hướng dẫn tiếng Anh phiên bản 1.2.0 (đăng ký thiết bị mới, quyền nhóm). |
+| 1.3.0 | 2026-12-02 | Wolfgang Bäck                     | Cập nhật theo hướng dẫn tiếng Anh phiên bản 1.4.0 (đăng nhập bằng trình duyệt chỉ cần tên người dùng; đăng ký ứng dụng riêng là tùy chọn). |
 
 Ứng dụng có thể kết nối với một người thuê theo bốn cách. Hãy chọn phương thức trong **Cài đặt → Phương thức xác thực**.
-Các phương thức trình duyệt và ứng dụng doanh nghiệp dùng đăng ký ứng dụng của riêng bạn; các phương thức mã và mật khẩu dùng
-ứng dụng khách công khai tích hợp sẵn và không cần ID nào.
+Các phương thức đăng nhập người dùng (trình duyệt, mã, mật khẩu) dùng ứng dụng khách công khai tích hợp sẵn và không cần
+ID nào, chỉ cần tên người dùng. Ứng dụng doanh nghiệp luôn dùng đăng ký ứng dụng của riêng bạn; đăng nhập bằng trình
+duyệt có thể tùy chọn dùng một đăng ký.
 
 | Phương thức | Cấp quyền | ID cần thiết | Quyền | Cần bí mật | MFA / Truy nhập có điều kiện |
 |---|---|---|---|---|---|
-| **Đăng nhập người dùng (trình duyệt)** – khuyến nghị | Mã ủy quyền + PKCE | Người thuê + ID ứng dụng | Được ủy quyền | Không | Được hỗ trợ |
+| **Đăng nhập người dùng (trình duyệt)** – khuyến nghị | Mã ủy quyền + PKCE | Không (tên người dùng); đăng ký ứng dụng riêng là tùy chọn | Được ủy quyền | Không | Được hỗ trợ |
 | **Đăng nhập người dùng bằng mã (MFA)** | Mã thiết bị | Không có (tên người dùng) | Được ủy quyền | Không | **Được hỗ trợ** |
 | **Tên người dùng & mật khẩu** | Mật khẩu chủ sở hữu tài nguyên (ROPC) | Không có (tên người dùng) | Được ủy quyền | Không | Tiếp tục bằng đăng nhập bằng mã khi cần MFA |
 | **Ứng dụng doanh nghiệp (bí mật ứng dụng khách)** | Thông tin xác thực của ứng dụng khách | Người thuê + ID ứng dụng | Ứng dụng | Có | Không áp dụng (không có người dùng) |
 
 <a id="common-steps"></a>
-## Các bước chung
+## Các bước chung (đăng ký ứng dụng riêng)
+
+Chỉ dành cho ứng dụng doanh nghiệp, hoặc cho đăng nhập bằng trình duyệt khi tổ chức của bạn chặn ứng dụng khách tích hợp sẵn.
 
 1. Trung tâm quản trị Entra → **Đăng ký ứng dụng (App registrations)** → **Đăng ký mới (New registration)** (một người thuê).
-2. Sao chép **ID thư mục (người thuê)** và **ID ứng dụng (ứng dụng khách)** vào trang đăng nhập.
+2. Sao chép **ID thư mục (người thuê)** và **ID ứng dụng (ứng dụng khách)** vào trang đăng nhập
+   (đăng nhập bằng trình duyệt: **Đăng ký ứng dụng riêng (tùy chọn)**).
 
 <a id="browser-signin"></a>
 ## Đăng nhập người dùng (trình duyệt)
+
+Khuyến nghị. Hỗ trợ MFA, khóa truy cập (passkeys) và Truy nhập có điều kiện. **Không cần ID người thuê, ID ứng dụng hay
+đăng ký ứng dụng**:
+
+1. Nhập tên người dùng của bạn (`alex@contoso.com`). Người thuê được xác định từ tên miền của nó; trang Microsoft mở ra
+   với tên đã được điền sẵn.
+2. Nhập mật khẩu và MFA trên trang Microsoft (trình duyệt trong ứng dụng trên Android/iOS, trình duyệt hệ thống trên
+   Windows).
+3. Ứng dụng đăng nhập bằng ứng dụng khách công khai của Microsoft *Microsoft Graph Command Line Tools*
+   (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) và URI chuyển hướng đã đăng ký của nó `http://localhost`: ứng dụng lắng nghe
+   trên một cổng cục bộ ngẫu nhiên và nhận phản hồi tại đó.
+4. Các quyền được ủy quyền bên dưới cần **sự đồng ý của quản trị viên** một lần (*Đồng ý thay mặt tổ chức của bạn
+   (Consent on behalf of your organization)* trong lần đăng nhập đầu tiên của quản trị viên, hoặc *Ứng dụng doanh nghiệp
+   (Enterprise applications) → Microsoft Graph Command Line Tools → Quyền (Permissions)*).
+
+### Tùy chọn: đăng ký ứng dụng riêng
+
+Chỉ cần khi tổ chức của bạn chặn ứng dụng khách tích hợp sẵn. Mở **Đăng ký ứng dụng riêng (tùy chọn)** trên trang đăng
+nhập và nhập ID người thuê và ID ứng dụng; chúng được ghi nhớ trên thiết bị này. Cấu hình đăng ký:
 
 - **Xác thực (Authentication) → Thêm một nền tảng (Add a platform) → Ứng dụng di động và máy tính để bàn (Mobile and desktop applications)**. Thêm các URI chuyển hướng sau:
   - Android / iOS: `com.carecon.autopilot.companionapp://oauthredirect`
@@ -50,6 +74,8 @@ Các phương thức trình duyệt và ứng dụng doanh nghiệp dùng đăng
   (ví dụ chủ sở hữu nhóm hoặc một vai trò như *Groups Administrator*). Các nhóm có tư cách thành viên động không thể nhận thiết bị
   trực tiếp và không được đề xuất.
 
+Các quyền và vai trò Intune ở trên cũng áp dụng cho ứng dụng khách tích hợp sẵn.
+
 <a id="code-signin"></a>
 ## Đăng nhập người dùng bằng mã (MFA)
 
@@ -64,9 +90,9 @@ với MFA vì **không cần ID người thuê, ID ứng dụng và đăng ký �
 
 Ghi chú:
 
-- Ứng dụng đăng nhập bằng ứng dụng khách công khai *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`), như Windows Autopilot Companion gốc đã làm.
-  Người thuê phải cho phép ứng dụng này (*Ứng dụng doanh nghiệp (Enterprise applications) → Microsoft Intune PowerShell*).
+- Ứng dụng đăng nhập bằng ứng dụng khách công khai *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`), như Windows Autopilot Companion gốc đã làm.
+  Người thuê phải cho phép ứng dụng này (*Ứng dụng doanh nghiệp (Enterprise applications) → Microsoft Graph Command Line Tools*).
   Nếu không khả dụng, ứng dụng báo *“Ứng dụng đăng nhập không khả dụng trong người thuê này”*;
   khi đó hãy dùng đăng nhập bằng trình duyệt với đăng ký ứng dụng của riêng bạn.
 - Truy nhập có điều kiện có thể chặn luồng mã thiết bị (điều kiện *Luồng xác thực (Authentication flows)*). Khi đó ứng dụng hiển thị
@@ -87,12 +113,12 @@ MFA vẫn có thể đăng nhập.
 Companion gốc:
 
 - Người thuê được lấy từ miền của tên người dùng (`alex@contoso.com` → `contoso.com`).
-- Ứng dụng đăng nhập bằng ứng dụng khách công khai *Microsoft Intune PowerShell*
-  (`d1ddf0e4-d672-4dae-b554-9d5bdfd93547`) và yêu cầu các quyền đã được đồng ý cho ứng dụng đó
+- Ứng dụng đăng nhập bằng ứng dụng khách công khai *Microsoft Graph Command Line Tools*
+  (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) và yêu cầu các quyền đã được đồng ý cho ứng dụng đó
   (`https://graph.microsoft.com/.default`). Để dùng ứng dụng khách công khai khác, hãy xây dựng với
   `--dart-define=PUBLIC_CLIENT_ID=<app id>`. Việc đăng ký thiết bị mới vào các nhóm chỉ hoạt động khi các quyền nhóm
   ở trên đã được đồng ý cho ứng dụng khách đó.
-- Người thuê phải cho phép ứng dụng đó (sự đồng ý của người dùng hoặc quản trị viên cho ứng dụng doanh nghiệp Intune PowerShell) và
+- Người thuê phải cho phép ứng dụng đó (sự đồng ý của người dùng hoặc quản trị viên cho ứng dụng doanh nghiệp Microsoft Graph Command Line Tools) và
   người dùng cần có vai trò Intune được phép quản lý thiết bị Windows Autopilot.
 - Tài khoản không được yêu cầu MFA, khóa truy nhập (passkey) hoặc chính sách Truy nhập có điều kiện chặn luồng này.
   Nếu không, ứng dụng hiển thị *“Tài khoản này yêu cầu xác thực đa yếu tố”* hoặc

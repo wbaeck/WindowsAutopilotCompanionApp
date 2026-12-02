@@ -73,7 +73,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clientSecretNote =>
-      'عوامی ایپ رجسٹریشن درکار ہے۔ کلائنٹ سیکرٹ کبھی درج نہ کریں۔ ایپ کو صرف تفویض کردہ اجازتیں ملتی ہیں۔';
+      'ایپ رجسٹریشن کی ضرورت نہیں: ایپ Microsoft کا عوامی Microsoft Graph Command Line Tools کلائنٹ استعمال کرتی ہے۔ آپ کا پاس ورڈ اور MFA صرف Microsoft کے صفحے پر درج کیے جاتے ہیں۔ کلائنٹ سیکرٹ کبھی درج نہ کریں۔';
 
   @override
   String get signingIn => 'سائن اِن ہو رہا ہے …';
@@ -809,7 +809,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get authPasswordWarning =>
-      'Microsoft اس طریقے کی حوصلہ افزائی نہیں کرتا۔ اگر اکاؤنٹ کے لیے MFA درکار ہو تو ایپ خودکار طور پر کوڈ کے ذریعے سائن اِن پر منتقل ہو جاتی ہے۔ Conditional Access پالیسیاں یا آپ کی تنظیم اسے پھر بھی بلاک کر سکتی ہیں، اور Microsoft Intune PowerShell ایپ کی اجازت ہونا ضروری ہے۔ جب بھی ممکن ہو براؤزر سائن اِن استعمال کریں۔';
+      'Microsoft اس طریقے کی حوصلہ افزائی نہیں کرتا۔ اگر اکاؤنٹ کے لیے MFA درکار ہو تو ایپ خودکار طور پر کوڈ کے ذریعے سائن اِن پر منتقل ہو جاتی ہے۔ Conditional Access پالیسیاں یا آپ کی تنظیم اسے پھر بھی بلاک کر سکتی ہیں، اور Microsoft Graph Command Line Tools ایپ کی اجازت ہونا ضروری ہے۔ جب بھی ممکن ہو براؤزر سائن اِن استعمال کریں۔';
 
   @override
   String get authDeviceCodeTitle => 'کوڈ کے ساتھ صارف سائن اِن (MFA)';
@@ -827,7 +827,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clientSecretNoteDeviceCode =>
-      'عوامی Microsoft Intune PowerShell کلائنٹ استعمال کرتا ہے۔ MFA معاون ہے۔ کچھ تنظیمیں Conditional Access کے ذریعے سائن اِن کا یہ طریقہ بلاک کر دیتی ہیں۔';
+      'عوامی Microsoft Graph Command Line Tools کلائنٹ استعمال کرتا ہے۔ MFA معاون ہے۔ کچھ تنظیمیں Conditional Access کے ذریعے سائن اِن کا یہ طریقہ بلاک کر دیتی ہیں۔';
 
   @override
   String get signInDeviceCode => 'کوڈ کے ساتھ سائن اِن کریں';
@@ -944,7 +944,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clientSecretNotePassword =>
-      'اصل Windows Autopilot Companion کی طرح عوامی Microsoft Intune PowerShell کلائنٹ استعمال کرتا ہے۔ MFA نہیں۔ ایپ کو صرف تفویض کردہ اجازتیں ملتی ہیں۔';
+      'Microsoft کا عوامی Microsoft Graph Command Line Tools کلائنٹ استعمال کرتا ہے، ایپ رجسٹریشن کی ضرورت نہیں۔ MFA نہیں۔ ایپ کو صرف تفویض کردہ اجازتیں ملتی ہیں۔';
 
   @override
   String get clientSecretNoteEnterprise =>
@@ -1681,4 +1681,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get hashAutoScan =>
       'خودکار اسکیننگ جاری ہے: کیمرا اسکرین کے سامنے ساکت رکھیں۔ تقریباً ہر سیکنڈ ایک تصویر جانچی جاتی ہے۔';
+
+  @override
+  String get ownAppRegistration => 'اپنی ایپ رجسٹریشن (اختیاری)';
+
+  @override
+  String get ownAppRegistrationHint =>
+      'صرف اس صورت میں درکار ہے جب آپ کی تنظیم Microsoft کلائنٹ کو بلاک کرتی ہو۔ بلٹ اِن کلائنٹ استعمال کرنے کے لیے خالی چھوڑ دیں۔';
 }
